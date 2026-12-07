@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en" class="js roadmap" data-v="202610102033">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The compose pipeline. · NØNOS</title>
+<meta name="description" content="How the composition polynomial is assembled and streamed, and where the time actually goes.">
+<link rel="icon" href="/assets/img/favicon.svg?v=202610102033" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/GeistVariable.woff2?v=202610102033" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v=202610102033">
+<link rel="stylesheet" href="/css/roadmap.css?v=202610102033">
+<link rel="stylesheet" href="/css/pages.css?v=202610102033">
+<link rel="stylesheet" href="/css/paper.css?v=202610102033">
+
+<link rel="canonical" href="https://nonos.software/docs/zkolang/compose-pipeline/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NØNOS">
+<meta property="og:title" content="The compose pipeline.">
+<meta property="og:description" content="How the composition polynomial is assembled and streamed, and where the time actually goes.">
+<meta property="og:url" content="https://nonos.software/docs/zkolang/compose-pipeline/">
+<meta property="og:image" content="https://nonos.software/assets/plates/gate-plate-2k.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The compose pipeline.">
+<meta name="twitter:description" content="How the composition polynomial is assembled and streamed, and where the time actually goes.">
+<meta name="twitter:image" content="https://nonos.software/assets/plates/gate-plate-2k.jpg">
+
+</head>
+<body class="rm doc">
+<div class="progress" aria-hidden="true"><i id="progress"></i></div>
+<header class="mast">
+  <a class="brand" href="/" aria-label="NØNOS home"><svg class="mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></a>
+  <nav class="mast-nav" aria-label="Primary">
+    <a class="pill light" href="/">Home <i class="dot"></i></a>
+    <a class="pill dark" href="/download/">Get 0.9.3.5 <i class="dot"></i></a>
+  </nav>
+</header>
+
+<main class="pg-doc pp dx">
+  <section class="pp-head">
+    <p class="n"><a href="/docs/">Documentation</a> · <a href="/docs/zkolang/">zKølang</a> · design note</p>
+    <h1 class="display pp-title">The compose pipeline.</h1>
+    <p class="pp-sub">How the composition polynomial is assembled and streamed, and where the time actually goes.</p>
+    <p class="pp-by">For Cryptographers · source: docs/compose-pipeline.md</p>
+    <svg class="stroke pp-stroke" viewBox="0 0 420 150" aria-hidden="true"><path pathLength="1" d="M8 96 C 118 18, 214 132, 412 44"/></svg>
+  </section>
+  <div class="pp-wrap">
+    <aside class="pp-toc" aria-label="Contents">
+      <p class="n">This document</p><nav><a class="pp-toc-a l2" href="#why-the-degree-is-thirteen"><span></span>Why the degree is thirteen</a><a class="pp-toc-a l2" href="#the-change-record-the-evaluation-witness-its-products"><span></span>The change: record the evaluation, witness its products</a><a class="pp-toc-a l2" href="#what-it-buys"><span></span>What it buys</a><a class="pp-toc-a l2" href="#what-it-costs"><span></span>What it costs</a><a class="pp-toc-a l2" href="#measured-the-carry-model-loses-the-cycle-model-wins"><span></span>Measured: the carry model loses, the cycle model wins</a><a class="pp-toc-a l2" href="#measured-the-strip-fits-and-the-next-ceiling-has-a-name"><span></span>Measured: the strip fits, and the next ceiling has a name</a><a class="pp-toc-a l2" href="#the-census-settles-the-shape-narrow-and-tall"><span></span>The census settles the shape: narrow and tall</a><a class="pp-toc-a l2" href="#the-strip-s-air-coefficients-are-the-schedule"><span></span>The strip&#x27;s AIR: coefficients are the schedule</a><a class="pp-toc-a l2" href="#order-of-work"><span></span>Order of work</a><a class="pp-toc-a l2" href="#built-the-split-lands-in-the-assembly"><span></span>Built: the split lands in the assembly</a><a class="pp-toc-a l2" href="#interaction-with-the-settlement-emit"><span></span>Interaction with the settlement emit</a></nav>
+      <p class="n dx-n">The set</p><nav class="dx-set"><a class="dx-jump" href="/docs/zkolang/overview/"><span>Overview</span>zKølang, in one read.</a><a class="dx-jump" href="/docs/zkolang/manifesto/"><span>Position</span>Why it exists.</a><a class="dx-jump" href="/docs/zkolang/tutorial/"><span>Guide</span>Writing your first program.</a><a class="dx-jump" href="/docs/zkolang/spec/"><span>Specification</span>The language, defined.</a><a class="dx-jump" href="/docs/zkolang/verification/"><span>Proof map</span>What is machine-checked.</a><a class="dx-jump" href="/docs/zkolang/lean/"><span>Proof development</span>The Lean development.</a><a class="dx-jump" href="/docs/zkolang/documenting/"><span>Standard</span>How this code is documented.</a><a class="dx-jump" href="/docs/zkolang/wide-trace/"><span>Design note</span>Wide trace commitment.</a><a class="dx-jump on" href="/docs/zkolang/compose-pipeline/"><span>Design note</span>The compose pipeline.</a><a class="dx-jump" href="/docs/zkolang/sbox-split/"><span>Design note</span>Splitting the S-box.</a></nav>
+    </aside>
+    <article class="pp-body">
+<p>Profiled on the first full-coverage emit and named in the wide-trace doc: the generic compose region evaluates the inner's whole transition at the out-of-domain point as one constraint per inner transition, so the outer's constraint degree is the inner's, thirteen. That degree sets the outer blowup: bound = next_power_of_two(13 * 2^20) = 2^24, domain 2^25. Halve the degree and the domain halves with it; the prover's dominant pass shrinks by the same factor again.</p>
+<h3 id="why-the-degree-is-thirteen" class="pp-h2">Why the degree is thirteen</h3>
+<p><code>ComposeCheckGen::transition_impl</code> pins each witnessed transition value to <code>transition_gen::&lt;Ext2&lt;F&gt;&gt;(&amp;frame, &amp;periodic)</code> evaluated symbolically over the frame cells. The inner's constraint code is opaque to the gadget, which is the whole point of the generic assembler, so the recompute constraint carries whatever degree the inner's own polynomials have. The shield inner's Poseidon rounds put that at thirteen.</p>
+<h3 id="the-change-record-the-evaluation-witness-its-products" class="pp-h2">The change: record the evaluation, witness its products</h3>
+<p>The gadget cannot see inside <code>transition_gen</code>, but it can run it over a field element that records. A <code>Tape</code> felt implements the <code>Felt</code> operations by appending nodes to a shared tape: inputs (frame, periodic cells), constants, additions, multiplications. One run of the inner's own constraint code over <code>Ext2&lt;Tape&gt;</code> yields the complete arithmetic DAG of the recompute, without touching a line of any inner.</p>
+<p>The compiler then lays the tape onto a strip of rows:</p>
+<ul><li>Every multiplication node becomes a witnessed slot. Its constraint is</li></ul>
+<p><code>slot - a * b</code>, degree two in witnessed values; with the linear combinations folded in, nothing exceeds degree three.</p>
+<ul><li>Additions and constant scalings fold into the consumers; they cost no</li></ul>
+<p>slot and no constraint.</p>
+<ul><li>The strip is as wide as the region's existing width budget allows and as</li></ul>
+<p>tall as the mul count requires. Row r's constraints may read rows r and r+1 (window two), so producers sit at most one row above consumers; the scheduler orders the DAG by depth and spills across rows.</p>
+<ul><li>The final row pins the recomputed transition values to the <code>out</code> slots</li></ul>
+<p>the comp_z batching already consumes, so everything downstream of the recompute is untouched: the tower, E, the boundary quotients, and the batched sum keep their shape and their bindings.</p>
+<p>Determinism: the tape is a pure function of the inner's constraint code and the slot layout is a pure function of the tape, so the emitted structure stays derived, never typed, and two builds of the same inner produce the same strip.</p>
+<h3 id="what-it-buys" class="pp-h2">What it buys</h3>
+<ul><li>Outer constraint degree: 13 to at most 3 for the recompute, leaving the</li></ul>
+<p>comp_z batching's 3 as the region's max. The outer bound drops from 2^24 toward 13*2^20 rounded at the new degree: two domain bits, 2^25 to 2^23. Point count and per-point cost both halve twice.</p>
+<ul><li>The wide-trace campaign cut rows; this cuts the domain. Together they are</li></ul>
+<p>the tens-of-minutes settlement prove the roadmap promises.</p>
+<h3 id="what-it-costs" class="pp-h2">What it costs</h3>
+<ul><li>The strip's rows: one slot per multiplication in the inner's transition</li></ul>
+<p>evaluation. The shield inner's Poseidon-heavy code records hundreds of muls; at the region's width that is a strip of tens of rows, against a layout whose per-query blocks are thousands. Net rows still fall with the domain.</p>
+<ul><li>A new Felt implementation and a small scheduler. No inner changes, no</li></ul>
+<p>proof-format changes, no transcript changes.</p>
+<h3 id="measured-the-carry-model-loses-the-cycle-model-wins" class="pp-h2">Measured: the carry model loses, the cycle model wins</h3>
+<p>The scheduler ran against the real tape and the numbers overruled the carry-lane design. Cone-ordered packing at any row budget plateaus at 672 products consumed as mul operands far from their birth (the wide-mul limb chains, not Poseidon, which is local), plus 164 live inputs: width 1768 at best against the outer's 436. Carry lanes cannot ship this strip.</p>
+<p>The wired engine already holds the answer: distant equality is what the permutation argument's copy cycles do, at the cost of cycles rather than columns. A product read far below its birth binds by cycle, not by lane; inputs bind by cycle to the statement cells they already ride; and the 168 output-fed products fold into running accumulator lanes. Width becomes 2k for the product slots plus a handful of accumulators: roughly 300 at k = 128 over 27 rows, inside budget with room. The strip joins the wired permutation the same way every other region already does.</p>
+<h3 id="measured-the-strip-fits-and-the-next-ceiling-has-a-name" class="pp-h2">Measured: the strip fits, and the next ceiling has a name</h3>
+<p>Scalar folding settled the size: constant-by-variable products are edges, not slots, so the 3525 recorded muls are 1548 witnessed ones. Under the cycle model the width driver is per-row echo reads, and at 32 products a row the strip is 45 rows by 328 columns, inside the 436 budget with room for the accumulators.</p>
+<p>The degree ledger, from each gadget's own declaration: compose falls from the inner's 11 to the strip's 3, and the outer's ceiling becomes MultiMembership's 8, the Poseidon x^7 round under its selector, with the transcript's 7 just beneath it. So this campaign buys one domain bit, 2^25 to 2^24, and the second bit has a named follow-up: witness the S-box squares inside the membership and transcript rounds (x^2 and x^4 as cells, the round constraint falling to degree 4), a bounded change to two gadgets that takes the ceiling to about 4 and the domain to 2^23. Speed lands in two steps with a receipt at each, rather than one step with a hope.</p>
+<h3 id="the-census-settles-the-shape-narrow-and-tall" class="pp-h2">The census settles the shape: narrow and tall</h3>
+<p>Compose is a shared region, so its rows cost almost nothing against the span while its width bids against the scarcest resource in the trace. The packing sweep at small k: 4 products a row gives 355 rows by about 100 columns with 46 echoes a row, narrower than the flat region it replaces. The operand census over the layout: 79% of linear forms carry one or two terms, 128 carry seven, and 256 carry thirty-three; the wide ones are the value-balance limb recombinations, sums over products spread across rows, and they run as accumulator chains exactly like the outputs. 176 forms carry a folded constant; 128 recorded products feed no output and fall out of the layout unwitnessed.</p>
+<p>The schedule at this scale is dense and honest: each row's eight operand slots read the row's candidate cells under periodic coefficients, about 480 schedule columns total, committed under the outer sidecar beside the 418 the outer already carries.</p>
+<h3 id="the-strip-s-air-coefficients-are-the-schedule" class="pp-h2">The strip's AIR: coefficients are the schedule</h3>
+<p>Every product row checks different linear combinations, and an AIR's transition is one uniform function. The resolution is the pattern this codebase already ships everywhere else: the per-row combination coefficients become periodic columns. Each product lane carries one uniform constraint,</p>
+<p>out = (sum_j A_j(row) <em> cell_j) </em> (sum_j B_j(row) * cell_j)</p>
+<p>with A and B periodic schedules over the strip's rows and the cell set drawn from the window: the lane's own operand echoes, the previous row's products, and the accumulator lanes. Degree stays at three (schedule times cell, squared by the product), and the audit asserts it before any prover runs.</p>
+<p>The pieces, concretely:</p>
+<ul><li>k product lanes per row, each one Ext2 slot, constraint out = opA * opB</li></ul>
+<p>with operands assembled by the periodic schedules.</p>
+<ul><li>Echo cells for the 672 distant operands: a distant value is cycled into</li></ul>
+<p>an echo cell on its consumer's row by the permutation argument, and the schedule reads the echo like any local cell. Averaged over the strip that is under one echo per five products.</p>
+<ul><li>Accumulator lanes for the 168 output-fed products: acc[r+1] = acc[r] +</li></ul>
+<p>sum of schedule-weighted products born at row r+1, degree three, and the final row's accumulators pin to the out cells the comp_z batching already consumes.</p>
+<ul><li>Statement inputs bind by cycle into echo cells where consumed, so the</li></ul>
+<p>164 input lanes stop existing as lanes at all.</p>
+<ul><li>The schedules commit under the periodic sidecar like every other</li></ul>
+<p>schedule: baked root, one opened row per query, never recomputed. The strip's schedule is derived from the tape, and the tape from the inner's own code, so the whole layout remains a pure function of the inner.</p>
+<h3 id="order-of-work" class="pp-h2">Order of work</h3>
+<ol><li>The <code>Tape</code> felt and the recorder: run the shield inner's</li></ol>
+<p><code>transition_gen</code> over <code>Ext2&lt;Tape&gt;</code>, snapshot the tape, and prove the replayed tape evaluates to the same values as the direct evaluation on host, over random frames.</p>
+<ol><li>The strip compiler: tape to slot layout to witness rows, with the</li></ol>
+<p>depth scheduler and the degree audit (assert no emitted constraint exceeds three before it ever reaches a prover).</p>
+<ol><li><code>ComposeCheckGen</code> grows a strip form beside the flat form; the flat</li></ol>
+<p>form stays for window-size-two inners whose degree is already low.</p>
+<ol><li>The assembly consumes the strip form for the real inner; layout and</li></ol>
+<p>bindings move with it (frame, periodic, point, coefficient, comp_z cells keep their accessor discipline).</p>
+<ol><li>Gates in the ladder's order: satisfaction, bind truth, diagnose,</li></ol>
+<p>tamper matrix, capped FRI round trip, and the keccak byte digest, which must not move because nothing on the keccak path does.</p>
+<h3 id="built-the-split-lands-in-the-assembly" class="pp-h2">Built: the split lands in the assembly</h3>
+<p>The integration went in three gated stages. The statement type lives with the region, one source. The flat region's strip mode keeps the tower, the exempt factor, the quotients and the comp_z batching, drops the recompute, gains one acc cell per transition, and pins out = acc + statement with the statement evaluated over its own cells; base input lane u of the recording is window column u by the shared frame-then-periodic ordering, so the pin constraints read raw window cells. Gated standalone over the real inner: width 410, all 122 constraints vanish, and the region reports degree 3 where the recompute form reported 13.</p>
+<p>The assembly inserts the strip as a shared region between compose and the FRI transcript. Every echo cell binds by cycle to its producer, a strip lane or a flat statement cell; every final accumulator binds to its acc cell in the flat region; the cycles are resolved to absolute coordinates in the build and emitted through their own binding family. The strip's own boundary carries the accumulator zero pins, and the stacked engine's base-boundary collection enforces them with no external pin. The fixture and step assemblies keep the flat recompute, so the default suite and the byte digest never see the strip.</p>
+<h3 id="interaction-with-the-settlement-emit" class="pp-h2">Interaction with the settlement emit</h3>
+<p>S waits for this campaign plus the outer periodic sidecar. The structure and layout files re-emit from the new shape the same derived way, and the contract side re-bakes config from the files. One correction to the earlier claim that S adds no new bodies: the trace chain reuses their membership body, but the compose strip is a genuinely new region kind, one product check per lane and one step per accumulator under periodic schedules. It is the simplest body in the outer, linear forms multiplied and sums stepped, but it is a port item and belongs on their ledger the day the S files land.</p>
+    </article>
+  </div>
+</main>
+<footer class="foot">
+  <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Gates, not dates</span><i></i><span>Signed</span><i></i><span>Measured</span><i></i><span>Proved</span><i></i><span>No telemetry</span><i></i><span>AGPL-3.0</span><i></i></div></div>
+  <div class="foot-grid">
+    <div class="foot-col foot-about">
+      <p class="foot-line">A Rust microkernel where the kernel and every program are signed, measured and proved before they run, and the proofs are published so anyone can check them.</p>
+      <p class="foot-meta"><span>v0.9.3.5</span><span>AGPL-3.0</span><span>No telemetry</span></p>
+    </div>
+    <div class="foot-col"><p class="foot-k">Read</p><a href="/">Home</a><a href="/docs/">Documentation</a>
+        <a href="/papers/">Research</a><a href="/docs/run/qemu/">Run it in QEMU</a><a href="/use-cases/">Use cases</a><a href="/security-policy/">Security policy</a><a href="/brand/">Brand</a></div>
+    <div class="foot-col"><p class="foot-k">Hold us to it</p><a href="https://verify.nonos.software">verify.nonos.software</a><a href="https://git.nonos.software/">git.nonos.software</a><a href="https://github.com/NON-OS">GitHub</a></div>
+    <div class="foot-col"><p class="foot-k">Write to us</p><a href="mailto:ek@nonos.systems">ek@nonos.systems</a><a href="mailto:andrea@nonos.systems">andrea@nonos.systems</a>
+        <a href="mailto:edoardo@nonos.systems">edoardo@nonos.systems</a></div>
+  </div>
+  <p class="foot-word" aria-hidden="true"><span class="fw">N</span><span class="fw b">Ø</span><span class="fw">N</span><span class="fw">O</span><span class="fw">S</span></p>
+  <div class="foot-row">
+    <span class="brand"><svg class="mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></span>
+    <nav class="foot-nav" aria-label="Footer"><a href="/">Home</a><a href="https://nonos.software/docs/">Documentation</a><a href="https://git.nonos.software/">Git</a><a href="https://github.com/NON-OS">GitHub</a><a href="https://verify.nonos.software">Verify</a></nav>
+    <span class="foot-legal">© 2026 NØNOS · AGPL-3.0</span>
+  </div>
+</footer>
+<script type="module" src="/js/app/pages.js?v=202610102033"></script>
+<script type="module" src="/js/app/paper.js?v=202610102033"></script>
+</body>
+</html>

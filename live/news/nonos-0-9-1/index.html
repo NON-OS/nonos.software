@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" class="js roadmap" data-v="202610102033">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NØNOS 0.9.1 · NØNOS</title>
+<meta name="description" content="410 commits since 0.9. The TPM spoken to directly, dual Ed25519 and ML-DSA-65 signatures, per-capsule STARK attestation, memory wiped before shutdown with a proof, four trusted-path faults fixed in Lean, Wi-Fi working on real hardware, and the reproducibility position stated precisely.">
+<link rel="icon" href="/assets/img/favicon.svg?v=202610102033" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/GeistVariable.woff2?v=202610102033" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v=202610102033">
+<link rel="stylesheet" href="/css/roadmap.css?v=202610102033">
+<link rel="stylesheet" href="/css/pages.css?v=202610102033">
+<link rel="stylesheet" href="/css/art.css?v=20261022b">
+
+
+<link rel="canonical" href="https://nonos.software/news/nonos-0-9-1/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NØNOS">
+<meta property="og:title" content="NØNOS 0.9.1">
+<meta property="og:description" content="410 commits since 0.9. The TPM spoken to directly, dual Ed25519 and ML-DSA-65 signatures, per-capsule STARK attestation, memory wiped before shutdown with a proof, four trusted-path faults fixed in Lean, Wi-Fi working on real hardware, and the reproducibility position stated precisely.">
+<meta property="og:url" content="https://nonos.software/news/nonos-0-9-1/">
+<meta property="og:image" content="https://nonos.software/assets/art/nonos-wall-og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NØNOS 0.9.1">
+<meta name="twitter:description" content="410 commits since 0.9. The TPM spoken to directly, dual Ed25519 and ML-DSA-65 signatures, per-capsule STARK attestation, memory wiped before shutdown with a proof, four trusted-path faults fixed in Lean, Wi-Fi working on real hardware, and the reproducibility position stated precisely.">
+<meta name="twitter:image" content="https://nonos.software/assets/art/nonos-wall-og-1200x630.jpg">
+
+</head>
+<body class="rm doc">
+<div class="progress" aria-hidden="true"><i id="progress"></i></div>
+<header class="mast">
+  <a class="brand" href="/" aria-label="NØNOS home"><svg class="mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></a>
+  <nav class="mast-nav" aria-label="Primary">
+    <a class="pill light" href="/">Home <i class="dot"></i></a>
+    <a class="pill dark" href="/download/">Get 0.9.3.5 <i class="dot"></i></a>
+  </nav>
+</header>
+
+<main class="pg-doc">
+  <section class="pg-plate"><picture class="art-bg"><source type="image/webp" srcset="/assets/art/nonos-wall-1200.webp 1200w, /assets/art/nonos-wall-2400x1350.webp 2400w" sizes="100vw"><img src="/assets/art/nonos-wall-2400x1350.jpg" width="2400" height="1350" alt="A monumental wall of stone blocks whose lit bars spell out the SHA-256 of the NØNOS image." fetchpriority="high" decoding="async"></picture>
+    <div class="pg-plate-in">
+      <p class="n"><a href="/news/">News</a> · 8 August 2026</p>
+      <h1 class="display pg-title">NØNOS 0.9.1</h1>
+    </div>
+  </section>
+  <section class="pg-lead">
+    <svg class="stroke pg-stroke" viewBox="0 0 380 120" aria-hidden="true"><path pathLength="1" d="M4 90 C 60 20, 120 140, 180 70 S 300 30, 372 60"/></svg>
+    <p class="lede pg-lede">410 commits since 0.9. The TPM spoken to directly, dual Ed25519 and ML-DSA-65 signatures, per-capsule STARK attestation, memory wiped before shutdown with a proof, four trusted-path faults fixed in Lean, Wi-Fi working on real hardware, and the reproducibility position stated precisely.</p>
+  </section>
+  <article class="pg-body rm-body">
+<p>410 commits since 0.9. This is what changed and, where it matters, what is not finished yet.</p>
+<div class="pg-h2"><svg class="stroke pg-stroke" viewBox="0 0 380 120" aria-hidden="true"><path pathLength="1" d="M6 60 C 120 6, 200 120, 372 40"/></svg><h2>Trust, from the first instruction</h2></div>
+<blockquote class="pull reveal">The TPM is spoken to directly</blockquote><p><strong>The TPM is spoken to directly.</strong> The bootloader drives the chip over its command-response buffer interface rather than through firmware helpers. It requests locality the way the specification says to, submits commands over CRB, and reads the endorsement key through the same transport. Buffers are touched with volatile scalar accesses, because a compiler is entitled to coalesce writes to memory it believes nothing else is watching, and a TPM is watching.</p>
+<p><strong>Two signatures on everything.</strong> Every capsule and the kernel carry an Ed25519 signature and an ML-DSA-65 signature. The second is a post-quantum lattice scheme, so an image signed today stays verifiable by someone who later holds a quantum computer, and an archive of today's releases does not become forgeable.</p>
+<p><strong>A transparent STARK attestation per capsule.</strong> 81 capsules are enrolled under one policy root. The proof carries no trusted setup and no toxic waste, and verifying one does not require the ability to produce one.</p>
+<p><strong>An anti-rollback floor in the TPM.</strong> A correctly signed but superseded image is refused before anything unverified runs. This release halts on a machine whose recorded floor is above its index, and says so on screen rather than continuing.</p>
+<p><strong>Key rotation no longer changes what gets signed.</strong> A rotated signing key used to make the build system rebuild a featureless kernel over the path the full one occupies, and the signer would then sign and attest the wrong image while reporting the right name. That is fixed, and it is worth stating plainly, because it is precisely the failure a signature is supposed to make impossible.</p>
+<h2>The kernel</h2>
+<blockquote class="pull reveal">Memory is wiped before the machine stops</blockquote><p><strong>Memory is wiped before the machine stops.</strong> The shutdown path clears the heap, process memory and kernel stacks, and there is a proof that the wipe reaches what it claims to reach. An operating system that keeps nothing on disk still holds everything in RAM while it runs.</p>
+<p><strong>Four faults on the trusted path, found and fixed:</strong> frame aliasing, a keylogging channel, reply injection, and service squatting. Each is proved fixed in Lean and demonstrated in a runnable proof of concept rather than asserted.</p>
+<p><strong>IOMMU.</strong> VT-d remapping units are probed at boot and reported. The register decode and table encoding are implemented, and the code refuses to report an isolation that is not actually happening, which is the failure mode that makes an IOMMU worse than not having one.</p>
+<p><strong>Paging.</strong> Address space identifiers are used properly: invalidation is by ASID and callers are routed through it, so a context switch does not throw away translations belonging to other address spaces. Demand faults the tracking table cannot hold are metered rather than dropped silently.</p>
+<p><strong>SMP.</strong> The TLB shootdown has its own interrupt vector, the reschedule IPI is delivered, and the per-CPU assembly offsets are derived from the structure definition instead of being written twice and kept in step by hand.</p>
+<p><strong>PCI.</strong> Configuration space is reached through one accessor on every architecture, choosing ECAM where the platform publishes a window and the port pair otherwise, and reporting failure instead of silently enumerating an empty bus. BARs the firmware left unassigned are now assigned, and the window allocator's alignment and bounds are proved.</p>
+<div class="pg-h2"><svg class="stroke pg-stroke" viewBox="0 0 380 120" aria-hidden="true"><path pathLength="1" d="M4 90 C 60 20, 120 140, 180 70 S 300 30, 372 60"/></svg><h2>Privacy</h2></div>
+<blockquote class="pull reveal">Station addresses are drawn, not announced</blockquote><p><strong>Station addresses are drawn, not announced.</strong> A factory hardware address is burned into one piece of silicon and is the first field every access point records. A system that keeps nothing on disk still arrived everywhere under the same name. Both network drivers now draw a random locally administered address instead. Being amnesic and being unlinkable are not the same thing, and this release closes that gap. The rule is proved in Lean and covered by Kani harnesses over every octet of every input.</p>
+<p><strong>Nym mixnet routing.</strong> The mixnet client speaks the real protocol: Sphinx packet construction against the published vectors, gateway frames encrypted with connect-time registration, hops addressed by socket address, bandwidth allowance claimed, the directory fetched from the network rather than compiled in, and exits taken from the live topology. A SOCKS5 front end serves clients concurrently and opens tunnels through it, and the browser can send pages that way.</p>
+<p>Confirmed working on physical hardware in this release, over Wi-Fi, as well as under emulation. Browsing also works with it switched off.</p>
+<h2>Wallet</h2>
+<p>Real transfers of ETH and NOX. Staking with the contract's own lock terms and weights, position unstaking, and the ZeroState Pass count read live. Amounts are held in wei with decimal entry rather than whole tokens. A stake that exceeds the balance is refused before it is signed, rather than paying gas for a transaction that can only revert.</p>
+<p>A trading screen shows what a trade will do before it is made, with constant-product quoting and 256-bit arithmetic.</p>
+<p>Custody invariants are proved in Lean, including custody of a signing seed at rest.</p>
+<p>A transaction signed inside the operating system <a href="/news/first-transaction-signed-inside-the-os/">settled on Ethereum mainnet</a>.</p>
+<div class="pg-h2"><svg class="stroke pg-stroke" viewBox="0 0 380 120" aria-hidden="true"><path pathLength="1" d="M8 30 C 80 120, 180 10, 372 88"/></svg><h2>Hardware</h2></div>
+<blockquote class="pull reveal">Wi-Fi works on real hardware</blockquote><p><strong>Wi-Fi works on real hardware.</strong> Two faults, one hiding the other. The station address draw needed a capability neither network driver had been granted, so it failed closed and the radio was never configured, and ethernet was broken the same way. Underneath that, the efuse read could not tell a dead register window from a blank one, and the board description it returned selected a radio front-end the hardware does not have. Both are fixed, and a bring-up that stops now names the step it stopped at instead of blaming the wrong one.</p>
+<p><strong>Audio.</strong> An Intel HDA driver and an audio service capsule.</p>
+<p><strong>Multi-architecture.</strong> Substantial aarch64 bring-up: console before anything that can fail, memory mapping with a direct window, the frame allocator kept out of the kernel image, the CPU roster and kernel context wired, SVE where the part has it, ECAM at the high window, and the desktop capsule set cross-built. The shared kernel now reaches the architecture through a boundary rather than calling x86 directly: control registers, the trap layer, the TLB, the interrupt controller, the wall clock and the idle wait all sit behind it.</p>
+<h2>Applications</h2>
+<p><strong>Terminal.</strong> History search, command completion with the exit status of the last command, syntax colouring as you type, and correct handling of wide characters.</p>
+<p><strong>Browser.</strong> A real script environment under test, timers run against the clock and not the queue, page navigation, <code>repeat(auto-fill)</code> and <code>auto-fit</code> grid tracks resolved against the container, and fragments that move to a new row taking their clip rectangles with them.</p>
+<p><strong>Settings.</strong> Every setting the system actually has, clickable switches, complete keyboard navigation, per-panel key hints, and layout that follows the window rather than the size it opened at.</p>
+<div class="pg-h2"><svg class="stroke pg-stroke" viewBox="0 0 380 120" aria-hidden="true"><path pathLength="1" d="M6 60 C 120 6, 200 120, 372 40"/></svg><h2>Verification</h2></div>
+<p>Lean proofs covering the trusted-path fixes, the station address rule, wallet custody invariants, the aarch64 leaf encoder, and the guarantee that nothing powers off unwiped. Kani harnesses over the address rule. Kernel constants are held against the numbers Lean states, so a proof cannot quietly drift from the code it describes. The evidence manifest counts harnesses from source rather than from build output.</p>
+<h2>Build and reproducibility</h2>
+<p>Images pin every timestamp that reaches them: the FAT volume serial, file modification times, and the ISO volume descriptor. Two packagings of one build are byte identical.</p>
+<p>Two build faults that could publish a wrong artefact silently were found and fixed: the key rotation problem described above, and a clean that left the tree unable to link while reporting success.</p>
+<p><strong>On reproducible builds, precisely.</strong> Two builds of the same source produce an identical kernel and a different attested image. The difference is the STARK trailer, which is randomised because the proof is zero knowledge, and a proof that came out the same every time would leak what it hides. So the published image hash identifies the file we released, and is not something a reader regenerates. What a reader can do is rebuild the kernel from source, compare it, and verify our signatures and the attestations carried in the image. Checking a proof does not require reproducing it.</p>
+<p>Not yet done: capsule level reproducibility is untested, and a rebuild on another machine will not match until dependency paths are remapped out of the binary.</p>
+<div class="pg-h2"><svg class="stroke pg-stroke" viewBox="0 0 380 120" aria-hidden="true"><path pathLength="1" d="M4 90 C 60 20, 120 140, 180 70 S 300 30, 372 60"/></svg><h2>Known limitations</h2></div>
+<ul><li><strong>Networking does not work inside VirtualBox.</strong> VirtualBox presents an Intel</li></ul>
+<p>PRO/1000, and that driver is not bringing the link up. Everything else runs: the machine boots, attests, and the desktop is fully usable. QEMU presents a virtio adapter and a different driver, which is why this was not caught earlier. A fix is in progress. If you want the network today, use QEMU or real hardware.</p>
+<ul><li>VirtualBox needs EFI enabled, which is not its default, plus 4 GB of memory. See</li></ul>
+<p>the <a href="/docs/run/virtualbox/">VirtualBox guide</a>.</p>
+<ul><li>Capsule level and cross machine reproducibility are untested.</li></ul>
+<h2>Get it</h2>
+<p>The <a href="/download/">download page</a> has the ISO for virtual machines and the USB disk image for real hardware, with SHA-256 and BLAKE3 for both. The ISO carries no partition table of its own, so use the <code>.img</code> for a USB stick.</p>
+  </article>
+  <nav class="pg-nav"><a class="pg-nav-a" href="/news/first-transaction-signed-inside-the-os/"><small>Earlier</small><span>The first transaction signed inside the operating system</span></a><span></span></nav>
+</main>
+<footer class="foot">
+  <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Gates, not dates</span><i></i><span>Signed</span><i></i><span>Measured</span><i></i><span>Proved</span><i></i><span>No telemetry</span><i></i><span>AGPL-3.0</span><i></i></div></div>
+  <div class="foot-grid">
+    <div class="foot-col foot-about">
+      <p class="foot-line">A Rust microkernel where the kernel and every program are signed, measured and proved before they run, and the proofs are published so anyone can check them.</p>
+      <p class="foot-meta"><span>v0.9.3.5</span><span>AGPL-3.0</span><span>No telemetry</span></p>
+    </div>
+    <div class="foot-col"><p class="foot-k">Read</p><a href="/">Home</a><a href="/docs/">Documentation</a>
+        <a href="/papers/">Research</a><a href="/docs/run/qemu/">Run it in QEMU</a><a href="/use-cases/">Use cases</a><a href="/security-policy/">Security policy</a><a href="/brand/">Brand</a></div>
+    <div class="foot-col"><p class="foot-k">Hold us to it</p><a href="https://verify.nonos.software">verify.nonos.software</a><a href="https://git.nonos.software/">git.nonos.software</a><a href="https://github.com/NON-OS">GitHub</a></div>
+    <div class="foot-col"><p class="foot-k">Write to us</p><a href="mailto:ek@nonos.systems">ek@nonos.systems</a><a href="mailto:andrea@nonos.systems">andrea@nonos.systems</a>
+        <a href="mailto:edoardo@nonos.systems">edoardo@nonos.systems</a></div>
+  </div>
+  <p class="foot-word" aria-hidden="true"><span class="fw">N</span><span class="fw b">Ø</span><span class="fw">N</span><span class="fw">O</span><span class="fw">S</span></p>
+  <div class="foot-row">
+    <span class="brand"><svg class="mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></span>
+    <nav class="foot-nav" aria-label="Footer"><a href="/">Home</a><a href="https://nonos.software/docs/">Documentation</a><a href="https://git.nonos.software/">Git</a><a href="https://github.com/NON-OS">GitHub</a><a href="https://verify.nonos.software">Verify</a></nav>
+    <span class="foot-legal">© 2026 NØNOS · AGPL-3.0</span>
+  </div>
+</footer>
+<script type="module" src="/js/app/pages.js?v=202610102033"></script>
+</body>
+</html>

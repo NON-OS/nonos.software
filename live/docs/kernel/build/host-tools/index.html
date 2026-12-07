@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="en" data-v="202610102033">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Host tools · NØNOS documentation</title>
+<meta name="description" content="Every program under tools/, what runs it, and how to call it yourself on the build machine.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/img/favicon.svg?v=202610102033" type="image/svg+xml">
+<link rel="canonical" href="https://nonos.software/docs/kernel/build/host-tools/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NØNOS">
+<meta property="og:title" content="Host tools">
+<meta property="og:description" content="Every program under tools/, what runs it, and how to call it yourself on the build machine.">
+<meta property="og:url" content="https://nonos.software/docs/kernel/build/host-tools/">
+<meta property="og:image" content="https://nonos.software/assets/art/nonos-racks-og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/GeistVariable.woff2?v=202610102033" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/kdocs.css?v=202610102033">
+<script type="module" src="/js/app/kdocs.js?v=202610102033"></script>
+</head>
+<body class="kb">
+<a class="kb-skip" href="#kb-content">Skip to the page</a>
+<div class="kb-progress" aria-hidden="true"><i></i></div>
+<header class="kb-top">
+  <button class="kb-icon kb-menu" type="button" aria-label="Open the contents" aria-controls="kb-nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="kb-brand" href="/" aria-label="NØNOS home"><svg class="kb-mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></a>
+  <span class="kb-slash" aria-hidden="true">/</span>
+  <a class="kb-set" href="/docs/">Documentation</a>
+  <nav class="kb-sets" aria-label="Documentation sets">
+    <a href="/docs/" class="on">Kernel</a>
+    <a href="/docs/zkolang/">zKølang</a>
+    <a href="/papers/">Papers</a>
+  </nav>
+  <button class="kb-find" type="button" aria-label="Search the documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Search the docs</span><kbd>⌘K</kbd></button>
+  <a class="kb-icon kb-gh" href="https://github.com/NON-OS/microkernel/tree/main/docs" target="_blank" rel="noopener" aria-label="The documentation on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+  <a class="kb-get" href="/download/">Get 0.9.3.5</a>
+</header>
+<div class="kb-shell">
+  <aside class="kb-nav" id="kb-nav" aria-label="Every page">
+    <div class="kb-nav-in">
+      <a class="kb-home" href="/docs/">Where to start</a>
+      <section class="kb-group"><h2>Start here</h2><ul><li><a href="/docs/kernel/readme-where-to-start/">Where to start</a></li><li><a href="/docs/kernel/readme-a-security-reviewer/">A security reviewer</a></li><li><a href="/docs/kernel/readme-what-nonos-is/">What NONOS is</a></li><li><a href="/docs/kernel/readme-using-nonos/">Using NONOS</a></li><li><a href="/docs/kernel/readme-kernel/">Kernel</a></li><li><a href="/docs/kernel/readme-drivers/">Drivers</a></li><li><a href="/docs/kernel/readme-userland/">Userland</a></li><li><a href="/docs/kernel/readme-architectures/">Architectures</a></li></ul></section>
+      <section class="kb-group"><h2>What NONOS is</h2><ul><li><a href="/docs/kernel/overview/">The NONOS overview</a></li><li><a href="/docs/kernel/overview/glossary/">Glossary</a></li><li><a href="/docs/kernel/overview/mission/">Mission</a></li><li><a href="/docs/kernel/overview/architecture/">Architecture</a></li><li><a href="/docs/kernel/overview/design-principles/">Design principles</a></li><li><a href="/docs/kernel/overview/threat-model/">Threat model</a></li><li><a href="/docs/kernel/overview/faq/">FAQ</a></li><li><a href="/docs/kernel/overview/proving-the-kernel/">Proving the NØNOS kernel core in Lean</a></li><li><a href="/docs/kernel/overview/decisions/">Design decisions</a></li><li><a href="/docs/kernel/overview/diagrams/">Diagrams</a></li></ul></section>
+      <section class="kb-group"><h2>Install</h2><ul><li><a href="/docs/kernel/install/">Installing NONOS</a></li><li><a href="/docs/kernel/install/requirements/">Requirements</a></li><li><a href="/docs/kernel/install/get-an-image/">Get an image</a></li><li><a href="/docs/kernel/install/usb-stick/">Write a USB stick</a></li><li><a href="/docs/kernel/install/boot-modes/">Boot modes</a></li><li><a href="/docs/kernel/install/first-boot/">First boot</a></li><li><a href="/docs/kernel/install/install-to-disk/">Install to disk</a></li><li><a href="/docs/kernel/install/troubleshooting/">Troubleshooting</a></li><li><a href="/docs/kernel/install/update/">Update</a></li><li><a href="/docs/kernel/install/recovery/">Recovery</a></li></ul></section>
+      <section class="kb-group"><h2>Using NONOS</h2><ul><li><a href="/docs/kernel/using/">Using NONOS</a></li><li><a href="/docs/kernel/using/privacy-network/">Privacy networks</a></li><li><a href="/docs/kernel/using/wifi-and-networking/">Wi-Fi and networking</a></li><li><a href="/docs/kernel/using/desktop/">The desktop</a></li><li><a href="/docs/kernel/using/files/">Files</a></li><li><a href="/docs/kernel/using/apps/">Everyday apps</a></li><li><a href="/docs/kernel/using/settings/">Settings</a></li><li><a href="/docs/kernel/using/browser/">The Browser</a></li><li><a href="/docs/kernel/using/terminal/">Terminal</a></li><li><a href="/docs/kernel/using/command-line-tools/">Command-line tools</a></li><li><a href="/docs/kernel/using/linux-programs/">Linux programs</a></li><li><a href="/docs/kernel/using/local-ai/">Local model</a></li><li><a href="/docs/kernel/using/wallet/">Wallet</a></li><li><a href="/docs/kernel/using/marketplace/">Marketplace</a></li><li><a href="/docs/kernel/using/audio/">Sound and media</a></li><li><a href="/docs/kernel/using/keyboard-layouts/">Keyboard layouts</a></li><li><a href="/docs/kernel/using/audit/">The exposure map</a></li><li><a href="/docs/kernel/using/linux-box/">Run a program in a box</a></li><li><a href="/docs/kernel/using/privacy-apps/">Privacy apps</a></li><li><a href="/docs/kernel/using/monero/">Monero wallet</a></li><li><a href="/docs/kernel/using/simplex/">SimpleX Chat</a></li><li><a href="/docs/kernel/using/darkfi/">DarkFi</a></li></ul></section>
+      <section class="kb-group"><h2>Hardware</h2><ul><li><a href="/docs/kernel/hardware/matrix/">Hardware support matrix</a></li><li><a href="/docs/kernel/hardware/report/">Reporting a machine</a></li><li><a href="/docs/kernel/hardware/coverage/">Hardware coverage map</a></li><li><a href="/docs/kernel/hardware/real-hardware-kit/">The real-hardware kit</a></li><li><a href="/docs/kernel/hardware/mainstream/">Mainstream hardware</a></li><li><a href="/docs/kernel/hardware/real-hardware-checklist/">The real-hardware checklist</a></li><li><a href="/docs/kernel/hardware/gpu/">GPUs: what NONOS drives today, and what comes next</a></li><li><a href="/docs/kernel/hardware/coverage-storage/">Coverage: Storage</a></li><li><a href="/docs/kernel/hardware/coverage-net/">Coverage: Wired Ethernet</a></li><li><a href="/docs/kernel/hardware/coverage-gpu/">Coverage: Graphics</a></li><li><a href="/docs/kernel/hardware/coverage-platform/">Coverage: Platform and IOMMU</a></li><li><a href="/docs/kernel/hardware/bring-up/">Bring-up plans</a></li><li><a href="/docs/kernel/hardware/booted/">Hardware support by class, and the gaps in order (2026-10-24)</a></li><li><a href="/docs/kernel/hardware/coverage-wifi/">Coverage: Wi-Fi</a></li><li><a href="/docs/kernel/hardware/coverage-usb/">Coverage: USB</a></li><li><a href="/docs/kernel/hardware/coverage-audio/">Coverage: Audio</a></li><li><a href="/docs/kernel/hardware/coverage-input/">Coverage: Input, EC and battery</a></li><li><a href="/docs/kernel/hardware/platform-ids/">Platform controller ids</a></li><li><a href="/docs/kernel/hardware/procedure-gop/">Procedure: the firmware framebuffer (GOP) on a real machine</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel</h2><ul><li><a href="/docs/kernel/kernel/">The kernel</a></li><li><a href="/docs/kernel/kernel/boot-handoff/">Boot handoff</a></li><li><a href="/docs/kernel/kernel/memory-and-paging/">Memory and paging</a></li><li><a href="/docs/kernel/kernel/scheduler-and-smp/">Scheduler and SMP</a></li><li><a href="/docs/kernel/kernel/syscalls/">System calls</a></li><li><a href="/docs/kernel/kernel/capabilities/">Capabilities</a></li><li><a href="/docs/kernel/kernel/ipc/">IPC</a></li><li><a href="/docs/kernel/kernel/processes-and-spawn/">Processes and capsule spawn</a></li><li><a href="/docs/kernel/kernel/iommu/">IOMMU</a></li><li><a href="/docs/kernel/kernel/hardware-broker/">The hardware broker</a></li><li><a href="/docs/kernel/kernel/frame-allocator/">Frame allocator</a></li><li><a href="/docs/kernel/kernel/futex/">Futex</a></li><li><a href="/docs/kernel/kernel/timers/">Timers and clocks</a></li><li><a href="/docs/kernel/kernel/logging/">Kernel logging</a></li><li><a href="/docs/kernel/kernel/panic-and-boot-stop/">Panic and boot stop</a></li><li><a href="/docs/kernel/kernel/pci-and-acpi/">PCI and ACPI</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel internals</h2><ul><li><a href="/docs/kernel/internals/">Kernel internals: the source map</a></li><li><a href="/docs/kernel/internals/crypto/">crypto</a></li><li><a href="/docs/kernel/internals/security/">security</a></li><li><a href="/docs/kernel/internals/capabilities/">capabilities</a></li><li><a href="/docs/kernel/internals/fs/">fs</a></li><li><a href="/docs/kernel/internals/ipc/">ipc</a></li><li><a href="/docs/kernel/internals/arch/">arch</a></li><li><a href="/docs/kernel/internals/hardware/">hardware, bus and drivers</a></li><li><a href="/docs/kernel/internals/memory/">memory</a></li><li><a href="/docs/kernel/internals/boot/">boot and entry</a></li><li><a href="/docs/kernel/internals/kernel-core/">kernel_core</a></li><li><a href="/docs/kernel/internals/process/">process, sched, smp and context</a></li><li><a href="/docs/kernel/internals/interrupts/">interrupts</a></li><li><a href="/docs/kernel/internals/syscall/">syscall and usercopy</a></li><li><a href="/docs/kernel/internals/elf/">elf</a></li><li><a href="/docs/kernel/internals/services/">services</a></li><li><a href="/docs/kernel/internals/userspace/">userspace</a></li><li><a href="/docs/kernel/internals/support/">sys, time and log</a></li></ul></section>
+      <section class="kb-group"><h2>Security</h2><ul><li><a href="/docs/kernel/security/">Security</a></li><li><a href="/docs/kernel/security/protections-and-limits/">Protections and limits</a></li><li><a href="/docs/kernel/security/boot-chain-and-signatures/">Boot chain and signatures</a></li><li><a href="/docs/kernel/security/stark-attestation/">STARK attestation</a></li><li><a href="/docs/kernel/security/rollback-protection/">Rollback protection</a></li><li><a href="/docs/kernel/security/measured-boot-and-tpm/">Measured boot and the TPM</a></li><li><a href="/docs/kernel/security/capsule-isolation/">Capsule isolation</a></li><li><a href="/docs/kernel/security/device-secrets-and-keys/">Device secrets and keys</a></li><li><a href="/docs/kernel/security/randomness-and-cryptography/">Randomness and cryptography</a></li><li><a href="/docs/kernel/security/tls-and-certificates/">TLS and certificate trust</a></li><li><a href="/docs/kernel/security/anonymity-transports/">How the Nym and Anyone transports are built</a></li><li><a href="/docs/kernel/security/checking-the-claims/">Checking the security claims yourself</a></li><li><a href="/docs/kernel/security/reporting-a-vulnerability/">Reporting a vulnerability</a></li><li><a href="/docs/kernel/security/privacy-guarantees/">Privacy guarantees</a></li><li><a href="/docs/kernel/security/checking-the-claims-attestation-proofs/">Attestation proofs verify, and altered ones are refused</a></li><li><a href="/docs/kernel/security/privacy/">Privacy: every way off the machine</a></li><li><a href="/docs/kernel/security/service-names/">Service names</a></li><li><a href="/docs/kernel/security/audits/drivers/">Driver audit, 2026-10-11</a></li></ul></section>
+      <section class="kb-group"><h2>nsh: the attested shell</h2><ul><li><a href="/docs/kernel/nsh/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire/">nsh/1 wire format</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire-session/">nsh/1 session frames</a></li><li><a href="/docs/kernel/nsh/nsh-v1-attest/">nsh/1 host attestation</a></li><li><a href="/docs/kernel/nsh/nonosatt-v5/">NONOSATT version 5</a></li><li><a href="/docs/kernel/nsh/nsh-v1-roles/">nsh/1 roles and grants</a></li><li><a href="/docs/kernel/nsh/nsh-v1-record/">nsh/1 session record</a></li><li><a href="/docs/kernel/nsh/nsh-v1-refusals/">nsh/1 refusals</a></li><li><a href="/docs/kernel/nsh/nsh-server-runbook/">nsh in the server profile: the runbook</a></li><li><a href="/docs/kernel/nsh/nsh-front-devkit/">nsh.front / nsh.attest: the in-guest nsh/1 host</a></li><li><a href="/docs/kernel/nsh/nsh-vps-runbook/">nsh on a NØNOS guest: the runbook</a></li></ul></section>
+      <section class="kb-group"><h2>Drivers</h2><ul><li><a href="/docs/kernel/drivers/">Drivers</a></li><li><a href="/docs/kernel/drivers/storage/">Storage drivers</a></li><li><a href="/docs/kernel/drivers/broker-api/">Broker API</a></li><li><a href="/docs/kernel/drivers/writing-a-driver/">Writing a driver</a></li><li><a href="/docs/kernel/drivers/platform/">Platform</a></li><li><a href="/docs/kernel/drivers/display/">Display</a></li><li><a href="/docs/kernel/drivers/audio/">Audio: Intel HD Audio</a></li><li><a href="/docs/kernel/drivers/input/">Input drivers</a></li><li><a href="/docs/kernel/drivers/usb/">USB and the xHCI host controller</a></li><li><a href="/docs/kernel/drivers/wifi/">Wi-Fi drivers</a></li><li><a href="/docs/kernel/drivers/ethernet/">Ethernet drivers</a></li></ul></section>
+      <section class="kb-group"><h2>Userland</h2><ul><li><a href="/docs/kernel/userland/">Userland</a></li><li><a href="/docs/kernel/userland/manifests-and-capabilities/">Manifests and capabilities</a></li><li><a href="/docs/kernel/userland/libc/">libc and the Rust runtimes</a></li><li><a href="/docs/kernel/userland/writing-an-app/">Writing an app</a></li><li><a href="/docs/kernel/userland/shipping-an-app/">Shipping an app</a></li><li><a href="/docs/kernel/userland/signing-and-publisher-keys/">Signing and publisher keys</a></li><li><a href="/docs/kernel/userland/ipc-services/">IPC services</a></li><li><a href="/docs/kernel/userland/prove-job/">The prover job</a></li><li><a href="/docs/kernel/userland/linux-personality/">The Linux personality</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue/">The marketplace catalogue</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue-authentication/">Catalogue authentication</a></li></ul></section>
+      <section class="kb-group"><h2>ABI</h2><ul><li><a href="/docs/kernel/abi/">The ABI</a></li><li><a href="/docs/kernel/abi/capabilities/">Capabilities ABI</a></li><li><a href="/docs/kernel/abi/broker/">Broker</a></li><li><a href="/docs/kernel/abi/syscalls/">Syscalls</a></li><li><a href="/docs/kernel/abi/errors/">Errors</a></li><li><a href="/docs/kernel/abi/ipc/">IPC</a></li><li><a href="/docs/kernel/abi/driver_broker_abi/">Driver Broker ABI</a></li></ul></section>
+      <section class="kb-group"><h2>AgentProof</h2><ul><li><a href="/docs/kernel/agentproof/policy-format/">AgentProof box policies: the nonos-box 1 file</a></li><li><a href="/docs/kernel/agentproof/receipt/">AgentProof receipt v0: the format and the offline verifier</a></li><li><a href="/docs/kernel/agentproof/quickstart/">AgentProof quickstart: run an agent in a box and read what it tried</a></li><li><a href="/docs/kernel/agentproof/gauntlet/">The AgentProof Gauntlet: run an agent in a box on every change</a></li><li><a href="/docs/kernel/agentproof/receipt-verify/">The AgentProof receipt verifier</a></li></ul></section>
+      <section class="kb-group"><h2>Marketplace</h2><ul><li><a href="/docs/kernel/market/app-images/">App images: building and re-pinning one</a></li><li><a href="/docs/kernel/market/catalogue-boot-plan/">05: the boot plan for the 17 catalogue apps (0.9.3)</a></li></ul></section>
+      <section class="kb-group"><h2>Build</h2><ul><li><a href="/docs/kernel/build/">Build NONOS</a></li><li><a href="/docs/kernel/build/profiles/">Profiles</a></li><li><a href="/docs/kernel/build/reproducible-builds/">Reproducible builds</a></li><li><a href="/docs/kernel/build/sbom/">SBOM</a></li><li><a href="/docs/kernel/build/toolchain/">Toolchain</a></li><li><a href="/docs/kernel/build/host-tools/" aria-current="page">Host tools</a></li><li><a href="/docs/kernel/build/ci/">CI</a></li><li><a href="/docs/kernel/build/nix-flake/">The Nix flake</a></li><li><a href="/docs/kernel/build/make-targets/">Make targets</a></li><li><a href="/docs/kernel/build/seal/">The seal</a></li><li><a href="/docs/kernel/build/reproduce-the-proofs/">Reproduce the proofs</a></li><li><a href="/docs/kernel/build/dev-mirror/">The development mirror</a></li><li><a href="/docs/kernel/build/feature-inventory/">Features: what the default image carries, and what it does not</a></li></ul></section>
+      <section class="kb-group"><h2>Release notes</h2><ul><li><a href="/docs/kernel/release/0.9.3/">NONOS 0.9.3 release notes</a></li><li><a href="/docs/kernel/release/0.9.2/">NONOS 0.9.2 release notes</a></li><li><a href="/docs/kernel/release/0.9.3.5/">NØNOS 0.9.3.5 (development state, BETA)</a></li><li><a href="/docs/kernel/release/nonos-harden/">nonos-harden: one GO or NO-GO before an image touches a machine</a></li></ul></section>
+      <section class="kb-group"><h2>Contributing</h2><ul><li><a href="/docs/kernel/contributing/">Contributing to NONOS</a></li><li><a href="/docs/kernel/contributing/tests-and-proofs/">Tests and proofs</a></li><li><a href="/docs/kernel/contributing/code-style/">Code style</a></li><li><a href="/docs/kernel/contributing/commits/">Commits</a></li><li><a href="/docs/kernel/contributing/review/">Review</a></li><li><a href="/docs/kernel/contributing/code-style-ui-copy/">Code style: UI copy</a></li></ul></section>
+      <section class="kb-group"><h2>Architectures</h2><ul><li><a href="/docs/kernel/architectures/">Architectures</a></li><li><a href="/docs/kernel/architectures/x86_64/">x86_64</a></li><li><a href="/docs/kernel/architectures/aarch64/">aarch64</a></li><li><a href="/docs/kernel/architectures/riscv64/">riscv64</a></li><li><a href="/docs/kernel/architectures/platform-state/">Platform state: CPU architectures, many cores, GPU</a></li></ul></section>
+    </div>
+  </aside>
+  <div class="kb-scrim" aria-hidden="true"></div>
+  <main class="kb-main" id="kb-content">
+  <article class="kb-article" id="top">
+    <nav class="kb-crumbs" aria-label="Where this page is"><a href="/docs/">Documentation</a><i>/</i><span>Build</span></nav>
+    <h1 class="kb-title">Host tools</h1>
+    <p class="kb-lede">Every program under tools/, what runs it, and how to call it yourself on the build machine.</p>
+    <div class="kb-meta">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>26 min read</span>
+      <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/build/host-tools.md" target="_blank" rel="noopener" title="The page as committed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M2 12h6.5M15.5 12H22"/></svg>637b04b</a>
+      <a href="https://github.com/NON-OS/microkernel/edit/main/docs/build/host-tools.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a>
+    </div>
+    <details class="kb-toc-m"><summary>On this page</summary><ol><li class="l2"><a href="#how-to-run-them">How to run them</a></li><li class="l2"><a href="#how-the-store-and-boot-tools-fit-together">How the store and boot tools fit together</a></li><li class="l2"><a href="#boot-and-drive">Boot and drive</a></li><li class="l3"><a href="#drive-a-booted-image">Drive a booted image</a></li><li class="l3"><a href="#serve-package-mirrors-to-a-guest">Serve package mirrors to a guest</a></li><li class="l2"><a href="#store-and-packages">Store and packages</a></li><li class="l3"><a href="#check-a-store-the-way-the-system-reads-it">Check a store the way the system reads it</a></li><li class="l3"><a href="#pack-a-linux-program-from-alpine">Pack a Linux program from Alpine</a></li><li class="l3"><a href="#build-the-images-linux-programs">Build the image&#x27;s Linux programs</a></li><li class="l2"><a href="#market">Market</a></li><li class="l2"><a href="#keys-and-trust">Keys and trust</a></li><li class="l2"><a href="#coverage-and-evidence">Coverage and evidence</a></li><li class="l2"><a href="#test-vectors">Test vectors</a></li><li class="l2"><a href="#assets-and-pins">Assets and pins</a></li><li class="l2"><a href="#apps-and-kernel-configuration">Apps and kernel configuration</a></li><li class="l2"><a href="#benchmarks">Benchmarks</a></li><li class="l2"><a href="#security-checks">Security checks</a></li><li class="l2"><a href="#boot-tests-with-no-scripts">Boot tests with no scripts</a></li><li class="l2"><a href="#see-also">See also</a></li></ol></details>
+    <div class="kb-prose">
+<p>Look up what each program under <code>tools/</code> does, what runs it and how to call it yourself: all of them run on the build machine, never on NONOS.</p>
+<h2 id="how-to-run-them" class="kb-h">How to run them<a class="kb-anchor" href="#how-to-run-them" aria-label="Link to this section">#</a></h2>
+<p>Run every tool from the root of the checkout. The Python tools run as <code>python3 tools/&lt;name&gt;</code>, the shell tools as <code>tools/&lt;name&gt;</code>. Tools that need the pinned toolchain run inside the flake's shell, which <code>make shell</code> opens with <code>nix develop</code> (<code>shell</code>, <code>Makefile:104-105</code>).</p>
+<p>The tables below say what runs each tool:</p>
+<ul>
+<li>a make target, such as <code>make check</code>. The <code>nonos-mk-*</code> targets live in <code>mk/</code> and enter <code>nix develop</code> on their own when you are outside it (<code>NONOS_IN_FLAKE</code>, <code>Makefile:144-150</code>);</li>
+<li>a flake app (<code>nix run .#&lt;app&gt;</code>) or a flake check (<code>nix flake check</code>, or <code>make check</code>);</li>
+<li>a GitHub workflow under <code>.github/workflows</code>;</li>
+<li>the <a href="/docs/kernel/overview/glossary/#seal">seal</a>, which calls several of them in turn;</li>
+<li>you, by hand, when nothing in the tree calls it.</li>
+</ul>
+<p><code>tools/</code> holds 65 entries. Some are a launcher and the package it starts, such as <code>tools/nonos-qemu</code> and <code>tools/nonos_qemu</code>; those share a row. <code>tools/nix</code> holds the flake's own files, described in <a href="/docs/kernel/build/nix-flake/">The Nix flake</a>.</p>
+<p>Where the text says an example was run, it was run on this tree at this commit. Every other example was not tested in this release.</p>
+<h2 id="how-the-store-and-boot-tools-fit-together" class="kb-h">How the store and boot tools fit together<a class="kb-anchor" href="#how-the-store-and-boot-tools-fit-together" aria-label="Link to this section">#</a></h2>
+<figure class="kb-mmd"><div class="kb-mmd-in"><svg style="--w:1503.671875px" aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 1503.671875 228.5" height="228.5" class="flowchart" xmlns="http://www.w3.org/2000/svg" id="mb0b47dcdcc"><style>#mb0b47dcdcc{font-family:Geist,system-ui,sans-serif;font-size:14px;fill:#0a0b0d;}#mb0b47dcdcc .error-icon{fill:#fafbfc;}#mb0b47dcdcc .error-text{fill:#050403;stroke:#050403;}#mb0b47dcdcc .edge-thickness-normal{stroke-width:1px;}#mb0b47dcdcc .edge-thickness-thick{stroke-width:3.5px;}#mb0b47dcdcc .edge-pattern-solid{stroke-dasharray:0;}#mb0b47dcdcc .edge-thickness-invisible{stroke-width:0;fill:none;}#mb0b47dcdcc .edge-pattern-dashed{stroke-dasharray:3;}#mb0b47dcdcc .edge-pattern-dotted{stroke-dasharray:2;}#mb0b47dcdcc .marker{fill:#7a808a;stroke:#7a808a;}#mb0b47dcdcc .marker.cross{stroke:#7a808a;}#mb0b47dcdcc svg{font-family:Geist,system-ui,sans-serif;font-size:14px;}#mb0b47dcdcc p{margin:0;}#mb0b47dcdcc .label{font-family:Geist,system-ui,sans-serif;color:#0a0b0d;}#mb0b47dcdcc .cluster-label text{fill:#050403;}#mb0b47dcdcc .cluster-label span{color:#050403;}#mb0b47dcdcc .cluster-label span p{background-color:transparent;}#mb0b47dcdcc .label text,#mb0b47dcdcc span{fill:#0a0b0d;color:#0a0b0d;}#mb0b47dcdcc .node rect,#mb0b47dcdcc .node circle,#mb0b47dcdcc .node ellipse,#mb0b47dcdcc .node polygon,#mb0b47dcdcc .node path{fill:#f7f8fa;stroke:#a3a9b3;stroke-width:1px;}#mb0b47dcdcc .rough-node .label text,#mb0b47dcdcc .node .label text,#mb0b47dcdcc .image-shape .label,#mb0b47dcdcc .icon-shape .label{text-anchor:middle;}#mb0b47dcdcc .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#mb0b47dcdcc .rough-node .label,#mb0b47dcdcc .node .label,#mb0b47dcdcc .image-shape .label,#mb0b47dcdcc .icon-shape .label{text-align:center;}#mb0b47dcdcc .node.clickable{cursor:pointer;}#mb0b47dcdcc .root .anchor path{fill:#7a808a!important;stroke-width:0;stroke:#7a808a;}#mb0b47dcdcc .arrowheadPath{fill:#000000;}#mb0b47dcdcc .edgePath .path{stroke:#7a808a;stroke-width:2.0px;}#mb0b47dcdcc .flowchart-link{stroke:#7a808a;fill:none;}#mb0b47dcdcc .edgeLabel{background-color:#ffffff;text-align:center;}#mb0b47dcdcc .edgeLabel p{background-color:#ffffff;}#mb0b47dcdcc .edgeLabel rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#mb0b47dcdcc .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#mb0b47dcdcc .cluster rect{fill:#fafbfc;stroke:#d4d8df;stroke-width:1px;}#mb0b47dcdcc .cluster text{fill:#050403;}#mb0b47dcdcc .cluster span{color:#050403;}#mb0b47dcdcc div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Geist,system-ui,sans-serif;font-size:12px;background:#fafbfc;border:1px solid hsl(210, 0%, 88.431372549%);border-radius:2px;pointer-events:none;z-index:100;}#mb0b47dcdcc .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#0a0b0d;}#mb0b47dcdcc rect.text{fill:none;stroke-width:0;}#mb0b47dcdcc .icon-shape,#mb0b47dcdcc .image-shape{background-color:#ffffff;text-align:center;}#mb0b47dcdcc .icon-shape p,#mb0b47dcdcc .image-shape p{background-color:#ffffff;padding:2px;}#mb0b47dcdcc .icon-shape rect,#mb0b47dcdcc .image-shape rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#mb0b47dcdcc :root{--mermaid-font-family:Geist,system-ui,sans-serif;}</style><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mb0b47dcdcc_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mb0b47dcdcc_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="mb0b47dcdcc_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="mb0b47dcdcc_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mb0b47dcdcc_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mb0b47dcdcc_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#mb0b47dcdcc_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_fetch_sysroot_0" d="M181.922,134.5L186.089,134.5C190.255,134.5,198.589,134.5,206.255,134.5C213.922,134.5,220.922,134.5,224.422,134.5L227.922,134.5"></path><path marker-end="url(#mb0b47dcdcc_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_sysroot_lpack_1" d="M338.875,134.5L343.042,134.5C347.208,134.5,355.542,134.5,368.268,134.5C380.995,134.5,398.115,134.5,406.674,134.5L415.234,134.5"></path><path marker-end="url(#mb0b47dcdcc_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_ubuild_spack_2" d="M622.188,33.5L626.354,33.5C630.521,33.5,638.854,33.5,651.699,37.394C664.544,41.288,681.901,49.075,690.58,52.969L699.258,56.863"></path><path marker-end="url(#mb0b47dcdcc_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_lpack_spack_3" d="M591.828,134.5L601.055,134.5C610.281,134.5,628.734,134.5,646.639,130.606C664.544,126.712,681.901,118.925,690.58,115.031L699.258,111.137"></path><path marker-end="url(#mb0b47dcdcc_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_spack_image_4" d="M847.297,84L851.464,84C855.63,84,863.964,84,875.81,84C887.656,84,903.016,84,910.695,84L918.375,84"></path><path marker-end="url(#mb0b47dcdcc_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_image_scheck_5" d="M1051.906,78.361L1060.253,77.634C1068.599,76.907,1085.292,75.454,1097.138,74.727C1108.984,74,1115.984,74,1119.484,74L1122.984,74"></path><path marker-end="url(#mb0b47dcdcc_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_image_qemu_6" d="M1045.131,109.5L1054.607,113.667C1064.082,117.833,1083.033,126.167,1101.479,134.234C1119.925,142.302,1137.867,150.103,1146.837,154.004L1155.808,157.905"></path><path marker-end="url(#mb0b47dcdcc_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_qemu_drive_7" d="M1289.516,185L1296.971,185C1304.427,185,1319.339,185,1330.294,185C1341.25,185,1348.25,185,1351.75,185L1355.25,185"></path><path marker-end="url(#mb0b47dcdcc_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_relay_qemu_8" d="M1076.984,195L1081.151,195C1085.318,195,1093.651,195,1104.609,194.415C1115.567,193.83,1129.15,192.661,1135.942,192.076L1142.733,191.491"></path></g><g class="edgeLabels"><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(94.9609375, 134.5)" id="flowchart-fetch-86" class="node default"><rect height="51" width="173.921875" y="-25.5" x="-86.9609375" style="" class="basic label-container"></rect><g transform="translate(-56.9609375, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="113.921875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>nonos-linux-fetch</p></span></div></foreignObject></g></g><g transform="translate(285.3984375, 134.5)" id="flowchart-sysroot-87" class="node default"><rect height="51" width="106.953125" y="-25.5" x="-53.4765625" style="" class="basic label-container"></rect><g transform="translate(-23.4765625, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="46.953125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>sysroot</p></span></div></foreignObject></g></g><g transform="translate(505.53125, 134.5)" id="flowchart-lpack-89" class="node default"><rect height="51" width="172.59375" y="-25.5" x="-86.296875" style="" class="basic label-container"></rect><g transform="translate(-56.296875, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="112.59375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>nonos-linux-pack</p></span></div></foreignObject></g></g><g transform="translate(505.53125, 33.5)" id="flowchart-ubuild-90" class="node default"><rect height="51" width="233.3125" y="-25.5" x="-116.65625" style="" class="basic label-container"></rect><g transform="translate(-86.65625, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="173.3125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>nonos-linux-userland-build</p></span></div></foreignObject></g></g><g transform="translate(759.7421875, 84)" id="flowchart-spack-91" class="node default"><rect height="51" width="175.109375" y="-25.5" x="-87.5546875" style="" class="basic label-container"></rect><g transform="translate(-57.5546875, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="115.109375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>nonos-store-pack</p></span></div></foreignObject></g></g><g transform="translate(987.140625, 84)" id="flowchart-image-95" class="node default"><rect height="51" width="129.53125" y="-25.5" x="-64.765625" style="" class="basic label-container"></rect><g transform="translate(-34.765625, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="69.53125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>disk image</p></span></div></foreignObject></g></g><g transform="translate(1218.1171875, 74)" id="flowchart-scheck-97" class="node default"><rect height="51" width="182.265625" y="-25.5" x="-91.1328125" style="" class="basic label-container"></rect><g transform="translate(-61.1328125, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="122.265625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>nonos-store-check</p></span></div></foreignObject></g></g><g transform="translate(1218.1171875, 185)" id="flowchart-qemu-99" class="node default"><rect height="51" width="142.796875" y="-25.5" x="-71.3984375" style="" class="basic label-container"></rect><g transform="translate(-41.3984375, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="82.796875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>nonos_qemu</p></span></div></foreignObject></g></g><g transform="translate(1427.4609375, 185)" id="flowchart-drive-101" class="node default"><rect height="51" width="136.421875" y="-25.5" x="-68.2109375" style="" class="basic label-container"></rect><g transform="translate(-38.2109375, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="76.421875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>nonos-drive</p></span></div></foreignObject></g></g><g transform="translate(987.140625, 195)" id="flowchart-relay-102" class="node default"><rect height="51" width="179.6875" y="-25.5" x="-89.84375" style="" class="basic label-container"></rect><g transform="translate(-59.84375, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="119.6875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>nonos-mirror-relay</p></span></div></foreignObject></g></g></g></g></g></svg></div><button class="kb-zoom" type="button" aria-label="Open the diagram full size"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></figure>
+<p>A Linux program reaches a disk image in one of two ways. The build compiles the image's own programs with <code>nonos-linux-userland-build</code>, and each one is signed and <a href="/docs/kernel/overview/glossary/#enrollment">enrolled</a> like a <a href="/docs/kernel/overview/glossary/#capsule">capsule</a>, with the three files that prove it beside it in the store (<code>linux_userland_files</code>, <code>userland/linux_userland/Userland.mk:104-131</code>). For any other program, <code>nonos-linux-fetch</code> unpacks Alpine packages into a sysroot and <code>nonos-linux-pack</code> works out which files the program needs; nothing on that path signs it. Both end in <code>nonos-store-pack</code>, which writes the <a href="/docs/kernel/overview/glossary/#package-store">package store</a> into the disk image. <code>nonos-store-check</code> reads that store back the way the system will. <code>tools/nonos_qemu</code> boots the image, <code>nonos-drive</code> operates it, and <code>nonos-mirror-relay</code> serves package mirrors to it.</p>
+<h2 id="boot-and-drive" class="kb-h">Boot and drive<a class="kb-anchor" href="#boot-and-drive" aria-label="Link to this section">#</a></h2>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>tool</th>
+<th>what it does</th>
+<th>run by</th>
+<th>example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tools/nonos_qemu</code>, started by <code>tools/nonos-qemu</code></td>
+<td>boots a sealed image under QEMU on a q35 machine with UEFI firmware; <code>devices</code> adds a virtio display and RNG, a USB controller, Intel HD Audio, a network card unless <code>--net off</code>, a <a href="/docs/kernel/overview/glossary/#tpm">TPM</a> on a CRB interface with <code>--tpm</code>, and a QMP control socket (<code>tools/nonos_qemu/machine.py:91-103</code>); each boot lays the system partition and the variable store fresh, and <code>--keep-machine</code> boots on the last boot's instead (<code>disk.vars_store</code>, <code>tools/nonos_qemu/disk.py</code>)</td>
+<td><code>make boot</code>, <code>make dev-boot</code> and <code>nix run .#qemu</code> (<code>qemu</code>, <code>tools/nix/apps.nix:43-53</code>)</td>
+<td><code>nix run .#qemu -- --tpm --headless --timeout 600</code></td>
+</tr>
+<tr>
+<td><code>tools/nonos-dev-image</code></td>
+<td>builds a <a href="/docs/kernel/overview/glossary/#build-profile">build profile</a>'s <a href="/docs/kernel/overview/glossary/#development-image">development image</a>, the <code>qemu</code> profile's unless <code>--profile</code> names another, in a copy of the checkout under <code>target/dev/tree</code>, and seals it with throwaway keys made in that copy (<code>TREE</code>, <code>tools/nonos-dev-image:18-45</code>)</td>
+<td><code>make dev-image</code> (<code>DEV_ATTR</code>, <code>Makefile:73-75</code>)</td>
+<td><code>make dev-image PROFILE=hardened</code></td>
+</tr>
+<tr>
+<td><code>tools/nonos-drive</code></td>
+<td>boots an image headless with a software TPM, then works it like a person from a list of steps over QEMU's control socket, taking screenshots (<code>QMP</code>, <code>tools/nonos-drive</code>, <code>tools/nonos_drive/</code>); an <code>until</code> step that times out first writes every CPU's registers and the code at each one's PC to <code>DIR/stuck.txt</code> (<code>tools/nonos_drive/dump.py</code>)</td>
+<td>by hand</td>
+<td><code>python3 tools/nonos-drive --image IMG --out target/drive shot:start</code></td>
+</tr>
+<tr>
+<td><code>tools/nonos-mirror-relay</code></td>
+<td>serves five package mirrors to a booted guest over plain HTTP on loopback, fetching each path over HTTPS and caching it, and a package the market catalogue lists only as the bytes its lock pins (<code>HOSTS</code>, <code>tools/nonos-mirror-relay:52</code>; <code>tools/nonos_mirror_relay/pins.py</code>)</td>
+<td>by hand</td>
+<td><code>nix develop --command python3 tools/nonos-mirror-relay --cache target/mirror-cache</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="/docs/kernel/build/make-targets/">Make targets</a> lists every option of a QEMU boot.</p>
+<h3 id="drive-a-booted-image" class="kb-h">Drive a booted image<a class="kb-anchor" href="#drive-a-booted-image" aria-label="Link to this section">#</a></h3>
+<p><code>nonos-drive</code> starts <code>nix run .#qemu</code> with your image, <code>--tpm</code>, <code>--headless</code> and the <a href="/docs/kernel/overview/glossary/#serial-console">serial console</a> written to <code>serial.log</code> in the output folder. It waits up to 600 seconds for QEMU's control socket, runs the steps in order, and stops the machine at the end (<code>main</code>, <code>tools/nonos-drive:95-128</code>). Each step is a word and an argument (<code>run</code>, <code>tools/nonos-drive:67-92</code>):</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>step</th>
+<th>what it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>until:TEXT</code> or <code>until:TEXT:SECS</code></td>
+<td>waits for <code>TEXT</code> on the serial console, 600 seconds unless <code>SECS</code> says otherwise</td>
+</tr>
+<tr>
+<td><code>wait:SECS</code></td>
+<td>sleeps</td>
+</tr>
+<tr>
+<td><code>shot:NAME</code></td>
+<td>saves a screenshot as <code>NAME.png</code> in the output folder</td>
+</tr>
+<tr>
+<td><code>key:A+B</code></td>
+<td>presses keys together, by QEMU key name: <code>ret</code>, <code>tab</code>, <code>esc</code>, <code>ctrl</code>, <code>alt</code>, <code>shift</code>, <code>f1</code>, a letter</td>
+</tr>
+<tr>
+<td><code>type:TEXT</code></td>
+<td>types the text</td>
+</tr>
+<tr>
+<td><code>move:DX,DY</code></td>
+<td>moves the mouse by <code>DX</code>, <code>DY</code></td>
+</tr>
+<tr>
+<td><code>click</code> or <code>click:right</code></td>
+<td>presses and releases a mouse button</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>--steps FILE</code> reads more steps from a file, one per line, and skips blank lines and lines that start with <code>#</code> (<code>steps</code>, <code>tools/nonos-drive:104-106</code>). A wait that does not see its text stops the run, and the tool exits 1. Init writes <code>Capsules spawned</code> once it has started the <a href="/docs/kernel/overview/glossary/#capsule">capsules</a>, and only when none failed to spawn; otherwise it writes <code>[INIT] capsule spawn incomplete: N failed</code> and the wait never ends (<code>report</code>, <code>src/userspace/init/spawn_report.rs</code>). So this boots the development image, waits for that line and takes a screenshot:</p>
+<div class="kb-code"><div class="kb-code-bar"><span>text</span><button class="kb-copy" type="button">Copy</button></div><pre><code>python3 tools/nonos-drive --image target/dev/tree/target/release/qemu-dev/nonos.img \
+  --out target/drive 'until:Capsules spawned:900' wait:20 shot:desktop</code></pre></div>
+<p>Not tested in this release.</p>
+<h3 id="serve-package-mirrors-to-a-guest" class="kb-h">Serve package mirrors to a guest<a class="kb-anchor" href="#serve-package-mirrors-to-a-guest" aria-label="Link to this section">#</a></h3>
+<p><code>nonos-mirror-relay</code> listens on <code>127.0.0.1</code>, port 8080 unless <code>--port</code> names another (<code>main</code>, <code>tools/nonos-mirror-relay:109-137</code>). It answers a GET only when the Host line names <code>dl-cdn.alpinelinux.org</code>, <code>geo.mirror.pkgbuild.com</code>, <code>www.blackarch.org</code>, <code>deb.debian.org</code> or <code>kali.download</code>; any other Host line, and any path that holds <code>..</code> or does not start with <code>/</code>, gets 403 (<code>do_GET</code>, <code>tools/nonos-mirror-relay:67-73</code>). It fetches the path over HTTPS through the proxy <code>HTTPS_PROXY</code> names, or directly when none is set, and keeps each file it fetched in the <code>--cache</code> folder under the SHA-256 of host and path (<code>fetcher</code> and <code>do_GET</code>, <code>tools/nonos-mirror-relay:55-83</code>). The relay checks no signature: the guest does. It does hold one thing to a pin. A package <code>userland/capsule_market/linux-catalogue.lock.json</code> lists, at its locked version from Alpine v3.20 x86_64, is served only when its BLAKE3 is the lock's <code>B</code>; otherwise the relay answers 502 and drops the cached copy (<code>checked</code>, <code>tools/nonos_mirror_relay/pins.py</code>; tests in <code>test_pins.py</code>, run with the static checks). It holds a package to its pin with <code>b3sum</code>, so it runs inside the flake's shell and refuses to start when <code>b3sum</code> is not on the PATH (<code>main</code>, <code>tools/nonos-mirror-relay</code>). <code>--tamper APP</code>, repeatable, serves that locked app's package with its last byte changed, and logs it <code>TAMPERED</code>, so a boot can show the guest refusing bytes its pin does not name. <code>--content DIR</code> makes it a development image's NONOS package mirror as well: a GET for <code>/linux/&lt;64 hex&gt;.tar</code> with <code>10.0.2.2</code> as the Host line is answered from DIR, never fetched, and only when the file's BLAKE3 is its name; otherwise 502, or 404 when DIR has no such file (<code>answer</code>, <code>tools/nonos_mirror_relay/content.py</code>; tests in <code>test_content.py</code>).</p>
+<p>This was run on this tree, with <code>$CACHE</code> set to an empty folder:</p>
+<div class="kb-code"><div class="kb-code-bar"><span>text</span><button class="kb-copy" type="button">Copy</button></div><pre><code>python3 tools/nonos-mirror-relay --port 18080 --cache "$CACHE" &amp;
+curl -s -o /dev/null -w '%{http_code}\n' --noproxy '*' -H 'Host: example.com' http://127.0.0.1:18080/index.html</code></pre></div>
+<p>It printed <code>403</code>, and the relay logged <code>refused example.com/index.html</code>.</p>
+<p>A QEMU guest on user networking reaches the host's loopback at <code>10.0.2.2</code> (<code>tools/nonos-mirror-relay:17-34</code>). A guest uses the relay for Alpine only when its <a href="/docs/kernel/overview/glossary/#linux-personality">Linux personality</a> is a development build, compiled with capsule_linux's <code>dev-mirror</code> feature, which every <code>&lt;profile&gt;-dev</code> image's capsule set has: its Alpine mirror is then <code>10.0.2.2</code> port 8080, asked with <code>dl-cdn.alpinelinux.org</code> as the Host line, and Alpine's own signatures still authenticate the bytes (<code>AT</code> and <code>mirror</code>, <code>userland/capsule_linux/src/linux/install/mirror.rs:27-40</code>). No release build has that path, and every build refuses <code>NONOS_ALPINE_MIRROR</code> (<a href="/docs/kernel/build/dev-mirror/">The development mirror</a>). Every other download goes over the <a href="/docs/kernel/overview/glossary/#anyone-network">Anyone network</a>. The Debian and pacman installers have no default mirror: they fetch nothing unless the build sets <code>NONOS_DEB_MIRROR</code> with <code>NONOS_DEB_HOST</code>, <code>NONOS_DEB_ROOT</code> and <code>NONOS_DEB_SUITE</code> (<code>source</code>, <code>userland/capsule_linux/src/linux/install/deb/source.rs:37-43</code>), or <code>NONOS_PACMAN_MIRROR</code> with <code>NONOS_PACMAN_HOST</code> and <code>NONOS_PACMAN_PATH</code> (<code>source</code>, <code>userland/capsule_linux/src/linux/install/pacman/source.rs:36-42</code>). The flake sets the Debian ones from <code>nonos.toml</code>'s <code>linux_debian</code>: Kali's archive, <code>kali.download:80</code> under <code>/kali</code>, suite <code>kali-rolling</code>, reached over the route the person chose (<code>tools/nix/capsules.nix</code>), and in a development build at the relay, asked as <code>kali.download</code> (<a href="/docs/kernel/build/dev-mirror/">The development mirror</a>). Nothing sets the pacman ones.</p>
+<h2 id="store-and-packages" class="kb-h">Store and packages<a class="kb-anchor" href="#store-and-packages" aria-label="Link to this section">#</a></h2>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>tool</th>
+<th>what it does</th>
+<th>run by</th>
+<th>example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tools/nonos-store-pack</code></td>
+<td>writes the store into an existing image in place: a <code>NONOSTR1</code> header, 128-byte table entries and 512-byte aligned payloads, each with a 128-bit FNV-1a digest (<code>MAGIC</code>, <code>tools/nonos-store-pack:5-14</code>); it refuses a store over 512 entries, 96 MiB loaded or 20 MiB streamed, which the system would refuse whole (<code>MAX_ENTRIES</code>, <code>tools/nonos-store-pack:58-86</code>)</td>
+<td>the seal (<code>STORE_LBA</code>, <code>tools/nonos_seal/media.py:96-105</code>) and the make build, for the QEMU disk (<code>NONOS_STORE_ENTRIES</code>, <code>mk/40-run.mk:84-89</code>) and the stick (<code>USB_IMG</code>, <code>mk/20-build.mk:1351-1360</code>)</td>
+<td><code>python3 tools/nonos-store-pack --image disk.img --lba 256 --entry /Documents/a.txt=a.txt</code></td>
+</tr>
+<tr>
+<td><code>tools/nonos-store-check</code></td>
+<td>reads the store of an image or a stick by the <a href="/docs/kernel/overview/glossary/#file-store">file store</a>'s own rules, entry by entry, says what it would stage and what it would refuse, and exits 0 only for a store it stages whole (<code>STORE_BASE_LBA</code>, <code>tools/nonos-store-check:17-42</code>)</td>
+<td>by hand</td>
+<td><code>python3 tools/nonos-store-check target/release/standard/nonos.img</code></td>
+</tr>
+<tr>
+<td><code>tools/nonos-pack</code></td>
+<td>a Rust program that packs a capsule's <a href="/docs/kernel/overview/glossary/#manifest">manifest</a>, ELF, <a href="/docs/kernel/overview/glossary/#nonos-id-certificate">NONOS ID certificate</a> and <a href="/docs/kernel/overview/glossary/#attestation-trailer">attestation trailer</a> into one <code>.nonos</code> file with the magic <code>NOS1</code>, signed with Ed25519 and ML-DSA-65 <a href="/docs/kernel/overview/glossary/#publisher">publisher</a> seeds (<code>MAGIC</code>, <code>tools/nonos-pack/src/container/types.rs:65</code>); <code>unpack</code> writes the four parts to a folder without checking them, and <code>verify</code> checks both signatures against the publisher keys in the package's own certificate, not that certificate against the trust anchor (<code>verify</code>, <code>tools/nonos-pack/src/sign/verify.rs:23-44</code>)</td>
+<td>built by the make build (<code>NONOS_PACK_BIN</code>, <code>mk/20-build.mk:376-379</code>) and by the flake as <code>host-nonos-pack</code>; <code>tools/nonos-app pack</code> calls it</td>
+<td><code>nonos-pack verify --in app.nonos</code></td>
+</tr>
+<tr>
+<td><code>tools/nonos-linux-pack</code></td>
+<td>reads a program's ELF for its interpreter and its <code>DT_NEEDED</code> libraries, resolves each inside a sysroot, and prints the entries for <code>nonos-store-pack</code>, or hands them to it with <code>--image</code>; a library it cannot find fails the run (<code>tools/nonos_linux_pack/__init__.py:17-32</code>). <code>syscalls --from-log LOG...</code> prints the set the project's runs measured, from nonos.prove's <code>[PROVE] syscall buckets ok=</code> lines, as policies.txt's <code>calls=</code>, with exit and exit_group in and bucket 512 out (<code>tools/nonos_linux_pack/syscalls.py</code>). <code>policy</code> writes a market release's 256-byte guest_policy from the program, its services, that set, an optional destination list, and the publisher key, app and release names, which give listing_id and release_id by marketplace_abi's rule; it refuses a set that is not market ready and signs nothing (<code>tools/nonos_linux_pack/policy_cli.py</code>)</td>
+<td>by hand, and by <code>nonos-linux-fetch</code> to learn what is missing (<code>missing</code>, <code>tools/nonos-linux-fetch:112-125</code>)</td>
+<td><code>python3 tools/nonos-linux-pack --sysroot target/alpine --program usr/bin/jq</code></td>
+</tr>
+<tr>
+<td><code>tools/nonos-linux-fetch</code></td>
+<td>reads Alpine's package index, installs into the sysroot each package that provides a missing library, and repeats until the closure is whole (<code>MIRROR</code>, <code>tools/nonos-linux-fetch:17-41</code>)</td>
+<td>by hand</td>
+<td><code>python3 tools/nonos-linux-fetch --sysroot target/alpine --package jq --program usr/bin/jq</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="check-a-store-the-way-the-system-reads-it" class="kb-h">Check a store the way the system reads it<a class="kb-anchor" href="#check-a-store-the-way-the-system-reads-it" aria-label="Link to this section">#</a></h3>
+<p><code>nonos-store-check</code> applies the rules the file store applies at boot: the header magic and version, at most 512 entries, every extent between the end of the table and sector 245,760, a name the file store accepts, the two budgets in table order, and the digest of every loaded entry that carries one (<code>STORE_END_LBA</code>, <code>tools/nonos-store-check:17-49</code>). Any refusal is what the file store reports as store status 9. Two tests hold both store tools' limits to the disk map's (<code>the_store_packer_writes_the_container_the_map_describes</code>, <code>userland/nonos_disk_map/tests/host_tools_agree.rs:28-40</code>, and <code>the_store_checker_reads_by_the_maps_limits</code>, <code>userland/nonos_disk_map/tests/host_tools_agree.rs:46-55</code>). No flake check, workflow or make target runs them, and they were not run on this tree.</p>
+<p>This was run on this tree. It packs one file into a scratch image, checks it, flips one payload byte with <code>nonos-flip-byte</code>, and checks again:</p>
+<div class="kb-code"><div class="kb-code-bar"><span>text</span><button class="kb-copy" type="button">Copy</button></div><pre><code>d=$(mktemp -d)
+truncate -s 1M "$d/store.img"
+printf 'hello\n' &gt; "$d/hello.txt"
+python3 tools/nonos-store-pack --image "$d/store.img" --lba 256 --entry /Documents/hello.txt="$d/hello.txt"
+python3 tools/nonos-store-check "$d/store.img"
+python3 tools/nonos-flip-byte "$d/store.img" "$d/bad.img" --at 197120
+python3 tools/nonos-store-check "$d/bad.img"</code></pre></div>
+<p>The first check marks the entry <code>ok</code>, ends with <code>loaded 6 of 100663296 bytes, streamed 0 of 20971520; 0 refused</code> and exits 0. The second marks the same entry <code>REFUSED</code> with <code>(its digest does not match its bytes)</code>, ends with <code>vfs would report store status 9</code> and exits 1.</p>
+<h3 id="pack-a-linux-program-from-alpine" class="kb-h">Pack a Linux program from Alpine<a class="kb-anchor" href="#pack-a-linux-program-from-alpine" aria-label="Link to this section">#</a></h3>
+<p><code>nonos-linux-fetch</code> reads the <code>main</code> and <code>community</code> indexes of an Alpine release (<code>BRANCHES</code>, <code>tools/nonos-linux-fetch:40-41</code>), <code>v3.20</code> for <code>x86_64</code> unless <code>--release</code> and <code>--arch</code> say otherwise. It gives up after 16 rounds unless <code>--rounds</code> says otherwise, and sooner when no package provides a missing library (<code>main</code>, <code>tools/nonos-linux-fetch:164-220</code>). It takes the index as fetched over TLS and does not check the index's own signature (<code>index</code>, <code>tools/nonos-linux-fetch:53-60</code>). Each package must chain to its index entry or the run stops: the SHA-1 of the control section must match the index checksum, and the SHA-256 of the data section must match the hash the control section names (<code>verify</code>, <code>tools/nonos-linux-fetch:94-109</code>). <code>install</code> then unpacks the package into the sysroot, leaving out the members whose names start with a dot, and runs nothing it unpacks (<code>install</code>, <code>tools/nonos-linux-fetch:148-160</code>). <code>safe</code> strips the leading dots and slashes from each member's name, drops a member whose name still holds <code>..</code>, and points an absolute link target back inside the sysroot (<code>safe</code>, <code>tools/nonos-linux-fetch:128-146</code>). Downloads go to <code>.apk-cache</code> in the current folder unless <code>--cache</code> names another. When the closure is whole, <code>nonos-linux-pack</code> turns it into store entries:</p>
+<div class="kb-code"><div class="kb-code-bar"><span>text</span><button class="kb-copy" type="button">Copy</button></div><pre><code>python3 tools/nonos-linux-fetch --sysroot target/alpine --package jq --program usr/bin/jq
+python3 tools/nonos-linux-pack --sysroot target/alpine --program usr/bin/jq</code></pre></div>
+<p>Not tested in this release.</p>
+<p>Neither tool signs anything. A vendor program is signed through the capsule template, a trailer comes only from the project's enrollment, and a market program is trusted through its release's signed guest_policy, which the installer vouches for. The Linux personality runs a program from the store only when its proof verifies (<code>prove</code>, <code>userland/capsule_linux/src/linux/start_guest.rs:57-60</code>), and maps a file executable only when it is proved (<code>proven</code>, <code>userland/capsule_linux/src/linux/call/mem/map_file.rs:35-38</code>). A program packed only this way carries no proof, so the personality refuses it when it starts.</p>
+<h3 id="build-the-images-linux-programs" class="kb-h">Build the image's Linux programs<a class="kb-anchor" href="#build-the-images-linux-programs" aria-label="Link to this section">#</a></h3>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>tool</th>
+<th>what it does</th>
+<th>run by</th>
+<th>example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tools/nonos-linux-userland-build</code>, with one recipe per program in <code>tools/linux-userland</code></td>
+<td>builds one program from its upstream source, held to the sha256 <code>tools/nix/sources.txt</code> pins (<code>fetch</code>, <code>tools/nonos-linux-userland-build:48-65</code>), as a static x86-64 Linux binary, stripped: C programs against musl with the pinned zig, non-PIE (<code>CFLAGS</code>, <code>tools/nonos-linux-userland-build:67-72</code>), Rust programs such as <code>rg</code> with cargo, linked by that zig (<code>crate_build</code>, <code>tools/linux-userland/lib/crate.sh:11-49</code>), and <code>gojq</code> with Go, cgo off (<code>CGO_ENABLED</code>, <code>tools/linux-userland/gojq.sh:56</code>); <code>NONOS_SRC_CACHE</code> keeps the downloads (<code>tools/nonos-linux-userland-build:25-35</code>)</td>
+<td>the flake, one package per program (<code>programs</code>, <code>tools/nix/default.nix:99</code>), and the make build (<code>LINUX_USERLAND_TOOLS</code>, <code>userland/linux_userland/Userland.mk:11-19</code>)</td>
+<td><code>nix build .#linux-sqlite3</code></td>
+</tr>
+<tr>
+<td><code>tools/nonos-busybox-build</code></td>
+<td>builds the Linux personality's BusyBox 1.36.1 from its pinned sha256 with the committed config, static against musl (<code>VERSION</code>, <code>tools/nonos-busybox-build:37-51</code>)</td>
+<td>the flake package <code>busybox</code>, and the <code>busybox-source</code> check, which compares it with the committed <code>busybox.elf</code> (<code>busybox</code>, <code>tools/nix/checks.nix:289-290</code>); that check failed at this commit</td>
+<td><code>nix build .#busybox</code></td>
+</tr>
+<tr>
+<td><code>tools/nonos-zig</code></td>
+<td>prints the path of the pinned zig 0.16.0 from <code>NONOS_ZIG</code>, and refuses outside the flake (<code>tools/nonos-zig:15-27</code>)</td>
+<td><code>nonos-linux-userland-build</code> (<code>zig</code>, <code>tools/nonos-linux-userland-build:34</code>)</td>
+<td><code>nix develop --command tools/nonos-zig</code></td>
+</tr>
+<tr>
+<td><code>tools/nonos-cmake</code></td>
+<td>prints the path of the pinned cmake 4.4.3 from <code>NONOS_CMAKE</code>, which configures llama.cpp, and refuses outside the flake (<code>tools/nonos-cmake:15-26</code>)</td>
+<td>the <code>qwenchat</code> recipe (<code>cmake</code>, <code>tools/linux-userland/qwenchat.sh:20</code>)</td>
+<td><code>nix develop --command tools/nonos-cmake</code></td>
+</tr>
+<tr>
+<td><code>tools/nonos-python-stdlib-zip</code></td>
+<td>writes CPython's standard library as <code>python312.zip</code>, sources with unchecked hash-based bytecode, without the tests, Tk, IDLE and pip, with fixed dates and paths (<code>main</code>, <code>tools/nonos-python-stdlib-zip:14-67</code>)</td>
+<td>the <code>python</code> recipe (<code>nonos-python-stdlib-zip</code>, <code>tools/linux-userland/python.sh:168</code>)</td>
+<td><code>python3 tools/nonos-python-stdlib-zip SRC BUILD_ROOT REPO_ROOT OUT</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Run outside the flake on this tree, <code>tools/nonos-zig</code> printed <code>nonos-zig: the pinned zig comes from the flake; run this inside nix develop</code> and exited 1. <a href="/docs/kernel/using/linux-programs/">Linux programs</a> says what the built programs do on a running system.</p>
+<h2 id="market" class="kb-h">Market<a class="kb-anchor" href="#market" aria-label="Link to this section">#</a></h2>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>tool</th>
+<th>what it does</th>
+<th>run by</th>
+<th>example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tools/nonos-market-index</code></td>
+<td>runs <code>nonos-market-catalogue</code>, then <code>nonos-market-sign-releases</code>, then the <code>marketplace-index</code> CLI to sign and verify the index the market capsule embeds; with no operator seed it writes an empty file (<code>seed</code>, <code>tools/nonos-market-index:51-73</code>)</td>
+<td>the make build (<code>MARKET_INDEX_BIN</code>, <code>mk/21-market.mk:13-23</code>) and phase 1 of the seal (<code>INDEX</code>, <code>tools/nonos_seal/market.py:83-94</code>)</td>
+<td><code>make seal</code></td>
+</tr>
+<tr>
+<td><code>tools/nonos-market-catalogue</code>, with <code>tools/nonos_market_catalogue</code></td>
+<td>builds the index JSON from three sources: capsules the tree signed, Linux packages it fetched and hashed itself, and <code>community</code> submissions; it signs nothing (<code>tools/nonos-market-catalogue:17-36</code>)</td>
+<td><code>nonos-market-index</code> (<code>run</code>, <code>tools/nonos-market-index:68-69</code>)</td>
+<td><code>python3 tools/nonos-market-catalogue --out cat.json --no-nonos --operator-pubkey HEX --linux-list userland/capsule_market/linux-packages.txt --serial 1</code></td>
+</tr>
+<tr>
+<td><code>tools/nonos-market-sign-releases</code></td>
+<td>signs, one CLI call each, every release whose <code>publisher_pubkey</code> is the operator's and that has no signature yet, leaves third party releases alone, and exits 1 unless every release ends up signed (<code>tools/nonos-market-sign-releases:45-80</code>)</td>
+<td><code>nonos-market-index</code> (<code>run</code>, <code>tools/nonos-market-index:70-71</code>)</td>
+<td><code>python3 tools/nonos-market-sign-releases --cli CLI --index cat.json --key-file SEED --operator-pubkey HEX</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Without the operator key, the seal signs no new market index or model catalogue, and the capsules embed the signed files committed under <code>nonos-data/market</code> and <code>nonos-data/models</code>, or nothing when none is committed (<code>signedInputs</code>, <code>tools/nix/capsules.nix:79-87</code>). The seal accepts that only for an image with the development loader or path-only <a href="/docs/kernel/overview/glossary/#attestation">attestation</a>, and refuses to seal any other (<code>required</code>, <code>tools/nonos_seal/__main__.py:132-135</code>). <a href="/docs/kernel/using/marketplace/">Marketplace</a> shows what a person sees.</p>
+<h2 id="keys-and-trust" class="kb-h">Keys and trust<a class="kb-anchor" href="#keys-and-trust" aria-label="Link to this section">#</a></h2>
+<p>These tools make, use or name signing keys, and none was run on this tree. <a href="/docs/kernel/userland/signing-and-publisher-keys/">Signing and publisher keys</a> and <a href="/docs/kernel/build/seal/">The seal</a> describe the chain they serve.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>tool</th>
+<th>what it does</th>
+<th>run by</th>
+<th>example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tools/nonos-seal</code>, with <code>tools/nonos_seal</code></td>
+<td>the seal, which turns the build's unsigned artifacts into a signed image (<code>nonos_seal</code>, <code>tools/nonos-seal:18-19</code>)</td>
+<td><code>make seal</code> and <code>nix run .#seal</code> (<code>seal</code>, <code>Makefile:63-64</code>)</td>
+<td><code>nix run .#seal</code></td>
+</tr>
+<tr>
+<td><code>tools/nonos-enroll</code>, with <code>tools/nonos_enroll</code></td>
+<td>checks a capsule set from a reproducible builder, then signs and enrolls exactly those bytes, in five steps (<code>artifact</code>, <code>tools/nonos_enroll/__main__.py:17-25</code>)</td>
+<td>by hand, on the artifact the <code>build-for-enrollment</code> workflow publishes when started by hand (<code>workflow_dispatch</code>, <code>.github/workflows/build-for-enrollment.yml:1-12</code>)</td>
+<td><code>python3 tools/nonos-enroll --from DIR</code></td>
+</tr>
+<tr>
+<td><code>tools/nonos-key-ceremony</code>, with <code>tools/nonos_keys</code></td>
+<td>makes every key the build uses, with <code>plan</code>, <code>check</code>, <code>make</code>, <code>manifest</code>, <code>backup</code> and <code>restore</code>; it never overwrites a key and never prints a private half (<code>tools/nonos-key-ceremony:17-29</code>)</td>
+<td>by hand</td>
+<td><code>python3 tools/nonos-key-ceremony plan</code></td>
+</tr>
+<tr>
+<td><code>tools/nonos-capsule-key-prefixes</code></td>
+<td>prints the publisher key prefix, the <code>CAPSULE_BIN_NAME</code>, of every capsule the make files include (<code>tools/nonos-capsule-key-prefixes:17-19</code>)</td>
+<td>the key ceremony (<code>capsule_prefixes</code>, <code>tools/nonos_keys/catalog.py:31-36</code>)</td>
+<td><code>python3 tools/nonos-capsule-key-prefixes</code></td>
+</tr>
+<tr>
+<td><code>tools/nonos-policy-approve</code>, with <code>tools/nonos_policy</code></td>
+<td>computes a release kernel's <a href="/docs/kernel/overview/glossary/#pcr">PCR</a> 9 and writes the approval the TPM asks for before it releases the <a href="/docs/kernel/overview/glossary/#device-secret">device secret</a>; <code>boot-root</code> writes the <a href="/docs/kernel/overview/glossary/#boot-root-record">boot-root record</a>; it never creates a key (<code>approve</code>, <code>tools/nonos-policy-approve:17-31</code>)</td>
+<td>the seal (<code>records</code>, <code>tools/nonos_seal/chain.py:77-93</code>) and the make build (<code>BOOTLOADER_ATTEST_ROOT_BIN</code>, <code>mk/20-build.mk:1329-1333</code>)</td>
+<td><code>python3 tools/nonos-policy-approve show --transcript T --root R --pub P</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="coverage-and-evidence" class="kb-h">Coverage and evidence<a class="kb-anchor" href="#coverage-and-evidence" aria-label="Link to this section">#</a></h2>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>tool</th>
+<th>what it does</th>
+<th>run by</th>
+<th>example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tools/nonos-receipt</code></td>
+<td>prints the build's receipt, every artifact by sha256, the toolchain and every pinned input, against the receipt committed for the profile (<code>compare</code>, <code>tools/nonos-receipt:167-183</code>), and writes the new receipt over it. A build whose commit and inputs match but whose bytes differ is <code>NOT REPRODUCED</code>: its receipt goes beside the committed one, never over it, and the tool exits 1 (<code>main</code>, <code>tools/nonos-receipt:243-263</code>). It also fails when the kernel embeds a capsule whose feature the profile takes out, or lacks an installer capsule the profile asks for (<code>enforcement</code>, <code>tools/nonos-receipt:103-128</code>)</td>
+<td><code>make</code> after the build (<code>receipt</code>, <code>Makefile:53-56</code>)</td>
+<td><code>nix run .#receipt</code></td>
+</tr>
+<tr>
+<td><code>tools/nonos-check-report</code></td>
+<td>builds every flake check in one <code>nix build</code>, prints passed or failed for each with the test count of each <a href="/docs/kernel/overview/glossary/#proof-crate">proof crate</a>, the end of each failed log and the bill of materials, writes the same record as JSON, and exits non-zero when a check failed (<code>main</code>, <code>tools/nonos-check-report:58-119</code>); its help names <code>--keep-going-jobs</code>, but the option is <code>--jobs</code> (<code>--jobs</code>, <code>tools/nonos-check-report:60</code>)</td>
+<td><code>make check</code> (<code>check</code>, <code>Makefile:58-61</code>)</td>
+<td><code>nix run .#check-report -- --jobs 4</code></td>
+</tr>
+<tr>
+<td><code>tools/nonos-proof-coverage</code></td>
+<td>counts the ring 0 lines a theorem over extracted code constrains; with <code>--baseline</code> it fails below the floor of 163 in <code>scripts/baselines/proof-coverage.txt</code> (<code>budget</code>, <code>tools/nonos-proof-coverage:17-42</code>)</td>
+<td><code>make nonos-mk-tcb</code> (<code>TCB_BUDGET</code>, <code>mk/40-run.mk:359-364</code>) and <code>nonos-verify build</code> (<code>proof</code>, <code>nonos-verify/src/build.rs:60-66</code>)</td>
+<td><code>python3 tools/nonos-proof-coverage --by-file</code></td>
+</tr>
+<tr>
+<td><code>tools/nonos-linux-coverage</code></td>
+<td>counts the Linux syscalls the personality serves against the x86_64 table, fails below the floor its <a href="/docs/kernel/overview/glossary/#baseline">baseline</a> file holds, and with <code>--serial</code> weighs them by what guests called (<code>served</code>, <code>tools/nonos-linux-coverage:17-33</code>)</td>
+<td>the <code>static-abi</code> flake check (<code>staticChecks</code>, <code>tools/nix/checks.nix:211-232</code>)</td>
+<td><code>python3 tools/nonos-linux-coverage --list</code></td>
+</tr>
+<tr>
+<td><code>tools/nonos-wayland-coverage</code></td>
+<td>counts the Wayland globals the shim's <code>REGISTRY</code> advertises against the ones clients want, listed in <code>WANTED</code> (<code>tools/nonos-wayland-coverage:17-31</code>)</td>
+<td>the <code>static-abi</code> flake check (<code>staticChecks</code>, <code>tools/nix/checks.nix:211-232</code>)</td>
+<td><code>python3 tools/nonos-wayland-coverage --serial target/qemu/serial.log</code></td>
+</tr>
+<tr>
+<td><code>tools/nonos-verify-matrix</code>, with <code>tools/nonos_matrix</code></td>
+<td>runs the <code>proof-crates</code>, <code>static-checks</code> or <code>crates</code> rows on a checkout, and writes one log per row and a summary naming the commit into an evidence folder named by <code>--label</code> (<code>ROWS</code>, <code>tools/nonos_matrix/rows.py:65</code>)</td>
+<td>by hand</td>
+<td><code>python3 tools/nonos-verify-matrix --label main proof-crates static-checks</code></td>
+</tr>
+<tr>
+<td><code>tools/extraction</code></td>
+<td><code>regen.py</code> regenerates every extraction crate listed in <code>verification/extraction/crates.json</code> and fails on any drift in the generated Lean (<code>run</code>, <code>tools/extraction/regen.py:17-40</code>); <code>sweep.py</code>, <code>mirror_crate.py</code> and <code>closure_crate.py</code> make new crates</td>
+<td><code>regen.py</code> in <code>.github/workflows/verify.yml</code>; the others by hand</td>
+<td><code>python3 tools/extraction/regen.py --repo-root .</code></td>
+</tr>
+<tr>
+<td><code>tools/arm_kernel_report.py</code></td>
+<td>reads the built aarch64 kernel ELF itself, with no binutils, and reports what it holds (<code>KERNEL</code>, <code>tools/arm_kernel_report.py:17-43</code>)</td>
+<td>by hand</td>
+<td><code>python3 tools/arm_kernel_report.py --fast</code></td>
+</tr>
+<tr>
+<td><code>tools/nonos_console.py</code></td>
+<td>prints counts read from the tree and the kernel ELF, section by section; its <code>attack</code> section tampers with copies of the built artifacts and fails when one is not refused (<code>tools/nonos_console.py:17-29</code>)</td>
+<td>by hand</td>
+<td><code>python3 tools/nonos_console.py tcb</code></td>
+</tr>
+<tr>
+<td><code>tools/nonos_system_map.py</code></td>
+<td>prints the authority each capsule holds, read from its <code>Capsule.mk</code> and its signed artifacts (<code>TRUST</code>, <code>tools/system_map_consts.py:23</code>)</td>
+<td>by hand</td>
+<td><code>python3 tools/nonos_system_map.py --tsv</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The proof coverage count and <code>nonos-tcb</code> read the dep-info of a kernel build. Run on this tree without one, both print <code>no kernel dep-info; build the kernel first</code> and exit 2.</p>
+<p>Both coverage tools were run on this tree with their baselines:</p>
+<div class="kb-code"><div class="kb-code-bar"><span>text</span><button class="kb-copy" type="button">Copy</button></div><pre><code>python3 tools/nonos-linux-coverage --baseline scripts/baselines/linux-syscalls.txt
+python3 tools/nonos-wayland-coverage --baseline scripts/baselines/wayland-globals.txt</code></pre></div>
+<p>They printed <code>[syscalls] 220 of 373 served (59.0%)</code> against a floor of 107, and <code>[wayland] 5 of 24 wanted globals advertised</code> against a floor of 5, and both exited 0. Run with <code>--list</code>, the first also names the 153 unserved calls by number, from <code>29 shmget</code> on. Inside the flake they run in <code>static-abi</code>, which failed at this commit at <code>scripts/check_prebuilt.py</code>, a step that runs before them (<code>scripts</code>, <code>tools/nix/checks.nix:221-232</code>).</p>
+<h2 id="test-vectors" class="kb-h">Test vectors<a class="kb-anchor" href="#test-vectors" aria-label="Link to this section">#</a></h2>
+<p>Each generator writes vectors that are committed beside the code they test. They need the reference programs, and two of them make throwaway GnuPG keys; none was run on this tree.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>tool</th>
+<th>what it writes</th>
+<th>read by</th>
+<th>example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tools/nonos-deb-vectors</code></td>
+<td>a small Debian archive of three packages, compressed with xz, zstd and gzip, with a <code>Packages</code> index and a <code>Release</code> signed by a throwaway GnuPG key (<code>PKGS</code>, <code>tools/nonos-deb-vectors:17-42</code>)</td>
+<td>the <code>capsule_linux_proofs</code> proof crate, from <code>userland/capsule_linux_proofs/vectors/deb</code> (<code>ARCHIVE</code>, <code>userland/capsule_linux_proofs/src/tests/deb_chain_tests.rs:27</code>)</td>
+<td><code>python3 tools/nonos-deb-vectors userland/capsule_linux_proofs/vectors/deb</code></td>
+</tr>
+<tr>
+<td><code>tools/nonos-openpgp-vectors</code></td>
+<td>public keys, detached signatures and fingerprints from throwaway GnuPG keys, so the verifier is checked against GnuPG's output (<code>KEYS</code>, <code>tools/nonos-openpgp-vectors:17-38</code>)</td>
+<td>the tests of <code>userland/openpgp</code>, from <code>userland/openpgp/tests/vectors</code></td>
+<td><code>python3 tools/nonos-openpgp-vectors userland/openpgp/tests/vectors</code></td>
+</tr>
+<tr>
+<td><code>tools/nonos-xz-vectors</code></td>
+<td>the zstd generator's inputs compressed by the reference <code>xz</code>, one file per entry of <code>VECTORS</code> (<code>tools/nonos-xz-vectors:17-35</code>)</td>
+<td>the tests of <code>userland/xz</code>, from <code>userland/xz/tests/vectors</code></td>
+<td><code>python3 tools/nonos-xz-vectors userland/xz/tests/vectors</code></td>
+</tr>
+<tr>
+<td><code>tools/nonos-zstd-vectors</code></td>
+<td>deterministic inputs compressed by the reference <code>zstd</code> (<code>VECTORS</code>, <code>tools/nonos-zstd-vectors:17-85</code>); the Rust tests rebuild the inputs with their own copy of the generator in <code>userland/zstd/tests/support</code>, so the decoder is never checked against its own output</td>
+<td>the tests of <code>userland/zstd</code>, from <code>userland/zstd/tests/vectors</code></td>
+<td><code>python3 tools/nonos-zstd-vectors userland/zstd/tests/vectors</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The flake checks do not run the <code>openpgp</code>, <code>xz</code> or <code>zstd</code> tests: those crates are not proof crates (<code>proofDirs</code>, <code>tools/nix/checks.nix:20-30</code>). The <code>capsule_linux_proofs</code> check passed its 369 tests at this commit.</p>
+<h2 id="assets-and-pins" class="kb-h">Assets and pins<a class="kb-anchor" href="#assets-and-pins" aria-label="Link to this section">#</a></h2>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>tool</th>
+<th>what it does</th>
+<th>run by</th>
+<th>example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tools/nonos-wallpaper-pack</code></td>
+<td><code>pack</code> writes the wallpaper collection, the files <code>nonos-data/wallpapers/catalog.txt</code> names end to end; <code>pins</code> rewrites the offset, length and SHA-256 the wallpaper catalog holds each one to; <code>check</code> fails when those pins are stale (<code>PINS</code>, <code>tools/nonos-wallpaper-pack:4-26</code>)</td>
+<td>the make build (<code>NONOS_WALLPAPER_COLLECTION</code>, <code>mk/40-run.mk:75-78</code>), the seal (<code>pack</code>, <code>tools/nonos_seal/media.py:89-91</code>), and the <code>wallpaper-pins</code> flake check (<code>driftChecks</code>, <code>tools/nix/checks.nix:250-273</code>)</td>
+<td><code>python3 tools/nonos-wallpaper-pack check</code></td>
+</tr>
+<tr>
+<td><code>tools/nonos-ui-measure</code></td>
+<td>prints each UI screendump's size, its distinct colours (one colour is a dead display) and its accent share, the pixels at either NØNOS accent over all pixels, which the UI identity rules keeps under 2%; <code>--budget PCT</code> exits 1 over it (<code>tools/nonos-ui-measure:17-29</code>)</td>
+<td>every UI unit's report, and its <code>--self-test</code> in the <code>static-abi</code> flake check (<code>tools/nix/checks.nix</code>)</td>
+<td><code>python3 tools/nonos-ui-measure --self-test</code></td>
+</tr>
+<tr>
+<td><code>tools/nonos-icon-store</code></td>
+<td>draws the Marketplace icon as an 8-bit coverage mask from strokes on a 20-unit grid, sampled to 192 square, to match <code>about.svg</code> (<code>tools/nonos-icon-store:17-28</code>)</td>
+<td>by hand</td>
+<td><code>python3 tools/nonos-icon-store --out userland/assets/icons/store.a8</code></td>
+</tr>
+<tr>
+<td><code>tools/nonos-etna-banners</code>, with <code>tools/etna_png.py</code></td>
+<td>scales the wallet's section header art from an Etna-iOS checkout to a 560 pixel width by default, with <code>shrink</code>, and writes the index the wallet reads (<code>tools/nonos-etna-banners:17-42</code>)</td>
+<td>by hand</td>
+<td><code>python3 tools/nonos-etna-banners ETNA OUT</code></td>
+</tr>
+<tr>
+<td><code>tools/nonos-qwen-tier.py</code>, with <code>tools/nonos_qwen_tier</code></td>
+<td>puts a Qwen tier on a disk, with <code>list</code>, <code>fetch</code>, <code>plan</code>, <code>catalogue</code>, <code>mirror</code> and <code>show</code>; tiers and digests come from the Linux personality's pinned tables (<code>tools/nonos_qwen_tier/__init__.py:16-29</code>)</td>
+<td>the seal, which lays the <code>qwen3-0.6b</code> tier on the stick (<code>STICK_TIER</code>, <code>tools/nonos_seal/media.py:41</code>, and <code>tools/nonos_seal/media.py:110-119</code>), and the make build (<code>MODEL_CATALOGUE_BIN</code>, <code>mk/22-models.mk:22-25</code>)</td>
+<td><code>python3 tools/nonos-qwen-tier.py list</code></td>
+</tr>
+<tr>
+<td><code>tools/nonos-data-plan.py</code>, with <code>tools/nonos_data_plan</code></td>
+<td>writes the <a href="/docs/kernel/overview/glossary/#disk-plan">disk plan</a> sector at <code>PLAN_LBA</code>, sector 245,760 (<code>tools/nonos_data_plan/image.py:24</code>), and copies at most 30 files to import past the <a href="/docs/kernel/overview/glossary/#data-volume">data volume</a> (<code>MAX_IMPORTS</code>, <code>tools/nonos_data_plan/__main__.py:26</code>)</td>
+<td>the seal (<code>STICK_TIER</code>, <code>tools/nonos_seal/media.py:110-121</code>) and <code>nonos-qwen-tier.py plan</code></td>
+<td><code>python3 tools/nonos-data-plan.py IMAGE --volume-sectors N --import FILE</code></td>
+</tr>
+<tr>
+<td><code>tools/nonos-nix-pin</code></td>
+<td>hashes the tree of each git commit a <code>Cargo.lock</code> names that has no hash yet, the way the flake will, into <code>tools/nix/git-sources.json</code>, and <code>--all</code> hashes them all again; <code>--check</code> only fails on a commit with no entry (<code>tools/nonos-nix-pin:18-32</code>)</td>
+<td>the <code>git-pins</code> flake check (<code>driftChecks</code>, <code>tools/nix/checks.nix:250-271</code>)</td>
+<td><code>python3 tools/nonos-nix-pin --check</code></td>
+</tr>
+<tr>
+<td><code>tools/nonos-starks-sync</code></td>
+<td>writes the STARKs commit that <code>flake.lock</code> pins into every <code>Cargo.lock</code>; <code>--check</code> fails on any manifest or lock that disagrees (<code>tools/nonos-starks-sync:18-32</code>)</td>
+<td>the <code>starks-pin</code> flake check (<code>driftChecks</code>, <code>tools/nix/checks.nix:250-276</code>) and <code>.github/workflows/starks-bump.yml</code></td>
+<td><code>python3 tools/nonos-starks-sync --check</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>These were run on this tree and passed: <code>nonos-wallpaper-pack check</code> and <code>nonos-nix-pin --check</code> printed nothing and exited 0, <code>nonos-starks-sync --check</code> reported that every manifest follows STARKs main and every lock names commit <code>a41bb8bb0</code>, and <code>nonos-qwen-tier.py list</code> printed 17 tiers, the smallest <code>small</code> at 0.49 GB and the largest, <code>max</code> and <code>coder-32b</code>, at 19.85 GB. <a href="/docs/kernel/using/local-ai/">Local model</a> says how a person picks a tier. <code>nonos-nix-pin</code> without <code>--check</code> and <code>nonos-starks-sync</code> without <code>--check</code> fetch over the network and rewrite pinned files.</p>
+<h2 id="apps-and-kernel-configuration" class="kb-h">Apps and kernel configuration<a class="kb-anchor" href="#apps-and-kernel-configuration" aria-label="Link to this section">#</a></h2>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>tool</th>
+<th>what it does</th>
+<th>run by</th>
+<th>example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tools/nonos-app</code></td>
+<td>installs a crates.io program as a signed, attested tool capsule, with <code>add</code>, <code>regen</code>, <code>list</code> and <code>pack</code>; <code>add</code> also makes the tool's publisher keys (<code>tools/nonos-app:6-15</code>)</td>
+<td>by hand</td>
+<td><code>tools/nonos-app list</code></td>
+</tr>
+<tr>
+<td><code>tools/nonos-config</code></td>
+<td>asks which capsule and driver features to build on the base <code>BASE_FEATURES</code> names, and writes <code>.nonos-config</code>; <code>--seed</code>, <code>--add</code>, <code>--remove</code> and <code>--components</code> run it without prompts (<code>tools/nonos-config:18-40</code>)</td>
+<td><code>make nonos-mk-menuconfig</code>; <code>make nonos-mk-from-config</code> builds from the file (<code>FROM_CONFIG_DEPS</code>, <code>mk/20-build.mk:970-979</code>)</td>
+<td><code>make nonos-mk-menuconfig</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>tools/nonos-app list</code> was run on this tree and printed the 7 tools in <code>userland/apps.list</code> with their service and reply ports, from <code>grex</code> on 4900 and 4901 to <code>csview</code> on 4914 and 4915. <a href="/docs/kernel/userland/">Userland</a> describes the tool capsules.</p>
+<h2 id="benchmarks" class="kb-h">Benchmarks<a class="kb-anchor" href="#benchmarks" aria-label="Link to this section">#</a></h2>
+<p>The benchmark code lives outside <code>tools/</code>, in the <code>nonos_bench_core</code> crate under <code>nonos-bench</code>, which the kernel and the Terminal's <code>bench</code> command share (<code>nonos_bench_core</code>, <code>nonos-bench/Cargo.toml:4-14</code>). It reports a run as percentiles and a maximum in cycles, never a mean, with the counter's own cost subtracted (<code>Summary</code>, <code>nonos-bench/src/summary.rs:17-39</code>). Its proof crate, <code>userland/bench_core_proofs</code>, passed its 12 tests at this commit.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>what</th>
+<th>what it does</th>
+<th>run by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the kernel feature <code>nonos-bench-micro</code></td>
+<td>compiles the in-kernel <code>suite</code> (<code>suite</code>, <code>src/sys/bench/mod.rs:21-22</code>), which runs once at boot; at this commit it times five hashes over a 4096-byte block, 64 times each, BLAKE3, SHA-256, SHA-512, SHA3-256 and Keccak-256 (<code>run</code>, <code>src/sys/bench/suite/hashes.rs:29-75</code>), and prints each as a <code>[BENCH]</code> line on the serial console (<code>report</code>, <code>src/sys/bench/measure/report.rs:27-31</code>)</td>
+<td><code>make nonos-mk-bench-micro</code> (<code>nonos_kernel_build</code>, <code>mk/20-build.mk:918-919</code>) and <code>make nonos-mk-arm-bench</code></td>
+</tr>
+<tr>
+<td><code>make nonos-mk-bench</code></td>
+<td>runs <code>nonos-ci/bench_suite.py</code>, which times the build and a QEMU boot and writes the results to <code>NONOS_BENCH_OUT</code> (<code>NONOS_BENCH_OUT</code>, <code>mk/50-ci.mk:45-53</code>)</td>
+<td><code>.github/workflows/ci-benchmark.yml</code> (<code>NONOS_BENCH_OUT</code>, <code>.github/workflows/ci-benchmark.yml:104-123</code>), which <code>ci.yml</code> and the manual <code>benchmark.yml</code> call</td>
+</tr>
+</tbody>
+</table></div>
+<p>No benchmark was run on this tree, and the tree holds no benchmark run: <code>benchmarks/runs</code> carries only its README.</p>
+<h2 id="security-checks" class="kb-h">Security checks<a class="kb-anchor" href="#security-checks" aria-label="Link to this section">#</a></h2>
+<p>These tools check a claim the design makes. Each gets one line here; <a href="/docs/kernel/security/checking-the-claims/">Checking the security claims yourself</a> gives the command for each, what a pass and a failure print, and whether CI runs it, and <a href="/docs/kernel/contributing/tests-and-proofs/">Tests and proofs</a> explains the checks they belong to.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>tool</th>
+<th>what it checks</th>
+<th>run by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tools/nonos-tcb</code></td>
+<td>counts the non-comment Rust lines under <code>src/</code> in the files the kernel build read, through <code>kernel_files</code>, and fails above the budget of 132,664 lines in <code>nonos-ci/baselines/tcb-x86_64-capsules.txt</code> (<code>tools/nonos-tcb:17-38</code>)</td>
+<td><code>make nonos-mk-tcb</code> (<code>TCB_BUDGET</code>, <code>mk/40-run.mk:359-363</code>) and <code>nonos-verify build</code> (<code>tcb</code>, <code>nonos-verify/src/build.rs:44-55</code>)</td>
+</tr>
+<tr>
+<td><code>tools/nonos-cap-audit</code></td>
+<td>fails on a <a href="/docs/kernel/overview/glossary/#capability">capability</a> nothing consults and on a syscall that is routed but not gated or not named; run on this tree it exits 1, because it now finds <code>IO</code> consulted while <code>IO</code> is still on its <code>UNENFORCED</code> list (<code>tools/nonos-cap-audit:121-134</code>)</td>
+<td>by hand</td>
+</tr>
+<tr>
+<td><code>tools/nonos-assumptions</code></td>
+<td>fails when the security rests on something <code>verification/ASSUMPTIONS.md</code> does not name, or when a row of a found kind matches nothing; on this tree it printed <code>120 found, 10 stated, 0 unlisted, 0 stale</code> (<code>unlisted</code>, <code>tools/nonos-assumptions:55-63</code>)</td>
+<td>the <code>static-abi</code> flake check and <code>make nonos-mk-check-assumptions</code></td>
+</tr>
+<tr>
+<td><code>tools/nonos-mutant</code></td>
+<td><code>--check</code> confirms every substitution in <code>verification/mutants.json</code> still applies exactly once; <code>--apply NAME</code> rewrites a worktree to that one mutant for a build and a boot, and <code>--verdict NAME LOG</code> says whether the boot's log shows the line its hostile guest prints (<code>MUTANTS</code>, <code>tools/nonos-mutant:17-31</code>); on this tree <code>--check</code> printed <code>7 of 7 apply</code></td>
+<td>the <code>static-abi</code> flake check</td>
+</tr>
+<tr>
+<td><code>tools/nonos-amnesic-check</code></td>
+<td>with <code>--record</code>, writes the rows of an image's <code>NONOSTR1</code> store table before a boot; with <code>--against</code>, names every row the boot added or changed and exits 1, which an <a href="/docs/kernel/overview/glossary/#amnesic-boot">amnesic boot</a> must never cause (<code>main</code>, <code>tools/nonos-amnesic-check:51-71</code>). It reads only that table, nothing else on the disk, and stops on a store of more than 64 entries (<code>MAX</code>, <code>tools/nonos-amnesic-check:29-40</code>), while <code>tools/nix/store.json</code> lists 195 entries in its <code>linux</code> group alone</td>
+<td>by hand</td>
+</tr>
+<tr>
+<td><code>tools/nonos-pcap-egress</code></td>
+<td>judges every frame a guest sent, from the egress capture, with no address exempt and against the committed allow-list, and reads the ingress capture only for relays (<code>tools/nonos_egress/</code>, rules in <code>judge.py</code>); a damaged capture is unreadable, an empty one EMPTY, one with no DHCP or no pinned peer INCOMPLETE; <code>--self-test</code> checks each rule and evasion, <code>mutants.py</code> each rule's mutant</td>
+<td>by <code>scripts/no_telemetry_qemu_capture.sh</code>, on the two captures <code>tools/nonos-qemu --capture</code> writes; the flake runs <code>--self-test</code> and <code>mutants.py</code></td>
+</tr>
+<tr>
+<td><code>tools/nonos-efi-vars</code></td>
+<td>which UEFI variables a boot added, changed or removed between two edk2 variable stores, and whether each is one of the exact (vendor GUID, name) pairs the firmware writes on its own; a store of another format, or an after-store with no variable, is unreadable (<code>FIRMWARE</code>, <code>tools/nonos-efi-vars</code>); <code>--self-test</code> checks each rule</td>
+<td>by <code>scripts/amnesic_boot_check.sh</code>, after each of its two boots; the flake runs <code>--self-test</code></td>
+</tr>
+<tr>
+<td><code>tools/nonos-flip-byte</code></td>
+<td>copies a file with one byte flipped and its length kept, for a negative test (<code>main</code>, <code>tools/nonos-flip-byte:17-29</code>)</td>
+<td>the tampered Linux guests (<code>LINUX_GUEST_TAMPERED</code>, <code>userland/linux_guests/GuestFiles.mk:25-27</code>)</td>
+</tr>
+<tr>
+<td><code>tools/nonos-unit-check</code></td>
+<td>before a unit is pushed: every <code>.rs</code> file it adds or changes since its merge base with <code>main</code> (or <code>--base REF</code>) is rustfmt-clean with the repository's <code>rustfmt.toml</code>, at most 75 lines or no longer than it was, and adds no <code>#[allow]</code>; the unit's lines carry no private key material (<code>tools/nonos-unit-check:18-36</code>). It exits 1 on any finding. <code>--reached</code> lists the userland crates whose tests the unit must run, nested ones (a <code>libc_shim</code>, a <code>layout_tests</code> or <code>image_tests</code> lane, a fuzz crate) included: those holding a changed file; those whose targets or build script compile one, walked as rustc walks modules by the lane check's own walker (<code>scripts/test_lanes/modules.py</code>); those reading one by <code>include_str!</code> or <code>include_bytes!</code>, naming its path whole in a string of three parts or more, or building it by <code>concat!</code> around one argument, as the pin macros do; and their path dependents. Vendored and upstream crates count for changed files and dependencies only</td>
+<td>every unit, by hand, before its push; the maintainers' gate runs the same rules; the flake runs <code>--self-test</code> in <code>static-abi</code>, and <code>nonos-ci/run-static-checks.sh</code> runs it too</td>
+</tr>
+<tr>
+<td><code>tools/ratchets</code></td>
+<td>modules the counting tools share, such as <code>budget</code>, which lets a number move one way only (<code>held</code>, <code>tools/ratchets/budget.py:16-21</code>), and three checks of their own: <code>disclosure.py</code> in <code>static-abi</code>, <code>proven_functions.py</code> in <code>static-evidence</code>, <code>stated_axioms.py</code> in <code>.github/workflows/verify.yml</code></td>
+<td>the flake checks and <code>verify.yml</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="boot-tests-with-no-scripts" class="kb-h">Boot tests with no scripts<a class="kb-anchor" href="#boot-tests-with-no-scripts" aria-label="Link to this section">#</a></h2>
+<p>Seventeen <code>nonos-mk-boot-*</code> targets, from <code>nonos-mk-boot-ramfs</code> to <code>nonos-mk-boot-terminal</code>, and <code>nonos-mk-pack-install-test</code> run shell scripts under <code>tests/boot</code>, such as <code>ramfs_round_trip</code> and <code>terminal_round_trip</code> (<code>mk/40-run.mk:257-320</code>). This tree has no <code>tests/</code> folder, so none of these targets can run at this commit. The other boot targets, <code>nonos-mk-boot-matrix</code> and <code>nonos-mk-boot-evidence</code> among them, do not use <code>tests/boot</code>.</p>
+<h2 id="see-also" class="kb-h">See also<a class="kb-anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="/docs/kernel/build/">Build NONOS</a></li>
+<li><a href="/docs/kernel/build/make-targets/">Make targets</a></li>
+<li><a href="/docs/kernel/build/nix-flake/">The Nix flake</a></li>
+<li><a href="/docs/kernel/build/seal/">The seal</a></li>
+<li><a href="/docs/kernel/build/ci/">CI</a></li>
+<li><a href="/docs/kernel/build/reproducible-builds/">Reproducible builds</a></li>
+<li><a href="/docs/kernel/contributing/tests-and-proofs/">Tests and proofs</a></li>
+<li><a href="/docs/kernel/security/checking-the-claims/">Checking the security claims yourself</a></li>
+<li><a href="/docs/kernel/userland/signing-and-publisher-keys/">Signing and publisher keys</a></li>
+<li><a href="/docs/kernel/userland/linux-personality/">The Linux personality</a></li>
+<li><a href="/docs/kernel/drivers/storage/">Storage drivers</a></li>
+</ul>
+    </div>
+    <nav class="kb-pager" aria-label="Previous and next page"><a class="kb-pg prev" href="/docs/kernel/build/toolchain/" rel="prev"><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Previous</small><b>Toolchain</b></a><a class="kb-pg next" href="/docs/kernel/build/ci/" rel="next"><small>Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small><b>CI</b></a></nav>
+    <footer class="kb-foot">
+      <p>Documentation for NØNOS 0.9.3.5. Rendered from <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/build/host-tools.md" target="_blank" rel="noopener">docs/build/host-tools.md</a> in NON-OS/microkernel at commit
+      <code>637b04b</code>, 2026-11-08. Where a page and the code disagree, the code is what runs.</p>
+    </footer>
+  </article>
+  <aside class="kb-toc" aria-label="On this page"><div class="kb-toc-in"><p>On this page</p><ol><li class="l2"><a href="#how-to-run-them">How to run them</a></li><li class="l2"><a href="#how-the-store-and-boot-tools-fit-together">How the store and boot tools fit together</a></li><li class="l2"><a href="#boot-and-drive">Boot and drive</a></li><li class="l3"><a href="#drive-a-booted-image">Drive a booted image</a></li><li class="l3"><a href="#serve-package-mirrors-to-a-guest">Serve package mirrors to a guest</a></li><li class="l2"><a href="#store-and-packages">Store and packages</a></li><li class="l3"><a href="#check-a-store-the-way-the-system-reads-it">Check a store the way the system reads it</a></li><li class="l3"><a href="#pack-a-linux-program-from-alpine">Pack a Linux program from Alpine</a></li><li class="l3"><a href="#build-the-images-linux-programs">Build the image&#x27;s Linux programs</a></li><li class="l2"><a href="#market">Market</a></li><li class="l2"><a href="#keys-and-trust">Keys and trust</a></li><li class="l2"><a href="#coverage-and-evidence">Coverage and evidence</a></li><li class="l2"><a href="#test-vectors">Test vectors</a></li><li class="l2"><a href="#assets-and-pins">Assets and pins</a></li><li class="l2"><a href="#apps-and-kernel-configuration">Apps and kernel configuration</a></li><li class="l2"><a href="#benchmarks">Benchmarks</a></li><li class="l2"><a href="#security-checks">Security checks</a></li><li class="l2"><a href="#boot-tests-with-no-scripts">Boot tests with no scripts</a></li><li class="l2"><a href="#see-also">See also</a></li></ol><div class="kb-toc-acts"><a href="https://github.com/NON-OS/microkernel/edit/main/docs/build/host-tools.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a><a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Back to top</a></div></div></aside>
+</main>
+</div>
+<div class="kb-search" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="kb-search-box">
+    <label class="kb-search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" placeholder="Search every page" autocomplete="off" spellcheck="false" aria-label="Search every page"><kbd>esc</kbd></label>
+    <div class="kb-results" role="listbox"></div>
+    <p class="kb-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></p>
+  </div>
+</div>
+<div class="kb-lightbox" hidden><button class="kb-icon kb-lb-close" type="button" aria-label="Close">×</button><div class="kb-lb-in"></div></div>
+</body>
+</html>

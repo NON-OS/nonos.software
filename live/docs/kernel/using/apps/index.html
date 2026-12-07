@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en" data-v="202610102033">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Everyday apps · NØNOS documentation</title>
+<meta name="description" content="Then Files, Everyday apps and Settings.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/img/favicon.svg?v=202610102033" type="image/svg+xml">
+<link rel="canonical" href="https://nonos.software/docs/kernel/using/apps/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NØNOS">
+<meta property="og:title" content="Everyday apps">
+<meta property="og:description" content="Then Files, Everyday apps and Settings.">
+<meta property="og:url" content="https://nonos.software/docs/kernel/using/apps/">
+<meta property="og:image" content="https://nonos.software/assets/art/nonos-racks-og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/GeistVariable.woff2?v=202610102033" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/kdocs.css?v=202610102033">
+<script type="module" src="/js/app/kdocs.js?v=202610102033"></script>
+</head>
+<body class="kb">
+<a class="kb-skip" href="#kb-content">Skip to the page</a>
+<div class="kb-progress" aria-hidden="true"><i></i></div>
+<header class="kb-top">
+  <button class="kb-icon kb-menu" type="button" aria-label="Open the contents" aria-controls="kb-nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="kb-brand" href="/" aria-label="NØNOS home"><svg class="kb-mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></a>
+  <span class="kb-slash" aria-hidden="true">/</span>
+  <a class="kb-set" href="/docs/">Documentation</a>
+  <nav class="kb-sets" aria-label="Documentation sets">
+    <a href="/docs/" class="on">Kernel</a>
+    <a href="/docs/zkolang/">zKølang</a>
+    <a href="/papers/">Papers</a>
+  </nav>
+  <button class="kb-find" type="button" aria-label="Search the documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Search the docs</span><kbd>⌘K</kbd></button>
+  <a class="kb-icon kb-gh" href="https://github.com/NON-OS/microkernel/tree/main/docs" target="_blank" rel="noopener" aria-label="The documentation on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+  <a class="kb-get" href="/download/">Get 0.9.3.5</a>
+</header>
+<div class="kb-shell">
+  <aside class="kb-nav" id="kb-nav" aria-label="Every page">
+    <div class="kb-nav-in">
+      <a class="kb-home" href="/docs/">Where to start</a>
+      <section class="kb-group"><h2>Start here</h2><ul><li><a href="/docs/kernel/readme-where-to-start/">Where to start</a></li><li><a href="/docs/kernel/readme-a-security-reviewer/">A security reviewer</a></li><li><a href="/docs/kernel/readme-what-nonos-is/">What NONOS is</a></li><li><a href="/docs/kernel/readme-using-nonos/">Using NONOS</a></li><li><a href="/docs/kernel/readme-kernel/">Kernel</a></li><li><a href="/docs/kernel/readme-drivers/">Drivers</a></li><li><a href="/docs/kernel/readme-userland/">Userland</a></li><li><a href="/docs/kernel/readme-architectures/">Architectures</a></li></ul></section>
+      <section class="kb-group"><h2>What NONOS is</h2><ul><li><a href="/docs/kernel/overview/">The NONOS overview</a></li><li><a href="/docs/kernel/overview/glossary/">Glossary</a></li><li><a href="/docs/kernel/overview/mission/">Mission</a></li><li><a href="/docs/kernel/overview/architecture/">Architecture</a></li><li><a href="/docs/kernel/overview/design-principles/">Design principles</a></li><li><a href="/docs/kernel/overview/threat-model/">Threat model</a></li><li><a href="/docs/kernel/overview/faq/">FAQ</a></li><li><a href="/docs/kernel/overview/proving-the-kernel/">Proving the NØNOS kernel core in Lean</a></li><li><a href="/docs/kernel/overview/decisions/">Design decisions</a></li><li><a href="/docs/kernel/overview/diagrams/">Diagrams</a></li></ul></section>
+      <section class="kb-group"><h2>Install</h2><ul><li><a href="/docs/kernel/install/">Installing NONOS</a></li><li><a href="/docs/kernel/install/requirements/">Requirements</a></li><li><a href="/docs/kernel/install/get-an-image/">Get an image</a></li><li><a href="/docs/kernel/install/usb-stick/">Write a USB stick</a></li><li><a href="/docs/kernel/install/boot-modes/">Boot modes</a></li><li><a href="/docs/kernel/install/first-boot/">First boot</a></li><li><a href="/docs/kernel/install/install-to-disk/">Install to disk</a></li><li><a href="/docs/kernel/install/troubleshooting/">Troubleshooting</a></li><li><a href="/docs/kernel/install/update/">Update</a></li><li><a href="/docs/kernel/install/recovery/">Recovery</a></li></ul></section>
+      <section class="kb-group"><h2>Using NONOS</h2><ul><li><a href="/docs/kernel/using/">Using NONOS</a></li><li><a href="/docs/kernel/using/privacy-network/">Privacy networks</a></li><li><a href="/docs/kernel/using/wifi-and-networking/">Wi-Fi and networking</a></li><li><a href="/docs/kernel/using/desktop/">The desktop</a></li><li><a href="/docs/kernel/using/files/">Files</a></li><li><a href="/docs/kernel/using/apps/" aria-current="page">Everyday apps</a></li><li><a href="/docs/kernel/using/settings/">Settings</a></li><li><a href="/docs/kernel/using/browser/">The Browser</a></li><li><a href="/docs/kernel/using/terminal/">Terminal</a></li><li><a href="/docs/kernel/using/command-line-tools/">Command-line tools</a></li><li><a href="/docs/kernel/using/linux-programs/">Linux programs</a></li><li><a href="/docs/kernel/using/local-ai/">Local model</a></li><li><a href="/docs/kernel/using/wallet/">Wallet</a></li><li><a href="/docs/kernel/using/marketplace/">Marketplace</a></li><li><a href="/docs/kernel/using/audio/">Sound and media</a></li><li><a href="/docs/kernel/using/keyboard-layouts/">Keyboard layouts</a></li><li><a href="/docs/kernel/using/audit/">The exposure map</a></li><li><a href="/docs/kernel/using/linux-box/">Run a program in a box</a></li><li><a href="/docs/kernel/using/privacy-apps/">Privacy apps</a></li><li><a href="/docs/kernel/using/monero/">Monero wallet</a></li><li><a href="/docs/kernel/using/simplex/">SimpleX Chat</a></li><li><a href="/docs/kernel/using/darkfi/">DarkFi</a></li></ul></section>
+      <section class="kb-group"><h2>Hardware</h2><ul><li><a href="/docs/kernel/hardware/matrix/">Hardware support matrix</a></li><li><a href="/docs/kernel/hardware/report/">Reporting a machine</a></li><li><a href="/docs/kernel/hardware/coverage/">Hardware coverage map</a></li><li><a href="/docs/kernel/hardware/real-hardware-kit/">The real-hardware kit</a></li><li><a href="/docs/kernel/hardware/mainstream/">Mainstream hardware</a></li><li><a href="/docs/kernel/hardware/real-hardware-checklist/">The real-hardware checklist</a></li><li><a href="/docs/kernel/hardware/gpu/">GPUs: what NONOS drives today, and what comes next</a></li><li><a href="/docs/kernel/hardware/coverage-storage/">Coverage: Storage</a></li><li><a href="/docs/kernel/hardware/coverage-net/">Coverage: Wired Ethernet</a></li><li><a href="/docs/kernel/hardware/coverage-gpu/">Coverage: Graphics</a></li><li><a href="/docs/kernel/hardware/coverage-platform/">Coverage: Platform and IOMMU</a></li><li><a href="/docs/kernel/hardware/bring-up/">Bring-up plans</a></li><li><a href="/docs/kernel/hardware/booted/">Hardware support by class, and the gaps in order (2026-10-24)</a></li><li><a href="/docs/kernel/hardware/coverage-wifi/">Coverage: Wi-Fi</a></li><li><a href="/docs/kernel/hardware/coverage-usb/">Coverage: USB</a></li><li><a href="/docs/kernel/hardware/coverage-audio/">Coverage: Audio</a></li><li><a href="/docs/kernel/hardware/coverage-input/">Coverage: Input, EC and battery</a></li><li><a href="/docs/kernel/hardware/platform-ids/">Platform controller ids</a></li><li><a href="/docs/kernel/hardware/procedure-gop/">Procedure: the firmware framebuffer (GOP) on a real machine</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel</h2><ul><li><a href="/docs/kernel/kernel/">The kernel</a></li><li><a href="/docs/kernel/kernel/boot-handoff/">Boot handoff</a></li><li><a href="/docs/kernel/kernel/memory-and-paging/">Memory and paging</a></li><li><a href="/docs/kernel/kernel/scheduler-and-smp/">Scheduler and SMP</a></li><li><a href="/docs/kernel/kernel/syscalls/">System calls</a></li><li><a href="/docs/kernel/kernel/capabilities/">Capabilities</a></li><li><a href="/docs/kernel/kernel/ipc/">IPC</a></li><li><a href="/docs/kernel/kernel/processes-and-spawn/">Processes and capsule spawn</a></li><li><a href="/docs/kernel/kernel/iommu/">IOMMU</a></li><li><a href="/docs/kernel/kernel/hardware-broker/">The hardware broker</a></li><li><a href="/docs/kernel/kernel/frame-allocator/">Frame allocator</a></li><li><a href="/docs/kernel/kernel/futex/">Futex</a></li><li><a href="/docs/kernel/kernel/timers/">Timers and clocks</a></li><li><a href="/docs/kernel/kernel/logging/">Kernel logging</a></li><li><a href="/docs/kernel/kernel/panic-and-boot-stop/">Panic and boot stop</a></li><li><a href="/docs/kernel/kernel/pci-and-acpi/">PCI and ACPI</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel internals</h2><ul><li><a href="/docs/kernel/internals/">Kernel internals: the source map</a></li><li><a href="/docs/kernel/internals/crypto/">crypto</a></li><li><a href="/docs/kernel/internals/security/">security</a></li><li><a href="/docs/kernel/internals/capabilities/">capabilities</a></li><li><a href="/docs/kernel/internals/fs/">fs</a></li><li><a href="/docs/kernel/internals/ipc/">ipc</a></li><li><a href="/docs/kernel/internals/arch/">arch</a></li><li><a href="/docs/kernel/internals/hardware/">hardware, bus and drivers</a></li><li><a href="/docs/kernel/internals/memory/">memory</a></li><li><a href="/docs/kernel/internals/boot/">boot and entry</a></li><li><a href="/docs/kernel/internals/kernel-core/">kernel_core</a></li><li><a href="/docs/kernel/internals/process/">process, sched, smp and context</a></li><li><a href="/docs/kernel/internals/interrupts/">interrupts</a></li><li><a href="/docs/kernel/internals/syscall/">syscall and usercopy</a></li><li><a href="/docs/kernel/internals/elf/">elf</a></li><li><a href="/docs/kernel/internals/services/">services</a></li><li><a href="/docs/kernel/internals/userspace/">userspace</a></li><li><a href="/docs/kernel/internals/support/">sys, time and log</a></li></ul></section>
+      <section class="kb-group"><h2>Security</h2><ul><li><a href="/docs/kernel/security/">Security</a></li><li><a href="/docs/kernel/security/protections-and-limits/">Protections and limits</a></li><li><a href="/docs/kernel/security/boot-chain-and-signatures/">Boot chain and signatures</a></li><li><a href="/docs/kernel/security/stark-attestation/">STARK attestation</a></li><li><a href="/docs/kernel/security/rollback-protection/">Rollback protection</a></li><li><a href="/docs/kernel/security/measured-boot-and-tpm/">Measured boot and the TPM</a></li><li><a href="/docs/kernel/security/capsule-isolation/">Capsule isolation</a></li><li><a href="/docs/kernel/security/device-secrets-and-keys/">Device secrets and keys</a></li><li><a href="/docs/kernel/security/randomness-and-cryptography/">Randomness and cryptography</a></li><li><a href="/docs/kernel/security/tls-and-certificates/">TLS and certificate trust</a></li><li><a href="/docs/kernel/security/anonymity-transports/">How the Nym and Anyone transports are built</a></li><li><a href="/docs/kernel/security/checking-the-claims/">Checking the security claims yourself</a></li><li><a href="/docs/kernel/security/reporting-a-vulnerability/">Reporting a vulnerability</a></li><li><a href="/docs/kernel/security/privacy-guarantees/">Privacy guarantees</a></li><li><a href="/docs/kernel/security/checking-the-claims-attestation-proofs/">Attestation proofs verify, and altered ones are refused</a></li><li><a href="/docs/kernel/security/privacy/">Privacy: every way off the machine</a></li><li><a href="/docs/kernel/security/service-names/">Service names</a></li><li><a href="/docs/kernel/security/audits/drivers/">Driver audit, 2026-10-11</a></li></ul></section>
+      <section class="kb-group"><h2>nsh: the attested shell</h2><ul><li><a href="/docs/kernel/nsh/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire/">nsh/1 wire format</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire-session/">nsh/1 session frames</a></li><li><a href="/docs/kernel/nsh/nsh-v1-attest/">nsh/1 host attestation</a></li><li><a href="/docs/kernel/nsh/nonosatt-v5/">NONOSATT version 5</a></li><li><a href="/docs/kernel/nsh/nsh-v1-roles/">nsh/1 roles and grants</a></li><li><a href="/docs/kernel/nsh/nsh-v1-record/">nsh/1 session record</a></li><li><a href="/docs/kernel/nsh/nsh-v1-refusals/">nsh/1 refusals</a></li><li><a href="/docs/kernel/nsh/nsh-server-runbook/">nsh in the server profile: the runbook</a></li><li><a href="/docs/kernel/nsh/nsh-front-devkit/">nsh.front / nsh.attest: the in-guest nsh/1 host</a></li><li><a href="/docs/kernel/nsh/nsh-vps-runbook/">nsh on a NØNOS guest: the runbook</a></li></ul></section>
+      <section class="kb-group"><h2>Drivers</h2><ul><li><a href="/docs/kernel/drivers/">Drivers</a></li><li><a href="/docs/kernel/drivers/storage/">Storage drivers</a></li><li><a href="/docs/kernel/drivers/broker-api/">Broker API</a></li><li><a href="/docs/kernel/drivers/writing-a-driver/">Writing a driver</a></li><li><a href="/docs/kernel/drivers/platform/">Platform</a></li><li><a href="/docs/kernel/drivers/display/">Display</a></li><li><a href="/docs/kernel/drivers/audio/">Audio: Intel HD Audio</a></li><li><a href="/docs/kernel/drivers/input/">Input drivers</a></li><li><a href="/docs/kernel/drivers/usb/">USB and the xHCI host controller</a></li><li><a href="/docs/kernel/drivers/wifi/">Wi-Fi drivers</a></li><li><a href="/docs/kernel/drivers/ethernet/">Ethernet drivers</a></li></ul></section>
+      <section class="kb-group"><h2>Userland</h2><ul><li><a href="/docs/kernel/userland/">Userland</a></li><li><a href="/docs/kernel/userland/manifests-and-capabilities/">Manifests and capabilities</a></li><li><a href="/docs/kernel/userland/libc/">libc and the Rust runtimes</a></li><li><a href="/docs/kernel/userland/writing-an-app/">Writing an app</a></li><li><a href="/docs/kernel/userland/shipping-an-app/">Shipping an app</a></li><li><a href="/docs/kernel/userland/signing-and-publisher-keys/">Signing and publisher keys</a></li><li><a href="/docs/kernel/userland/ipc-services/">IPC services</a></li><li><a href="/docs/kernel/userland/prove-job/">The prover job</a></li><li><a href="/docs/kernel/userland/linux-personality/">The Linux personality</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue/">The marketplace catalogue</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue-authentication/">Catalogue authentication</a></li></ul></section>
+      <section class="kb-group"><h2>ABI</h2><ul><li><a href="/docs/kernel/abi/">The ABI</a></li><li><a href="/docs/kernel/abi/capabilities/">Capabilities ABI</a></li><li><a href="/docs/kernel/abi/broker/">Broker</a></li><li><a href="/docs/kernel/abi/syscalls/">Syscalls</a></li><li><a href="/docs/kernel/abi/errors/">Errors</a></li><li><a href="/docs/kernel/abi/ipc/">IPC</a></li><li><a href="/docs/kernel/abi/driver_broker_abi/">Driver Broker ABI</a></li></ul></section>
+      <section class="kb-group"><h2>AgentProof</h2><ul><li><a href="/docs/kernel/agentproof/policy-format/">AgentProof box policies: the nonos-box 1 file</a></li><li><a href="/docs/kernel/agentproof/receipt/">AgentProof receipt v0: the format and the offline verifier</a></li><li><a href="/docs/kernel/agentproof/quickstart/">AgentProof quickstart: run an agent in a box and read what it tried</a></li><li><a href="/docs/kernel/agentproof/gauntlet/">The AgentProof Gauntlet: run an agent in a box on every change</a></li><li><a href="/docs/kernel/agentproof/receipt-verify/">The AgentProof receipt verifier</a></li></ul></section>
+      <section class="kb-group"><h2>Marketplace</h2><ul><li><a href="/docs/kernel/market/app-images/">App images: building and re-pinning one</a></li><li><a href="/docs/kernel/market/catalogue-boot-plan/">05: the boot plan for the 17 catalogue apps (0.9.3)</a></li></ul></section>
+      <section class="kb-group"><h2>Build</h2><ul><li><a href="/docs/kernel/build/">Build NONOS</a></li><li><a href="/docs/kernel/build/profiles/">Profiles</a></li><li><a href="/docs/kernel/build/reproducible-builds/">Reproducible builds</a></li><li><a href="/docs/kernel/build/sbom/">SBOM</a></li><li><a href="/docs/kernel/build/toolchain/">Toolchain</a></li><li><a href="/docs/kernel/build/host-tools/">Host tools</a></li><li><a href="/docs/kernel/build/ci/">CI</a></li><li><a href="/docs/kernel/build/nix-flake/">The Nix flake</a></li><li><a href="/docs/kernel/build/make-targets/">Make targets</a></li><li><a href="/docs/kernel/build/seal/">The seal</a></li><li><a href="/docs/kernel/build/reproduce-the-proofs/">Reproduce the proofs</a></li><li><a href="/docs/kernel/build/dev-mirror/">The development mirror</a></li><li><a href="/docs/kernel/build/feature-inventory/">Features: what the default image carries, and what it does not</a></li></ul></section>
+      <section class="kb-group"><h2>Release notes</h2><ul><li><a href="/docs/kernel/release/0.9.3/">NONOS 0.9.3 release notes</a></li><li><a href="/docs/kernel/release/0.9.2/">NONOS 0.9.2 release notes</a></li><li><a href="/docs/kernel/release/0.9.3.5/">NØNOS 0.9.3.5 (development state, BETA)</a></li><li><a href="/docs/kernel/release/nonos-harden/">nonos-harden: one GO or NO-GO before an image touches a machine</a></li></ul></section>
+      <section class="kb-group"><h2>Contributing</h2><ul><li><a href="/docs/kernel/contributing/">Contributing to NONOS</a></li><li><a href="/docs/kernel/contributing/tests-and-proofs/">Tests and proofs</a></li><li><a href="/docs/kernel/contributing/code-style/">Code style</a></li><li><a href="/docs/kernel/contributing/commits/">Commits</a></li><li><a href="/docs/kernel/contributing/review/">Review</a></li><li><a href="/docs/kernel/contributing/code-style-ui-copy/">Code style: UI copy</a></li></ul></section>
+      <section class="kb-group"><h2>Architectures</h2><ul><li><a href="/docs/kernel/architectures/">Architectures</a></li><li><a href="/docs/kernel/architectures/x86_64/">x86_64</a></li><li><a href="/docs/kernel/architectures/aarch64/">aarch64</a></li><li><a href="/docs/kernel/architectures/riscv64/">riscv64</a></li><li><a href="/docs/kernel/architectures/platform-state/">Platform state: CPU architectures, many cores, GPU</a></li></ul></section>
+    </div>
+  </aside>
+  <div class="kb-scrim" aria-hidden="true"></div>
+  <main class="kb-main" id="kb-content">
+  <article class="kb-article" id="top">
+    <nav class="kb-crumbs" aria-label="Where this page is"><a href="/docs/">Documentation</a><i>/</i><span>Using NONOS</span></nav>
+    <h1 class="kb-title">Everyday apps</h1>
+    <p class="kb-lede">Then Files, Everyday apps and Settings.</p>
+    <div class="kb-meta">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>21 min read</span>
+      <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/using/apps.md" target="_blank" rel="noopener" title="The page as committed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M2 12h6.5M15.5 12H22"/></svg>637b04b</a>
+      <a href="https://github.com/NON-OS/microkernel/edit/main/docs/using/apps.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a>
+    </div>
+    <details class="kb-toc-m"><summary>On this page</summary><ol><li class="l2"><a href="#the-four-apps">The four apps</a></li><li class="l2"><a href="#editor">Editor</a></li><li class="l3"><a href="#editor-keys">Editor keys</a></li><li class="l3"><a href="#saving-and-exporting">Saving and exporting</a></li><li class="l3"><a href="#closing-and-deleting">Closing and deleting</a></li><li class="l3"><a href="#editor-limits">Editor limits</a></li><li class="l3"><a href="#editor-messages">Editor messages</a></li><li class="l2"><a href="#calculator">Calculator</a></li><li class="l3"><a href="#calculator-keys">Calculator keys</a></li><li class="l3"><a href="#calculator-errors-and-limits">Calculator errors and limits</a></li><li class="l2"><a href="#processes">Processes</a></li><li class="l3"><a href="#processes-keys">Processes keys</a></li><li class="l3"><a href="#ending-a-process">Ending a process</a></li><li class="l3"><a href="#what-the-status-strip-says">What the status strip says</a></li><li class="l2"><a href="#snake">Snake</a></li><li class="l3"><a href="#snake-keys">Snake keys</a></li><li class="l3"><a href="#where-snake-keeps-its-ranks">Where Snake keeps its ranks</a></li><li class="l2"><a href="#image-viewer-and-clock">Image Viewer and Clock</a></li><li class="l2"><a href="#where-this-comes-from">Where this comes from</a></li><li class="l2"><a href="#see-also">See also</a></li></ol></details>
+    <div class="kb-prose">
+<p>How to use Editor, Calculator, Processes and Snake: what each does, its keys, what it keeps and where, its limits and the messages it shows.</p>
+<h2 id="the-four-apps" class="kb-h">The four apps<a class="kb-anchor" href="#the-four-apps" aria-label="Link to this section">#</a></h2>
+<p>Each is a <a href="/docs/kernel/overview/glossary/#capsule">capsule</a> with a tile on the dock and on the Launchpad. All four are in <code>microkernel-desktop-offline</code>, the set every desktop <a href="/docs/kernel/overview/glossary/#build-profile">build profile</a> includes, so the standard, hardened, air-gapped, qemu and dev images all carry them.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>App</th>
+<th>Service</th>
+<th>Required capabilities</th>
+<th>What it keeps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Editor</td>
+<td><code>app.text_editor</code></td>
+<td><code>0x1859</code></td>
+<td>The files you save, in memory only</td>
+</tr>
+<tr>
+<td>Calculator</td>
+<td><code>app.calculator</code></td>
+<td><code>0x1819</code></td>
+<td>Nothing</td>
+</tr>
+<tr>
+<td>Processes</td>
+<td><code>app.process_manager</code></td>
+<td><code>0x2001819</code></td>
+<td>Nothing</td>
+</tr>
+<tr>
+<td>Snake</td>
+<td><code>app.snake</code></td>
+<td><code>0x1859</code></td>
+<td>Its ranks and awards, on disk only on a machine that keeps data</td>
+</tr>
+</tbody>
+</table></div>
+<p>The required capabilities make up each app's <a href="/docs/kernel/overview/glossary/#capability-word">capability word</a>. All four hold CoreExec, IPC, Memory, GraphicsDisplayQuery and GraphicsSurfaceCreate. Editor and Snake add FileSystem, which the <a href="/docs/kernel/overview/glossary/#file-store">file store</a> requires of every caller. Processes adds ProcessControl, which lets it read every field of every row of the process table and end other processes. None of them holds Network. An image built with <code>capsule-serial-debug</code> (standard, qemu and dev, not hardened or air-gapped) also grants each app Debug, its optional capability <code>0x100</code>, so it can write log lines to the serial console.</p>
+<p>First-boot setup can turn Editor and Calculator off. Processes and Snake have no switch. A click on an app that setup turned off shows a notice ending <code>turned off at setup</code>. The other dock apps are on <a href="/docs/kernel/using/desktop/">The desktop</a>.</p>
+<h2 id="editor" class="kb-h">Editor<a class="kb-anchor" href="#editor" aria-label="Link to this section">#</a></h2>
+<p>Editor edits text and code. Every file opens in the code view, with line numbers, and with colours when it is code. <code>Ctrl+M</code> switches to the page view, which lays the text out on pages under a formatting ribbon, and back again.</p>
+<p>To open a file, use any of these. A file that is already open in a tab is brought to the front, not opened twice.</p>
+<ul>
+<li>Click a desktop icon that is neither a folder nor a picture.</li>
+<li>Open a <code>.txt</code>, <code>.md</code>, <code>.log</code>, <code>.rs</code>, <code>.toml</code>, <code>.json</code> or <code>.html</code> file in <a href="/docs/kernel/using/files/">Files</a>.</li>
+<li>In Editor, <code>Ctrl+O</code> asks for a path, <code>Ctrl+P</code> finds a file by part of its name, and <code>Ctrl+B</code> shows the file tree of the whole store.</li>
+<li>The Home screen, second on the activity bar at the left, lists every file in the store and the last 8 files this window opened.</li>
+</ul>
+<p>The status bar names the language from the file's extension: Rust, C, C++, Python, JavaScript, TypeScript, Go, Shell, TOML, JSON, YAML, HTML, CSS, Java, Kotlin, Ruby, PHP, Lua or SQL. All of these are coloured by one shared lexer, not a grammar per language: <code>//</code>, <code>#</code> and <code>--</code> comments, <code>/* */</code> blocks, strings, numbers and one common set of keywords. Markdown and any other extension are shown as plain text.</p>
+<h3 id="editor-keys" class="kb-h">Editor keys<a class="kb-anchor" href="#editor-keys" aria-label="Link to this section">#</a></h3>
+<p>Help, then Keyboard Shortcuts, opens this list as a document. The <code>editor_proofs</code> <a href="/docs/kernel/overview/glossary/#proof-crate">proof crate</a> checks it against the key handlers.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Keys</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ctrl+N</code>, <code>Ctrl+W</code></td>
+<td>New tab, close tab</td>
+</tr>
+<tr>
+<td><code>Ctrl+O</code>, <code>Ctrl+P</code></td>
+<td>Open by path, open by part of the name</td>
+</tr>
+<tr>
+<td><code>Ctrl+S</code>, <code>Ctrl+Shift+S</code></td>
+<td>Save, save as</td>
+</tr>
+<tr>
+<td><code>Ctrl+E</code></td>
+<td>Export to Markdown, DOCX or PDF</td>
+</tr>
+<tr>
+<td><code>Ctrl+Z</code>, then <code>Ctrl+Y</code> or <code>Ctrl+Shift+Z</code></td>
+<td>Undo, then redo</td>
+</tr>
+<tr>
+<td><code>Ctrl+X</code>, <code>Ctrl+C</code>, <code>Ctrl+V</code>, <code>Ctrl+A</code></td>
+<td>Cut, copy, paste, select all</td>
+</tr>
+<tr>
+<td><code>Ctrl+Backspace</code></td>
+<td>Delete a word</td>
+</tr>
+<tr>
+<td><code>Ctrl+F</code>, <code>Ctrl+H</code>, <code>Ctrl+Shift+H</code></td>
+<td>Find, replace, replace all</td>
+</tr>
+<tr>
+<td><code>Ctrl+G</code></td>
+<td>Go to a line by number</td>
+</tr>
+<tr>
+<td><code>Ctrl+D</code>, <code>Ctrl+Shift+K</code>, <code>Ctrl+/</code></td>
+<td>Duplicate the line, delete the line, comment or uncomment</td>
+</tr>
+<tr>
+<td><code>Tab</code>, <code>Shift+Tab</code></td>
+<td>Indent, dedent</td>
+</tr>
+<tr>
+<td><code>Ctrl+Left</code>, <code>Ctrl+Right</code>, <code>Ctrl+Home</code>, <code>Ctrl+End</code></td>
+<td>Move by word, or to either end</td>
+</tr>
+<tr>
+<td><code>Ctrl+=</code>, <code>Ctrl+-</code>, <code>Ctrl+0</code></td>
+<td>Zoom in, zoom out, reset</td>
+</tr>
+<tr>
+<td><code>Ctrl+M</code>, <code>Ctrl+B</code>, <code>Ctrl+K</code> then <code>T</code></td>
+<td>Page or code view, file tree, next theme</td>
+</tr>
+<tr>
+<td><code>Ctrl+Shift+B</code>, <code>Ctrl+I</code>, <code>Ctrl+U</code></td>
+<td>Bold, italic, underline</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>Esc</code> closes a prompt or the find bar, and in the text it clears the selection. It never closes the window.</p>
+<h3 id="saving-and-exporting" class="kb-h">Saving and exporting<a class="kb-anchor" href="#saving-and-exporting" aria-label="Link to this section">#</a></h3>
+<p><code>Ctrl+S</code> writes the document to its own path. A new document, or <code>Ctrl+Shift+S</code>, asks for a path first. Saving over a different file that already exists asks once more: <code>a file with that name exists: Enter again replaces it</code>.</p>
+<p>Save writes the text alone. Headings are text, a leading <code>#</code>, so they are saved. Bold, italic, underline, strike, colour, font, size and alignment from the ribbon stay beside the text in the window's memory, and the status line says so: <code>saved the text; formatting goes out with Export (.docx, .pdf, .md)</code>.</p>
+<p><code>Ctrl+E</code> exports. Type a path that ends in <code>.md</code>, <code>.docx</code> or <code>.pdf</code>. Any other ending is refused with <code>export needs .md, .docx or .pdf</code>. Export writes out the formatting that Save leaves behind, and Markdown as far as Markdown can say it. A finished export says <code>exported</code>. Export does not ask before it replaces a file that is already at that path.</p>
+<p>Save does not reach the disk. Editor writes into the file store, which holds every file in memory, and it never asks the store to keep one. The Terminal's <code>keep</code> cannot keep a file Editor created either, because only the process that created a file may keep it. A file you save in Editor is gone at power off, even on a NONOS installed to a disk. <a href="/docs/kernel/using/files/">Files</a> says what is kept, and how.</p>
+<h3 id="closing-and-deleting" class="kb-h">Closing and deleting<a class="kb-anchor" href="#closing-and-deleting" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>On a tab with unsaved changes, the first <code>Ctrl+W</code> or close says <code>unsaved changes: close again to discard them, Ctrl+S to save</code>. A second close discards them.</li>
+<li>The window's close button does the same for the whole window: <code>unsaved changes: close the window again to discard them</code>.</li>
+<li><code>Delete</code> in the file tree's right-click menu acts at once, without asking. On a folder it removes everything inside. There is no trash.</li>
+</ul>
+<h3 id="editor-limits" class="kb-h">Editor limits<a class="kb-anchor" href="#editor-limits" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>A document holds at most 256 KiB.</li>
+<li>A larger file does not open, and no tab opens for it. The status line says <code>open refused: file is larger than 256 KiB</code>. A file that is not UTF-8 says <code>open refused: file is not valid UTF-8</code>. The open reads one byte past the limit, so a file cut off at 256 KiB is never opened and saved back short.</li>
+<li>Typing that would take a document past 256 KiB does nothing, and the status line says nothing.</li>
+<li>Paste takes at most the first 512 bytes of the clipboard. A longer copy is cut there. A cut that splits a character, or a paste that would take the document past 256 KiB, is refused with <code>paste rejected</code>.</li>
+<li><code>Ctrl+C</code> with nothing selected copies the whole document. The clipboard holds at most 64 KiB in one copy and refuses more, and the status line then says <code>clipboard unavailable</code>. <a href="/docs/kernel/using/desktop/#copy-and-paste">Copy and paste</a> says what the clipboard keeps and for how long.</li>
+<li>Undo reaches back at least 400 steps. A run of typing at one place counts as one step.</li>
+<li>The Settings screen has one section, Editing, with two switches: <code>Highlight the current line</code> starts on and <code>Show invisible characters</code> off. Like the theme and the zoom, they last only as long as the window.</li>
+</ul>
+<h3 id="editor-messages" class="kb-h">Editor messages<a class="kb-anchor" href="#editor-messages" aria-label="Link to this section">#</a></h3>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Status line</th>
+<th>Cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>open failed: file service not reachable</code></td>
+<td>Editor could not find the file store.</td>
+</tr>
+<tr>
+<td><code>open failed: file could not be read</code></td>
+<td>The store refused the read.</td>
+</tr>
+<tr>
+<td><code>save failed: file service not reachable</code></td>
+<td>Editor could not find the file store.</td>
+</tr>
+<tr>
+<td><code>save failed: the file store did not answer; try again</code></td>
+<td>The store did not answer.</td>
+</tr>
+<tr>
+<td><code>save failed: the file could not be made there; check the folder exists</code></td>
+<td>The store would not open the file at that path: a missing folder, a folder of that name, a read-only place such as <code>/capsules</code>, or no free file slot.</td>
+</tr>
+<tr>
+<td><code>save failed: the file store is full; delete files to make room</code></td>
+<td>The store ran out of room while writing, at one of the limits listed on <a href="/docs/kernel/using/files/">Files</a>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The table lists what a save can reach. Every failure to open the file at a path comes back from the store's client as one reason, so a folder of that name says <code>could not be made there</code>, not the editor's <code>a folder has that name</code>. An export that fails says the same things, starting <code>export failed:</code>.</p>
+<h2 id="calculator" class="kb-h">Calculator<a class="kb-anchor" href="#calculator" aria-label="Link to this section">#</a></h2>
+<p>Calculator does arithmetic in five modes, picked from the rail at the side of its window: Basic, Scientific, Programmer, Convert and History.</p>
+<ul>
+<li>Numbers are fixed point: an <code>i128</code> with 8 digits after the point. You can type 16 digits before the point; more are ignored. A result too large stops with an error and never wraps.</li>
+<li>Typing digits after the point has a fault in this release. The first digit after the point lands in the hundredths place, so <code>1</code>, <code>.</code>, <code>5</code> enters 1.05, and only seven digits after the point are taken. A pasted number is typed the same way and has the same fault. Results are not affected: <code>1</code>, <code>/</code>, <code>4</code>, <code>=</code> shows 0.25, so enter a fraction as a division. This is read from the code and was not observed on a running image.</li>
+<li>Scientific adds sin, cos and tan and their inverses, ln, log to base 10, exp, <code>n!</code>, <code>x²</code>, <code>xʸ</code>, <code>π</code> and <code>e</code>. Angles are in radians: there is no degree switch. The factorial <code>n!</code> takes a whole number from 0, and <code>28!</code> is the largest it can show.</li>
+<li>Programmer works on a 32-bit word in HEX, DEC, OCT or BIN, signed in DEC only, with AND, OR, XOR, NOT, <code>&lt;&lt;</code> and <code>&gt;&gt;</code>.</li>
+<li>Convert has four groups. Length: millimetre, centimetre, metre, kilometre, inch, foot, mile. Weight: milligram, gram, kilogram, tonne, ounce, pound. Temperature: Celsius, Fahrenheit, Kelvin. Data: bit, byte, kibibyte, mebibyte, gibibyte, tebibyte. There is no currency, on purpose: Calculator has no source of live exchange rates, and fixed ones would give wrong answers that look right.</li>
+<li>History holds the last 32 results, newest first. Scroll it with the wheel or <code>Up</code> and <code>Down</code>. A click on a row puts its result back on the Basic keypad.</li>
+</ul>
+<h3 id="calculator-keys" class="kb-h">Calculator keys<a class="kb-anchor" href="#calculator-keys" aria-label="Link to this section">#</a></h3>
+<p>Letters work in either case, except <code>m</code> and <code>M</code>.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code> to <code>9</code>, <code>.</code></td>
+<td>Type a number</td>
+</tr>
+<tr>
+<td><code>+</code>, <code>-</code>, <code>*</code> or <code>x</code>, <code>/</code></td>
+<td>Add, subtract, multiply, divide</td>
+</tr>
+<tr>
+<td><code>=</code> or <code>Enter</code></td>
+<td>Equals</td>
+</tr>
+<tr>
+<td><code>%</code>, <code>n</code>, <code>r</code>, <code>q</code>, <code>i</code></td>
+<td>Percent, change sign, square root, square, reciprocal</td>
+</tr>
+<tr>
+<td><code>M</code>, <code>m</code></td>
+<td>Store in memory, recall memory</td>
+</tr>
+<tr>
+<td><code>a</code>, <code>s</code>, <code>l</code></td>
+<td>Add to memory, subtract from memory, clear memory</td>
+</tr>
+<tr>
+<td><code>c</code> or <code>Backspace</code></td>
+<td><code>AC</code>: clear the entry, the pending sum and any error</td>
+</tr>
+<tr>
+<td><code>Ctrl+V</code> or <code>Shift+Insert</code></td>
+<td>Paste a number or a sum</td>
+</tr>
+<tr>
+<td><code>Esc</code></td>
+<td>Close the window</td>
+</tr>
+</tbody>
+</table></div>
+<p>In Programmer mode <code>a</code> to <code>f</code> are hex digits, as on its keypad, never memory or clear keys, so <code>Backspace</code> is the way to clear there. No key deletes a single digit: <code>Backspace</code> clears everything, as <code>AC</code> does.</p>
+<h3 id="calculator-errors-and-limits" class="kb-h">Calculator errors and limits<a class="kb-anchor" href="#calculator-errors-and-limits" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Three errors take the place of a number. <code>Cannot divide by zero</code>. <code>Result too large</code>, for any overflow, a conversion included. <code>Not defined</code>, for the square root of a negative, the logarithm of zero or less, an inverse sine or cosine outside -1 to 1, a tangent that has no finite value, a negative number to a fractional power, or the factorial of a negative or fractional number. After an error, digits and operators are ignored until you clear with <code>AC</code>.</li>
+<li>A paste is entered as the keys that would type it: a number such as <code>1,234.56</code>, or a sum such as <code>100/8-2</code>. Anything else, a word, a date or <code>3,5</code>, is refused whole and the display keeps its number.</li>
+<li>Calculator cannot copy its result to the clipboard.</li>
+<li>History, memory and the mode last as long as the window. Calculator holds no FileSystem capability, so it reads and writes no file.</li>
+</ul>
+<h2 id="processes" class="kb-h">Processes<a class="kb-anchor" href="#processes" aria-label="Link to this section">#</a></h2>
+<p>Processes shows every process the kernel runs, with its CPU share, memory, capabilities and state, and it can end one. Open it from the dock, from Help then Processes on the menu bar, or with <code>Ctrl+Alt+Esc</code> from any window, even one that takes every key. It reads the process table again once a second.</p>
+<p>It has six screens: Overview, Processes, CPU, Memory, Authority and Security. Overview and Processes show the table beside an inspector for the selected process. The other four are views of the same reading.</p>
+<h3 id="processes-keys" class="kb-h">Processes keys<a class="kb-anchor" href="#processes-keys" aria-label="Link to this section">#</a></h3>
+<p>Press <code>?</code> to see this list in the window. Letters work in either case.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1</code> to <code>6</code>, <code>Tab</code></td>
+<td>Go to a screen by its number, go to the next screen</td>
+</tr>
+<tr>
+<td><code>s</code></td>
+<td>Go to Security, and back to the table</td>
+</tr>
+<tr>
+<td><code>/</code></td>
+<td>Search by name. <code>Esc</code> empties the search.</td>
+</tr>
+<tr>
+<td>Arrows, <code>Page Up</code>, <code>Page Down</code>, <code>Home</code>, <code>End</code></td>
+<td>Move the selection</td>
+</tr>
+<tr>
+<td><code>c</code>, <code>m</code>, <code>n</code>, <code>p</code>, <code>i</code>, <code>y</code></td>
+<td>Sort by CPU share, resident memory, name, pid, messages per second, syscalls per second</td>
+</tr>
+<tr>
+<td><code>a</code>, <code>e</code>, <code>t</code>, <code>g</code></td>
+<td>Show every process, only those with sensitive authority, only the protected core processes, only those the monitor flagged</td>
+</tr>
+<tr>
+<td><code>r</code></td>
+<td>Read the table again now</td>
+</tr>
+<tr>
+<td><code>k</code></td>
+<td>End the selected process, pressed twice</td>
+</tr>
+<tr>
+<td><code>Esc</code></td>
+<td>Close the window</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="ending-a-process" class="kb-h">Ending a process<a class="kb-anchor" href="#ending-a-process" aria-label="Link to this section">#</a></h3>
+<ol type="1">
+<li>Click a row, or move to it with the arrows, to select a process.</li>
+<li>Press End Process in the inspector, or <code>k</code>. This first press leaves that pid armed, and the status strip says <code>press End Process or k again to confirm</code>. Moving the selection, sorting or changing screen disarms it.</li>
+<li>Press End Process or <code>k</code> again. The second press sends it.</li>
+</ol>
+<figure class="kb-mmd"><div class="kb-mmd-in"><svg style="--w:540.94921875px" aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 540.94921875 777.0625" height="777.0625" class="flowchart" xmlns="http://www.w3.org/2000/svg" id="mc5d5bb6e3c"><style>#mc5d5bb6e3c{font-family:Geist,system-ui,sans-serif;font-size:14px;fill:#0a0b0d;}#mc5d5bb6e3c .error-icon{fill:#fafbfc;}#mc5d5bb6e3c .error-text{fill:#050403;stroke:#050403;}#mc5d5bb6e3c .edge-thickness-normal{stroke-width:1px;}#mc5d5bb6e3c .edge-thickness-thick{stroke-width:3.5px;}#mc5d5bb6e3c .edge-pattern-solid{stroke-dasharray:0;}#mc5d5bb6e3c .edge-thickness-invisible{stroke-width:0;fill:none;}#mc5d5bb6e3c .edge-pattern-dashed{stroke-dasharray:3;}#mc5d5bb6e3c .edge-pattern-dotted{stroke-dasharray:2;}#mc5d5bb6e3c .marker{fill:#7a808a;stroke:#7a808a;}#mc5d5bb6e3c .marker.cross{stroke:#7a808a;}#mc5d5bb6e3c svg{font-family:Geist,system-ui,sans-serif;font-size:14px;}#mc5d5bb6e3c p{margin:0;}#mc5d5bb6e3c .label{font-family:Geist,system-ui,sans-serif;color:#0a0b0d;}#mc5d5bb6e3c .cluster-label text{fill:#050403;}#mc5d5bb6e3c .cluster-label span{color:#050403;}#mc5d5bb6e3c .cluster-label span p{background-color:transparent;}#mc5d5bb6e3c .label text,#mc5d5bb6e3c span{fill:#0a0b0d;color:#0a0b0d;}#mc5d5bb6e3c .node rect,#mc5d5bb6e3c .node circle,#mc5d5bb6e3c .node ellipse,#mc5d5bb6e3c .node polygon,#mc5d5bb6e3c .node path{fill:#f7f8fa;stroke:#a3a9b3;stroke-width:1px;}#mc5d5bb6e3c .rough-node .label text,#mc5d5bb6e3c .node .label text,#mc5d5bb6e3c .image-shape .label,#mc5d5bb6e3c .icon-shape .label{text-anchor:middle;}#mc5d5bb6e3c .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#mc5d5bb6e3c .rough-node .label,#mc5d5bb6e3c .node .label,#mc5d5bb6e3c .image-shape .label,#mc5d5bb6e3c .icon-shape .label{text-align:center;}#mc5d5bb6e3c .node.clickable{cursor:pointer;}#mc5d5bb6e3c .root .anchor path{fill:#7a808a!important;stroke-width:0;stroke:#7a808a;}#mc5d5bb6e3c .arrowheadPath{fill:#000000;}#mc5d5bb6e3c .edgePath .path{stroke:#7a808a;stroke-width:2.0px;}#mc5d5bb6e3c .flowchart-link{stroke:#7a808a;fill:none;}#mc5d5bb6e3c .edgeLabel{background-color:#ffffff;text-align:center;}#mc5d5bb6e3c .edgeLabel p{background-color:#ffffff;}#mc5d5bb6e3c .edgeLabel rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#mc5d5bb6e3c .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#mc5d5bb6e3c .cluster rect{fill:#fafbfc;stroke:#d4d8df;stroke-width:1px;}#mc5d5bb6e3c .cluster text{fill:#050403;}#mc5d5bb6e3c .cluster span{color:#050403;}#mc5d5bb6e3c div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Geist,system-ui,sans-serif;font-size:12px;background:#fafbfc;border:1px solid hsl(210, 0%, 88.431372549%);border-radius:2px;pointer-events:none;z-index:100;}#mc5d5bb6e3c .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#0a0b0d;}#mc5d5bb6e3c rect.text{fill:none;stroke-width:0;}#mc5d5bb6e3c .icon-shape,#mc5d5bb6e3c .image-shape{background-color:#ffffff;text-align:center;}#mc5d5bb6e3c .icon-shape p,#mc5d5bb6e3c .image-shape p{background-color:#ffffff;padding:2px;}#mc5d5bb6e3c .icon-shape rect,#mc5d5bb6e3c .image-shape rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#mc5d5bb6e3c :root{--mermaid-font-family:Geist,system-ui,sans-serif;}</style><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mc5d5bb6e3c_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mc5d5bb6e3c_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="mc5d5bb6e3c_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="mc5d5bb6e3c_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mc5d5bb6e3c_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mc5d5bb6e3c_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#mc5d5bb6e3c_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_sel_p1_0" d="M173.626,59L165.545,63.167C157.465,67.333,141.303,75.667,133.222,83.333C125.141,91,125.141,98,125.141,101.5L125.141,105"></path><path marker-end="url(#mc5d5bb6e3c_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_p1_prot_1" d="M125.141,160L125.141,165.917C125.141,171.833,125.141,183.667,125.215,194.917C125.289,206.167,125.437,216.834,125.511,222.167L125.585,227.5"></path><path marker-end="url(#mc5d5bb6e3c_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_prot_refuse_2" d="M115.74,334.662L114.051,342.146C112.361,349.629,108.981,364.596,107.291,377.329C105.602,390.063,105.602,400.563,105.602,405.813L105.602,411.063"></path><path marker-end="url(#mc5d5bb6e3c_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_prot_arm_3" d="M157.34,312.863L171.553,323.98C185.767,335.096,214.194,357.329,237.341,374.01C260.489,390.691,278.357,401.819,287.291,407.384L296.224,412.948"></path><path marker-end="url(#mc5d5bb6e3c_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_arm_sel_4" d="M346.415,415.063L347.773,409.146C349.131,403.229,351.847,391.396,353.205,370.141C354.563,348.885,354.563,318.208,354.563,287.531C354.563,256.854,354.563,226.177,354.563,200.672C354.563,175.167,354.563,154.833,354.563,136.25C354.563,117.667,354.563,100.833,344.337,88.489C334.111,76.145,313.659,68.289,303.433,64.362L293.207,60.434"></path><path marker-end="url(#mc5d5bb6e3c_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_arm_p2_5" d="M340.563,466.063L340.563,470.229C340.563,474.396,340.563,482.729,340.563,490.396C340.563,498.063,340.563,505.063,340.563,508.563L340.563,512.063"></path><path marker-end="url(#mc5d5bb6e3c_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_p2_kill_6" d="M340.563,567.063L340.563,571.229C340.563,575.396,340.563,583.729,340.563,591.396C340.563,599.063,340.563,606.063,340.563,609.563L340.563,613.063"></path><path marker-end="url(#mc5d5bb6e3c_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_kill_ok_7" d="M291.355,668.063L283.315,672.229C275.275,676.396,259.194,684.729,251.154,692.396C243.113,700.063,243.113,707.063,243.113,710.563L243.113,714.063"></path><path marker-end="url(#mc5d5bb6e3c_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_kill_deny_8" d="M389.77,668.063L397.81,672.229C405.85,676.396,421.931,684.729,429.971,692.396C438.012,700.063,438.012,707.063,438.012,710.563L438.012,714.063"></path></g><g class="edgeLabels"><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g transform="translate(105.6015625, 379.5625)" class="edgeLabel"><g transform="translate(-11.078125, -10.5)" class="label"><foreignObject height="21" width="22.15625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>yes</p></span></div></foreignObject></g></g><g transform="translate(242.62109375, 379.5625)" class="edgeLabel"><g transform="translate(-8, -10.5)" class="label"><foreignObject height="21" width="16"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>no</p></span></div></foreignObject></g></g><g transform="translate(354.5625, 195.5)" class="edgeLabel"><g transform="translate(-99.03125, -10.5)" class="label"><foreignObject height="21" width="198.0625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>selection, sort or screen moves</p></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(223.08203125, 33.5)" id="flowchart-sel-1297" class="node default"><rect height="51" width="164.1875" y="-25.5" x="-82.09375" style="" class="basic label-container"></rect><g transform="translate(-52.09375, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="104.1875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>select a process</p></span></div></foreignObject></g></g><g transform="translate(125.140625, 134.5)" id="flowchart-p1-1298" class="node default"><rect height="51" width="167.921875" y="-25.5" x="-83.9609375" style="" class="basic label-container"></rect><g transform="translate(-53.9609375, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="107.921875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>End Process or k</p></span></div></foreignObject></g></g><g transform="translate(125.140625, 287.53125)" id="flowchart-prot-1300" class="node default"><polygon transform="translate(-56.53125,56.53125)" class="label-container" points="56.53125,0 113.0625,-56.53125 56.53125,-113.0625 0,-56.53125"></polygon><g transform="translate(-31.03125, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="62.0625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>protected</p></span></div></foreignObject></g></g><g transform="translate(105.6015625, 440.5625)" id="flowchart-refuse-1302" class="node default"><rect height="51" width="195.203125" y="-25.5" x="-97.6015625" style="" class="basic label-container"></rect><g transform="translate(-67.6015625, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="135.203125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>refused, nothing sent</p></span></div></foreignObject></g></g><g transform="translate(340.5625, 440.5625)" id="flowchart-arm-1304" class="node default"><rect height="51" width="174.71875" y="-25.5" x="-87.359375" style="" class="basic label-container"></rect><g transform="translate(-57.359375, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="114.71875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>armed for that pid</p></span></div></foreignObject></g></g><g transform="translate(340.5625, 541.5625)" id="flowchart-p2-1308" class="node default"><rect height="51" width="206.609375" y="-25.5" x="-103.3046875" style="" class="basic label-container"></rect><g transform="translate(-73.3046875, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="146.609375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>End Process or k again</p></span></div></foreignObject></g></g><g transform="translate(340.5625, 642.5625)" id="flowchart-kill-1310" class="node default"><rect height="51" width="203.90625" y="-25.5" x="-101.953125" style="" class="basic label-container"></rect><g transform="translate(-71.953125, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="143.90625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>SIGTERM to the kernel</p></span></div></foreignObject></g></g><g transform="translate(243.11328125, 743.5625)" id="flowchart-ok-1312" class="node default"><rect height="51" width="99.921875" y="-25.5" x="-49.9609375" style="" class="basic label-container"></rect><g transform="translate(-19.9609375, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="39.921875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>ended</p></span></div></foreignObject></g></g><g transform="translate(438.01171875, 743.5625)" id="flowchart-deny-1314" class="node default"><rect height="51" width="189.875" y="-25.5" x="-94.9375" style="" class="basic label-container"></rect><g transform="translate(-64.9375, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="129.875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>denied by the kernel</p></span></div></foreignObject></g></g></g></g></g></svg></div><button class="kb-zoom" type="button" aria-label="Open the diagram full size"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></figure>
+<p>The window asks the kernel to end the process with SIGTERM. The kernel accepts SIGINT, SIGTERM and SIGKILL and tears the process down at once for each, with no handler run, so there is no gentler way and no separate force quit. Without ProcessControl or Admin, the kernel lets a process end only its own children and the Linux guests it supervises. The status strip then shows the kernel's answer:</p>
+<ul>
+<li><code>ended</code>: the process is gone, or had already gone.</li>
+<li><code>denied by the kernel: no authority over that process</code>.</li>
+<li><code>the kernel refused the request as invalid</code>, or <code>the kernel refused to end it</code>.</li>
+</ul>
+<p>Processes refuses, before it asks the kernel, to end the processes the desktop and the kernel's services stand on: <code>init</code>, <code>login</code>, <code>keyring</code>, <code>entropy_pool</code>, <code>crypto_pool</code>, <code>policy</code>, <code>input_router</code>, <code>vfs_pool</code>, <code>net.core</code>, <code>compositor</code>, <code>wm</code> and <code>desktop_shell</code>. It refuses to end its own window too. For these the inspector shows <code>Protected: cannot be ended here</code> where the button would be, and <code>k</code> says <code>protected: a core system process or this window cannot be ended here</code>. No app is on the list, and neither are other Processes windows.</p>
+<h3 id="what-the-status-strip-says" class="kb-h">What the status strip says<a class="kb-anchor" href="#what-the-status-strip-says" aria-label="Link to this section">#</a></h3>
+<p>The left of the status strip shows the worst finding of the monitor, or <code>NO FINDINGS</code>. The monitor looks for three things only:</p>
+<ul>
+<li><code>CRIT</code>: a watched service it saw running is gone. The watched services are the protected processes above less <code>login</code>, which exits on its own.</li>
+<li><code>WARN</code>: one process held 95% or more of the CPU for 3 readings in a row.</li>
+<li><code>INFO</code>: a process other than <code>init</code> holds Admin.</li>
+</ul>
+<p><code>NO FINDINGS</code> means none of those three was seen. It does not say the system is secure.</p>
+<p>A table with no rows says why: <code>reading process table</code>, <code>process table unavailable: the kernel refused the read</code>, <code>No process matches the current filter or search</code>, or <code>The kernel listed no processes</code>. Processes reads at most 256 processes at a time, and it keeps the last 60 readings of CPU share and memory, for the whole system and for each live process. It holds no FileSystem capability, so it writes no file.</p>
+<h2 id="snake" class="kb-h">Snake<a class="kb-anchor" href="#snake" aria-label="Link to this section">#</a></h2>
+<p>Snake is a game on a 35 by 21 grid. It makes no sound. It has four modes:</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Rules</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arcade</td>
+<td>Three lives. The pace climbs with every bite.</td>
+</tr>
+<tr>
+<td>Classic</td>
+<td>One life, one speed, hard walls. The edges never wrap.</td>
+</tr>
+<tr>
+<td>Time Attack</td>
+<td>90 seconds and one life. The pace climbs.</td>
+</tr>
+<tr>
+<td>Zen</td>
+<td>The edges always wrap, and a move that would crash is refused, so the run never ends and never reaches the ranks.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Four difficulties set the pace: the time between two steps at the start, the shortest it gets, and how much shorter each bite makes it. Classic keeps the starting pace.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Difficulty</th>
+<th>At the start</th>
+<th>Fastest</th>
+<th>Per bite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Easy</td>
+<td>200 ms</td>
+<td>120 ms</td>
+<td>3 ms</td>
+</tr>
+<tr>
+<td>Normal</td>
+<td>160 ms</td>
+<td>80 ms</td>
+<td>4 ms</td>
+</tr>
+<tr>
+<td>Hard</td>
+<td>120 ms</td>
+<td>60 ms</td>
+<td>5 ms</td>
+</tr>
+<tr>
+<td>Insane</td>
+<td>90 ms</td>
+<td>45 ms</td>
+<td>6 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p>The New Run panel also has three switches: <code>Obstacles</code> and <code>Power-ups</code>, on at first, and <code>Wrap edges</code>, off at first. <code>Wrap edges</code> is locked in Zen and Classic, which decide wrapping themselves. While a power-up is active the snake moves at half speed and each bite scores double.</p>
+<p>On the home screen, the <code>Daily challenge</code> card names the day's mode and difficulty, taken from the clock's day number, so all sixteen pairs come round in sixteen days. A click sets that pair on the New Run panel. The <code>Best run</code> card opens the ranks.</p>
+<h3 id="snake-keys" class="kb-h">Snake keys<a class="kb-anchor" href="#snake-keys" aria-label="Link to this section">#</a></h3>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Screen</th>
+<th>Keys</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Home</td>
+<td><code>Enter</code> opens the New Run panel.</td>
+</tr>
+<tr>
+<td>New Run</td>
+<td><code>Enter</code> starts, <code>Esc</code> goes home.</td>
+</tr>
+<tr>
+<td>Playing</td>
+<td>Arrows or <code>W</code>, <code>A</code>, <code>S</code>, <code>D</code> steer, and the first one starts the run. A turn straight back is ignored. <code>Space</code>, <code>P</code> or <code>Esc</code> pauses.</td>
+</tr>
+<tr>
+<td>Paused</td>
+<td><code>Space</code>, <code>P</code>, <code>Esc</code> or <code>Enter</code> resumes.</td>
+</tr>
+<tr>
+<td>Game over</td>
+<td><code>Enter</code> or <code>Space</code> plays again, <code>Esc</code> goes home.</td>
+</tr>
+<tr>
+<td>Ranks</td>
+<td><code>Enter</code> or <code>Esc</code> goes home.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The buttons under the board are <code>Pause</code>, <code>Restart</code> and <code>Home</code>. The pause panel offers <code>Resume</code>, <code>Restart</code>, <code>Settings</code> and <code>Home</code>. In the Safe Mode <a href="/docs/kernel/overview/glossary/#boot-profile">boot profile</a> the kernel does not start Snake at all.</p>
+<h3 id="where-snake-keeps-its-ranks" class="kb-h">Where Snake keeps its ranks<a class="kb-anchor" href="#where-snake-keeps-its-ranks" aria-label="Link to this section">#</a></h3>
+<p>Snake keeps its ten best runs by score, and up to 64 awards, in <code>/games/snake/ranks.dat</code> and <code>/games/snake/awards.dat</code>. A game over writes both files into the file store, once, never during play. Snake then asks the store to keep them on disk only when the <a href="/docs/kernel/overview/glossary/#policy-store">policy store</a> field <code>Keep data across reboots</code> is on. On an <a href="/docs/kernel/overview/glossary/#amnesic-boot">amnesic boot</a> it does not ask.</p>
+<figure class="kb-mmd"><div class="kb-mmd-in"><svg style="--w:561.3515625px" aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 561.3515625 695.703125" height="695.703125" class="flowchart" xmlns="http://www.w3.org/2000/svg" id="m816e8ed04f"><style>#m816e8ed04f{font-family:Geist,system-ui,sans-serif;font-size:14px;fill:#0a0b0d;}#m816e8ed04f .error-icon{fill:#fafbfc;}#m816e8ed04f .error-text{fill:#050403;stroke:#050403;}#m816e8ed04f .edge-thickness-normal{stroke-width:1px;}#m816e8ed04f .edge-thickness-thick{stroke-width:3.5px;}#m816e8ed04f .edge-pattern-solid{stroke-dasharray:0;}#m816e8ed04f .edge-thickness-invisible{stroke-width:0;fill:none;}#m816e8ed04f .edge-pattern-dashed{stroke-dasharray:3;}#m816e8ed04f .edge-pattern-dotted{stroke-dasharray:2;}#m816e8ed04f .marker{fill:#7a808a;stroke:#7a808a;}#m816e8ed04f .marker.cross{stroke:#7a808a;}#m816e8ed04f svg{font-family:Geist,system-ui,sans-serif;font-size:14px;}#m816e8ed04f p{margin:0;}#m816e8ed04f .label{font-family:Geist,system-ui,sans-serif;color:#0a0b0d;}#m816e8ed04f .cluster-label text{fill:#050403;}#m816e8ed04f .cluster-label span{color:#050403;}#m816e8ed04f .cluster-label span p{background-color:transparent;}#m816e8ed04f .label text,#m816e8ed04f span{fill:#0a0b0d;color:#0a0b0d;}#m816e8ed04f .node rect,#m816e8ed04f .node circle,#m816e8ed04f .node ellipse,#m816e8ed04f .node polygon,#m816e8ed04f .node path{fill:#f7f8fa;stroke:#a3a9b3;stroke-width:1px;}#m816e8ed04f .rough-node .label text,#m816e8ed04f .node .label text,#m816e8ed04f .image-shape .label,#m816e8ed04f .icon-shape .label{text-anchor:middle;}#m816e8ed04f .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#m816e8ed04f .rough-node .label,#m816e8ed04f .node .label,#m816e8ed04f .image-shape .label,#m816e8ed04f .icon-shape .label{text-align:center;}#m816e8ed04f .node.clickable{cursor:pointer;}#m816e8ed04f .root .anchor path{fill:#7a808a!important;stroke-width:0;stroke:#7a808a;}#m816e8ed04f .arrowheadPath{fill:#000000;}#m816e8ed04f .edgePath .path{stroke:#7a808a;stroke-width:2.0px;}#m816e8ed04f .flowchart-link{stroke:#7a808a;fill:none;}#m816e8ed04f .edgeLabel{background-color:#ffffff;text-align:center;}#m816e8ed04f .edgeLabel p{background-color:#ffffff;}#m816e8ed04f .edgeLabel rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#m816e8ed04f .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#m816e8ed04f .cluster rect{fill:#fafbfc;stroke:#d4d8df;stroke-width:1px;}#m816e8ed04f .cluster text{fill:#050403;}#m816e8ed04f .cluster span{color:#050403;}#m816e8ed04f div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Geist,system-ui,sans-serif;font-size:12px;background:#fafbfc;border:1px solid hsl(210, 0%, 88.431372549%);border-radius:2px;pointer-events:none;z-index:100;}#m816e8ed04f .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#0a0b0d;}#m816e8ed04f rect.text{fill:none;stroke-width:0;}#m816e8ed04f .icon-shape,#m816e8ed04f .image-shape{background-color:#ffffff;text-align:center;}#m816e8ed04f .icon-shape p,#m816e8ed04f .image-shape p{background-color:#ffffff;padding:2px;}#m816e8ed04f .icon-shape rect,#m816e8ed04f .image-shape rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#m816e8ed04f :root{--mermaid-font-family:Geist,system-ui,sans-serif;}</style><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="m816e8ed04f_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="m816e8ed04f_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="m816e8ed04f_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="m816e8ed04f_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="m816e8ed04f_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="m816e8ed04f_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#m816e8ed04f_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_over_write_0" d="M210.57,59L210.57,63.167C210.57,67.333,210.57,75.667,210.57,83.333C210.57,91,210.57,98,210.57,101.5L210.57,105"></path><path marker-end="url(#m816e8ed04f_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_write_notsaved_1" d="M160.557,160L148.952,165.917C137.348,171.833,114.139,183.667,102.534,208.309C90.93,232.951,90.93,270.401,90.93,289.126L90.93,307.852"></path><path marker-end="url(#m816e8ed04f_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_write_keeps_2" d="M260.584,160L272.189,165.917C283.793,171.833,307.002,183.667,318.681,194.917C330.359,206.167,330.507,216.834,330.581,222.167L330.655,227.5"></path><path marker-end="url(#m816e8ed04f_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_keeps_memory_3" d="M275.841,389.333L259.705,404.312C243.568,419.29,211.296,449.246,195.16,474.391C179.023,499.536,179.023,519.87,179.023,540.203C179.023,560.536,179.023,580.87,180.949,596.327C182.875,611.784,186.726,622.364,188.651,627.654L190.577,632.944"></path><path marker-end="url(#m816e8ed04f_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_keeps_persist_4" d="M372.52,402.394L380.783,415.196C389.046,427.997,405.572,453.6,413.835,471.652C422.098,489.703,422.098,500.203,422.098,505.453L422.098,510.703"></path><path marker-end="url(#m816e8ed04f_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_persist_disk_5" d="M437.606,565.703L441.204,571.62C444.802,577.536,451.999,589.37,455.597,600.536C459.195,611.703,459.195,622.203,459.195,627.453L459.195,632.703"></path><path marker-end="url(#m816e8ed04f_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_persist_memory_6" d="M368.178,565.703L355.667,571.62C343.156,577.536,318.135,589.37,297.267,600.834C276.399,612.299,259.685,623.395,251.328,628.943L242.971,634.491"></path></g><g class="edgeLabels"><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g transform="translate(90.9296875, 195.5)" class="edgeLabel"><g transform="translate(-17.84375, -10.5)" class="label"><foreignObject height="21" width="35.6875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>failed</p></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g transform="translate(179.0234375, 540.203125)" class="edgeLabel"><g transform="translate(-8.5859375, -10.5)" class="label"><foreignObject height="21" width="17.171875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>off</p></span></div></foreignObject></g></g><g transform="translate(422.09765625, 479.203125)" class="edgeLabel"><g transform="translate(-8.015625, -10.5)" class="label"><foreignObject height="21" width="16.03125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>on</p></span></div></foreignObject></g></g><g transform="translate(459.1953125, 601.203125)" class="edgeLabel"><g transform="translate(-29.7890625, -10.5)" class="label"><foreignObject height="21" width="59.578125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>accepted</p></span></div></foreignObject></g></g><g transform="translate(293.11328125, 601.203125)" class="edgeLabel"><g transform="translate(-24.40625, -10.5)" class="label"><foreignObject height="21" width="48.8125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>refused</p></span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(210.5703125, 33.5)" id="flowchart-over-1315" class="node default"><rect height="51" width="127.28125" y="-25.5" x="-63.640625" style="" class="basic label-container"></rect><g transform="translate(-33.640625, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="67.28125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>game over</p></span></div></foreignObject></g></g><g transform="translate(210.5703125, 134.5)" id="flowchart-write-1316" class="node default"><rect height="51" width="255.171875" y="-25.5" x="-127.5859375" style="" class="basic label-container"></rect><g transform="translate(-97.5859375, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="195.171875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>write ranks.dat and awards.dat</p></span></div></foreignObject></g></g><g transform="translate(90.9296875, 337.3515625)" id="flowchart-notsaved-1318" class="node default"><rect height="51" width="165.859375" y="-25.5" x="-82.9296875" style="" class="basic label-container"></rect><g transform="translate(-52.9296875, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="105.859375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Ranks not saved</p></span></div></foreignObject></g></g><g transform="translate(330.2109375, 337.3515625)" id="flowchart-keeps-1320" class="node default"><polygon transform="translate(-106.3515625,106.3515625)" class="label-container" points="106.3515625,0 212.703125,-106.3515625 106.3515625,-212.703125 0,-106.3515625"></polygon><g transform="translate(-80.8515625, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="161.703125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Keep data across reboots</p></span></div></foreignObject></g></g><g transform="translate(201.2265625, 662.203125)" id="flowchart-memory-1322" class="node default"><rect height="51" width="227.625" y="-25.5" x="-113.8125" style="" class="basic label-container"></rect><g transform="translate(-83.8125, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="167.625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Ranks kept until power off</p></span></div></foreignObject></g></g><g transform="translate(422.09765625, 540.203125)" id="flowchart-persist-1324" class="node default"><rect height="51" width="211.125" y="-25.5" x="-105.5625" style="" class="basic label-container"></rect><g transform="translate(-75.5625, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="151.125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>persist to the disk store</p></span></div></foreignObject></g></g><g transform="translate(459.1953125, 662.203125)" id="flowchart-disk-1326" class="node default"><rect height="51" width="188.3125" y="-25.5" x="-94.15625" style="" class="basic label-container"></rect><g transform="translate(-64.15625, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="128.3125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Ranks saved to disk</p></span></div></foreignObject></g></g></g></g></g></svg></div><button class="kb-zoom" type="button" aria-label="Open the diagram full size"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></figure>
+<p>The Ranks screen says, beside Back, what became of the last save or load:</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Line</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ranks saved to disk</code></td>
+<td>Both files reached the disk.</td>
+</tr>
+<tr>
+<td><code>Ranks kept until power off: this boot keeps nothing on disk</code></td>
+<td>The boot keeps no data, or the store answered <code>access denied</code>.</td>
+</tr>
+<tr>
+<td><code>Ranks kept until power off:</code> with another reason</td>
+<td>The store refused to keep them, for that reason.</td>
+</tr>
+<tr>
+<td><code>Ranks not saved:</code> with a reason</td>
+<td>The write into the file store failed.</td>
+</tr>
+<tr>
+<td><code>Stored ranks not read:</code> with a reason</td>
+<td>A ranks or awards file exists but did not read or decode.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A first game with no files yet says nothing. If the file store stops answering, Snake stops trying for the life of the window, and its ranks then say <code>Ranks not saved: the file service did not answer</code>.</p>
+<p>On a NONOS installed to a disk, two rules narrow this. The file store lets only the process that created a file keep it, and the disk store replaces a kept file only with one of exactly the same length. The ranks file grows by 12 bytes with each of the first ten runs. A later Snake window, and every window after a restart, finds a ranks file it did not create: the copy read back from the disk at boot belongs to no process. Read from the code, the disk therefore keeps the ranks as the first save that reached it left them, and later saves stay in memory:</p>
+<ul>
+<li>A save of a different length says <code>Ranks kept until power off: already exists</code>.</li>
+<li>A save of a file this window did not create says <code>Ranks kept until power off: this boot keeps nothing on disk</code>, because Snake reads every <code>access denied</code> as an amnesic boot.</li>
+</ul>
+<p>This has not been tested on an installed machine in this release.</p>
+<h2 id="image-viewer-and-clock" class="kb-h">Image Viewer and Clock<a class="kb-anchor" href="#image-viewer-and-clock" aria-label="Link to this section">#</a></h2>
+<p>Image Viewer and Clock are in no image that a build profile makes: no profile turns on <code>nonos-capsule-image-viewer</code> or <code>nonos-capsule-clock</code>. Their code is in the source tree, and the <code>apps_proofs</code> proof crate tests parts of it on the build machine. The image viewer is also built into <code>microkernel-image-viewer-smoketest</code>, a test kernel with no desktop that exercises only its rotate, scale and viewport steps.</p>
+<p>The desktop still names Image Viewer, so you can meet it:</p>
+<ul>
+<li>The Launchpad has an <code>Image Viewer</code> tile, and a click on a picture on the desk (<code>.png</code>, <code>.jpg</code>, <code>.jpeg</code>, <code>.bmp</code>, <code>.gif</code>) asks for it. The kernel has no window it can open for <code>app.image_viewer</code> and answers ENOENT, so the notice reads <code>Image Viewer is not running; it has one window</code>. If setup turned the Media apps off, it reads <code>Image Viewer turned off at setup</code> instead.</li>
+<li>Files hands a picture to the desktop for Image Viewer, and when that fails it opens the picture in its own preview pane and says <code>that app could not be started; showing a preview</code>. The pane shows a picture's bytes as a hexdump, as it does for any file with a zero byte, or more than 30% unprintable bytes, in its first 1024 bytes.</li>
+</ul>
+<p>Clock has no tile anywhere, so nothing leads to it. The date and time on the menu bar are drawn by the desktop shell itself.</p>
+<h2 id="where-this-comes-from" class="kb-h">Where this comes from<a class="kb-anchor" href="#where-this-comes-from" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>The four apps: the app set <code>microkernel-desktop-offline</code> in <code>Cargo.toml</code>, and the profiles in <code>tools/nix/config.nix</code>. Capability words: <code>CAPSULE_REQUIRED_CAPS</code> and <code>CAPSULE_OPTIONAL_CAPS</code> in each app's <code>Capsule.mk</code>. Debug on serial builds: <code>serial_debug_cap</code> in <code>src/capabilities/serial_debug.rs</code>. FileSystem asked of every caller: <code>userland/capsule_vfs/src/server/fs_gate.rs</code>. ProcessControl sees every field: <code>sees_all</code> in <code>src/syscall/microkernel/procstat_redact.rs</code>. Setup switches: <code>OPTIONAL</code> in <code>userland/policy_proto/src/apps/table.rs</code>.</li>
+<li>Editor: code view and colours, <code>mode_for_path</code> in <code>userland/capsule_text_editor/src/editor/mode.rs</code>. Last 8 files: <code>MRU_CAP</code> in <code>userland/capsule_text_editor/src/editor/home/mru.rs</code>. An open file comes to the front: <code>open_path</code> at <code>userland/capsule_text_editor/src/editor/ws_open.rs:32-36</code>. Language names: <code>language_name</code> in <code>userland/capsule_text_editor/src/editor/language.rs</code>. One shared lexer: <code>classify</code> in <code>userland/capsule_text_editor/src/editor/highlight.rs</code>.</li>
+<li>Editor keys: the checked list, <code>SHORTCUTS</code> in <code>userland/capsule_text_editor/src/editor/info_text.rs</code>. What <code>Esc</code> does: <code>dismiss</code> in <code>userland/capsule_text_editor/src/editor/dismiss.rs</code>.</li>
+<li>Saving and exporting: Save writes the text alone, <code>write_to</code> at <code>userland/capsule_text_editor/src/editor/ctrl_save.rs:44-67</code>. Export endings: <code>render</code> at <code>userland/capsule_text_editor/src/editor/ctrl_export.rs:44-55</code>. What Export writes: <code>ABOUT</code> in <code>userland/capsule_text_editor/src/editor/info_text.rs</code>. Editor makes no <code>persist</code> call anywhere in <code>userland/capsule_text_editor/src</code>. Only the creator may keep a file: <code>persistable</code> in <code>userland/capsule_vfs/src/store/fdtable/persist.rs</code>.</li>
+<li>Closing and deleting: close prompts, <code>request_close</code> and <code>confirm_quit</code> in <code>userland/capsule_text_editor/src/editor/ws_close.rs</code>. Delete without asking: <code>apply_menu_action</code> in <code>userland/capsule_text_editor/src/editor/ws_menu.rs</code>.</li>
+<li>Editor limits: 256 KiB, <code>CAPACITY</code> at <code>userland/capsule_text_editor/src/editor/state.rs:19</code>. Open refusals: <code>refuse_open</code> at <code>userland/capsule_text_editor/src/editor/open_limit.rs:34-42</code>. Typing at the limit: <code>splice</code> at <code>userland/capsule_text_editor/src/editor/edit.rs:84-89</code>. Paste: <code>ctrl_paste</code> at <code>userland/capsule_text_editor/src/editor/ctrl_paste.rs:22-24</code>. Copy with no selection: <code>ctrl_copy</code> in <code>userland/capsule_text_editor/src/editor/ctrl_copy.rs</code>. Clipboard cap: <code>MAX_ENTRY_BYTES</code> in <code>userland/capsule_clipboard/src/server/handlers/copy.rs</code>. Undo depth: <code>MAX_UNDO</code> at <code>userland/capsule_text_editor/src/editor/undo_push.rs:24</code>.</li>
+<li>Editor messages: one reason for any failure to open at a path, <code>write_file</code> at <code>userland/app_skeleton/src/clients/vfs/write_file.rs:27-41</code>. Save and export messages: <code>save_failed</code> and <code>export_failed</code> in <code>userland/capsule_text_editor/src/editor/save_said.rs</code>.</li>
+<li>Calculator: modes, <code>MODES</code> in <code>userland/capsule_calculator/src/calc/mode.rs</code>. Fixed point: <code>FRAC</code> at <code>userland/capsule_calculator/src/calc/fixed.rs:19-20</code>. Digits after the point, where the shift is one place too many: <code>decimal_digits_typed</code> at <code>userland/capsule_calculator/src/calc/actions/digit.rs:47-58</code>. Scientific functions: <code>apply</code> in <code>userland/capsule_calculator/src/calc/sci/apply.rs</code>. Factorial: <code>factorial</code> in <code>userland/capsule_calculator/src/calc/sci/factorial.rs</code>. Programmer word: <code>BITS</code> in <code>userland/capsule_calculator/src/calc/prog/mask.rs</code>. Unit groups: <code>CATEGORIES</code> in <code>userland/capsule_calculator/src/calc/convert/units.rs</code>. History: <code>CAP</code> at <code>userland/capsule_calculator/src/calc/history/ring.rs:20</code>.</li>
+<li>Calculator keys: letter case, <code>classify</code> at <code>userland/capsule_calculator/src/calc/event/key_classifier.rs:32-65</code>.</li>
+<li>Calculator errors and limits: the three errors, <code>error_text</code> at <code>userland/capsule_calculator/src/calc/format/error_text.rs:23-30</code>. Paste as keys: <code>keys_for</code> in <code>userland/capsule_calculator/src/calc/paste.rs</code>.</li>
+<li>Processes: <code>Ctrl+Alt+Esc</code> from any window, <code>bring_process_manager</code> in <code>userland/capsule_desktop_shell/src/server/handlers/escape_chord.rs</code>. Once a second: <code>on_tick</code> keeps the app skeleton's default <code>tick_interval_ms</code> of 1000 ms, <code>userland/capsule_process_manager/src/pm/app.rs:47-55</code> and <code>userland/app_skeleton/src/app/behavior.rs:31-33</code>. Screens: <code>SCREENS</code> in <code>userland/capsule_process_manager/src/pm/state/screen.rs</code>.</li>
+<li>Processes keys: the key table in <code>userland/capsule_process_manager/src/pm/ui/keys_table.rs</code>.</li>
+<li>Ending a process: two presses, <code>end_selected</code> at <code>userland/capsule_process_manager/src/pm/state/kill.rs:39-58</code>. End Process sends <code>MkKill</code> with <code>SIGTERM</code>: <code>userland/capsule_process_manager/src/pm/state/types.rs:31-34</code>. Who may end what: <code>sys_kill</code> at <code>src/syscall/microkernel/kill.rs:26-62</code>. The kernel's answer: <code>kill_note</code> at <code>userland/capsule_process_manager/src/pm/state/notes.rs:69-76</code>. Protected processes: <code>CRITICAL</code> at <code>userland/capsule_process_manager/src/pm/critical.rs:21-34</code>.</li>
+<li>What the status strip says: findings, <code>evaluate</code> in <code>userland/capsule_process_manager/src/pm/security/monitor.rs</code>. Watched services: <code>SERVICES</code> in <code>userland/capsule_process_manager/src/pm/security/watchlist.rs</code>. Empty table: <code>empty_table</code> in <code>userland/capsule_process_manager/src/pm/state/notes.rs</code>. Process limit: <code>MAX_PROCS</code> in <code>userland/capsule_process_manager/src/pm/state/types.rs</code>. Readings kept: <code>SAMPLES</code> in <code>userland/capsule_process_manager/src/pm/state/samples.rs</code>.</li>
+<li>Snake: grid, <code>COLS</code> in <code>userland/capsule_snake/src/snake/grid.rs</code>. Modes: <code>userland/capsule_snake/src/snake/state/mode.rs</code>. Paces: <code>TABLE</code> at <code>userland/capsule_snake/src/snake/state/difficulty.rs:30-35</code>. Power-ups: <code>bite_value</code> and <code>pace</code> in <code>userland/capsule_snake/src/snake/step/pace.rs</code>. Daily challenge: <code>pick</code> at <code>userland/capsule_snake/src/snake/state/daily.rs:26-31</code>.</li>
+<li>Snake keys: no Snake in Safe Mode, <code>NOT_SAFE</code> at <code>src/kernel_core/process_spawn/capsule_spawn/runner/profile_refuse.rs:30</code>.</li>
+<li>Where Snake keeps its ranks: file paths, <code>RANKS</code> at <code>userland/capsule_snake/src/snake/store/paths.rs:17-19</code>. A <code>persist</code> call only when <code>keeps_state</code> holds: <code>userland/capsule_snake/src/snake/store/save.rs:54-56</code>. Ranks line: <code>line</code> at <code>userland/capsule_snake/src/snake/state/kept.rs:97-104</code>. Store gate: <code>userland/capsule_snake/src/snake/store/gate.rs</code>. On an installed disk, creator only: <code>persistable</code> in <code>userland/capsule_vfs/src/store/fdtable/persist.rs</code>. Same length only: <code>permitted</code> in <code>userland/capsule_vfs/src/blk/store_rules.rs</code>. Run record: <code>RUN_LEN</code> in <code>userland/capsule_snake/src/snake/store/codec.rs</code>. Boot copy owned by no process: <code>stage</code> in <code>userland/capsule_vfs/src/store/fdtable/packages.rs</code>. Every <code>access denied</code> read as amnesic: <code>of_file</code> at <code>userland/capsule_snake/src/snake/state/kept.rs:54-63</code>.</li>
+<li>Image Viewer and Clock: no profile turns them on, <code>Cargo.toml</code> and <code>tools/nix/config.nix</code>. Code: <code>userland/capsule_image_viewer</code> and <code>userland/capsule_clock</code>. No window for <code>app.image_viewer</code>: <code>PendingApp::named</code> at <code>src/userspace/init/instance_spawn/named.rs:23-41</code>. The notice: <code>not_opened</code> at <code>userland/capsule_desktop_shell/src/state/says.rs:46-51</code>. Preview fallback: <code>open_selected</code> in <code>userland/capsule_file_manager/src/fm/event_open.rs</code>. Hexdump test: <code>is_binary</code> in <code>userland/capsule_file_manager/src/fm/preview_is_binary.rs</code>. Menu bar clock: <code>userland/capsule_desktop_shell/src/render/topbar/status.rs</code>.</li>
+</ul>
+<h2 id="see-also" class="kb-h">See also<a class="kb-anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="/docs/kernel/using/desktop/">The desktop</a></li>
+<li><a href="/docs/kernel/using/files/">Files</a></li>
+<li><a href="/docs/kernel/using/terminal/">Terminal</a></li>
+<li><a href="/docs/kernel/using/settings/">Settings</a></li>
+<li><a href="/docs/kernel/install/boot-modes/">Boot modes</a></li>
+<li><a href="/docs/kernel/build/profiles/">Profiles</a></li>
+<li><a href="/docs/kernel/userland/">Userland</a></li>
+<li><a href="/docs/kernel/security/capsule-isolation/">Capsule isolation</a></li>
+</ul>
+    </div>
+    <nav class="kb-pager" aria-label="Previous and next page"><a class="kb-pg prev" href="/docs/kernel/using/files/" rel="prev"><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Previous</small><b>Files</b></a><a class="kb-pg next" href="/docs/kernel/using/settings/" rel="next"><small>Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small><b>Settings</b></a></nav>
+    <footer class="kb-foot">
+      <p>Documentation for NØNOS 0.9.3.5. Rendered from <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/using/apps.md" target="_blank" rel="noopener">docs/using/apps.md</a> in NON-OS/microkernel at commit
+      <code>637b04b</code>, 2026-11-08. Where a page and the code disagree, the code is what runs.</p>
+    </footer>
+  </article>
+  <aside class="kb-toc" aria-label="On this page"><div class="kb-toc-in"><p>On this page</p><ol><li class="l2"><a href="#the-four-apps">The four apps</a></li><li class="l2"><a href="#editor">Editor</a></li><li class="l3"><a href="#editor-keys">Editor keys</a></li><li class="l3"><a href="#saving-and-exporting">Saving and exporting</a></li><li class="l3"><a href="#closing-and-deleting">Closing and deleting</a></li><li class="l3"><a href="#editor-limits">Editor limits</a></li><li class="l3"><a href="#editor-messages">Editor messages</a></li><li class="l2"><a href="#calculator">Calculator</a></li><li class="l3"><a href="#calculator-keys">Calculator keys</a></li><li class="l3"><a href="#calculator-errors-and-limits">Calculator errors and limits</a></li><li class="l2"><a href="#processes">Processes</a></li><li class="l3"><a href="#processes-keys">Processes keys</a></li><li class="l3"><a href="#ending-a-process">Ending a process</a></li><li class="l3"><a href="#what-the-status-strip-says">What the status strip says</a></li><li class="l2"><a href="#snake">Snake</a></li><li class="l3"><a href="#snake-keys">Snake keys</a></li><li class="l3"><a href="#where-snake-keeps-its-ranks">Where Snake keeps its ranks</a></li><li class="l2"><a href="#image-viewer-and-clock">Image Viewer and Clock</a></li><li class="l2"><a href="#where-this-comes-from">Where this comes from</a></li><li class="l2"><a href="#see-also">See also</a></li></ol><div class="kb-toc-acts"><a href="https://github.com/NON-OS/microkernel/edit/main/docs/using/apps.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a><a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Back to top</a></div></div></aside>
+</main>
+</div>
+<div class="kb-search" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="kb-search-box">
+    <label class="kb-search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" placeholder="Search every page" autocomplete="off" spellcheck="false" aria-label="Search every page"><kbd>esc</kbd></label>
+    <div class="kb-results" role="listbox"></div>
+    <p class="kb-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></p>
+  </div>
+</div>
+<div class="kb-lightbox" hidden><button class="kb-icon kb-lb-close" type="button" aria-label="Close">×</button><div class="kb-lb-in"></div></div>
+</body>
+</html>

@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en" data-v="202610102033">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Panic and boot stop · NØNOS documentation</title>
+<meta name="description" content="What the kernel does when it cannot go on, and what you can do next.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/img/favicon.svg?v=202610102033" type="image/svg+xml">
+<link rel="canonical" href="https://nonos.software/docs/kernel/kernel/panic-and-boot-stop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NØNOS">
+<meta property="og:title" content="Panic and boot stop">
+<meta property="og:description" content="What the kernel does when it cannot go on, and what you can do next.">
+<meta property="og:url" content="https://nonos.software/docs/kernel/kernel/panic-and-boot-stop/">
+<meta property="og:image" content="https://nonos.software/assets/art/nonos-racks-og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/GeistVariable.woff2?v=202610102033" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/kdocs.css?v=202610102033">
+<script type="module" src="/js/app/kdocs.js?v=202610102033"></script>
+</head>
+<body class="kb">
+<a class="kb-skip" href="#kb-content">Skip to the page</a>
+<div class="kb-progress" aria-hidden="true"><i></i></div>
+<header class="kb-top">
+  <button class="kb-icon kb-menu" type="button" aria-label="Open the contents" aria-controls="kb-nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="kb-brand" href="/" aria-label="NØNOS home"><svg class="kb-mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></a>
+  <span class="kb-slash" aria-hidden="true">/</span>
+  <a class="kb-set" href="/docs/">Documentation</a>
+  <nav class="kb-sets" aria-label="Documentation sets">
+    <a href="/docs/" class="on">Kernel</a>
+    <a href="/docs/zkolang/">zKølang</a>
+    <a href="/papers/">Papers</a>
+  </nav>
+  <button class="kb-find" type="button" aria-label="Search the documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Search the docs</span><kbd>⌘K</kbd></button>
+  <a class="kb-icon kb-gh" href="https://github.com/NON-OS/microkernel/tree/main/docs" target="_blank" rel="noopener" aria-label="The documentation on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+  <a class="kb-get" href="/download/">Get 0.9.3.5</a>
+</header>
+<div class="kb-shell">
+  <aside class="kb-nav" id="kb-nav" aria-label="Every page">
+    <div class="kb-nav-in">
+      <a class="kb-home" href="/docs/">Where to start</a>
+      <section class="kb-group"><h2>Start here</h2><ul><li><a href="/docs/kernel/readme-where-to-start/">Where to start</a></li><li><a href="/docs/kernel/readme-a-security-reviewer/">A security reviewer</a></li><li><a href="/docs/kernel/readme-what-nonos-is/">What NONOS is</a></li><li><a href="/docs/kernel/readme-using-nonos/">Using NONOS</a></li><li><a href="/docs/kernel/readme-kernel/">Kernel</a></li><li><a href="/docs/kernel/readme-drivers/">Drivers</a></li><li><a href="/docs/kernel/readme-userland/">Userland</a></li><li><a href="/docs/kernel/readme-architectures/">Architectures</a></li></ul></section>
+      <section class="kb-group"><h2>What NONOS is</h2><ul><li><a href="/docs/kernel/overview/">The NONOS overview</a></li><li><a href="/docs/kernel/overview/glossary/">Glossary</a></li><li><a href="/docs/kernel/overview/mission/">Mission</a></li><li><a href="/docs/kernel/overview/architecture/">Architecture</a></li><li><a href="/docs/kernel/overview/design-principles/">Design principles</a></li><li><a href="/docs/kernel/overview/threat-model/">Threat model</a></li><li><a href="/docs/kernel/overview/faq/">FAQ</a></li><li><a href="/docs/kernel/overview/proving-the-kernel/">Proving the NØNOS kernel core in Lean</a></li><li><a href="/docs/kernel/overview/decisions/">Design decisions</a></li><li><a href="/docs/kernel/overview/diagrams/">Diagrams</a></li></ul></section>
+      <section class="kb-group"><h2>Install</h2><ul><li><a href="/docs/kernel/install/">Installing NONOS</a></li><li><a href="/docs/kernel/install/requirements/">Requirements</a></li><li><a href="/docs/kernel/install/get-an-image/">Get an image</a></li><li><a href="/docs/kernel/install/usb-stick/">Write a USB stick</a></li><li><a href="/docs/kernel/install/boot-modes/">Boot modes</a></li><li><a href="/docs/kernel/install/first-boot/">First boot</a></li><li><a href="/docs/kernel/install/install-to-disk/">Install to disk</a></li><li><a href="/docs/kernel/install/troubleshooting/">Troubleshooting</a></li><li><a href="/docs/kernel/install/update/">Update</a></li><li><a href="/docs/kernel/install/recovery/">Recovery</a></li></ul></section>
+      <section class="kb-group"><h2>Using NONOS</h2><ul><li><a href="/docs/kernel/using/">Using NONOS</a></li><li><a href="/docs/kernel/using/privacy-network/">Privacy networks</a></li><li><a href="/docs/kernel/using/wifi-and-networking/">Wi-Fi and networking</a></li><li><a href="/docs/kernel/using/desktop/">The desktop</a></li><li><a href="/docs/kernel/using/files/">Files</a></li><li><a href="/docs/kernel/using/apps/">Everyday apps</a></li><li><a href="/docs/kernel/using/settings/">Settings</a></li><li><a href="/docs/kernel/using/browser/">The Browser</a></li><li><a href="/docs/kernel/using/terminal/">Terminal</a></li><li><a href="/docs/kernel/using/command-line-tools/">Command-line tools</a></li><li><a href="/docs/kernel/using/linux-programs/">Linux programs</a></li><li><a href="/docs/kernel/using/local-ai/">Local model</a></li><li><a href="/docs/kernel/using/wallet/">Wallet</a></li><li><a href="/docs/kernel/using/marketplace/">Marketplace</a></li><li><a href="/docs/kernel/using/audio/">Sound and media</a></li><li><a href="/docs/kernel/using/keyboard-layouts/">Keyboard layouts</a></li><li><a href="/docs/kernel/using/audit/">The exposure map</a></li><li><a href="/docs/kernel/using/linux-box/">Run a program in a box</a></li><li><a href="/docs/kernel/using/privacy-apps/">Privacy apps</a></li><li><a href="/docs/kernel/using/monero/">Monero wallet</a></li><li><a href="/docs/kernel/using/simplex/">SimpleX Chat</a></li><li><a href="/docs/kernel/using/darkfi/">DarkFi</a></li></ul></section>
+      <section class="kb-group"><h2>Hardware</h2><ul><li><a href="/docs/kernel/hardware/matrix/">Hardware support matrix</a></li><li><a href="/docs/kernel/hardware/report/">Reporting a machine</a></li><li><a href="/docs/kernel/hardware/coverage/">Hardware coverage map</a></li><li><a href="/docs/kernel/hardware/real-hardware-kit/">The real-hardware kit</a></li><li><a href="/docs/kernel/hardware/mainstream/">Mainstream hardware</a></li><li><a href="/docs/kernel/hardware/real-hardware-checklist/">The real-hardware checklist</a></li><li><a href="/docs/kernel/hardware/gpu/">GPUs: what NONOS drives today, and what comes next</a></li><li><a href="/docs/kernel/hardware/coverage-storage/">Coverage: Storage</a></li><li><a href="/docs/kernel/hardware/coverage-net/">Coverage: Wired Ethernet</a></li><li><a href="/docs/kernel/hardware/coverage-gpu/">Coverage: Graphics</a></li><li><a href="/docs/kernel/hardware/coverage-platform/">Coverage: Platform and IOMMU</a></li><li><a href="/docs/kernel/hardware/bring-up/">Bring-up plans</a></li><li><a href="/docs/kernel/hardware/booted/">Hardware support by class, and the gaps in order (2026-10-24)</a></li><li><a href="/docs/kernel/hardware/coverage-wifi/">Coverage: Wi-Fi</a></li><li><a href="/docs/kernel/hardware/coverage-usb/">Coverage: USB</a></li><li><a href="/docs/kernel/hardware/coverage-audio/">Coverage: Audio</a></li><li><a href="/docs/kernel/hardware/coverage-input/">Coverage: Input, EC and battery</a></li><li><a href="/docs/kernel/hardware/platform-ids/">Platform controller ids</a></li><li><a href="/docs/kernel/hardware/procedure-gop/">Procedure: the firmware framebuffer (GOP) on a real machine</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel</h2><ul><li><a href="/docs/kernel/kernel/">The kernel</a></li><li><a href="/docs/kernel/kernel/boot-handoff/">Boot handoff</a></li><li><a href="/docs/kernel/kernel/memory-and-paging/">Memory and paging</a></li><li><a href="/docs/kernel/kernel/scheduler-and-smp/">Scheduler and SMP</a></li><li><a href="/docs/kernel/kernel/syscalls/">System calls</a></li><li><a href="/docs/kernel/kernel/capabilities/">Capabilities</a></li><li><a href="/docs/kernel/kernel/ipc/">IPC</a></li><li><a href="/docs/kernel/kernel/processes-and-spawn/">Processes and capsule spawn</a></li><li><a href="/docs/kernel/kernel/iommu/">IOMMU</a></li><li><a href="/docs/kernel/kernel/hardware-broker/">The hardware broker</a></li><li><a href="/docs/kernel/kernel/frame-allocator/">Frame allocator</a></li><li><a href="/docs/kernel/kernel/futex/">Futex</a></li><li><a href="/docs/kernel/kernel/timers/">Timers and clocks</a></li><li><a href="/docs/kernel/kernel/logging/">Kernel logging</a></li><li><a href="/docs/kernel/kernel/panic-and-boot-stop/" aria-current="page">Panic and boot stop</a></li><li><a href="/docs/kernel/kernel/pci-and-acpi/">PCI and ACPI</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel internals</h2><ul><li><a href="/docs/kernel/internals/">Kernel internals: the source map</a></li><li><a href="/docs/kernel/internals/crypto/">crypto</a></li><li><a href="/docs/kernel/internals/security/">security</a></li><li><a href="/docs/kernel/internals/capabilities/">capabilities</a></li><li><a href="/docs/kernel/internals/fs/">fs</a></li><li><a href="/docs/kernel/internals/ipc/">ipc</a></li><li><a href="/docs/kernel/internals/arch/">arch</a></li><li><a href="/docs/kernel/internals/hardware/">hardware, bus and drivers</a></li><li><a href="/docs/kernel/internals/memory/">memory</a></li><li><a href="/docs/kernel/internals/boot/">boot and entry</a></li><li><a href="/docs/kernel/internals/kernel-core/">kernel_core</a></li><li><a href="/docs/kernel/internals/process/">process, sched, smp and context</a></li><li><a href="/docs/kernel/internals/interrupts/">interrupts</a></li><li><a href="/docs/kernel/internals/syscall/">syscall and usercopy</a></li><li><a href="/docs/kernel/internals/elf/">elf</a></li><li><a href="/docs/kernel/internals/services/">services</a></li><li><a href="/docs/kernel/internals/userspace/">userspace</a></li><li><a href="/docs/kernel/internals/support/">sys, time and log</a></li></ul></section>
+      <section class="kb-group"><h2>Security</h2><ul><li><a href="/docs/kernel/security/">Security</a></li><li><a href="/docs/kernel/security/protections-and-limits/">Protections and limits</a></li><li><a href="/docs/kernel/security/boot-chain-and-signatures/">Boot chain and signatures</a></li><li><a href="/docs/kernel/security/stark-attestation/">STARK attestation</a></li><li><a href="/docs/kernel/security/rollback-protection/">Rollback protection</a></li><li><a href="/docs/kernel/security/measured-boot-and-tpm/">Measured boot and the TPM</a></li><li><a href="/docs/kernel/security/capsule-isolation/">Capsule isolation</a></li><li><a href="/docs/kernel/security/device-secrets-and-keys/">Device secrets and keys</a></li><li><a href="/docs/kernel/security/randomness-and-cryptography/">Randomness and cryptography</a></li><li><a href="/docs/kernel/security/tls-and-certificates/">TLS and certificate trust</a></li><li><a href="/docs/kernel/security/anonymity-transports/">How the Nym and Anyone transports are built</a></li><li><a href="/docs/kernel/security/checking-the-claims/">Checking the security claims yourself</a></li><li><a href="/docs/kernel/security/reporting-a-vulnerability/">Reporting a vulnerability</a></li><li><a href="/docs/kernel/security/privacy-guarantees/">Privacy guarantees</a></li><li><a href="/docs/kernel/security/checking-the-claims-attestation-proofs/">Attestation proofs verify, and altered ones are refused</a></li><li><a href="/docs/kernel/security/privacy/">Privacy: every way off the machine</a></li><li><a href="/docs/kernel/security/service-names/">Service names</a></li><li><a href="/docs/kernel/security/audits/drivers/">Driver audit, 2026-10-11</a></li></ul></section>
+      <section class="kb-group"><h2>nsh: the attested shell</h2><ul><li><a href="/docs/kernel/nsh/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire/">nsh/1 wire format</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire-session/">nsh/1 session frames</a></li><li><a href="/docs/kernel/nsh/nsh-v1-attest/">nsh/1 host attestation</a></li><li><a href="/docs/kernel/nsh/nonosatt-v5/">NONOSATT version 5</a></li><li><a href="/docs/kernel/nsh/nsh-v1-roles/">nsh/1 roles and grants</a></li><li><a href="/docs/kernel/nsh/nsh-v1-record/">nsh/1 session record</a></li><li><a href="/docs/kernel/nsh/nsh-v1-refusals/">nsh/1 refusals</a></li><li><a href="/docs/kernel/nsh/nsh-server-runbook/">nsh in the server profile: the runbook</a></li><li><a href="/docs/kernel/nsh/nsh-front-devkit/">nsh.front / nsh.attest: the in-guest nsh/1 host</a></li><li><a href="/docs/kernel/nsh/nsh-vps-runbook/">nsh on a NØNOS guest: the runbook</a></li></ul></section>
+      <section class="kb-group"><h2>Drivers</h2><ul><li><a href="/docs/kernel/drivers/">Drivers</a></li><li><a href="/docs/kernel/drivers/storage/">Storage drivers</a></li><li><a href="/docs/kernel/drivers/broker-api/">Broker API</a></li><li><a href="/docs/kernel/drivers/writing-a-driver/">Writing a driver</a></li><li><a href="/docs/kernel/drivers/platform/">Platform</a></li><li><a href="/docs/kernel/drivers/display/">Display</a></li><li><a href="/docs/kernel/drivers/audio/">Audio: Intel HD Audio</a></li><li><a href="/docs/kernel/drivers/input/">Input drivers</a></li><li><a href="/docs/kernel/drivers/usb/">USB and the xHCI host controller</a></li><li><a href="/docs/kernel/drivers/wifi/">Wi-Fi drivers</a></li><li><a href="/docs/kernel/drivers/ethernet/">Ethernet drivers</a></li></ul></section>
+      <section class="kb-group"><h2>Userland</h2><ul><li><a href="/docs/kernel/userland/">Userland</a></li><li><a href="/docs/kernel/userland/manifests-and-capabilities/">Manifests and capabilities</a></li><li><a href="/docs/kernel/userland/libc/">libc and the Rust runtimes</a></li><li><a href="/docs/kernel/userland/writing-an-app/">Writing an app</a></li><li><a href="/docs/kernel/userland/shipping-an-app/">Shipping an app</a></li><li><a href="/docs/kernel/userland/signing-and-publisher-keys/">Signing and publisher keys</a></li><li><a href="/docs/kernel/userland/ipc-services/">IPC services</a></li><li><a href="/docs/kernel/userland/prove-job/">The prover job</a></li><li><a href="/docs/kernel/userland/linux-personality/">The Linux personality</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue/">The marketplace catalogue</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue-authentication/">Catalogue authentication</a></li></ul></section>
+      <section class="kb-group"><h2>ABI</h2><ul><li><a href="/docs/kernel/abi/">The ABI</a></li><li><a href="/docs/kernel/abi/capabilities/">Capabilities ABI</a></li><li><a href="/docs/kernel/abi/broker/">Broker</a></li><li><a href="/docs/kernel/abi/syscalls/">Syscalls</a></li><li><a href="/docs/kernel/abi/errors/">Errors</a></li><li><a href="/docs/kernel/abi/ipc/">IPC</a></li><li><a href="/docs/kernel/abi/driver_broker_abi/">Driver Broker ABI</a></li></ul></section>
+      <section class="kb-group"><h2>AgentProof</h2><ul><li><a href="/docs/kernel/agentproof/policy-format/">AgentProof box policies: the nonos-box 1 file</a></li><li><a href="/docs/kernel/agentproof/receipt/">AgentProof receipt v0: the format and the offline verifier</a></li><li><a href="/docs/kernel/agentproof/quickstart/">AgentProof quickstart: run an agent in a box and read what it tried</a></li><li><a href="/docs/kernel/agentproof/gauntlet/">The AgentProof Gauntlet: run an agent in a box on every change</a></li><li><a href="/docs/kernel/agentproof/receipt-verify/">The AgentProof receipt verifier</a></li></ul></section>
+      <section class="kb-group"><h2>Marketplace</h2><ul><li><a href="/docs/kernel/market/app-images/">App images: building and re-pinning one</a></li><li><a href="/docs/kernel/market/catalogue-boot-plan/">05: the boot plan for the 17 catalogue apps (0.9.3)</a></li></ul></section>
+      <section class="kb-group"><h2>Build</h2><ul><li><a href="/docs/kernel/build/">Build NONOS</a></li><li><a href="/docs/kernel/build/profiles/">Profiles</a></li><li><a href="/docs/kernel/build/reproducible-builds/">Reproducible builds</a></li><li><a href="/docs/kernel/build/sbom/">SBOM</a></li><li><a href="/docs/kernel/build/toolchain/">Toolchain</a></li><li><a href="/docs/kernel/build/host-tools/">Host tools</a></li><li><a href="/docs/kernel/build/ci/">CI</a></li><li><a href="/docs/kernel/build/nix-flake/">The Nix flake</a></li><li><a href="/docs/kernel/build/make-targets/">Make targets</a></li><li><a href="/docs/kernel/build/seal/">The seal</a></li><li><a href="/docs/kernel/build/reproduce-the-proofs/">Reproduce the proofs</a></li><li><a href="/docs/kernel/build/dev-mirror/">The development mirror</a></li><li><a href="/docs/kernel/build/feature-inventory/">Features: what the default image carries, and what it does not</a></li></ul></section>
+      <section class="kb-group"><h2>Release notes</h2><ul><li><a href="/docs/kernel/release/0.9.3/">NONOS 0.9.3 release notes</a></li><li><a href="/docs/kernel/release/0.9.2/">NONOS 0.9.2 release notes</a></li><li><a href="/docs/kernel/release/0.9.3.5/">NØNOS 0.9.3.5 (development state, BETA)</a></li><li><a href="/docs/kernel/release/nonos-harden/">nonos-harden: one GO or NO-GO before an image touches a machine</a></li></ul></section>
+      <section class="kb-group"><h2>Contributing</h2><ul><li><a href="/docs/kernel/contributing/">Contributing to NONOS</a></li><li><a href="/docs/kernel/contributing/tests-and-proofs/">Tests and proofs</a></li><li><a href="/docs/kernel/contributing/code-style/">Code style</a></li><li><a href="/docs/kernel/contributing/commits/">Commits</a></li><li><a href="/docs/kernel/contributing/review/">Review</a></li><li><a href="/docs/kernel/contributing/code-style-ui-copy/">Code style: UI copy</a></li></ul></section>
+      <section class="kb-group"><h2>Architectures</h2><ul><li><a href="/docs/kernel/architectures/">Architectures</a></li><li><a href="/docs/kernel/architectures/x86_64/">x86_64</a></li><li><a href="/docs/kernel/architectures/aarch64/">aarch64</a></li><li><a href="/docs/kernel/architectures/riscv64/">riscv64</a></li><li><a href="/docs/kernel/architectures/platform-state/">Platform state: CPU architectures, many cores, GPU</a></li></ul></section>
+    </div>
+  </aside>
+  <div class="kb-scrim" aria-hidden="true"></div>
+  <main class="kb-main" id="kb-content">
+  <article class="kb-article" id="top">
+    <nav class="kb-crumbs" aria-label="Where this page is"><a href="/docs/">Documentation</a><i>/</i><span>Kernel</span></nav>
+    <h1 class="kb-title">Panic and boot stop</h1>
+    <p class="kb-lede">What the kernel does when it cannot go on, and what you can do next.</p>
+    <div class="kb-meta">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>9 min read</span>
+      <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/kernel/panic-and-boot-stop.md" target="_blank" rel="noopener" title="The page as committed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M2 12h6.5M15.5 12H22"/></svg>637b04b</a>
+      <a href="https://github.com/NON-OS/microkernel/edit/main/docs/kernel/panic-and-boot-stop.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a>
+    </div>
+    <details class="kb-toc-m"><summary>On this page</summary><ol><li class="l2"><a href="#at-a-glance">At a glance</a></li><li class="l2"><a href="#what-to-do-after-a-stop">What to do after a stop</a></li><li class="l2"><a href="#a-boot-step-fails">A boot step fails</a></li><li class="l2"><a href="#which-screen-the-band-is-drawn-on">Which screen the band is drawn on</a></li><li class="l2"><a href="#the-two-refusals-before-init">The two refusals before init</a></li><li class="l2"><a href="#kernel-panic">Kernel panic</a></li><li class="l2"><a href="#cpu-exceptions">CPU exceptions</a></li><li class="l2"><a href="#kernel-heap-exhausted">Kernel heap exhausted</a></li><li class="l2"><a href="#tlb-shootdown-timeout">TLB shootdown timeout</a></li><li class="l2"><a href="#see-also">See also</a></li></ol></details>
+    <div class="kb-prose">
+<p>What the NONOS kernel does when it cannot go on, what the panel and the <a href="/docs/kernel/overview/glossary/#serial-console">serial console</a> show in each case, and what a person can do next.</p>
+<h2 id="at-a-glance" class="kb-h">At a glance<a class="kb-anchor" href="#at-a-glance" aria-label="Link to this section">#</a></h2>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Panel</th>
+<th>Serial console</th>
+<th>Other CPUs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A boot step fails</td>
+<td>notice band <code>NONOS BOOT STOPPED</code>, for most steps</td>
+<td><code>[FATAL]</code> line</td>
+<td>not started yet, or idle</td>
+</tr>
+<tr>
+<td>Install asked, no installer</td>
+<td>notice band</td>
+<td><code>[ERROR]</code> line</td>
+<td>keep idling</td>
+</tr>
+<tr>
+<td>Bootloader not admitted</td>
+<td>notice band</td>
+<td><code>[ERROR]</code> line</td>
+<td>keep idling</td>
+</tr>
+<tr>
+<td>Handoff refused</td>
+<td>breadcrumb strip, VGA text</td>
+<td><code>[NONOS] Handoff FAIL</code></td>
+<td>not started yet</td>
+</tr>
+<tr>
+<td>Kernel panic</td>
+<td>red band <code>KERNEL PANIC</code></td>
+<td>panic message, then a <code>[ZEROSTATE]</code> line</td>
+<td>stopped by NMI; wiped, off</td>
+</tr>
+<tr>
+<td>Kernel CPU exception</td>
+<td>nothing new</td>
+<td><code>[PANIC xx]</code>, after <code>[TRAP xx]</code> for some, then <code>[ZEROSTATE]</code> lines</td>
+<td>stopped by NMI; wiped, off</td>
+</tr>
+<tr>
+<td>Fault in a <a href="/docs/kernel/overview/glossary/#capsule">capsule</a></td>
+<td>nothing</td>
+<td><code>[TRAP xx]</code> for <code>PF</code>, <code>GP</code>, <code>UD</code></td>
+<td>unaffected; the capsule ends</td>
+</tr>
+<tr>
+<td>Kernel heap exhausted</td>
+<td>nothing new</td>
+<td><code>[OOM]</code> lines, then <code>[ZEROSTATE]</code> lines</td>
+<td>stopped by NMI; wiped, off</td>
+</tr>
+<tr>
+<td><a href="/docs/kernel/overview/glossary/#tlb-shootdown">TLB shootdown</a> timeout</td>
+<td>nothing new</td>
+<td><code>[FATAL]</code> line, then <code>[ZEROSTATE]</code> lines</td>
+<td>stopped by NMI; wiped, off</td>
+</tr>
+</tbody>
+</table></div>
+<p>A boot stop, an install or loader refusal and a refused handoff end in a loop that masks interrupts and halts the CPU, as <code>halt</code> does (<code>src/arch/x86_64/abi.rs:30-36</code>): no session has started, so nothing is held to wipe. A panic, a kernel CPU exception, an exhausted heap and a shootdown timeout come mid-session, and each leaves through the panic path, which wipes the heap and powers off (below). NONOS does not restart the machine on its own. Nothing in the kernel arms, feeds or stops the chipset watchdog that <code>detect_tco_watchdog</code> can find (<code>src/arch/x86_64/watchdog/mod.rs:24-25</code>). Whether firmware ever leaves one running was not tested in this release.</p>
+<h2 id="what-to-do-after-a-stop" class="kb-h">What to do after a stop<a class="kb-anchor" href="#what-to-do-after-a-stop" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Read the band. A boot stop names the step that failed, and the step names the subsystem. A panic names the source file and line.</li>
+<li>If the machine has a serial port, the console has the full sequence before the stop. On a running Standard image the Terminal's <code>log</code> command shows the same lines; after a stop the Terminal is not running.</li>
+<li>Try another <a href="/docs/kernel/install/boot-modes/">boot mode</a>. Safe Mode starts no network, no audio driver and no optional app.</li>
+<li>Report the machine with the step text; see <a href="/docs/kernel/hardware/report/">report a machine</a> and <a href="/docs/kernel/install/troubleshooting/">troubleshooting</a>.</li>
+</ul>
+<h2 id="a-boot-step-fails" class="kb-h">A boot step fails<a class="kb-anchor" href="#a-boot-step-fails" aria-label="Link to this section">#</a></h2>
+<p>A <a href="/docs/kernel/overview/glossary/#boot-stop">boot stop</a> goes through <code>stop</code> (<code>src/boot/stop.rs:25-42</code>). It prints <code>[FATAL] &lt;step&gt;: &lt;detail&gt;</code> on the serial console, draws a notice band titled <code>NONOS BOOT STOPPED</code> with the step, the detail and a hint line pointing to the serial log, and halts. Stages of kernel init call it through <code>fatal</code>, which first prints the step as an <code>[ERROR]</code> line (<code>src/kernel_core/init/entry/fatal.rs:19-22</code>).</p>
+<p>These are the steps that stop the boot this way, with the step text the <code>[FATAL]</code> line and the band show:</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Step text</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>arch GDT init failed</code></td>
+<td><code>init_cpu_tables</code> (<code>src/boot/main/core_init/cpu_tables.rs:28</code>)</td>
+</tr>
+<tr>
+<td><code>arch syscall init failed</code></td>
+<td><code>syscall::init</code> in <code>init_cpu_tables</code> (<code>src/boot/main/core_init/cpu_tables.rs:32</code>)</td>
+</tr>
+<tr>
+<td><code>preemption timer install failed</code></td>
+<td><code>install_on_bsp</code> (<code>src/boot/main/core_init/init_core_systems.rs:43</code>)</td>
+</tr>
+<tr>
+<td><code>security: speculation mitigations failed</code></td>
+<td><code>speculation::init</code> (<code>src/kernel_core/init/entry/init_core_services.rs:31</code>); <code>init</code> returns <code>Ok</code> on every path, so this stop never happens in this release (<code>src/security/hardening/speculation/init.rs:18-34</code>, <code>src/security/hardening/spectre_mitigations/init.rs:28-52</code>)</td>
+</tr>
+<tr>
+<td><code>crypto: init_rng failed</code></td>
+<td><code>init_rng</code> (<code>src/kernel_core/init/entry/init_core_services.rs:35</code>)</td>
+</tr>
+<tr>
+<td><code>ipc: init_ipc_secret failed</code></td>
+<td><code>init_ipc_secret</code> (<code>src/kernel_core/init/entry/init_core_services.rs:38</code>)</td>
+</tr>
+<tr>
+<td><code>smp: init_bsp failed</code></td>
+<td><code>init_bsp</code> (<code>src/kernel_core/init/entry/init_core_services.rs:41</code>)</td>
+</tr>
+<tr>
+<td><code>memory: init_unified_vm failed</code></td>
+<td><code>init_unified_vm</code> (<code>src/kernel_core/init/entry/init_vm_and_protection.rs:29</code>)</td>
+</tr>
+<tr>
+<td><code>memory: init_mmu failed</code></td>
+<td><code>init_mmu</code>, a CPU without NX (<code>src/kernel_core/init/entry/init_vm_and_protection.rs:42</code>)</td>
+</tr>
+<tr>
+<td><code>memory: protection flags unreadable</code></td>
+<td><code>protection_flags</code> (<code>src/kernel_core/init/entry/init_vm_and_protection.rs:47</code>)</td>
+</tr>
+<tr>
+<td><code>cpu: SSE bring-up failed</code></td>
+<td><code>enable_sse_avx</code> (<code>src/kernel_core/init/entry/init_extended_state.rs:31</code>)</td>
+</tr>
+<tr>
+<td><code>Init process creation failed</code></td>
+<td><code>boot::stop</code> after <code>create_process</code> (<code>src/kernel_core/init/entry/microkernel_main.rs:46</code>)</td>
+</tr>
+<tr>
+<td><code>Init address space creation failed</code></td>
+<td><code>create_address_space</code> (<code>src/kernel_core/init/entry/microkernel_main.rs:52</code>)</td>
+</tr>
+<tr>
+<td><code>Init kernel stack allocation failed</code></td>
+<td><code>allocate_kernel_stack</code> (<code>src/kernel_core/init/entry/microkernel_main.rs:56</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Three of these show no band. <code>memory: init_mmu failed</code>, <code>memory: protection flags unreadable</code> and <code>cpu: SSE bring-up failed</code> happen after the low identity map is gone and before the kernel maps the framebuffer, so they reach the serial console only; see the next section.</p>
+<p>One more step stops without a band. If the hardware reports memory encryption and turning it on fails, <code>init_memory_encryption</code> prints <code>[FATAL] memory encryption: hardware fault during enable</code> and halts, rather than run in plaintext on a machine that claims otherwise (<code>src/boot/main/init_memory_encryption.rs:22-50</code>).</p>
+<p><code>stop</code> halts only the CPU that calls it. The last three steps run after the other CPUs have started; they stay in their idle loops with nothing to run.</p>
+<h2 id="which-screen-the-band-is-drawn-on" class="kb-h">Which screen the band is drawn on<a class="kb-anchor" href="#which-screen-the-band-is-drawn-on" aria-label="Link to this section">#</a></h2>
+<p><code>screen</code> picks the framebuffer: the kernel's own mapping once <code>init_arch_framebuffer</code> has made it, and before that the loader's identity mapping of the firmware framebuffer, while that mapping still exists (<code>src/sys/boot_log/screen.rs:26-54</code>). <code>show_notice</code> then fills a band across the top and writes the lines, without allocating and without taking a lock (<code>src/sys/boot_log/notice_screen.rs:34-47</code>).</p>
+<p>Two cases show nothing on the panel. A stop between the removal of the low identity map in <code>init_vm_and_protection</code> and the framebuffer mapping later in kernel init has no framebuffer it may write to. A machine whose loader passed no framebuffer has none at all. In both cases the serial console is the only record; see <a href="/docs/kernel/kernel/logging/">logging</a>.</p>
+<h2 id="the-two-refusals-before-init" class="kb-h">The two refusals before init<a class="kb-anchor" href="#the-two-refusals-before-init" aria-label="Link to this section">#</a></h2>
+<p><code>microkernel_main</code> checks two things before it creates the first process. Nothing has been started yet, so there is nothing to undo.</p>
+<p>If the person chose to install from the boot menu and the image was built without first-boot setup or without the installer capsule, <code>HAS_INSTALLER</code> is false (<code>src/kernel_core/init/entry/install_refusal.rs:24-25</code>). <code>refuse_install_without_installer</code> then shows <code>Install NONOS: this image has no installer</code>, says that nothing was written to any disk and that the person should restart and choose another entry, and halts (<code>src/kernel_core/init/entry/install_refusal.rs:34-47</code>).</p>
+<p>If the kernel's own check of the bootloader refused it, or the boot carried no <a href="/docs/kernel/overview/glossary/#boot-root-record">boot-root record</a> or loader <a href="/docs/kernel/overview/glossary/#attestation-trailer">attestation trailer</a> to check, <code>refuse_unchecked_loader</code> shows <code>The bootloader failed the kernel's check</code> or <code>The bootloader could not be checked</code>, says that no program was started, and halts (<code>src/kernel_core/init/entry/loader_refusal.rs:27-48</code>). How that check works is on <a href="/docs/kernel/security/boot-chain-and-signatures/">boot chain and signatures</a>.</p>
+<p>A refused handoff stops even earlier, before the kernel trusts any framebuffer. That case is on <a href="/docs/kernel/kernel/boot-handoff/">boot handoff</a>.</p>
+<h2 id="kernel-panic" class="kb-h">Kernel panic<a class="kb-anchor" href="#kernel-panic" aria-label="Link to this section">#</a></h2>
+<p>A Rust panic in the kernel runs <code>panic</code> (<code>src/boot/panic/handler.rs:45-59</code>), which hands everything to <code>end</code> (<code>src/boot/panic/end.rs:30-44</code>):</p>
+<ol type="1">
+<li><code>end</code> takes the panic path with one compare-and-swap on a word that holds the stage and the CPU that took it (<code>src/boot/panic/stage.rs:46-52</code>). Only that CPU prints and paints.</li>
+<li>It prints <code>!!! KERNEL PANIC !!!</code> and the panic message, with its source location, on the serial console, and drains the debug ring there on kernels built with that feature.</li>
+<li><code>show</code> paints a red band across the top of the framebuffer with <code>KERNEL PANIC</code>, the source file and line, and <code>details on the serial console</code> (<code>src/sys/boot_log/panic_screen.rs:26-48</code>). Nothing is written to VGA text memory: 0xB8000 is in no process's address space, and the write once faulted a panic raised in one.</li>
+<li><code>send_panic_ipi</code> stops every other CPU with an NMI, which arrives even at a CPU that spins with interrupts masked (<code>src/smp/panic_ipi.rs:26-31</code>). In <code>on_nmi</code> each one marks itself halted and stops (<code>src/smp/nmi/handle.rs:32-48</code>).</li>
+<li>It prints <code>[ZEROSTATE] panic: cpus halted, wiping, powering off</code>, or <code>a cpu did not halt</code> in place of <code>cpus halted</code>, without the console lock, marks the wipe begun, then wipes the heap and powers off (<code>zerostate::panic_wipe_and_off</code>, <code>src/boot/panic/end.rs:51-60</code>).</li>
+</ol>
+<p>A fault or a second panic raised by the CPU that took the path, before its wipe began, goes straight to step 4. Any other CPU that enters parks for the NMI, and so does any entry after the wipe began.</p>
+<p>A power-off or reboot asked for after the panic path was taken parks too: <code>terminate</code> reads the panic stage before its own once-guard, so it never starts flushing disks and calling capsules while the panic path stops the CPUs (<code>src/security/zerostate/terminate.rs</code>). The other way round, a fault during a normal power-off's leave or wipe escalates to the panic path, which wipes the heap and powers off: the power-off ends, wiped, without finishing its own wipe of process memory. A double fault runs on a CPU's 16 KiB IST stack, in the kernel image's <code>.bss</code>; the wipe keeps <code>sp</code> ± 64 KiB and the whole image, so it never reaches the stack it runs on (<code>src/security/zerostate/panic_stack.rs</code>).</p>
+<h2 id="cpu-exceptions" class="kb-h">CPU exceptions<a class="kb-anchor" href="#cpu-exceptions" aria-label="Link to this section">#</a></h2>
+<p>A page fault, a general protection fault and an invalid opcode first print a <code>[TRAP xx]</code> line through <code>dump_trap</code>, with the privilege level, the instruction and stack pointers, the code and stack segments, flags, CR3, the address-space id, the pid, the error code and, for a page fault, CR2 (<code>src/arch/x86_64/diag/dump_trap.rs:23-67</code>). <code>xx</code> is the exception's short name: <code>PF</code>, <code>GP</code> or <code>UD</code>. Other exceptions print no <code>[TRAP xx]</code> line. A page fault prints its line before the kernel tries to resolve it, so a fault the kernel then resolves leaves a line too, and a fault from user mode adds the page-table walk to the address through <code>print_walk</code> (<code>src/arch/x86_64/diag/dump_trap.rs:64-66</code>).</p>
+<p>The page-fault <code>handle</code> first tries to resolve the fault, such as a page mapped on demand or a copy-on-write page (<code>src/interrupts/handlers/exceptions/page_fault.rs:31-53</code>). If it cannot:</p>
+<ul>
+<li>In user mode, <code>terminate_user_process</code> ends the capsule with exit status -11 (<code>src/interrupts/handlers/exceptions/page_fault.rs:71-77</code>). The rest of the system keeps running. Other exceptions in user mode end the capsule the same way with their own status, such as -4 for an invalid opcode, passed to <code>exit_and_yield</code> (<code>src/interrupts/handlers/exceptions/opcode.rs:79</code>).</li>
+<li>In kernel mode, <code>kernel_panic</code> prints <code>[PANIC PF] fatal kernel fault, no recovery path rip=</code> with the instruction address and <code>-- to the panic path: wipe, power off</code>, through <code>emit_fatal_notice</code> (<code>src/arch/x86_64/diag/fatal_notice.rs:19-25</code>), and leaves through <code>fatal</code> (<code>src/interrupts/handlers/exceptions/page_fault.rs:78-94</code>, <code>src/boot/panic/end.rs:47-49</code>): it prints <code>[ZEROSTATE] fatal kernel fault</code>, then steps 4 and 5 of a panic. Every exception's kernel branch ends the same way, the double fault and the machine check included.</li>
+</ul>
+<p>A kernel general protection fault prints its own <code>[PANIC GP]</code> line with the selector from the error code, through a local <code>emit_fatal_notice</code> (<code>src/interrupts/handlers/exceptions/gpf.rs:75-86</code>). A double fault uses <code>emit_fatal_notice_nolock</code>, which writes without taking the console lock, since the interrupted code may hold it (<code>src/interrupts/handlers/exceptions/double_fault.rs:27</code>).</p>
+<p>This path paints nothing on the panel, so on a machine without a serial port the machine simply powers off.</p>
+<h2 id="kernel-heap-exhausted" class="kb-h">Kernel heap exhausted<a class="kb-anchor" href="#kernel-heap-exhausted" aria-label="Link to this section">#</a></h2>
+<p>When the kernel heap cannot satisfy an allocation, <code>alloc_error_handler</code> calls <code>handle_oom</code> (<code>src/lib.rs:52-56</code>). <code>handle_oom</code> prints <code>[OOM] ALLOCATION FAILED</code> with the requested size and alignment, dumps the memory-map and surface accounting, prints <code>[OOM] to the panic path: wipe, power off</code> and leaves through <code>fatal</code>, as a kernel fault does (<code>src/entry/oom.rs:28-44</code>). The module forbids allocation on this path, which is why <code>handle_oom</code> prints the size through the console's own <code>print_dec</code> and not the formatter. The heap is the 64 MiB described on <a href="/docs/kernel/kernel/memory-and-paging/">memory and paging</a>.</p>
+<h2 id="tlb-shootdown-timeout" class="kb-h">TLB shootdown timeout<a class="kb-anchor" href="#tlb-shootdown-timeout" aria-label="Link to this section">#</a></h2>
+<p>When a CPU changes a page table and another CPU has not acknowledged the flush after <code>SHOOTDOWN_TIMEOUT_MS</code>, <code>fail_timed_out</code> prints <code>[FATAL] TLB shootdown timeout outstanding=n ms=2000</code>, reports where each CPU last was, and leaves through <code>fatal</code>, which stops the other CPUs, wipes and powers off (<code>src/memory/paging/manager/shootdown/slow.rs:45-53</code>). A stale translation could reach memory that was freed, so the kernel does not continue. See <a href="/docs/kernel/kernel/scheduler-and-smp/">scheduler and SMP</a>.</p>
+<h2 id="see-also" class="kb-h">See also<a class="kb-anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="/docs/kernel/kernel/boot-handoff/">Boot handoff</a></li>
+<li><a href="/docs/kernel/kernel/logging/">Logging</a></li>
+<li><a href="/docs/kernel/kernel/memory-and-paging/">Memory and paging</a></li>
+<li><a href="/docs/kernel/kernel/scheduler-and-smp/">Scheduler and SMP</a></li>
+<li><a href="/docs/kernel/install/recovery/">Recovery</a></li>
+<li><a href="/docs/kernel/security/reporting-a-vulnerability/">Reporting a vulnerability</a></li>
+</ul>
+    </div>
+    <nav class="kb-pager" aria-label="Previous and next page"><a class="kb-pg prev" href="/docs/kernel/kernel/logging/" rel="prev"><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Previous</small><b>Kernel logging</b></a><a class="kb-pg next" href="/docs/kernel/kernel/pci-and-acpi/" rel="next"><small>Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small><b>PCI and ACPI</b></a></nav>
+    <footer class="kb-foot">
+      <p>Documentation for NØNOS 0.9.3.5. Rendered from <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/kernel/panic-and-boot-stop.md" target="_blank" rel="noopener">docs/kernel/panic-and-boot-stop.md</a> in NON-OS/microkernel at commit
+      <code>637b04b</code>, 2026-11-08. Where a page and the code disagree, the code is what runs.</p>
+    </footer>
+  </article>
+  <aside class="kb-toc" aria-label="On this page"><div class="kb-toc-in"><p>On this page</p><ol><li class="l2"><a href="#at-a-glance">At a glance</a></li><li class="l2"><a href="#what-to-do-after-a-stop">What to do after a stop</a></li><li class="l2"><a href="#a-boot-step-fails">A boot step fails</a></li><li class="l2"><a href="#which-screen-the-band-is-drawn-on">Which screen the band is drawn on</a></li><li class="l2"><a href="#the-two-refusals-before-init">The two refusals before init</a></li><li class="l2"><a href="#kernel-panic">Kernel panic</a></li><li class="l2"><a href="#cpu-exceptions">CPU exceptions</a></li><li class="l2"><a href="#kernel-heap-exhausted">Kernel heap exhausted</a></li><li class="l2"><a href="#tlb-shootdown-timeout">TLB shootdown timeout</a></li><li class="l2"><a href="#see-also">See also</a></li></ol><div class="kb-toc-acts"><a href="https://github.com/NON-OS/microkernel/edit/main/docs/kernel/panic-and-boot-stop.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a><a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Back to top</a></div></div></aside>
+</main>
+</div>
+<div class="kb-search" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="kb-search-box">
+    <label class="kb-search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" placeholder="Search every page" autocomplete="off" spellcheck="false" aria-label="Search every page"><kbd>esc</kbd></label>
+    <div class="kb-results" role="listbox"></div>
+    <p class="kb-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></p>
+  </div>
+</div>
+<div class="kb-lightbox" hidden><button class="kb-icon kb-lb-close" type="button" aria-label="Close">×</button><div class="kb-lb-in"></div></div>
+</body>
+</html>

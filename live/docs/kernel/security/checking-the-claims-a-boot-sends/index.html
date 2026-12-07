@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en" data-v="202610102033">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Checking the security claims yourself: A boot sends nothing unexpected · NØNOS documentation</title>
+<meta name="description" content="What a boot sent is read off the wire, in two captures of the guest&#x27;s card.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/img/favicon.svg?v=202610102033" type="image/svg+xml">
+<link rel="canonical" href="https://nonos.software/docs/kernel/security/checking-the-claims-a-boot-sends/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NØNOS">
+<meta property="og:title" content="Checking the security claims yourself: A boot sends nothing unexpected">
+<meta property="og:description" content="What a boot sent is read off the wire, in two captures of the guest&#x27;s card.">
+<meta property="og:url" content="https://nonos.software/docs/kernel/security/checking-the-claims-a-boot-sends/">
+<meta property="og:image" content="https://nonos.software/assets/art/nonos-racks-og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/GeistVariable.woff2?v=202610102033" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/kdocs.css?v=202610102033">
+<script type="module" src="/js/app/kdocs.js?v=202610102033"></script>
+</head>
+<body class="kb">
+<a class="kb-skip" href="#kb-content">Skip to the page</a>
+<div class="kb-progress" aria-hidden="true"><i></i></div>
+<header class="kb-top">
+  <button class="kb-icon kb-menu" type="button" aria-label="Open the contents" aria-controls="kb-nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="kb-brand" href="/" aria-label="NØNOS home"><svg class="kb-mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></a>
+  <span class="kb-slash" aria-hidden="true">/</span>
+  <a class="kb-set" href="/docs/">Documentation</a>
+  <nav class="kb-sets" aria-label="Documentation sets">
+    <a href="/docs/" class="on">Kernel</a>
+    <a href="/docs/zkolang/">zKølang</a>
+    <a href="/papers/">Papers</a>
+  </nav>
+  <button class="kb-find" type="button" aria-label="Search the documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Search the docs</span><kbd>⌘K</kbd></button>
+  <a class="kb-icon kb-gh" href="https://github.com/NON-OS/microkernel/tree/main/docs" target="_blank" rel="noopener" aria-label="The documentation on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+  <a class="kb-get" href="/download/">Get 0.9.3.5</a>
+</header>
+<div class="kb-shell">
+  <aside class="kb-nav" id="kb-nav" aria-label="Every page">
+    <div class="kb-nav-in">
+      <a class="kb-home" href="/docs/">Where to start</a>
+      <section class="kb-group"><h2>Start here</h2><ul><li><a href="/docs/kernel/readme-where-to-start/">Where to start</a></li><li><a href="/docs/kernel/readme-a-security-reviewer/">A security reviewer</a></li><li><a href="/docs/kernel/readme-what-nonos-is/">What NONOS is</a></li><li><a href="/docs/kernel/readme-using-nonos/">Using NONOS</a></li><li><a href="/docs/kernel/readme-kernel/">Kernel</a></li><li><a href="/docs/kernel/readme-drivers/">Drivers</a></li><li><a href="/docs/kernel/readme-userland/">Userland</a></li><li><a href="/docs/kernel/readme-architectures/">Architectures</a></li></ul></section>
+      <section class="kb-group"><h2>What NONOS is</h2><ul><li><a href="/docs/kernel/overview/">The NONOS overview</a></li><li><a href="/docs/kernel/overview/glossary/">Glossary</a></li><li><a href="/docs/kernel/overview/mission/">Mission</a></li><li><a href="/docs/kernel/overview/architecture/">Architecture</a></li><li><a href="/docs/kernel/overview/design-principles/">Design principles</a></li><li><a href="/docs/kernel/overview/threat-model/">Threat model</a></li><li><a href="/docs/kernel/overview/faq/">FAQ</a></li><li><a href="/docs/kernel/overview/proving-the-kernel/">Proving the NØNOS kernel core in Lean</a></li><li><a href="/docs/kernel/overview/decisions/">Design decisions</a></li><li><a href="/docs/kernel/overview/diagrams/">Diagrams</a></li></ul></section>
+      <section class="kb-group"><h2>Install</h2><ul><li><a href="/docs/kernel/install/">Installing NONOS</a></li><li><a href="/docs/kernel/install/requirements/">Requirements</a></li><li><a href="/docs/kernel/install/get-an-image/">Get an image</a></li><li><a href="/docs/kernel/install/usb-stick/">Write a USB stick</a></li><li><a href="/docs/kernel/install/boot-modes/">Boot modes</a></li><li><a href="/docs/kernel/install/first-boot/">First boot</a></li><li><a href="/docs/kernel/install/install-to-disk/">Install to disk</a></li><li><a href="/docs/kernel/install/troubleshooting/">Troubleshooting</a></li><li><a href="/docs/kernel/install/update/">Update</a></li><li><a href="/docs/kernel/install/recovery/">Recovery</a></li></ul></section>
+      <section class="kb-group"><h2>Using NONOS</h2><ul><li><a href="/docs/kernel/using/">Using NONOS</a></li><li><a href="/docs/kernel/using/privacy-network/">Privacy networks</a></li><li><a href="/docs/kernel/using/wifi-and-networking/">Wi-Fi and networking</a></li><li><a href="/docs/kernel/using/desktop/">The desktop</a></li><li><a href="/docs/kernel/using/files/">Files</a></li><li><a href="/docs/kernel/using/apps/">Everyday apps</a></li><li><a href="/docs/kernel/using/settings/">Settings</a></li><li><a href="/docs/kernel/using/browser/">The Browser</a></li><li><a href="/docs/kernel/using/terminal/">Terminal</a></li><li><a href="/docs/kernel/using/command-line-tools/">Command-line tools</a></li><li><a href="/docs/kernel/using/linux-programs/">Linux programs</a></li><li><a href="/docs/kernel/using/local-ai/">Local model</a></li><li><a href="/docs/kernel/using/wallet/">Wallet</a></li><li><a href="/docs/kernel/using/marketplace/">Marketplace</a></li><li><a href="/docs/kernel/using/audio/">Sound and media</a></li><li><a href="/docs/kernel/using/keyboard-layouts/">Keyboard layouts</a></li><li><a href="/docs/kernel/using/audit/">The exposure map</a></li><li><a href="/docs/kernel/using/linux-box/">Run a program in a box</a></li><li><a href="/docs/kernel/using/privacy-apps/">Privacy apps</a></li><li><a href="/docs/kernel/using/monero/">Monero wallet</a></li><li><a href="/docs/kernel/using/simplex/">SimpleX Chat</a></li><li><a href="/docs/kernel/using/darkfi/">DarkFi</a></li></ul></section>
+      <section class="kb-group"><h2>Hardware</h2><ul><li><a href="/docs/kernel/hardware/matrix/">Hardware support matrix</a></li><li><a href="/docs/kernel/hardware/report/">Reporting a machine</a></li><li><a href="/docs/kernel/hardware/coverage/">Hardware coverage map</a></li><li><a href="/docs/kernel/hardware/real-hardware-kit/">The real-hardware kit</a></li><li><a href="/docs/kernel/hardware/mainstream/">Mainstream hardware</a></li><li><a href="/docs/kernel/hardware/real-hardware-checklist/">The real-hardware checklist</a></li><li><a href="/docs/kernel/hardware/gpu/">GPUs: what NONOS drives today, and what comes next</a></li><li><a href="/docs/kernel/hardware/coverage-storage/">Coverage: Storage</a></li><li><a href="/docs/kernel/hardware/coverage-net/">Coverage: Wired Ethernet</a></li><li><a href="/docs/kernel/hardware/coverage-gpu/">Coverage: Graphics</a></li><li><a href="/docs/kernel/hardware/coverage-platform/">Coverage: Platform and IOMMU</a></li><li><a href="/docs/kernel/hardware/bring-up/">Bring-up plans</a></li><li><a href="/docs/kernel/hardware/booted/">Hardware support by class, and the gaps in order (2026-10-24)</a></li><li><a href="/docs/kernel/hardware/coverage-wifi/">Coverage: Wi-Fi</a></li><li><a href="/docs/kernel/hardware/coverage-usb/">Coverage: USB</a></li><li><a href="/docs/kernel/hardware/coverage-audio/">Coverage: Audio</a></li><li><a href="/docs/kernel/hardware/coverage-input/">Coverage: Input, EC and battery</a></li><li><a href="/docs/kernel/hardware/platform-ids/">Platform controller ids</a></li><li><a href="/docs/kernel/hardware/procedure-gop/">Procedure: the firmware framebuffer (GOP) on a real machine</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel</h2><ul><li><a href="/docs/kernel/kernel/">The kernel</a></li><li><a href="/docs/kernel/kernel/boot-handoff/">Boot handoff</a></li><li><a href="/docs/kernel/kernel/memory-and-paging/">Memory and paging</a></li><li><a href="/docs/kernel/kernel/scheduler-and-smp/">Scheduler and SMP</a></li><li><a href="/docs/kernel/kernel/syscalls/">System calls</a></li><li><a href="/docs/kernel/kernel/capabilities/">Capabilities</a></li><li><a href="/docs/kernel/kernel/ipc/">IPC</a></li><li><a href="/docs/kernel/kernel/processes-and-spawn/">Processes and capsule spawn</a></li><li><a href="/docs/kernel/kernel/iommu/">IOMMU</a></li><li><a href="/docs/kernel/kernel/hardware-broker/">The hardware broker</a></li><li><a href="/docs/kernel/kernel/frame-allocator/">Frame allocator</a></li><li><a href="/docs/kernel/kernel/futex/">Futex</a></li><li><a href="/docs/kernel/kernel/timers/">Timers and clocks</a></li><li><a href="/docs/kernel/kernel/logging/">Kernel logging</a></li><li><a href="/docs/kernel/kernel/panic-and-boot-stop/">Panic and boot stop</a></li><li><a href="/docs/kernel/kernel/pci-and-acpi/">PCI and ACPI</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel internals</h2><ul><li><a href="/docs/kernel/internals/">Kernel internals: the source map</a></li><li><a href="/docs/kernel/internals/crypto/">crypto</a></li><li><a href="/docs/kernel/internals/security/">security</a></li><li><a href="/docs/kernel/internals/capabilities/">capabilities</a></li><li><a href="/docs/kernel/internals/fs/">fs</a></li><li><a href="/docs/kernel/internals/ipc/">ipc</a></li><li><a href="/docs/kernel/internals/arch/">arch</a></li><li><a href="/docs/kernel/internals/hardware/">hardware, bus and drivers</a></li><li><a href="/docs/kernel/internals/memory/">memory</a></li><li><a href="/docs/kernel/internals/boot/">boot and entry</a></li><li><a href="/docs/kernel/internals/kernel-core/">kernel_core</a></li><li><a href="/docs/kernel/internals/process/">process, sched, smp and context</a></li><li><a href="/docs/kernel/internals/interrupts/">interrupts</a></li><li><a href="/docs/kernel/internals/syscall/">syscall and usercopy</a></li><li><a href="/docs/kernel/internals/elf/">elf</a></li><li><a href="/docs/kernel/internals/services/">services</a></li><li><a href="/docs/kernel/internals/userspace/">userspace</a></li><li><a href="/docs/kernel/internals/support/">sys, time and log</a></li></ul></section>
+      <section class="kb-group"><h2>Security</h2><ul><li><a href="/docs/kernel/security/">Security</a></li><li><a href="/docs/kernel/security/protections-and-limits/">Protections and limits</a></li><li><a href="/docs/kernel/security/boot-chain-and-signatures/">Boot chain and signatures</a></li><li><a href="/docs/kernel/security/stark-attestation/">STARK attestation</a></li><li><a href="/docs/kernel/security/rollback-protection/">Rollback protection</a></li><li><a href="/docs/kernel/security/measured-boot-and-tpm/">Measured boot and the TPM</a></li><li><a href="/docs/kernel/security/capsule-isolation/">Capsule isolation</a></li><li><a href="/docs/kernel/security/device-secrets-and-keys/">Device secrets and keys</a></li><li><a href="/docs/kernel/security/randomness-and-cryptography/">Randomness and cryptography</a></li><li><a href="/docs/kernel/security/tls-and-certificates/">TLS and certificate trust</a></li><li><a href="/docs/kernel/security/anonymity-transports/">How the Nym and Anyone transports are built</a></li><li><a href="/docs/kernel/security/checking-the-claims/">Checking the security claims yourself</a><ul style="padding-left:12px"><li><a href="/docs/kernel/security/checking-the-claims-what-you-need/">What you need</a></li><li><a href="/docs/kernel/security/checking-the-claims-ring-0-stays/">Ring 0 stays within its budget</a></li><li><a href="/docs/kernel/security/checking-the-claims-every-capability-and/">Every capability and control is enforced</a></li><li><a href="/docs/kernel/security/checking-the-claims-every-capability-and-2/">Every capability and control is enforced, continued</a></li><li><a href="/docs/kernel/security/checking-the-claims-a-removed-control/">A removed control is noticed</a></li><li><a href="/docs/kernel/security/checking-the-claims-a-boot-sends/" aria-current="page">A boot sends nothing unexpected</a></li><li><a href="/docs/kernel/security/checking-the-claims-an-amnesic-boot/">An amnesic boot writes nothing</a></li><li><a href="/docs/kernel/security/checking-the-claims-signed-artifacts-verify/">Signed artifacts verify and tampered ones are refused</a></li><li><a href="/docs/kernel/security/checking-the-claims-signed-artifacts-verify-2/">Signed artifacts verify and tampered ones are refused, continued</a></li><li><a href="/docs/kernel/security/checking-the-claims-the-whole-image/">The whole-image report and the authority map</a></li><li><a href="/docs/kernel/security/checking-the-claims-the-whole-image-2/">The whole-image report and the authority map, continued</a></li><li><a href="/docs/kernel/security/checking-the-claims-what-a-running/">What a running machine shows about itself</a></li><li><a href="/docs/kernel/security/checking-the-claims-what-a-running-2/">What a running machine shows about itself, continued</a></li></ul></li><li><a href="/docs/kernel/security/reporting-a-vulnerability/">Reporting a vulnerability</a></li><li><a href="/docs/kernel/security/privacy-guarantees/">Privacy guarantees</a></li><li><a href="/docs/kernel/security/checking-the-claims-attestation-proofs/">Attestation proofs verify, and altered ones are refused</a></li><li><a href="/docs/kernel/security/privacy/">Privacy: every way off the machine</a></li><li><a href="/docs/kernel/security/service-names/">Service names</a></li><li><a href="/docs/kernel/security/audits/drivers/">Driver audit, 2026-10-11</a></li></ul></section>
+      <section class="kb-group"><h2>nsh: the attested shell</h2><ul><li><a href="/docs/kernel/nsh/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire/">nsh/1 wire format</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire-session/">nsh/1 session frames</a></li><li><a href="/docs/kernel/nsh/nsh-v1-attest/">nsh/1 host attestation</a></li><li><a href="/docs/kernel/nsh/nonosatt-v5/">NONOSATT version 5</a></li><li><a href="/docs/kernel/nsh/nsh-v1-roles/">nsh/1 roles and grants</a></li><li><a href="/docs/kernel/nsh/nsh-v1-record/">nsh/1 session record</a></li><li><a href="/docs/kernel/nsh/nsh-v1-refusals/">nsh/1 refusals</a></li><li><a href="/docs/kernel/nsh/nsh-server-runbook/">nsh in the server profile: the runbook</a></li><li><a href="/docs/kernel/nsh/nsh-front-devkit/">nsh.front / nsh.attest: the in-guest nsh/1 host</a></li><li><a href="/docs/kernel/nsh/nsh-vps-runbook/">nsh on a NØNOS guest: the runbook</a></li></ul></section>
+      <section class="kb-group"><h2>Drivers</h2><ul><li><a href="/docs/kernel/drivers/">Drivers</a></li><li><a href="/docs/kernel/drivers/storage/">Storage drivers</a></li><li><a href="/docs/kernel/drivers/broker-api/">Broker API</a></li><li><a href="/docs/kernel/drivers/writing-a-driver/">Writing a driver</a></li><li><a href="/docs/kernel/drivers/platform/">Platform</a></li><li><a href="/docs/kernel/drivers/display/">Display</a></li><li><a href="/docs/kernel/drivers/audio/">Audio: Intel HD Audio</a></li><li><a href="/docs/kernel/drivers/input/">Input drivers</a></li><li><a href="/docs/kernel/drivers/usb/">USB and the xHCI host controller</a></li><li><a href="/docs/kernel/drivers/wifi/">Wi-Fi drivers</a></li><li><a href="/docs/kernel/drivers/ethernet/">Ethernet drivers</a></li></ul></section>
+      <section class="kb-group"><h2>Userland</h2><ul><li><a href="/docs/kernel/userland/">Userland</a></li><li><a href="/docs/kernel/userland/manifests-and-capabilities/">Manifests and capabilities</a></li><li><a href="/docs/kernel/userland/libc/">libc and the Rust runtimes</a></li><li><a href="/docs/kernel/userland/writing-an-app/">Writing an app</a></li><li><a href="/docs/kernel/userland/shipping-an-app/">Shipping an app</a></li><li><a href="/docs/kernel/userland/signing-and-publisher-keys/">Signing and publisher keys</a></li><li><a href="/docs/kernel/userland/ipc-services/">IPC services</a></li><li><a href="/docs/kernel/userland/prove-job/">The prover job</a></li><li><a href="/docs/kernel/userland/linux-personality/">The Linux personality</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue/">The marketplace catalogue</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue-authentication/">Catalogue authentication</a></li></ul></section>
+      <section class="kb-group"><h2>ABI</h2><ul><li><a href="/docs/kernel/abi/">The ABI</a></li><li><a href="/docs/kernel/abi/capabilities/">Capabilities ABI</a></li><li><a href="/docs/kernel/abi/broker/">Broker</a></li><li><a href="/docs/kernel/abi/syscalls/">Syscalls</a></li><li><a href="/docs/kernel/abi/errors/">Errors</a></li><li><a href="/docs/kernel/abi/ipc/">IPC</a></li><li><a href="/docs/kernel/abi/driver_broker_abi/">Driver Broker ABI</a></li></ul></section>
+      <section class="kb-group"><h2>AgentProof</h2><ul><li><a href="/docs/kernel/agentproof/policy-format/">AgentProof box policies: the nonos-box 1 file</a></li><li><a href="/docs/kernel/agentproof/receipt/">AgentProof receipt v0: the format and the offline verifier</a></li><li><a href="/docs/kernel/agentproof/quickstart/">AgentProof quickstart: run an agent in a box and read what it tried</a></li><li><a href="/docs/kernel/agentproof/gauntlet/">The AgentProof Gauntlet: run an agent in a box on every change</a></li><li><a href="/docs/kernel/agentproof/receipt-verify/">The AgentProof receipt verifier</a></li></ul></section>
+      <section class="kb-group"><h2>Marketplace</h2><ul><li><a href="/docs/kernel/market/app-images/">App images: building and re-pinning one</a></li><li><a href="/docs/kernel/market/catalogue-boot-plan/">05: the boot plan for the 17 catalogue apps (0.9.3)</a></li></ul></section>
+      <section class="kb-group"><h2>Build</h2><ul><li><a href="/docs/kernel/build/">Build NONOS</a></li><li><a href="/docs/kernel/build/profiles/">Profiles</a></li><li><a href="/docs/kernel/build/reproducible-builds/">Reproducible builds</a></li><li><a href="/docs/kernel/build/sbom/">SBOM</a></li><li><a href="/docs/kernel/build/toolchain/">Toolchain</a></li><li><a href="/docs/kernel/build/host-tools/">Host tools</a></li><li><a href="/docs/kernel/build/ci/">CI</a></li><li><a href="/docs/kernel/build/nix-flake/">The Nix flake</a></li><li><a href="/docs/kernel/build/make-targets/">Make targets</a></li><li><a href="/docs/kernel/build/seal/">The seal</a></li><li><a href="/docs/kernel/build/reproduce-the-proofs/">Reproduce the proofs</a></li><li><a href="/docs/kernel/build/dev-mirror/">The development mirror</a></li><li><a href="/docs/kernel/build/feature-inventory/">Features: what the default image carries, and what it does not</a></li></ul></section>
+      <section class="kb-group"><h2>Release notes</h2><ul><li><a href="/docs/kernel/release/0.9.3/">NONOS 0.9.3 release notes</a></li><li><a href="/docs/kernel/release/0.9.2/">NONOS 0.9.2 release notes</a></li><li><a href="/docs/kernel/release/0.9.3.5/">NØNOS 0.9.3.5 (development state, BETA)</a></li><li><a href="/docs/kernel/release/nonos-harden/">nonos-harden: one GO or NO-GO before an image touches a machine</a></li></ul></section>
+      <section class="kb-group"><h2>Contributing</h2><ul><li><a href="/docs/kernel/contributing/">Contributing to NONOS</a></li><li><a href="/docs/kernel/contributing/tests-and-proofs/">Tests and proofs</a></li><li><a href="/docs/kernel/contributing/code-style/">Code style</a></li><li><a href="/docs/kernel/contributing/commits/">Commits</a></li><li><a href="/docs/kernel/contributing/review/">Review</a></li><li><a href="/docs/kernel/contributing/code-style-ui-copy/">Code style: UI copy</a></li></ul></section>
+      <section class="kb-group"><h2>Architectures</h2><ul><li><a href="/docs/kernel/architectures/">Architectures</a></li><li><a href="/docs/kernel/architectures/x86_64/">x86_64</a></li><li><a href="/docs/kernel/architectures/aarch64/">aarch64</a></li><li><a href="/docs/kernel/architectures/riscv64/">riscv64</a></li><li><a href="/docs/kernel/architectures/platform-state/">Platform state: CPU architectures, many cores, GPU</a></li></ul></section>
+    </div>
+  </aside>
+  <div class="kb-scrim" aria-hidden="true"></div>
+  <main class="kb-main" id="kb-content">
+  <article class="kb-article" id="top">
+    <nav class="kb-crumbs" aria-label="Where this page is"><a href="/docs/">Documentation</a><i>/</i><span>Security</span></nav>
+    <h1 class="kb-title">Checking the security claims yourself: A boot sends nothing unexpected</h1>
+    <p class="kb-lede">What a boot sent is read off the wire, in two captures of the guest&#x27;s card.</p>
+    <div class="kb-meta">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>6 min read</span>
+      <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/security/checking-the-claims-a-boot-sends.md" target="_blank" rel="noopener" title="The page as committed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M2 12h6.5M15.5 12H22"/></svg>637b04b</a>
+      <a href="https://github.com/NON-OS/microkernel/edit/main/docs/security/checking-the-claims-a-boot-sends.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a>
+    </div>
+    <details class="kb-toc-m"><summary>On this page</summary><ol><li class="l2"><a href="#a-boot-sends-nothing-unexpected">A boot sends nothing unexpected</a></li></ol></details>
+    <div class="kb-prose">
+<p>Part of <a href="/docs/kernel/security/checking-the-claims/">Checking the security claims yourself</a>.</p>
+<h2 id="a-boot-sends-nothing-unexpected" class="kb-h">A boot sends nothing unexpected<a class="kb-anchor" href="#a-boot-sends-nothing-unexpected" aria-label="Link to this section">#</a></h2>
+<p>What a boot sent is read off the wire, in two captures of the guest's card. A QEMU boot with a network card, <code>QEMU_NET_MODE</code> set to <code>nat</code> or <code>hostfwd</code>, adds two <code>filter-dump</code>s of that card's netdev (<code>mk/10-qemu.mk:124-143</code>, and <code>capture</code> in <code>tools/nonos_qemu/machine.py</code> for <code>tools/nonos-qemu --capture</code>):</p>
+<ul>
+<li><code>queue=rx</code>, the netdev's receive queue, to <code>QEMU_NET_CAPTURE</code>: every frame the guest sent, and nothing else. This is the egress, and it is what is judged.</li>
+<li><code>queue=tx</code>, to the same name ending <code>-in.pcap</code>: what the network sent the guest. It is read only for the relays an authority's consensus names. The guest cannot write into it, so it cannot vouch for a host.</li>
+</ul>
+<p>The mode defaults to <code>nat</code> and the capture to <code>target/qemu-net.pcap</code>; <code>QEMU_NET_MODE=off</code> attaches no card, and an empty <code>QEMU_NET_CAPTURE</code> boots without a capture.</p>
+<p><code>tools/nonos-pcap-egress</code> judges every egress frame (<code>tools/nonos_egress/</code>, the rules in <code>judge.py</code>). No source address is exempt: the guest picks its own, so a frame from QEMU's host address is judged like any other. The only frames not judged as the guest's are the firmware's. Those are ARP, DHCP, and IPv6 neighbour discovery and multicast listener messages, from the NIC's assigned address (<code>--nic-mac</code>, QEMU's <code>52:54:00:12:34:56</code> by default), sent before NONOS sends a frame of its own. Any other frame from that address fails as <code>mac</code>. The run fails on any of these, each named in the output as <code>[egress] FAIL &lt;kind&gt;: &lt;what&gt;</code>:</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>kind</th>
+<th>what</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dns</code></td>
+<td>UDP or TCP to port 53 or 853</td>
+</tr>
+<tr>
+<td><code>ntp</code></td>
+<td>UDP to port 123</td>
+</tr>
+<tr>
+<td><code>discovery</code></td>
+<td>mDNS (5353), LLMNR (5355), SSDP (1900), NetBIOS (137, 138)</td>
+</tr>
+<tr>
+<td><code>ipv6</code></td>
+<td>any IPv6 frame that is not the firmware's</td>
+</tr>
+<tr>
+<td><code>ethertype</code></td>
+<td>any frame neither IPv4 nor ARP: 802.1Q-tagged, LLDP, anything else</td>
+</tr>
+<tr>
+<td><code>ip-proto</code></td>
+<td>IPv4 that is not TCP or UDP, ICMP included</td>
+</tr>
+<tr>
+<td><code>mac</code></td>
+<td>a source that is not a locally administered unicast address, or the NIC's assigned address on a frame the firmware may not send</td>
+</tr>
+<tr>
+<td><code>arp</code></td>
+<td>an ARP sender address that is not the frame's source</td>
+</tr>
+<tr>
+<td><code>dhcp-id</code></td>
+<td>DHCP option 12, 60, 77, 81 or 97 (a hostname, vendor class, user class, FQDN or machine UUID), or a chaddr or client identifier (option 61) that is not type 1 and the frame's source, on any DHCP message, broadcast or not</td>
+</tr>
+<tr>
+<td><code>dhcp-opt</code></td>
+<td>any other DHCP option but 50, 53, 54, 55 and 57, or sname or file not empty (so option 52 cannot move options there)</td>
+</tr>
+<tr>
+<td><code>dhcp-dst</code></td>
+<td>DHCP to an address neither 255.255.255.255 nor a server that an OFFER or ACK in the ingress named, by its source or option 54</td>
+</tr>
+<tr>
+<td><code>sni</code></td>
+<td>a TLS server name not on the allow-list</td>
+</tr>
+<tr>
+<td><code>http</code></td>
+<td>a plaintext HTTP Host not on the allow-list, to any address, or a request with no Host to an address and port the image does not pin</td>
+</tr>
+<tr>
+<td><code>peer</code></td>
+<td>a TCP or UDP address and port neither pinned nor a relay</td>
+</tr>
+</tbody>
+</table></div>
+<p>The allow-list is a committed file, <code>tools/nonos_egress/allowlist.json</code> (format <code>nonos-egress-allow/1</code>). It lists the names, and each pinned address with its port:</p>
+<ul>
+<li>Nym's directory API: <code>live.rs</code> and <code>fetch_at.rs</code>'s <code>HTTPS_PORT</code>, in <code>capsule_net_nym/src/directory_sync</code>;</li>
+<li>the Nym gateways it enters through, each with its port: <code>capsule_net_nym/src/state/bootstrap.rs</code> (it reaches no mix node itself);</li>
+<li>Anyone's directory authorities, each with its <code>dir_port</code>: <code>capsule_net_anon/src/directory/authority/list.rs</code>. These are marked as authorities.</li>
+</ul>
+<p><code>--check-allowlist</code> scrapes those sources (<code>scrape.py</code>) and exits 2 when they say something else, so a changed pin waits for a reviewer to commit the new list. The firmware's DHCP, from the NIC's address before the OS sends, is held to the three DHCP rules too; it is spared only the guest's other rules. Relays come from the ingress: each TCP stream an authority sent from its pinned address and port is joined, its HTTP body inflated when it is zlib, and each <code>r</code> line's address with its ORPort (and DirPort, when it has one) taken.</p>
+<p>A capture that is damaged anywhere is unreadable (exit 2): a record cut short, longer than its original length or the snap length, or bytes left over after the last record. It is never judged on the part that parsed. A capture in which the guest sent nothing is <code>EMPTY</code> (exit 3). <code>--expect-silence</code> takes silence as the claim, for an image with no network. One with no DHCP, or no pinned peer reached, is <code>INCOMPLETE</code> (exit 4): the boot did not get far enough to show anything. Each peer is printed with a frame count and why it was allowed (<code>pinned</code> or <code>relay</code>), or <code>unchosen</code> when it fails. The DHCP parameter request list and every TLS server name and HTTP host are printed as well. <code>--json FILE</code> writes the whole report.</p>
+<div class="kb-code"><div class="kb-code-bar"><span>shell</span><button class="kb-copy" type="button">Copy</button></div><pre><code><span class="hf">python3</span> tools/nonos-pcap-egress <span class="ha">--self-test</span>
+<span class="hf">python3</span> tools/nonos_egress/mutants.py
+<span class="hf">python3</span> tools/nonos-pcap-egress EGRESS <span class="ha">--ingress</span> INGRESS <span class="ha">--json</span> report.json</code></pre></div>
+<p><code>--self-test</code> builds a clean boot, one capture per rule, and the evasions an image under test could try:</p>
+<ul>
+<li>DNS from QEMU's host address;</li>
+<li>anything but ARP, DHCP or neighbour discovery from the NIC's address before the OS, and the firmware's own DHCP with a vendor class, an option it may not send, or an off-network destination;</li>
+<li>DHCP to an address the guest picked, with data in option 224, or a renewal to a server the egress alone names, or one a NAK named;</li>
+<li>a consensus sent in the egress, or from an authority's address on another port;</li>
+<li>802.1Q, LLDP, ICMP with a payload, and GRE.</li>
+</ul>
+<p>It also covers the identity rules, a capture cut inside a record (2000 cuts, each unreadable), 2000 corrupted copies (each a verdict or unreadable, never an exception), the empty and incomplete minimums, and the allow-list against the sources. <code>mutants.py</code> undoes each rule in turn and requires the self-test to fail on every one: 26 mutants, all caught. The flake's <code>static-abi</code> check runs both (<code>tools/nix/checks.nix</code>).</p>
+<p><code>scripts/no_telemetry_qemu_capture.sh</code> is the boot form (<code>make nonos-mk-no-telemetry-capture</code>, <code>mk/50-ci.mk</code>). With <code>NONOS_NO_TELEMETRY_IMAGE=&lt;nonos.img&gt;</code> it boots that image headless through <code>tools/nonos-qemu --capture</code> for <code>NONOS_NO_TELEMETRY_TIMEOUT</code> seconds (180 by default), or until <code>NONOS_NO_TELEMETRY_EXPECT</code> is on the serial console. It checks the allow-list against the sources first. A boot that stopped before its time (<code>tools/nonos-qemu</code> exits 0 only for one still running at the timeout, or one that printed the line expected) is <code>STOPPED</code>, exit 5, whatever the capture says. Without an image it boots <code>make nonos-mk-run-serial-net</code>, and <code>NONOS_NO_TELEMETRY_BOOT_CMD</code> replaces both. It prints <code>PASS</code>, <code>FAIL</code> (exit 1), <code>GAP</code> (exit 2), <code>EMPTY</code> (3), <code>INCOMPLETE</code> (4) or <code>STOPPED</code> (5), and writes <code>report.json</code> to <code>target/no-telemetry</code>.</p>
+<p><code>make nonos-mk-qemu-net-audit</code> checks the QEMU command lines instead, read from five <code>make -n</code> runs of the serial boot targets (<code>default_cmd</code>, <code>scripts/audit_qemu_network_mode.sh:30-43</code>). Its first check expects the default serial boot to attach no network card, but <code>QEMU_NET_MODE</code> defaults to <code>nat</code> (<code>mk/10-qemu.mk:35</code>), so by the code that check fails at this commit.</p>
+<p>Only make runs the boot forms: the target <code>ci-soak</code> runs the capture and <code>ci-security</code> the audit (<code>mk/50-ci.mk</code>). No GitHub workflow calls either target. The results of a booted run are in <a href="/docs/kernel/security/privacy-guarantees/">Privacy guarantees</a>.</p>
+    </div>
+    <nav class="kb-pager" aria-label="Previous and next page"><a class="kb-pg prev" href="/docs/kernel/security/checking-the-claims-a-removed-control/" rel="prev"><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Previous</small><b>Checking the security claims yourself: A removed control is noticed</b></a><a class="kb-pg next" href="/docs/kernel/security/checking-the-claims-an-amnesic-boot/" rel="next"><small>Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small><b>Checking the security claims yourself: An amnesic boot writes nothing</b></a></nav>
+    <footer class="kb-foot">
+      <p>Documentation for NØNOS 0.9.3.5. Rendered from <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/security/checking-the-claims-a-boot-sends.md" target="_blank" rel="noopener">docs/security/checking-the-claims-a-boot-sends.md</a> in NON-OS/microkernel at commit
+      <code>637b04b</code>, 2026-11-08. Where a page and the code disagree, the code is what runs.</p>
+    </footer>
+  </article>
+  <aside class="kb-toc" aria-label="On this page"><div class="kb-toc-in"><p>On this page</p><ol><li class="l2"><a href="#a-boot-sends-nothing-unexpected">A boot sends nothing unexpected</a></li></ol><div class="kb-toc-acts"><a href="https://github.com/NON-OS/microkernel/edit/main/docs/security/checking-the-claims-a-boot-sends.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a><a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Back to top</a></div></div></aside>
+</main>
+</div>
+<div class="kb-search" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="kb-search-box">
+    <label class="kb-search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" placeholder="Search every page" autocomplete="off" spellcheck="false" aria-label="Search every page"><kbd>esc</kbd></label>
+    <div class="kb-results" role="listbox"></div>
+    <p class="kb-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></p>
+  </div>
+</div>
+<div class="kb-lightbox" hidden><button class="kb-icon kb-lb-close" type="button" aria-label="Close">×</button><div class="kb-lb-in"></div></div>
+</body>
+</html>

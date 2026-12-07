@@ -1,0 +1,38 @@
+[
+  {
+    "slug": "eth-milan-2026",
+    "kind": "Talk",
+    "date": "May 2026",
+    "title": "ETH Milan",
+    "where": "Milan, Italy",
+    "text": "NØNOS on the main stage: one operating system for every high-stakes job, from the wallet host and the validator node to the developer machine and the autonomous agent runtime. A verified OS presented to a room that runs the infrastructure it is built for.",
+    "facts": { "format": "stage talk", "shown": "the capsule model, the attestation gate, where NØNOS runs" },
+    "photos": [
+      { "video": "/assets/events/eth-milan.mp4", "poster": "/assets/events/eth-milan-poster.jpg", "caption": "ETH Milan · on stage", "tall": true },
+      { "src": "/assets/events/eth-milan-1.jpg", "alt": "Speaking on the ETH Milan stage with the slide One operating system, every high-stakes job", "caption": "One operating system, every high-stakes job", "tall": true },
+      { "src": "/assets/events/eth-milan-2.jpg", "alt": "On the ETH Milan stage", "caption": "The stage", "tall": true }
+    ]
+  },
+  {
+    "slug": "devconnect-buenos-aires-2025",
+    "kind": "Conference",
+    "date": "November 2025",
+    "title": "DevConnect Buenos Aires",
+    "where": "Buenos Aires, Argentina",
+    "text": "The Ethereum builders' week in Buenos Aires. NØNOS was there for the conversations that shaped the shield and the staking work that followed: settlement on L1, custody without a signing library, and what a verified machine changes for the people who run validators.",
+    "facts": { "format": "builders' week" },
+    "photos": [
+      { "src": "/assets/events/devconnect-ba-1.jpg", "alt": "The DevConnect Buenos Aires entrance", "caption": "DevConnect ARG", "tall": true }
+    ]
+  },
+  {
+    "slug": "ebc-barcelona",
+    "kind": "Convention",
+    "date": "",
+    "title": "European Blockchain Convention, Barcelona",
+    "where": "Barcelona, Spain",
+    "text": "NØNOS took part in the European Blockchain Convention in Barcelona, among the projects and the funds that make up the European side of the industry.",
+    "facts": {},
+    "photos": []
+  }
+]

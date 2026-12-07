@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en" data-v="202610102033">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>nsh/1 session record · NØNOS documentation</title>
+<meta name="description" content="The session record.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/img/favicon.svg?v=202610102033" type="image/svg+xml">
+<link rel="canonical" href="https://nonos.software/docs/kernel/nsh/nsh-v1-record/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NØNOS">
+<meta property="og:title" content="nsh/1 session record">
+<meta property="og:description" content="The session record.">
+<meta property="og:url" content="https://nonos.software/docs/kernel/nsh/nsh-v1-record/">
+<meta property="og:image" content="https://nonos.software/assets/art/nonos-racks-og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/GeistVariable.woff2?v=202610102033" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/kdocs.css?v=202610102033">
+<script type="module" src="/js/app/kdocs.js?v=202610102033"></script>
+</head>
+<body class="kb">
+<a class="kb-skip" href="#kb-content">Skip to the page</a>
+<div class="kb-progress" aria-hidden="true"><i></i></div>
+<header class="kb-top">
+  <button class="kb-icon kb-menu" type="button" aria-label="Open the contents" aria-controls="kb-nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="kb-brand" href="/" aria-label="NØNOS home"><svg class="kb-mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></a>
+  <span class="kb-slash" aria-hidden="true">/</span>
+  <a class="kb-set" href="/docs/">Documentation</a>
+  <nav class="kb-sets" aria-label="Documentation sets">
+    <a href="/docs/" class="on">Kernel</a>
+    <a href="/docs/zkolang/">zKølang</a>
+    <a href="/papers/">Papers</a>
+  </nav>
+  <button class="kb-find" type="button" aria-label="Search the documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Search the docs</span><kbd>⌘K</kbd></button>
+  <a class="kb-icon kb-gh" href="https://github.com/NON-OS/microkernel/tree/main/docs" target="_blank" rel="noopener" aria-label="The documentation on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+  <a class="kb-get" href="/download/">Get 0.9.3.5</a>
+</header>
+<div class="kb-shell">
+  <aside class="kb-nav" id="kb-nav" aria-label="Every page">
+    <div class="kb-nav-in">
+      <a class="kb-home" href="/docs/">Where to start</a>
+      <section class="kb-group"><h2>Start here</h2><ul><li><a href="/docs/kernel/readme-where-to-start/">Where to start</a></li><li><a href="/docs/kernel/readme-a-security-reviewer/">A security reviewer</a></li><li><a href="/docs/kernel/readme-what-nonos-is/">What NONOS is</a></li><li><a href="/docs/kernel/readme-using-nonos/">Using NONOS</a></li><li><a href="/docs/kernel/readme-kernel/">Kernel</a></li><li><a href="/docs/kernel/readme-drivers/">Drivers</a></li><li><a href="/docs/kernel/readme-userland/">Userland</a></li><li><a href="/docs/kernel/readme-architectures/">Architectures</a></li></ul></section>
+      <section class="kb-group"><h2>What NONOS is</h2><ul><li><a href="/docs/kernel/overview/">The NONOS overview</a></li><li><a href="/docs/kernel/overview/glossary/">Glossary</a></li><li><a href="/docs/kernel/overview/mission/">Mission</a></li><li><a href="/docs/kernel/overview/architecture/">Architecture</a></li><li><a href="/docs/kernel/overview/design-principles/">Design principles</a></li><li><a href="/docs/kernel/overview/threat-model/">Threat model</a></li><li><a href="/docs/kernel/overview/faq/">FAQ</a></li><li><a href="/docs/kernel/overview/proving-the-kernel/">Proving the NØNOS kernel core in Lean</a></li><li><a href="/docs/kernel/overview/decisions/">Design decisions</a></li><li><a href="/docs/kernel/overview/diagrams/">Diagrams</a></li></ul></section>
+      <section class="kb-group"><h2>Install</h2><ul><li><a href="/docs/kernel/install/">Installing NONOS</a></li><li><a href="/docs/kernel/install/requirements/">Requirements</a></li><li><a href="/docs/kernel/install/get-an-image/">Get an image</a></li><li><a href="/docs/kernel/install/usb-stick/">Write a USB stick</a></li><li><a href="/docs/kernel/install/boot-modes/">Boot modes</a></li><li><a href="/docs/kernel/install/first-boot/">First boot</a></li><li><a href="/docs/kernel/install/install-to-disk/">Install to disk</a></li><li><a href="/docs/kernel/install/troubleshooting/">Troubleshooting</a></li><li><a href="/docs/kernel/install/update/">Update</a></li><li><a href="/docs/kernel/install/recovery/">Recovery</a></li></ul></section>
+      <section class="kb-group"><h2>Using NONOS</h2><ul><li><a href="/docs/kernel/using/">Using NONOS</a></li><li><a href="/docs/kernel/using/privacy-network/">Privacy networks</a></li><li><a href="/docs/kernel/using/wifi-and-networking/">Wi-Fi and networking</a></li><li><a href="/docs/kernel/using/desktop/">The desktop</a></li><li><a href="/docs/kernel/using/files/">Files</a></li><li><a href="/docs/kernel/using/apps/">Everyday apps</a></li><li><a href="/docs/kernel/using/settings/">Settings</a></li><li><a href="/docs/kernel/using/browser/">The Browser</a></li><li><a href="/docs/kernel/using/terminal/">Terminal</a></li><li><a href="/docs/kernel/using/command-line-tools/">Command-line tools</a></li><li><a href="/docs/kernel/using/linux-programs/">Linux programs</a></li><li><a href="/docs/kernel/using/local-ai/">Local model</a></li><li><a href="/docs/kernel/using/wallet/">Wallet</a></li><li><a href="/docs/kernel/using/marketplace/">Marketplace</a></li><li><a href="/docs/kernel/using/audio/">Sound and media</a></li><li><a href="/docs/kernel/using/keyboard-layouts/">Keyboard layouts</a></li><li><a href="/docs/kernel/using/audit/">The exposure map</a></li><li><a href="/docs/kernel/using/linux-box/">Run a program in a box</a></li><li><a href="/docs/kernel/using/privacy-apps/">Privacy apps</a></li><li><a href="/docs/kernel/using/monero/">Monero wallet</a></li><li><a href="/docs/kernel/using/simplex/">SimpleX Chat</a></li><li><a href="/docs/kernel/using/darkfi/">DarkFi</a></li></ul></section>
+      <section class="kb-group"><h2>Hardware</h2><ul><li><a href="/docs/kernel/hardware/matrix/">Hardware support matrix</a></li><li><a href="/docs/kernel/hardware/report/">Reporting a machine</a></li><li><a href="/docs/kernel/hardware/coverage/">Hardware coverage map</a></li><li><a href="/docs/kernel/hardware/real-hardware-kit/">The real-hardware kit</a></li><li><a href="/docs/kernel/hardware/mainstream/">Mainstream hardware</a></li><li><a href="/docs/kernel/hardware/real-hardware-checklist/">The real-hardware checklist</a></li><li><a href="/docs/kernel/hardware/gpu/">GPUs: what NONOS drives today, and what comes next</a></li><li><a href="/docs/kernel/hardware/coverage-storage/">Coverage: Storage</a></li><li><a href="/docs/kernel/hardware/coverage-net/">Coverage: Wired Ethernet</a></li><li><a href="/docs/kernel/hardware/coverage-gpu/">Coverage: Graphics</a></li><li><a href="/docs/kernel/hardware/coverage-platform/">Coverage: Platform and IOMMU</a></li><li><a href="/docs/kernel/hardware/bring-up/">Bring-up plans</a></li><li><a href="/docs/kernel/hardware/booted/">Hardware support by class, and the gaps in order (2026-10-24)</a></li><li><a href="/docs/kernel/hardware/coverage-wifi/">Coverage: Wi-Fi</a></li><li><a href="/docs/kernel/hardware/coverage-usb/">Coverage: USB</a></li><li><a href="/docs/kernel/hardware/coverage-audio/">Coverage: Audio</a></li><li><a href="/docs/kernel/hardware/coverage-input/">Coverage: Input, EC and battery</a></li><li><a href="/docs/kernel/hardware/platform-ids/">Platform controller ids</a></li><li><a href="/docs/kernel/hardware/procedure-gop/">Procedure: the firmware framebuffer (GOP) on a real machine</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel</h2><ul><li><a href="/docs/kernel/kernel/">The kernel</a></li><li><a href="/docs/kernel/kernel/boot-handoff/">Boot handoff</a></li><li><a href="/docs/kernel/kernel/memory-and-paging/">Memory and paging</a></li><li><a href="/docs/kernel/kernel/scheduler-and-smp/">Scheduler and SMP</a></li><li><a href="/docs/kernel/kernel/syscalls/">System calls</a></li><li><a href="/docs/kernel/kernel/capabilities/">Capabilities</a></li><li><a href="/docs/kernel/kernel/ipc/">IPC</a></li><li><a href="/docs/kernel/kernel/processes-and-spawn/">Processes and capsule spawn</a></li><li><a href="/docs/kernel/kernel/iommu/">IOMMU</a></li><li><a href="/docs/kernel/kernel/hardware-broker/">The hardware broker</a></li><li><a href="/docs/kernel/kernel/frame-allocator/">Frame allocator</a></li><li><a href="/docs/kernel/kernel/futex/">Futex</a></li><li><a href="/docs/kernel/kernel/timers/">Timers and clocks</a></li><li><a href="/docs/kernel/kernel/logging/">Kernel logging</a></li><li><a href="/docs/kernel/kernel/panic-and-boot-stop/">Panic and boot stop</a></li><li><a href="/docs/kernel/kernel/pci-and-acpi/">PCI and ACPI</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel internals</h2><ul><li><a href="/docs/kernel/internals/">Kernel internals: the source map</a></li><li><a href="/docs/kernel/internals/crypto/">crypto</a></li><li><a href="/docs/kernel/internals/security/">security</a></li><li><a href="/docs/kernel/internals/capabilities/">capabilities</a></li><li><a href="/docs/kernel/internals/fs/">fs</a></li><li><a href="/docs/kernel/internals/ipc/">ipc</a></li><li><a href="/docs/kernel/internals/arch/">arch</a></li><li><a href="/docs/kernel/internals/hardware/">hardware, bus and drivers</a></li><li><a href="/docs/kernel/internals/memory/">memory</a></li><li><a href="/docs/kernel/internals/boot/">boot and entry</a></li><li><a href="/docs/kernel/internals/kernel-core/">kernel_core</a></li><li><a href="/docs/kernel/internals/process/">process, sched, smp and context</a></li><li><a href="/docs/kernel/internals/interrupts/">interrupts</a></li><li><a href="/docs/kernel/internals/syscall/">syscall and usercopy</a></li><li><a href="/docs/kernel/internals/elf/">elf</a></li><li><a href="/docs/kernel/internals/services/">services</a></li><li><a href="/docs/kernel/internals/userspace/">userspace</a></li><li><a href="/docs/kernel/internals/support/">sys, time and log</a></li></ul></section>
+      <section class="kb-group"><h2>Security</h2><ul><li><a href="/docs/kernel/security/">Security</a></li><li><a href="/docs/kernel/security/protections-and-limits/">Protections and limits</a></li><li><a href="/docs/kernel/security/boot-chain-and-signatures/">Boot chain and signatures</a></li><li><a href="/docs/kernel/security/stark-attestation/">STARK attestation</a></li><li><a href="/docs/kernel/security/rollback-protection/">Rollback protection</a></li><li><a href="/docs/kernel/security/measured-boot-and-tpm/">Measured boot and the TPM</a></li><li><a href="/docs/kernel/security/capsule-isolation/">Capsule isolation</a></li><li><a href="/docs/kernel/security/device-secrets-and-keys/">Device secrets and keys</a></li><li><a href="/docs/kernel/security/randomness-and-cryptography/">Randomness and cryptography</a></li><li><a href="/docs/kernel/security/tls-and-certificates/">TLS and certificate trust</a></li><li><a href="/docs/kernel/security/anonymity-transports/">How the Nym and Anyone transports are built</a></li><li><a href="/docs/kernel/security/checking-the-claims/">Checking the security claims yourself</a></li><li><a href="/docs/kernel/security/reporting-a-vulnerability/">Reporting a vulnerability</a></li><li><a href="/docs/kernel/security/privacy-guarantees/">Privacy guarantees</a></li><li><a href="/docs/kernel/security/checking-the-claims-attestation-proofs/">Attestation proofs verify, and altered ones are refused</a></li><li><a href="/docs/kernel/security/privacy/">Privacy: every way off the machine</a></li><li><a href="/docs/kernel/security/service-names/">Service names</a></li><li><a href="/docs/kernel/security/audits/drivers/">Driver audit, 2026-10-11</a></li></ul></section>
+      <section class="kb-group"><h2>nsh: the attested shell</h2><ul><li><a href="/docs/kernel/nsh/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire/">nsh/1 wire format</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire-session/">nsh/1 session frames</a></li><li><a href="/docs/kernel/nsh/nsh-v1-attest/">nsh/1 host attestation</a></li><li><a href="/docs/kernel/nsh/nonosatt-v5/">NONOSATT version 5</a></li><li><a href="/docs/kernel/nsh/nsh-v1-roles/">nsh/1 roles and grants</a></li><li><a href="/docs/kernel/nsh/nsh-v1-record/" aria-current="page">nsh/1 session record</a></li><li><a href="/docs/kernel/nsh/nsh-v1-refusals/">nsh/1 refusals</a></li><li><a href="/docs/kernel/nsh/nsh-server-runbook/">nsh in the server profile: the runbook</a></li><li><a href="/docs/kernel/nsh/nsh-front-devkit/">nsh.front / nsh.attest: the in-guest nsh/1 host</a></li><li><a href="/docs/kernel/nsh/nsh-vps-runbook/">nsh on a NØNOS guest: the runbook</a></li></ul></section>
+      <section class="kb-group"><h2>Drivers</h2><ul><li><a href="/docs/kernel/drivers/">Drivers</a></li><li><a href="/docs/kernel/drivers/storage/">Storage drivers</a></li><li><a href="/docs/kernel/drivers/broker-api/">Broker API</a></li><li><a href="/docs/kernel/drivers/writing-a-driver/">Writing a driver</a></li><li><a href="/docs/kernel/drivers/platform/">Platform</a></li><li><a href="/docs/kernel/drivers/display/">Display</a></li><li><a href="/docs/kernel/drivers/audio/">Audio: Intel HD Audio</a></li><li><a href="/docs/kernel/drivers/input/">Input drivers</a></li><li><a href="/docs/kernel/drivers/usb/">USB and the xHCI host controller</a></li><li><a href="/docs/kernel/drivers/wifi/">Wi-Fi drivers</a></li><li><a href="/docs/kernel/drivers/ethernet/">Ethernet drivers</a></li></ul></section>
+      <section class="kb-group"><h2>Userland</h2><ul><li><a href="/docs/kernel/userland/">Userland</a></li><li><a href="/docs/kernel/userland/manifests-and-capabilities/">Manifests and capabilities</a></li><li><a href="/docs/kernel/userland/libc/">libc and the Rust runtimes</a></li><li><a href="/docs/kernel/userland/writing-an-app/">Writing an app</a></li><li><a href="/docs/kernel/userland/shipping-an-app/">Shipping an app</a></li><li><a href="/docs/kernel/userland/signing-and-publisher-keys/">Signing and publisher keys</a></li><li><a href="/docs/kernel/userland/ipc-services/">IPC services</a></li><li><a href="/docs/kernel/userland/prove-job/">The prover job</a></li><li><a href="/docs/kernel/userland/linux-personality/">The Linux personality</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue/">The marketplace catalogue</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue-authentication/">Catalogue authentication</a></li></ul></section>
+      <section class="kb-group"><h2>ABI</h2><ul><li><a href="/docs/kernel/abi/">The ABI</a></li><li><a href="/docs/kernel/abi/capabilities/">Capabilities ABI</a></li><li><a href="/docs/kernel/abi/broker/">Broker</a></li><li><a href="/docs/kernel/abi/syscalls/">Syscalls</a></li><li><a href="/docs/kernel/abi/errors/">Errors</a></li><li><a href="/docs/kernel/abi/ipc/">IPC</a></li><li><a href="/docs/kernel/abi/driver_broker_abi/">Driver Broker ABI</a></li></ul></section>
+      <section class="kb-group"><h2>AgentProof</h2><ul><li><a href="/docs/kernel/agentproof/policy-format/">AgentProof box policies: the nonos-box 1 file</a></li><li><a href="/docs/kernel/agentproof/receipt/">AgentProof receipt v0: the format and the offline verifier</a></li><li><a href="/docs/kernel/agentproof/quickstart/">AgentProof quickstart: run an agent in a box and read what it tried</a></li><li><a href="/docs/kernel/agentproof/gauntlet/">The AgentProof Gauntlet: run an agent in a box on every change</a></li><li><a href="/docs/kernel/agentproof/receipt-verify/">The AgentProof receipt verifier</a></li></ul></section>
+      <section class="kb-group"><h2>Marketplace</h2><ul><li><a href="/docs/kernel/market/app-images/">App images: building and re-pinning one</a></li><li><a href="/docs/kernel/market/catalogue-boot-plan/">05: the boot plan for the 17 catalogue apps (0.9.3)</a></li></ul></section>
+      <section class="kb-group"><h2>Build</h2><ul><li><a href="/docs/kernel/build/">Build NONOS</a></li><li><a href="/docs/kernel/build/profiles/">Profiles</a></li><li><a href="/docs/kernel/build/reproducible-builds/">Reproducible builds</a></li><li><a href="/docs/kernel/build/sbom/">SBOM</a></li><li><a href="/docs/kernel/build/toolchain/">Toolchain</a></li><li><a href="/docs/kernel/build/host-tools/">Host tools</a></li><li><a href="/docs/kernel/build/ci/">CI</a></li><li><a href="/docs/kernel/build/nix-flake/">The Nix flake</a></li><li><a href="/docs/kernel/build/make-targets/">Make targets</a></li><li><a href="/docs/kernel/build/seal/">The seal</a></li><li><a href="/docs/kernel/build/reproduce-the-proofs/">Reproduce the proofs</a></li><li><a href="/docs/kernel/build/dev-mirror/">The development mirror</a></li><li><a href="/docs/kernel/build/feature-inventory/">Features: what the default image carries, and what it does not</a></li></ul></section>
+      <section class="kb-group"><h2>Release notes</h2><ul><li><a href="/docs/kernel/release/0.9.3/">NONOS 0.9.3 release notes</a></li><li><a href="/docs/kernel/release/0.9.2/">NONOS 0.9.2 release notes</a></li><li><a href="/docs/kernel/release/0.9.3.5/">NØNOS 0.9.3.5 (development state, BETA)</a></li><li><a href="/docs/kernel/release/nonos-harden/">nonos-harden: one GO or NO-GO before an image touches a machine</a></li></ul></section>
+      <section class="kb-group"><h2>Contributing</h2><ul><li><a href="/docs/kernel/contributing/">Contributing to NONOS</a></li><li><a href="/docs/kernel/contributing/tests-and-proofs/">Tests and proofs</a></li><li><a href="/docs/kernel/contributing/code-style/">Code style</a></li><li><a href="/docs/kernel/contributing/commits/">Commits</a></li><li><a href="/docs/kernel/contributing/review/">Review</a></li><li><a href="/docs/kernel/contributing/code-style-ui-copy/">Code style: UI copy</a></li></ul></section>
+      <section class="kb-group"><h2>Architectures</h2><ul><li><a href="/docs/kernel/architectures/">Architectures</a></li><li><a href="/docs/kernel/architectures/x86_64/">x86_64</a></li><li><a href="/docs/kernel/architectures/aarch64/">aarch64</a></li><li><a href="/docs/kernel/architectures/riscv64/">riscv64</a></li><li><a href="/docs/kernel/architectures/platform-state/">Platform state: CPU architectures, many cores, GPU</a></li></ul></section>
+    </div>
+  </aside>
+  <div class="kb-scrim" aria-hidden="true"></div>
+  <main class="kb-main" id="kb-content">
+  <article class="kb-article" id="top">
+    <nav class="kb-crumbs" aria-label="Where this page is"><a href="/docs/">Documentation</a><i>/</i><span>nsh: the attested shell</span></nav>
+    <h1 class="kb-title">nsh/1 session record</h1>
+    <p class="kb-lede">The session record.</p>
+    <div class="kb-meta">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>10 min read</span>
+      <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/nsh/nsh-v1-record.md" target="_blank" rel="noopener" title="The page as committed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M2 12h6.5M15.5 12H22"/></svg>637b04b</a>
+      <a href="https://github.com/NON-OS/microkernel/edit/main/docs/nsh/nsh-v1-record.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a>
+    </div>
+    <details class="kb-toc-m"><summary>On this page</summary><ol><li class="l2"><a href="#nsh-record1">nsh-record/1</a></li><li class="l3"><a href="#header">Header</a></li><li class="l3"><a href="#entries">Entries</a></li><li class="l3"><a href="#box-entries">BOX entries</a></li><li class="l3"><a href="#footer">Footer</a></li><li class="l2"><a href="#the-chain">The chain</a></li><li class="l2"><a href="#nsh-ckpt1">nsh-ckpt/1</a></li><li class="l2"><a href="#checking-a-record-offline">Checking a record offline</a></li><li class="l3"><a href="#a-record-without-a-footer">A record without a footer</a></li><li class="l3"><a href="#the-result">The result</a></li><li class="l2"><a href="#keeping-records-on-a-host">Keeping records on a host</a></li></ol></details>
+    <div class="kb-prose">
+<p>The host keeps a record of every session: who logged in, under which attestation and grant, with what capabilities, then what happened. The host keys sign it. The server sends it in <code>RECORD</code> parts at the end of the session (<a href="/docs/kernel/nsh/nsh-v1-wire-session/">nsh-v1-wire-session.md</a>), and anyone holding it, the attestation document and the fleet's keys can check it offline. All integers are little-endian.</p>
+<p>Implemented in: <code>userland/nsh_wire/src/record/mod.rs</code>, <code>userland/nsh_client/src/record/mod.rs</code>.</p>
+<h2 id="nsh-record1" class="kb-h">nsh-record/1<a class="kb-anchor" href="#nsh-record1" aria-label="Link to this section">#</a></h2>
+<p>A record is a header, zero or more entries, and a footer.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Limit</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Record size</td>
+<td>at most 64 MiB (67 108 864 bytes)</td>
+</tr>
+<tr>
+<td>Entries</td>
+<td>at most 2^20 (1 048 576)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="header" class="kb-h">Header<a class="kb-anchor" href="#header" aria-label="Link to this section">#</a></h3>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Size</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>magic</td>
+<td>4</td>
+<td><code>NSHR</code></td>
+</tr>
+<tr>
+<td>version</td>
+<td><code>u16</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td>reserved</td>
+<td>2</td>
+<td>zero</td>
+</tr>
+<tr>
+<td><code>session_id</code></td>
+<td>16</td>
+<td>the id <code>AUTH_OK</code> gave</td>
+</tr>
+<tr>
+<td><code>start_ms</code></td>
+<td><code>u64</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>transcript</code></td>
+<td>64</td>
+<td><code>TH(SERVER_HELLO)</code> of the session's handshake</td>
+</tr>
+<tr>
+<td><code>host</code></td>
+<td><code>HybridPublic</code>, 1984</td>
+<td>the host keys</td>
+</tr>
+<tr>
+<td><code>enrol</code></td>
+<td><code>bytes16(1..4205)</code></td>
+<td>the <code>nsh-enrol/1</code> certificate <code>HOST_PROOF</code> carried</td>
+</tr>
+<tr>
+<td><code>doc_hash</code></td>
+<td>64</td>
+<td>SHA-512 of the attestation document <code>HOST_PROOF</code> carried</td>
+</tr>
+<tr>
+<td><code>subject</code></td>
+<td>64</td>
+<td>key digest of the user key</td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td><code>bytes8(1..32)</code></td>
+<td>user name shape</td>
+</tr>
+<tr>
+<td><code>role</code></td>
+<td><code>bytes8(1..16)</code></td>
+<td>role name shape</td>
+</tr>
+<tr>
+<td><code>grant_hash</code></td>
+<td>64</td>
+<td><code>H(grant)</code> of the base grant (<a href="/docs/kernel/nsh/nsh-v1-roles/">nsh-v1-roles.md</a>)</td>
+</tr>
+<tr>
+<td><code>caps</code></td>
+<td>capability list</td>
+<td>1 to 41 names: what the session was given</td>
+</tr>
+</tbody>
+</table></div>
+<p>From <code>transcript</code> and <code>host</code>, a checker recomputes the challenge the attestation document must carry.</p>
+<p>Implemented in: <code>userland/nsh_wire/src/record/header.rs</code>, <code>userland/nsh_wire/src/record/header_read.rs</code>.</p>
+<h3 id="entries" class="kb-h">Entries<a class="kb-anchor" href="#entries" aria-label="Link to this section">#</a></h3>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Size</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>seq</code></td>
+<td><code>u32</code></td>
+<td>0 for the first entry, then counting up by one, without a gap</td>
+</tr>
+<tr>
+<td><code>at_ms</code></td>
+<td><code>u64</code></td>
+<td>not before the previous entry's, nor before <code>start_ms</code></td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td><code>u8</code></td>
+<td>1 to 9</td>
+</tr>
+<tr>
+<td><code>body</code></td>
+<td><code>bytes16(1..4096)</code></td>
+<td>read exactly, by kind</td>
+</tr>
+</tbody>
+</table></div>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Name</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>COMMAND</code></td>
+<td>the command line: 1 to 4096 bytes</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>OUTPUT</code></td>
+<td><code>bytes: u64</code>, <code>digest: 32</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>REFUSED_CALL</code></td>
+<td><code>tag: u32</code>, <code>cap: bytes8(1..32)</code> (capability name shape)</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>ESC_GRANTED</code></td>
+<td><code>grant: 64</code>, <code>expires_ms: u64</code>, <code>caps</code>: capability list of 1 to 41 names</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>ESC_REFUSED</code></td>
+<td><code>reason: u16</code> (16 to 24, 32 to 35), <code>grant: 64</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>ESC_ENDED</code></td>
+<td><code>grant: 64</code>, <code>why: u8</code> (1 to 3)</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>EXIT</code></td>
+<td><code>status: i32</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>COMMAND_DIGEST</code></td>
+<td>32: SHA-256 of the command line</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>BOX</code></td>
+<td>110 bytes (below)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><p>A kind outside 1 to 9 is refused. So is a reason, a <code>why</code> or a flag out of its range.</p></li>
+<li><p>A role with <code>record-commands: digest</code> keeps <code>COMMAND_DIGEST</code> entries in place of command text.</p></li>
+<li><p>In <code>ESC_GRANTED</code>, <code>ESC_REFUSED</code> and <code>ESC_ENDED</code>, <code>grant</code> is the escalation grant's hash, <code>H(grant)</code>.</p></li>
+<li><p><code>OUTPUT</code> covers one run of terminal output: every byte the host sent in <code>OUTPUT</code> frames since the entry before it. <code>bytes</code> counts them and <code>digest</code> is their SHA-256. The host writes the run before any entry of another kind and before the session ends, so every byte sent is counted once.</p></li>
+<li><p><code>REFUSED_CALL</code> names a call the kernel refused the session capsule: <code>tag</code> is the kernel's identifier for the syscall, as its refused-call report gives it, and <code>cap</code> the capability the capsule lacked.</p></li>
+<li><p><code>COMMAND</code> holds a command line as the shell ran it, 1 to 4096 bytes. A role whose flags keep digests, and any line over 4096 bytes, is written as <code>COMMAND_DIGEST</code>, the line's SHA-256, instead.</p></li>
+<li><p><code>ESC_ENDED</code>'s <code>why</code>: 1, the escalation grant's window closed; 2, the session it belonged to ended first; 3, the escalation grant or its base grant was revoked. When a session ends with an escalation running, its <code>ESC_ENDED</code> (why 2) comes before <code>EXIT</code>.</p></li>
+</ul>
+<p>Implemented in: <code>userland/nsh_wire/src/record/entry.rs</code>, <code>userland/nsh_wire/src/record/body.rs</code>.</p>
+<h3 id="box-entries" class="kb-h">BOX entries<a class="kb-anchor" href="#box-entries" aria-label="Link to this section">#</a></h3>
+<p>A <code>BOX</code> entry records one Linux program's run in a box, as <code>capsule_linux</code> enforced it. It carries BOX REPORT v1 field for field, without the examples. Its body is exactly 110 bytes:</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Size</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>preset</code></td>
+<td><code>u8</code></td>
+<td>0 strict, 1 offline, 2 allow</td>
+</tr>
+<tr>
+<td><code>policy</code></td>
+<td>32</td>
+<td>BLAKE3 hash of the box's policy</td>
+</tr>
+<tr>
+<td><code>started</code></td>
+<td><code>u8</code></td>
+<td>0 or 1</td>
+</tr>
+<tr>
+<td><code>exit</code></td>
+<td><code>i32</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>counts</code></td>
+<td>9 × <code>u64</code></td>
+<td>refusals by kind, in this order: <code>write</code>, <code>network</code>, <code>exec</code>, <code>jit</code>, <code>display</code>, <code>models</code>, <code>call</code>, <code>barred</code>, <code>unserved</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The run's total refusals are the sum of the counts, held at <code>u64::MAX</code>.</p>
+<p>Kind 9 is provisional. While it is, a host does not sign a record that holds a <code>BOX</code> entry. A checker reads it and reports that the record holds one: a complete record holding a <code>BOX</code> entry is not reported as plainly complete.</p>
+<p>Implemented in: <code>userland/nsh_wire/src/record/boxed.rs</code>, <code>userland/nsh_client/src/record/verdict.rs</code>, <code>userland/nsh_client/src/cli/out.rs</code>.</p>
+<h3 id="footer" class="kb-h">Footer<a class="kb-anchor" href="#footer" aria-label="Link to this section">#</a></h3>
+<p>The footer is the last 3450 bytes. Entries are read while more than that remains.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Size</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td><code>u32</code></td>
+<td>the number of entries</td>
+</tr>
+<tr>
+<td><code>end_ms</code></td>
+<td><code>u64</code></td>
+<td>not before the last entry's <code>at_ms</code>, nor before <code>start_ms</code></td>
+</tr>
+<tr>
+<td><code>end_reason</code></td>
+<td><code>u8</code></td>
+<td>1 to 6</td>
+</tr>
+<tr>
+<td><code>chain</code></td>
+<td>64</td>
+<td>the chain after the last entry</td>
+</tr>
+<tr>
+<td><code>sig</code></td>
+<td><code>HybridSig</code>, 3373</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>The host keys sign:</p>
+<div class="kb-code"><div class="kb-code-bar"><span>text</span><button class="kb-copy" type="button">Copy</button></div><pre><code>SHA-512("nsh/1 record-sig\0" || SHA-512(every record byte before sig))</code></pre></div>
+<p>Both halves must verify under the header's <code>host</code>.</p>
+<p><code>end_reason</code>:</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>The session ended because</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>the client sent <code>CLOSE</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>the shell exited on its own</td>
+</tr>
+<tr>
+<td>3</td>
+<td>no input arrived within <code>AUTH_OK</code>'s <code>idle_s</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>the grant ran out, or the role's longest session was reached</td>
+</tr>
+<tr>
+<td>5</td>
+<td>it was aborted: a broken frame, a spent direction, or the client's <code>ABORT</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>the host ended it: the grant was revoked, the record reached the host's cap, or the host could not keep the session</td>
+</tr>
+</tbody>
+</table></div>
+<p>A host holds each record to a cap of its choosing, from 64 KiB to 64 MiB. It keeps room back for the entries a session ends with (<code>OUTPUT</code>, <code>ESC_ENDED</code>, <code>EXIT</code>) and the footer, so a record at its cap still ends and is signed (end reason 6).</p>
+<p>Implemented in: <code>userland/nsh_server/src/end_reason.rs</code>, <code>userland/nsh_server/src/record/</code>.</p>
+<p>Implemented in: <code>userland/nsh_wire/src/record/footer.rs</code>, <code>userland/nsh_wire/src/record/parse.rs</code>, <code>userland/nsh_client/src/record/verify.rs</code>.</p>
+<h2 id="the-chain" class="kb-h">The chain<a class="kb-anchor" href="#the-chain" aria-label="Link to this section">#</a></h2>
+<div class="kb-code"><div class="kb-code-bar"><span>text</span><button class="kb-copy" type="button">Copy</button></div><pre><code>c(0)   = SHA-512("nsh/1 record\0" || header bytes)
+c(n+1) = SHA-512(c(n) || entry n bytes)</code></pre></div>
+<ul>
+<li>The header bytes are the whole header, from <code>magic</code> to the end of <code>caps</code>.</li>
+<li>An entry's bytes are the whole entry: <code>seq</code>, <code>at_ms</code>, <code>kind</code>, the body's length field and the body.</li>
+<li>The footer's <code>chain</code> is <code>c(count)</code>.</li>
+</ul>
+<p>Implemented in: <code>userland/nsh_client/src/record/walk.rs</code>, <code>userland/nsh_wire/src/record/entry.rs</code>.</p>
+<h2 id="nsh-ckpt1" class="kb-h">nsh-ckpt/1<a class="kb-anchor" href="#nsh-ckpt1" aria-label="Link to this section">#</a></h2>
+<p>A checkpoint is the host keys' signature over the chain after one entry. It lets a record that has no footer, as a crash leaves it, be checked as far as the checkpoint.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Size</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>magic</td>
+<td>4</td>
+<td><code>NSHC</code></td>
+</tr>
+<tr>
+<td>version</td>
+<td><code>u16</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td>reserved</td>
+<td>2</td>
+<td>zero</td>
+</tr>
+<tr>
+<td><code>session_id</code></td>
+<td>16</td>
+<td>the record's</td>
+</tr>
+<tr>
+<td><code>seq</code></td>
+<td><code>u32</code></td>
+<td>the last entry it covers</td>
+</tr>
+<tr>
+<td><code>chain</code></td>
+<td>64</td>
+<td><code>c(seq + 1)</code>: the chain after entry <code>seq</code></td>
+</tr>
+<tr>
+<td><code>sig</code></td>
+<td><code>HybridSig</code>, 3373</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>A checkpoint is 3465 bytes. The host keys sign:</p>
+<div class="kb-code"><div class="kb-code-bar"><span>text</span><button class="kb-copy" type="button">Copy</button></div><pre><code>SHA-512("nsh/1 record-ckpt\0" || SHA-512(every checkpoint byte before sig))</code></pre></div>
+<p>Checkpoints are kept beside the record, not inside it.</p>
+<p>A host writes a checkpoint after every <code>ckpt_every</code> entries, a number it chooses (0 writes none), and keeps each beside the record as the record grows. A record cut short by a crash is then checked as far as its last checkpoint.</p>
+<p>Implemented in: <code>userland/nsh_server/src/record/ckpt.rs</code>.</p>
+<p>Implemented in: <code>userland/nsh_client/src/record/ckpt.rs</code>.</p>
+<h2 id="checking-a-record-offline" class="kb-h">Checking a record offline<a class="kb-anchor" href="#checking-a-record-offline" aria-label="Link to this section">#</a></h2>
+<p>A checker is given the record, the attestation document, the fleet's client policy (fleet id, enrolment authorities, withdrawn enrolments, and the accepted releases its attestation checker holds), any checkpoints, and optionally the session id, <code>TH(SERVER_HELLO)</code> and subject the record must name.</p>
+<ol type="1">
+<li><p><strong>Parse.</strong> The record parses as <code>nsh-record/1</code> with every rule above. If it does not, and no checkpoint is given or it is over 64 MiB, it is refused here. If it does not and checkpoints are given, it is checked as a record without a footer (below).</p>
+<p>Then the header must name the <code>session_id</code>, <code>transcript</code> (<code>TH(SERVER_HELLO)</code>) and <code>subject</code> the caller expects, for each one the caller names.</p></li>
+<li><p><strong>The document.</strong> SHA-512 of the document given equals <code>doc_hash</code>. The document passes steps 1 to 6 of <a href="/docs/kernel/nsh/nsh-v1-attest/">nsh-v1-attest.md</a>. The registry root is bound through the quote, since the quote's <code>extraData</code> covers it. A record does not carry the registry entries, so step 7's entries, <code>nsh.front</code>'s included, are checked only online.</p></li>
+<li><p><strong>The challenge.</strong> The challenge is recomputed from the header's <code>transcript</code> and <code>host</code>, and the document carries it.</p></li>
+<li><p><strong>The enrolment.</strong> The header's certificate passes step 4 of <a href="/docs/kernel/nsh/nsh-v1-attest/">nsh-v1-attest.md</a> against the document's AK and the header's <code>host</code>, and is not revoked. Its host name and expiry are checked online only: offline there is no typed host and no clock. PCRs 0, 1, 2 and 7 in the document equal the certificate's.</p></li>
+<li><p><strong>The chain.</strong> Every checkpoint given parses, names the header's <code>session_id</code>, and verifies under the header's <code>host</code>. The chain is recomputed over the entries. After each entry a checkpoint names, the chain equals the checkpoint's <code>chain</code>. Every checkpoint names an entry the record holds. The chain after the last entry equals the footer's <code>chain</code>.</p></li>
+<li><p><strong>The signature.</strong> Both halves of the footer's <code>sig</code> verify under the header's <code>host</code>.</p></li>
+</ol>
+<p>A record with a footer is complete only if all six steps pass.</p>
+<h3 id="a-record-without-a-footer" class="kb-h">A record without a footer<a class="kb-anchor" href="#a-record-without-a-footer" aria-label="Link to this section">#</a></h3>
+<p>When the record does not parse whole and checkpoints are given:</p>
+<ul>
+<li>the header must parse, name what the caller expects, and pass steps 2 to 4;</li>
+<li>every checkpoint must verify;</li>
+<li>entries are read in order while each one parses, has the next <code>seq</code>, and does not go back in time; the first that does not ends the reading;</li>
+<li>the chain over the entries read must meet every checkpoint, and every checkpoint must name an entry that was read.</li>
+</ul>
+<p>The record is then reported cut short at the highest <code>seq</code> a checkpoint names. Entries 0 to that <code>seq</code> are checked and signed. Nothing after it is. Such a record is never reported complete.</p>
+<h3 id="the-result" class="kb-h">The result<a class="kb-anchor" href="#the-result" aria-label="Link to this section">#</a></h3>
+<p>A checker reports the header's <code>session_id</code>, <code>subject</code> and <code>start_ms</code>, and one verdict:</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Verdict</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>complete</td>
+<td>All six steps passed. Reports <code>count</code>, <code>end_ms</code>, <code>end_reason</code>, and whether a <code>BOX</code> entry is present.</td>
+</tr>
+<tr>
+<td>cut short at <code>seq</code></td>
+<td>No footer. Checked as far as the last checkpoint. Reports whether a <code>BOX</code> entry is at or before <code>seq</code>.</td>
+</tr>
+<tr>
+<td>refused</td>
+<td>The step that failed.</td>
+</tr>
+</tbody>
+</table></div>
+<p>It also reports that the registry entries were not checked offline and that the registry root is bound by the quote.</p>
+<p><code>nsh-verify-record &lt;file&gt; --doc &lt;doc&gt; --fleet &lt;32 hex&gt; --authority &lt;key&gt; [--ckpt &lt;file&gt;]... [--revoked &lt;file&gt;]... [--session &lt;32 hex&gt;] [--subject &lt;128 hex&gt;]</code> runs this check. An authority key file holds the raw 1984-byte hybrid key. A revoked file holds 64-byte SHA-512 digests of withdrawn enrolments.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Exit code</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>complete</td>
+</tr>
+<tr>
+<td>4</td>
+<td>complete, holding a provisional <code>BOX</code> entry</td>
+</tr>
+<tr>
+<td>3</td>
+<td>cut short</td>
+</tr>
+<tr>
+<td>1</td>
+<td>refused</td>
+</tr>
+<tr>
+<td>2</td>
+<td>usage</td>
+</tr>
+</tbody>
+</table></div>
+<p>The live client applies part of this to the record it receives: the session id, <code>TH(SERVER_HELLO)</code>, subject and document hash (<a href="/docs/kernel/nsh/nsh-v1-wire-session/">nsh-v1-wire-session.md</a>, "The ending order").</p>
+<p>Implemented in: <code>userland/nsh_client/src/record/verify.rs</code>, <code>userland/nsh_client/src/record/header.rs</code>, <code>userland/nsh_client/src/record/cut.rs</code>, <code>userland/nsh_client/src/record/partial.rs</code>, <code>userland/nsh_client/src/record/walk.rs</code>, <code>userland/nsh_client/src/record/bound.rs</code>, <code>userland/nsh_client/src/record/report.rs</code>, <code>userland/nsh_client/src/cli/</code>, <code>userland/nsh_client/README.md</code>.</p>
+<h2 id="keeping-records-on-a-host" class="kb-h">Keeping records on a host<a class="kb-anchor" href="#keeping-records-on-a-host" aria-label="Link to this section">#</a></h2>
+<p><code>userland/nsh_record_store</code> keeps each session's record on a host that has a filesystem. A <code>Keeper</code> follows one connection's server events and writes, into a directory the host owns (made <code>0700</code> if new):</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;session id in hex&gt;.record</code></td>
+<td>every <code>Record</code> event's bytes, in order</td>
+</tr>
+<tr>
+<td><code>&lt;session id in hex&gt;.ckpts</code></td>
+<td>every <code>nsh-ckpt/1</code>, end to end, 3465 bytes each</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Both files are created new and owner-only (<code>0600</code>). A second session with the same id is refused; nothing is written over.</li>
+<li>The record's header comes before <code>Started</code> names the session, so it is held until then, never more than the largest header (<code>RECORD_HEADER_MAX</code>, 16 KiB): a keeper handed more before <code>Started</code> fails.</li>
+<li>Before a checkpoint is written, the record bytes it covers are synced. A checkpoint therefore never names an entry a crash lost, and a record cut short checks as far as its last checkpoint. The checker takes one checkpoint per <code>--ckpt</code> file, so split the <code>.ckpts</code> file into 3465-byte pieces first (<code>split -b 3465 -d ID.ckpts ID.ckpt.</code>).</li>
+<li>Both files are synced when the session closes.</li>
+<li>A host whose keeper fails ends the connection, so no command runs unrecorded. <code>nshd</code> keeps records when <code>$NSHD_RECORDS</code> names a directory, with a checkpoint every 16 entries.</li>
+</ul>
+<p><strong>nsh.front keeps no record in this version.</strong> It holds no filesystem capability, so the record and checkpoints the server hands it are dropped, and it writes no checkpoints (<code>ckpt_every: 0</code>). The client still receives the whole record, signed by the host keys, at the session's end (<code>RECORD</code>), and keeps it with <code>--records</code>. A session cut short before its end leaves no record anywhere. Keeping one in the guest needs a store nsh.front can write, which changes its capability mask and so its measurement.</p>
+<p>The record does not carry the attestation document; the client keeps the document beside its own copy (<code>--records</code>).</p>
+<p>Implemented in: <code>userland/nsh_record_store</code>.</p>
+    </div>
+    <nav class="kb-pager" aria-label="Previous and next page"><a class="kb-pg prev" href="/docs/kernel/nsh/nsh-v1-roles/" rel="prev"><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Previous</small><b>nsh/1 roles and grants</b></a><a class="kb-pg next" href="/docs/kernel/nsh/nsh-v1-refusals/" rel="next"><small>Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small><b>nsh/1 refusals</b></a></nav>
+    <footer class="kb-foot">
+      <p>Documentation for NØNOS 0.9.3.5. Rendered from <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/nsh/nsh-v1-record.md" target="_blank" rel="noopener">docs/nsh/nsh-v1-record.md</a> in NON-OS/microkernel at commit
+      <code>637b04b</code>, 2026-11-08. Where a page and the code disagree, the code is what runs.</p>
+    </footer>
+  </article>
+  <aside class="kb-toc" aria-label="On this page"><div class="kb-toc-in"><p>On this page</p><ol><li class="l2"><a href="#nsh-record1">nsh-record/1</a></li><li class="l3"><a href="#header">Header</a></li><li class="l3"><a href="#entries">Entries</a></li><li class="l3"><a href="#box-entries">BOX entries</a></li><li class="l3"><a href="#footer">Footer</a></li><li class="l2"><a href="#the-chain">The chain</a></li><li class="l2"><a href="#nsh-ckpt1">nsh-ckpt/1</a></li><li class="l2"><a href="#checking-a-record-offline">Checking a record offline</a></li><li class="l3"><a href="#a-record-without-a-footer">A record without a footer</a></li><li class="l3"><a href="#the-result">The result</a></li><li class="l2"><a href="#keeping-records-on-a-host">Keeping records on a host</a></li></ol><div class="kb-toc-acts"><a href="https://github.com/NON-OS/microkernel/edit/main/docs/nsh/nsh-v1-record.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a><a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Back to top</a></div></div></aside>
+</main>
+</div>
+<div class="kb-search" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="kb-search-box">
+    <label class="kb-search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" placeholder="Search every page" autocomplete="off" spellcheck="false" aria-label="Search every page"><kbd>esc</kbd></label>
+    <div class="kb-results" role="listbox"></div>
+    <p class="kb-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></p>
+  </div>
+</div>
+<div class="kb-lightbox" hidden><button class="kb-icon kb-lb-close" type="button" aria-label="Close">×</button><div class="kb-lb-in"></div></div>
+</body>
+</html>

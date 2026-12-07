@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="en" data-v="202610102033">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>nonos-harden: one GO or NO-GO before an image touches a machine · NØNOS documentation</title>
+<meta name="description" content="Nonos-harden is a host command.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/img/favicon.svg?v=202610102033" type="image/svg+xml">
+<link rel="canonical" href="https://nonos.software/docs/kernel/release/nonos-harden/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NØNOS">
+<meta property="og:title" content="nonos-harden: one GO or NO-GO before an image touches a machine">
+<meta property="og:description" content="Nonos-harden is a host command.">
+<meta property="og:url" content="https://nonos.software/docs/kernel/release/nonos-harden/">
+<meta property="og:image" content="https://nonos.software/assets/art/nonos-racks-og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/GeistVariable.woff2?v=202610102033" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/kdocs.css?v=202610102033">
+<script type="module" src="/js/app/kdocs.js?v=202610102033"></script>
+</head>
+<body class="kb">
+<a class="kb-skip" href="#kb-content">Skip to the page</a>
+<div class="kb-progress" aria-hidden="true"><i></i></div>
+<header class="kb-top">
+  <button class="kb-icon kb-menu" type="button" aria-label="Open the contents" aria-controls="kb-nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="kb-brand" href="/" aria-label="NØNOS home"><svg class="kb-mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></a>
+  <span class="kb-slash" aria-hidden="true">/</span>
+  <a class="kb-set" href="/docs/">Documentation</a>
+  <nav class="kb-sets" aria-label="Documentation sets">
+    <a href="/docs/" class="on">Kernel</a>
+    <a href="/docs/zkolang/">zKølang</a>
+    <a href="/papers/">Papers</a>
+  </nav>
+  <button class="kb-find" type="button" aria-label="Search the documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Search the docs</span><kbd>⌘K</kbd></button>
+  <a class="kb-icon kb-gh" href="https://github.com/NON-OS/microkernel/tree/main/docs" target="_blank" rel="noopener" aria-label="The documentation on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+  <a class="kb-get" href="/download/">Get 0.9.3.5</a>
+</header>
+<div class="kb-shell">
+  <aside class="kb-nav" id="kb-nav" aria-label="Every page">
+    <div class="kb-nav-in">
+      <a class="kb-home" href="/docs/">Where to start</a>
+      <section class="kb-group"><h2>Start here</h2><ul><li><a href="/docs/kernel/readme-where-to-start/">Where to start</a></li><li><a href="/docs/kernel/readme-a-security-reviewer/">A security reviewer</a></li><li><a href="/docs/kernel/readme-what-nonos-is/">What NONOS is</a></li><li><a href="/docs/kernel/readme-using-nonos/">Using NONOS</a></li><li><a href="/docs/kernel/readme-kernel/">Kernel</a></li><li><a href="/docs/kernel/readme-drivers/">Drivers</a></li><li><a href="/docs/kernel/readme-userland/">Userland</a></li><li><a href="/docs/kernel/readme-architectures/">Architectures</a></li></ul></section>
+      <section class="kb-group"><h2>What NONOS is</h2><ul><li><a href="/docs/kernel/overview/">The NONOS overview</a></li><li><a href="/docs/kernel/overview/glossary/">Glossary</a></li><li><a href="/docs/kernel/overview/mission/">Mission</a></li><li><a href="/docs/kernel/overview/architecture/">Architecture</a></li><li><a href="/docs/kernel/overview/design-principles/">Design principles</a></li><li><a href="/docs/kernel/overview/threat-model/">Threat model</a></li><li><a href="/docs/kernel/overview/faq/">FAQ</a></li><li><a href="/docs/kernel/overview/proving-the-kernel/">Proving the NØNOS kernel core in Lean</a></li><li><a href="/docs/kernel/overview/decisions/">Design decisions</a></li><li><a href="/docs/kernel/overview/diagrams/">Diagrams</a></li></ul></section>
+      <section class="kb-group"><h2>Install</h2><ul><li><a href="/docs/kernel/install/">Installing NONOS</a></li><li><a href="/docs/kernel/install/requirements/">Requirements</a></li><li><a href="/docs/kernel/install/get-an-image/">Get an image</a></li><li><a href="/docs/kernel/install/usb-stick/">Write a USB stick</a></li><li><a href="/docs/kernel/install/boot-modes/">Boot modes</a></li><li><a href="/docs/kernel/install/first-boot/">First boot</a></li><li><a href="/docs/kernel/install/install-to-disk/">Install to disk</a></li><li><a href="/docs/kernel/install/troubleshooting/">Troubleshooting</a></li><li><a href="/docs/kernel/install/update/">Update</a></li><li><a href="/docs/kernel/install/recovery/">Recovery</a></li></ul></section>
+      <section class="kb-group"><h2>Using NONOS</h2><ul><li><a href="/docs/kernel/using/">Using NONOS</a></li><li><a href="/docs/kernel/using/privacy-network/">Privacy networks</a></li><li><a href="/docs/kernel/using/wifi-and-networking/">Wi-Fi and networking</a></li><li><a href="/docs/kernel/using/desktop/">The desktop</a></li><li><a href="/docs/kernel/using/files/">Files</a></li><li><a href="/docs/kernel/using/apps/">Everyday apps</a></li><li><a href="/docs/kernel/using/settings/">Settings</a></li><li><a href="/docs/kernel/using/browser/">The Browser</a></li><li><a href="/docs/kernel/using/terminal/">Terminal</a></li><li><a href="/docs/kernel/using/command-line-tools/">Command-line tools</a></li><li><a href="/docs/kernel/using/linux-programs/">Linux programs</a></li><li><a href="/docs/kernel/using/local-ai/">Local model</a></li><li><a href="/docs/kernel/using/wallet/">Wallet</a></li><li><a href="/docs/kernel/using/marketplace/">Marketplace</a></li><li><a href="/docs/kernel/using/audio/">Sound and media</a></li><li><a href="/docs/kernel/using/keyboard-layouts/">Keyboard layouts</a></li><li><a href="/docs/kernel/using/audit/">The exposure map</a></li><li><a href="/docs/kernel/using/linux-box/">Run a program in a box</a></li><li><a href="/docs/kernel/using/privacy-apps/">Privacy apps</a></li><li><a href="/docs/kernel/using/monero/">Monero wallet</a></li><li><a href="/docs/kernel/using/simplex/">SimpleX Chat</a></li><li><a href="/docs/kernel/using/darkfi/">DarkFi</a></li></ul></section>
+      <section class="kb-group"><h2>Hardware</h2><ul><li><a href="/docs/kernel/hardware/matrix/">Hardware support matrix</a></li><li><a href="/docs/kernel/hardware/report/">Reporting a machine</a></li><li><a href="/docs/kernel/hardware/coverage/">Hardware coverage map</a></li><li><a href="/docs/kernel/hardware/real-hardware-kit/">The real-hardware kit</a></li><li><a href="/docs/kernel/hardware/mainstream/">Mainstream hardware</a></li><li><a href="/docs/kernel/hardware/real-hardware-checklist/">The real-hardware checklist</a></li><li><a href="/docs/kernel/hardware/gpu/">GPUs: what NONOS drives today, and what comes next</a></li><li><a href="/docs/kernel/hardware/coverage-storage/">Coverage: Storage</a></li><li><a href="/docs/kernel/hardware/coverage-net/">Coverage: Wired Ethernet</a></li><li><a href="/docs/kernel/hardware/coverage-gpu/">Coverage: Graphics</a></li><li><a href="/docs/kernel/hardware/coverage-platform/">Coverage: Platform and IOMMU</a></li><li><a href="/docs/kernel/hardware/bring-up/">Bring-up plans</a></li><li><a href="/docs/kernel/hardware/booted/">Hardware support by class, and the gaps in order (2026-10-24)</a></li><li><a href="/docs/kernel/hardware/coverage-wifi/">Coverage: Wi-Fi</a></li><li><a href="/docs/kernel/hardware/coverage-usb/">Coverage: USB</a></li><li><a href="/docs/kernel/hardware/coverage-audio/">Coverage: Audio</a></li><li><a href="/docs/kernel/hardware/coverage-input/">Coverage: Input, EC and battery</a></li><li><a href="/docs/kernel/hardware/platform-ids/">Platform controller ids</a></li><li><a href="/docs/kernel/hardware/procedure-gop/">Procedure: the firmware framebuffer (GOP) on a real machine</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel</h2><ul><li><a href="/docs/kernel/kernel/">The kernel</a></li><li><a href="/docs/kernel/kernel/boot-handoff/">Boot handoff</a></li><li><a href="/docs/kernel/kernel/memory-and-paging/">Memory and paging</a></li><li><a href="/docs/kernel/kernel/scheduler-and-smp/">Scheduler and SMP</a></li><li><a href="/docs/kernel/kernel/syscalls/">System calls</a></li><li><a href="/docs/kernel/kernel/capabilities/">Capabilities</a></li><li><a href="/docs/kernel/kernel/ipc/">IPC</a></li><li><a href="/docs/kernel/kernel/processes-and-spawn/">Processes and capsule spawn</a></li><li><a href="/docs/kernel/kernel/iommu/">IOMMU</a></li><li><a href="/docs/kernel/kernel/hardware-broker/">The hardware broker</a></li><li><a href="/docs/kernel/kernel/frame-allocator/">Frame allocator</a></li><li><a href="/docs/kernel/kernel/futex/">Futex</a></li><li><a href="/docs/kernel/kernel/timers/">Timers and clocks</a></li><li><a href="/docs/kernel/kernel/logging/">Kernel logging</a></li><li><a href="/docs/kernel/kernel/panic-and-boot-stop/">Panic and boot stop</a></li><li><a href="/docs/kernel/kernel/pci-and-acpi/">PCI and ACPI</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel internals</h2><ul><li><a href="/docs/kernel/internals/">Kernel internals: the source map</a></li><li><a href="/docs/kernel/internals/crypto/">crypto</a></li><li><a href="/docs/kernel/internals/security/">security</a></li><li><a href="/docs/kernel/internals/capabilities/">capabilities</a></li><li><a href="/docs/kernel/internals/fs/">fs</a></li><li><a href="/docs/kernel/internals/ipc/">ipc</a></li><li><a href="/docs/kernel/internals/arch/">arch</a></li><li><a href="/docs/kernel/internals/hardware/">hardware, bus and drivers</a></li><li><a href="/docs/kernel/internals/memory/">memory</a></li><li><a href="/docs/kernel/internals/boot/">boot and entry</a></li><li><a href="/docs/kernel/internals/kernel-core/">kernel_core</a></li><li><a href="/docs/kernel/internals/process/">process, sched, smp and context</a></li><li><a href="/docs/kernel/internals/interrupts/">interrupts</a></li><li><a href="/docs/kernel/internals/syscall/">syscall and usercopy</a></li><li><a href="/docs/kernel/internals/elf/">elf</a></li><li><a href="/docs/kernel/internals/services/">services</a></li><li><a href="/docs/kernel/internals/userspace/">userspace</a></li><li><a href="/docs/kernel/internals/support/">sys, time and log</a></li></ul></section>
+      <section class="kb-group"><h2>Security</h2><ul><li><a href="/docs/kernel/security/">Security</a></li><li><a href="/docs/kernel/security/protections-and-limits/">Protections and limits</a></li><li><a href="/docs/kernel/security/boot-chain-and-signatures/">Boot chain and signatures</a></li><li><a href="/docs/kernel/security/stark-attestation/">STARK attestation</a></li><li><a href="/docs/kernel/security/rollback-protection/">Rollback protection</a></li><li><a href="/docs/kernel/security/measured-boot-and-tpm/">Measured boot and the TPM</a></li><li><a href="/docs/kernel/security/capsule-isolation/">Capsule isolation</a></li><li><a href="/docs/kernel/security/device-secrets-and-keys/">Device secrets and keys</a></li><li><a href="/docs/kernel/security/randomness-and-cryptography/">Randomness and cryptography</a></li><li><a href="/docs/kernel/security/tls-and-certificates/">TLS and certificate trust</a></li><li><a href="/docs/kernel/security/anonymity-transports/">How the Nym and Anyone transports are built</a></li><li><a href="/docs/kernel/security/checking-the-claims/">Checking the security claims yourself</a></li><li><a href="/docs/kernel/security/reporting-a-vulnerability/">Reporting a vulnerability</a></li><li><a href="/docs/kernel/security/privacy-guarantees/">Privacy guarantees</a></li><li><a href="/docs/kernel/security/checking-the-claims-attestation-proofs/">Attestation proofs verify, and altered ones are refused</a></li><li><a href="/docs/kernel/security/privacy/">Privacy: every way off the machine</a></li><li><a href="/docs/kernel/security/service-names/">Service names</a></li><li><a href="/docs/kernel/security/audits/drivers/">Driver audit, 2026-10-11</a></li></ul></section>
+      <section class="kb-group"><h2>nsh: the attested shell</h2><ul><li><a href="/docs/kernel/nsh/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire/">nsh/1 wire format</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire-session/">nsh/1 session frames</a></li><li><a href="/docs/kernel/nsh/nsh-v1-attest/">nsh/1 host attestation</a></li><li><a href="/docs/kernel/nsh/nonosatt-v5/">NONOSATT version 5</a></li><li><a href="/docs/kernel/nsh/nsh-v1-roles/">nsh/1 roles and grants</a></li><li><a href="/docs/kernel/nsh/nsh-v1-record/">nsh/1 session record</a></li><li><a href="/docs/kernel/nsh/nsh-v1-refusals/">nsh/1 refusals</a></li><li><a href="/docs/kernel/nsh/nsh-server-runbook/">nsh in the server profile: the runbook</a></li><li><a href="/docs/kernel/nsh/nsh-front-devkit/">nsh.front / nsh.attest: the in-guest nsh/1 host</a></li><li><a href="/docs/kernel/nsh/nsh-vps-runbook/">nsh on a NØNOS guest: the runbook</a></li></ul></section>
+      <section class="kb-group"><h2>Drivers</h2><ul><li><a href="/docs/kernel/drivers/">Drivers</a></li><li><a href="/docs/kernel/drivers/storage/">Storage drivers</a></li><li><a href="/docs/kernel/drivers/broker-api/">Broker API</a></li><li><a href="/docs/kernel/drivers/writing-a-driver/">Writing a driver</a></li><li><a href="/docs/kernel/drivers/platform/">Platform</a></li><li><a href="/docs/kernel/drivers/display/">Display</a></li><li><a href="/docs/kernel/drivers/audio/">Audio: Intel HD Audio</a></li><li><a href="/docs/kernel/drivers/input/">Input drivers</a></li><li><a href="/docs/kernel/drivers/usb/">USB and the xHCI host controller</a></li><li><a href="/docs/kernel/drivers/wifi/">Wi-Fi drivers</a></li><li><a href="/docs/kernel/drivers/ethernet/">Ethernet drivers</a></li></ul></section>
+      <section class="kb-group"><h2>Userland</h2><ul><li><a href="/docs/kernel/userland/">Userland</a></li><li><a href="/docs/kernel/userland/manifests-and-capabilities/">Manifests and capabilities</a></li><li><a href="/docs/kernel/userland/libc/">libc and the Rust runtimes</a></li><li><a href="/docs/kernel/userland/writing-an-app/">Writing an app</a></li><li><a href="/docs/kernel/userland/shipping-an-app/">Shipping an app</a></li><li><a href="/docs/kernel/userland/signing-and-publisher-keys/">Signing and publisher keys</a></li><li><a href="/docs/kernel/userland/ipc-services/">IPC services</a></li><li><a href="/docs/kernel/userland/prove-job/">The prover job</a></li><li><a href="/docs/kernel/userland/linux-personality/">The Linux personality</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue/">The marketplace catalogue</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue-authentication/">Catalogue authentication</a></li></ul></section>
+      <section class="kb-group"><h2>ABI</h2><ul><li><a href="/docs/kernel/abi/">The ABI</a></li><li><a href="/docs/kernel/abi/capabilities/">Capabilities ABI</a></li><li><a href="/docs/kernel/abi/broker/">Broker</a></li><li><a href="/docs/kernel/abi/syscalls/">Syscalls</a></li><li><a href="/docs/kernel/abi/errors/">Errors</a></li><li><a href="/docs/kernel/abi/ipc/">IPC</a></li><li><a href="/docs/kernel/abi/driver_broker_abi/">Driver Broker ABI</a></li></ul></section>
+      <section class="kb-group"><h2>AgentProof</h2><ul><li><a href="/docs/kernel/agentproof/policy-format/">AgentProof box policies: the nonos-box 1 file</a></li><li><a href="/docs/kernel/agentproof/receipt/">AgentProof receipt v0: the format and the offline verifier</a></li><li><a href="/docs/kernel/agentproof/quickstart/">AgentProof quickstart: run an agent in a box and read what it tried</a></li><li><a href="/docs/kernel/agentproof/gauntlet/">The AgentProof Gauntlet: run an agent in a box on every change</a></li><li><a href="/docs/kernel/agentproof/receipt-verify/">The AgentProof receipt verifier</a></li></ul></section>
+      <section class="kb-group"><h2>Marketplace</h2><ul><li><a href="/docs/kernel/market/app-images/">App images: building and re-pinning one</a></li><li><a href="/docs/kernel/market/catalogue-boot-plan/">05: the boot plan for the 17 catalogue apps (0.9.3)</a></li></ul></section>
+      <section class="kb-group"><h2>Build</h2><ul><li><a href="/docs/kernel/build/">Build NONOS</a></li><li><a href="/docs/kernel/build/profiles/">Profiles</a></li><li><a href="/docs/kernel/build/reproducible-builds/">Reproducible builds</a></li><li><a href="/docs/kernel/build/sbom/">SBOM</a></li><li><a href="/docs/kernel/build/toolchain/">Toolchain</a></li><li><a href="/docs/kernel/build/host-tools/">Host tools</a></li><li><a href="/docs/kernel/build/ci/">CI</a></li><li><a href="/docs/kernel/build/nix-flake/">The Nix flake</a></li><li><a href="/docs/kernel/build/make-targets/">Make targets</a></li><li><a href="/docs/kernel/build/seal/">The seal</a></li><li><a href="/docs/kernel/build/reproduce-the-proofs/">Reproduce the proofs</a></li><li><a href="/docs/kernel/build/dev-mirror/">The development mirror</a></li><li><a href="/docs/kernel/build/feature-inventory/">Features: what the default image carries, and what it does not</a></li></ul></section>
+      <section class="kb-group"><h2>Release notes</h2><ul><li><a href="/docs/kernel/release/0.9.3/">NONOS 0.9.3 release notes</a></li><li><a href="/docs/kernel/release/0.9.2/">NONOS 0.9.2 release notes</a></li><li><a href="/docs/kernel/release/0.9.3.5/">NØNOS 0.9.3.5 (development state, BETA)</a></li><li><a href="/docs/kernel/release/nonos-harden/" aria-current="page">nonos-harden: one GO or NO-GO before an image touches a machine</a></li></ul></section>
+      <section class="kb-group"><h2>Contributing</h2><ul><li><a href="/docs/kernel/contributing/">Contributing to NONOS</a></li><li><a href="/docs/kernel/contributing/tests-and-proofs/">Tests and proofs</a></li><li><a href="/docs/kernel/contributing/code-style/">Code style</a></li><li><a href="/docs/kernel/contributing/commits/">Commits</a></li><li><a href="/docs/kernel/contributing/review/">Review</a></li><li><a href="/docs/kernel/contributing/code-style-ui-copy/">Code style: UI copy</a></li></ul></section>
+      <section class="kb-group"><h2>Architectures</h2><ul><li><a href="/docs/kernel/architectures/">Architectures</a></li><li><a href="/docs/kernel/architectures/x86_64/">x86_64</a></li><li><a href="/docs/kernel/architectures/aarch64/">aarch64</a></li><li><a href="/docs/kernel/architectures/riscv64/">riscv64</a></li><li><a href="/docs/kernel/architectures/platform-state/">Platform state: CPU architectures, many cores, GPU</a></li></ul></section>
+    </div>
+  </aside>
+  <div class="kb-scrim" aria-hidden="true"></div>
+  <main class="kb-main" id="kb-content">
+  <article class="kb-article" id="top">
+    <nav class="kb-crumbs" aria-label="Where this page is"><a href="/docs/">Documentation</a><i>/</i><span>Release notes</span></nav>
+    <h1 class="kb-title">nonos-harden: one GO or NO-GO before an image touches a machine</h1>
+    <p class="kb-lede">Nonos-harden is a host command.</p>
+    <div class="kb-meta">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>15 min read</span>
+      <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/release/nonos-harden.md" target="_blank" rel="noopener" title="The page as committed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M2 12h6.5M15.5 12H22"/></svg>637b04b</a>
+      <a href="https://github.com/NON-OS/microkernel/edit/main/docs/release/nonos-harden.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a>
+    </div>
+    <details class="kb-toc-m"><summary>On this page</summary><ol><li class="l2"><a href="#what-is-trusted-and-what-is-not">What is trusted, and what is not</a></li><li class="l2"><a href="#what-go-means">What GO means</a></li><li class="l2"><a href="#what-go-does-not-mean">What GO does not mean</a></li><li class="l2"><a href="#declared-limits">Declared limits</a></li><li class="l2"><a href="#no-go">NO-GO</a></li><li class="l2"><a href="#the-checks-in-the-order-they-run">The checks, in the order they run</a></li><li class="l2"><a href="#the-verdict-format-nonos-harden-verdict1">The verdict format, nonos-harden-verdict/1</a></li><li class="l2"><a href="#signing">Signing</a></li><li class="l2"><a href="#exit-status">Exit status</a></li><li class="l2"><a href="#how-it-is-proved">How it is proved</a></li><li class="l3"><a href="#mutant-results">Mutant results</a></li></ol></details>
+    <div class="kb-prose">
+<p><code>nonos-harden</code> is a host command. It runs the verifiers this tree holds over one sealed release and prints one verdict: <strong>GO</strong> or <strong>NO-GO</strong>, with every check behind it and the reason each one gives. You can sign the verdict with your own Ed25519 key. It is never signed with a NONOS key.</p>
+<div class="kb-code"><div class="kb-code-bar"><span>text</span><button class="kb-copy" type="button">Copy</button></div><pre><code>nonos-harden check --release DIR [--tree DIR] [--format text|json]
+                   [--out FILE [--sign-key KEY]]
+nonos-harden verify-signature --verdict FILE --signature FILE --public-key KEY
+nonos-harden --help | --version</code></pre></div>
+<p>Build it with <code>cargo build --release --manifest-path nonos-harden/Cargo.toml</code>. Run it from the checkout that built the release, or pass <code>--tree</code>. A development image from <code>tools/nonos-dev-image</code> is built in <code>target/dev/tree</code>, a git repository with throwaway keys, so check it with <code>--tree target/dev/tree</code>.</p>
+<h2 id="what-is-trusted-and-what-is-not" class="kb-h">What is trusted, and what is not<a class="kb-anchor" href="#what-is-trusted-and-what-is-not" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>The release directory is untrusted.</strong> That covers everything in it: the record (<code>nonos-release.json</code>), the receipt, the kernel, the ESP and the images. Nothing in it signs the record.</li>
+<li><strong>The tree is the operator's own checkout.</strong> Its git store (<code>.git</code>) is trusted to hold the commits it holds. <code>tree.source</code> then shows the files on disk are that commit's, except where the seal stages what it writes.</li>
+<li><strong>The tree is never taken from inside the release.</strong> A tree at or inside the release directory is refused (exit 2), whether it was given with <code>--tree</code> or found from where the command runs. A release cannot bring the verifiers that judge it.</li>
+</ul>
+<h2 id="what-go-means" class="kb-h">What GO means<a class="kb-anchor" href="#what-go-means" aria-label="Link to this section">#</a></h2>
+<p>GO means all of these were true when the command ran:</p>
+<ol type="1">
+<li><strong>Every check passed.</strong> All 13 checks below ran, and every one passed.</li>
+<li><strong>The sealed bytes match the record.</strong> Every artifact the release record seals has exactly the bytes the record names. A sealed directory holds exactly the files listed, no more and no fewer. Links, FIFOs and other special files are refused, and every file is opened once, without following a link.</li>
+<li><strong>The kernel that boots is signed.</strong> The kernel carries the release signature the loader checks, and both halves of it, Ed25519 and ML-DSA-65, verify under the kernel public keys in the tree, read as the seal writes them: <code>kernel_signing_ed25519.pub</code> is the raw 32-byte key (the loader's build takes its last 32 bytes), and <code>kernel_mldsa65.pub</code> is a nonos-sign NONOSPK1 file. The bytes verified are the bytes the record seals as <code>kernel</code>. The ESP's <code>kernel.bin</code> is those same bytes. The rollback index is the one the record names, and a record that names none fails. The NONOSIMG footer is exactly what embed-trailer writes, reserved bytes included, and the attestation trailer is not empty.</li>
+<li><strong>The kernel keys are the commit's.</strong> For a release, the tree's kernel public keys (<code>nonos-data/trust/keys/kernel_*.pub</code>) are the ones in the receipt's commit. A development image's own throwaway keys pass only as a stated limit.</li>
+<li><strong>The tree is the release's source.</strong> HEAD is the receipt's commit or a later one. Every tracked file on disk has the bytes, kind and executable bit that commit records, and no file it lacks is present. Differences are allowed only under <code>nonos-data/trust/</code>, <code>nonos-data/market/</code> and <code>nonos-data/models/</code>, which is where the seal stages what it writes.
+<ul>
+<li>The files are hashed by nonos-harden itself, as git hashes a blob, so git's filters, index flags and rename detection cannot hide a change. Git runs with no system or global configuration.</li>
+<li>Two kinds of directory are not walked: those named <code>target</code> (cargo build output) and those named <code>__pycache__</code>. The verifiers nonos-harden starts never read them: cargo builds into the run's own scratch space, and Python caches its bytecode there.</li>
+</ul></li>
+<li><strong>The tree's own verifiers pass.</strong> These are:
+<ul>
+<li><code>nonos-verify</code> hygiene, trust-chain and supply-chain (built with <code>--locked</code>)</li>
+<li><code>tools/nix/inputs.py --check</code></li>
+<li>the verify matrix's static-checks and proof-crates rows</li>
+</ul></li>
+</ol>
+<p>A GO always carries at least one limit, so it reads with a count. For a release, exiting 0:</p>
+<div class="kb-code"><div class="kb-code-bar"><span>text</span><button class="kb-copy" type="button">Copy</button></div><pre><code>GO, 1 declared limit
+  limit: release.sealed: does not cover the loader, the ESP's other files and the USB and ISO images, past being the bytes the release record names: the record is not signed</code></pre></div>
+<p>A development image that passes exits 5, not 0, and reads <code>GO (development image, not a release)</code>, followed by its count of limits:</p>
+<div class="kb-code"><div class="kb-code-bar"><span>text</span><button class="kb-copy" type="button">Copy</button></div><pre><code>GO (development image, not a release), 4 declared limits
+  limit: release.sealed: does not cover the loader, the ESP's other files and the USB and ISO images, past being the bytes the release record names: the record is not signed
+  limit: release.receipt: does not cover the sealing tree held changes beyond &lt;commit&gt; (the seal stages its trust set first)
+  limit: tree.source: does not cover the kernel's public keys are this development tree's own, not commit &lt;commit&gt;'s
+  limit: verify.trust-chain: does not cover per-capsule field assertions (it needs: expose DecodedManifest fields …)</code></pre></div>
+<p>The count is what makes a limited GO impossible to mistake for a plain one. Each limit is listed right under the verdict line.</p>
+<h2 id="what-go-does-not-mean" class="kb-h">What GO does not mean<a class="kb-anchor" href="#what-go-does-not-mean" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><p><strong>The image was not booted.</strong> No QEMU run and no device are involved. The verdict says so in its <code>scope</code> field, every time. The boot gate is a separate step.</p></li>
+<li><p><strong>The loader and the images are not tied to the tree.</strong> The loader (<code>BOOTX64.EFI</code>), the ESP's other files, and the USB and ISO images are checked only against the record, and the record is not signed. Only the kernel is tied to something trusted, through its signature. Every GO says this in its first limit.</p>
+<p>What someone who can write the release directory could do with this:</p>
+<ul>
+<li>replace the loader, the ESP's other files (its trailer, approvals and <code>boot.cfg</code>), or the USB or ISO image;</li>
+<li>rewrite the record and the receipt to match;</li>
+<li>and still get GO.</li>
+</ul>
+<p>The kernel cannot be replaced this way. The ESP's kernel must be the signed kernel. A substituted loader, however, runs before any check the kernel makes: it decides what it loads and what it measures, and on a machine without Secure Boot, nothing stops it. So treat a GO as saying nothing about the loader or the images, and use media whose provenance you control in some other way.</p>
+<p>The planned fix is for the seal to sign the record and for this command to verify that signature. It is on the seal list for 0.9.4; until then this limit stands.</p></li>
+<li><p><strong>The source is the receipt's commit, not necessarily the newest one.</strong> The verdict names the commit the receipt names and the tree's HEAD. An old commit from the tree's history passes if the tree holds it. The kernel's rollback index is what protects a device from an older image.</p></li>
+<li><p><strong>The verifiers are only as strong as the tree.</strong> GO is only as good as the verifiers in the tree it runs.</p></li>
+<li><p><strong>A declared gap is a limit, not a pass.</strong> A declared gap does not mean what it names was checked. Read the limits under the verdict line. A check that could not run is never a pass: it makes the verdict NO-GO, and so does a verifier that is missing.</p></li>
+<li><p><strong>A development GO exits 5, not 0.</strong> It reads <code>GO (development image, not a release), …</code> and has <code>"kind": "development"</code>. Only a release's GO exits 0, so a script that deploys on exit status 0 alone can never deploy a development image. Whether the record says development or release is taken from the record, but <code>release.kind</code> fails a record that claims a release while carrying <code>nonos-dev-attest</code>.</p></li>
+<li><p><strong>A signature says who signed which bytes.</strong> It does not make NO-GO into GO, and <code>verify-signature</code> does not report the verdict.</p></li>
+</ul>
+<h2 id="declared-limits" class="kb-h">Declared limits<a class="kb-anchor" href="#declared-limits" aria-label="Link to this section">#</a></h2>
+<p>A <code>nonos-verify</code> module may report parts it does not cover, called <em>gaps</em>. A gap is allowed with GO only if the tree being checked declares it in <code>scripts/baselines/declared-limits.txt</code> (format <code>nonos-harden-declared-limits/1</code>, one <code>&lt;module&gt;: &lt;what&gt;</code> line each). A declared gap becomes a limit: it is counted in the verdict line and in the JSON <code>limits</code> field, and listed under the verdict line.</p>
+<p>These cases fail the verifier's check, and so the verdict is NO-GO:</p>
+<ul>
+<li>A gap that is not on the list, or is declared only for another module.</li>
+<li>A list that is missing or not in its format. The list is read before the verifier runs.</li>
+</ul>
+<p><code>scripts/check_declared_limits.py</code>, run by the static checks, holds the list to two rules:</p>
+<ul>
+<li>Every line must name a gap that module's source still declares, so a line goes once its gap is closed.</li>
+<li>No line may be added compared with the previous commit, or with the merge-base against <code>NONOS_BASELINE_BASE</code> when that is set. The list only shrinks.</li>
+</ul>
+<p>Today it holds one line, <code>trust-chain: per-capsule field assertions</code>. The other gaps nonos-verify can declare always come with a check that did not pass, which is NO-GO on its own.</p>
+<p>nonos-harden also states three limits of its own, fixed in its code:</p>
+<ul>
+<li><code>release.sealed</code>: the parts only the unsigned record holds. This one is on every GO.</li>
+<li><code>release.receipt</code>: a sealing tree that was dirty, or a receipt that measured no kernel attestation root. Real seals are always dirty, because the seal stages its trust set before it writes the receipt.</li>
+<li><code>tree.source</code>: a development tree's own kernel keys.</li>
+</ul>
+<h2 id="no-go" class="kb-h">NO-GO<a class="kb-anchor" href="#no-go" aria-label="Link to this section">#</a></h2>
+<p>NO-GO means at least one check failed or could not run. The verdict line names how many checks did not pass and which one was first. For example:</p>
+<div class="kb-code"><div class="kb-code-bar"><span>text</span><button class="kb-copy" type="button">Copy</button></div><pre><code>NO-GO: 1 of 13 checks did not pass; first release.sealed</code></pre></div>
+<p>Each check's reason names what it found, such as the file whose digest differs or the verifier check that failed.</p>
+<p>These cases are also NO-GO:</p>
+<ul>
+<li>No check ran at all.</li>
+<li>The kind of image (release or development) was not established.</li>
+</ul>
+<h2 id="the-checks-in-the-order-they-run" class="kb-h">The checks, in the order they run<a class="kb-anchor" href="#the-checks-in-the-order-they-run" aria-label="Link to this section">#</a></h2>
+<p>There is no way to skip a check. A check whose input was not established by an earlier check reports <code>not-run</code>.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>id</th>
+<th>passes when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>release.record</code></td>
+<td><code>nonos-release.json</code> is a regular file under 16 MiB, in the <code>nonos-release/1</code> shape the seal writes. Every path is relative and plain (no <code>..</code>, no root, no <code>.</code>, no empty part, no backslash or control character). Every digest is lowercase SHA-256 hex.</td>
+</tr>
+<tr>
+<td><code>release.sealed</code></td>
+<td>Every sealed artifact has the bytes the record names, and no file is over 64 GiB. A sealed directory holds exactly the listed files. Links are refused anywhere on the path, and files are read through one handle that does not follow a link. It carries the limit for what only the record holds.</td>
+</tr>
+<tr>
+<td><code>release.kind</code></td>
+<td>The record says release or development. If the record claims a release but carries <code>nonos-dev-attest</code>, that is a contradiction and the check fails.</td>
+</tr>
+<tr>
+<td><code>release.receipt</code></td>
+<td><code>build-receipt.json</code> (<code>nonos.build.receipt.v1</code>) found its roots embedded. It measured no missing artifact, and everything it measured is among the sealed bytes.</td>
+</tr>
+<tr>
+<td><code>tree.source</code></td>
+<td>As in items 4 and 5 above.</td>
+</tr>
+<tr>
+<td><code>tree.ledger</code></td>
+<td><code>nonos-data/trust/MANIFEST.sha256</code> names every file under the trust set's <code>capsules/</code>, <code>keys/</code> and <code>policy/</code>, each with its digest. No file there is missing from the ledger or added beside it.</td>
+</tr>
+<tr>
+<td><code>release.kernel-signature</code></td>
+<td>As in item 3 above.</td>
+</tr>
+<tr>
+<td><code>tree.build-inputs</code></td>
+<td><code>python3 tools/nix/inputs.py --check</code> exits 0, within 15 minutes.</td>
+</tr>
+<tr>
+<td><code>verify.hygiene</code></td>
+<td>The tree's declared-limits list reads. Then every check in <code>nonos-verify hygiene</code>'s report passes, every gap it states is declared, and the tool exits 0, all within 1 hour.</td>
+</tr>
+<tr>
+<td><code>verify.trust-chain</code></td>
+<td>The same, for <code>nonos-verify trust-chain</code>.</td>
+</tr>
+<tr>
+<td><code>verify.supply-chain</code></td>
+<td>The same, for <code>nonos-verify supply-chain</code>.</td>
+</tr>
+<tr>
+<td><code>matrix.static-checks</code></td>
+<td>Every step of the verify matrix's <code>static-checks</code> row exits 0, within 2 hours.</td>
+</tr>
+<tr>
+<td><code>matrix.proof-crates</code></td>
+<td>Every step of the <code>proof-crates</code> row exits 0, within 10 hours.</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>nonos-verify</code> exits 0 even when a check could not run. So nonos-harden reads the report the tool writes, not its exit status:</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>report status</th>
+<th>result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fail</code>, or any status other than <code>pass</code>, <code>gap</code> or <code>skip</code></td>
+<td>the check fails</td>
+</tr>
+<tr>
+<td><code>gap</code> or <code>skip</code></td>
+<td>the check is not run</td>
+</tr>
+<tr>
+<td>a report with no checks</td>
+<td>the check is not run</td>
+</tr>
+</tbody>
+</table></div>
+<p>How each verifier is run:</p>
+<ul>
+<li>It runs in its own process group, with no input.</li>
+<li>Cargo builds into the run's own scratch directory (<code>CARGO_TARGET_DIR</code>), and Python caches into it too (<code>PYTHONPYCACHEPREFIX</code>), never into the tree.</li>
+<li>If it runs past its time limit, it is stopped, with everything it started.</li>
+<li>One that cannot start counts as not run.</li>
+</ul>
+<p>Because cargo builds afresh each run, the matrix rows rebuild their crates every time.</p>
+<h2 id="the-verdict-format-nonos-harden-verdict1" class="kb-h">The verdict format, <code>nonos-harden-verdict/1</code><a class="kb-anchor" href="#the-verdict-format-nonos-harden-verdict1" aria-label="Link to this section">#</a></h2>
+<p><code>--format json</code> prints the verdict as one JSON object, and <code>--out</code> writes it the same way. If the meaning of any field changes, the format gets a new number. It is never changed silently.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>field</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>format</code></td>
+<td>always <code>"nonos-harden-verdict/1"</code></td>
+</tr>
+<tr>
+<td><code>tool</code></td>
+<td><code>"nonos-harden &lt;version&gt;"</code></td>
+</tr>
+<tr>
+<td><code>overall</code></td>
+<td><code>"go"</code> or <code>"no-go"</code></td>
+</tr>
+<tr>
+<td><code>verdict</code></td>
+<td>the one line: <code>GO</code> or <code>GO (development image, not a release)</code>, followed by <code>, N declared limit(s)</code> when checks carry limits; or <code>NO-GO: …</code></td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td><code>"release"</code>, <code>"development"</code> or <code>"unknown"</code></td>
+</tr>
+<tr>
+<td><code>limits</code></td>
+<td>how many limits the checks carry, in all</td>
+</tr>
+<tr>
+<td><code>release</code></td>
+<td>the release directory, as an absolute path</td>
+</tr>
+<tr>
+<td><code>record_sha256</code></td>
+<td>the SHA-256 of <code>nonos-release.json</code>, or <code>null</code> if it was not read</td>
+</tr>
+<tr>
+<td><code>tree</code></td>
+<td>the tree checked against, as an absolute path, or <code>null</code></td>
+</tr>
+<tr>
+<td><code>tree_head</code></td>
+<td>the tree's HEAD commit, or <code>null</code></td>
+</tr>
+<tr>
+<td><code>signer</code></td>
+<td>the operator's Ed25519 public key in hex when the verdict is signed, else <code>null</code></td>
+</tr>
+<tr>
+<td><code>scope</code></td>
+<td>what the verdict covers (host checks only; nothing booted)</td>
+</tr>
+<tr>
+<td><code>checks</code></td>
+<td>one object per check, in run order: <code>id</code>, <code>status</code> (<code>pass</code>, <code>fail</code>, <code>not-run</code>), <code>reason</code>, and <code>limits</code> (only when there are any)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The text form holds the same facts, in this order:</p>
+<ol type="1">
+<li>one line per check</li>
+<li>the verdict line</li>
+<li>one <code>  limit: &lt;check&gt;: does not cover &lt;what&gt;</code> line per limit</li>
+</ol>
+<p>Control characters and bidirectional marks in any reason are replaced with U+FFFD, so a hostile file name cannot rewrite your terminal.</p>
+<h2 id="signing" class="kb-h">Signing<a class="kb-anchor" href="#signing" aria-label="Link to this section">#</a></h2>
+<div class="kb-code"><div class="kb-code-bar"><span>text</span><button class="kb-copy" type="button">Copy</button></div><pre><code>nonos-harden check --release out/ --out verdict.json --format json --sign-key ~/my.key
+nonos-harden verify-signature --verdict verdict.json --signature verdict.json.sig --public-key &lt;hex&gt;</code></pre></div>
+<ul>
+<li><strong>Key forms.</strong> <code>--sign-key</code> takes your Ed25519 key in one of three forms: a 32-byte seed file, 64 hex digits, or a nonos-sign <code>NONOSSK1</code> seed file. The key is read and vetted <strong>before</strong> any check runs. It is read once, at most 4 KiB of it, and the bytes read are cleared.</li>
+<li><strong>Refused keys.</strong> The key is refused if it lies under <code>nonos-data/</code> or <code>nonos-bootloader/keys/</code>, or in the <code>.keys/</code> directory of a NONOS checkout. Links are followed first. It is also refused if its public key is any Ed25519 key published in the tree's <code>nonos-data/trust/keys/</code>, whether in a NONOSPK1 file or raw, as the kernel key is kept. Each published key file is read bounded and without following a link.</li>
+<li><strong>The signature file.</strong> The signature (64 bytes, hex) is written to <code>FILE.sig</code> and covers the exact bytes of <code>FILE</code>. The verdict names the signer.</li>
+<li><strong>How files are written.</strong> Each file is written into a new file created beside it under an unpredictable name, then renamed into place. Nothing is ever written through a name or link someone planted there.</li>
+<li><strong>If writing fails.</strong> If the verdict or the signature cannot be written, nothing is delivered. No unsigned file is left behind, and the exit status is 3.</li>
+<li><strong>Verifying.</strong> <code>verify-signature</code> checks the signature with strict verification. It also checks that the verdict names the given key as its signer.</li>
+</ul>
+<h2 id="exit-status" class="kb-h">Exit status<a class="kb-anchor" href="#exit-status" aria-label="Link to this section">#</a></h2>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>code</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>GO over a release (for <code>verify-signature</code>: the signature verifies)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>NO-GO</td>
+</tr>
+<tr>
+<td>2</td>
+<td>bad command line, a signing key refused, or a tree inside the release</td>
+</tr>
+<tr>
+<td>3</td>
+<td>the verdict could not be written or signed</td>
+</tr>
+<tr>
+<td>4</td>
+<td>the signature does not verify</td>
+</tr>
+<tr>
+<td>5</td>
+<td>GO over a development image: every check passed, but it is not a release</td>
+</tr>
+</tbody>
+</table></div>
+<p>The command line is read strictly. It refuses unknown, repeated or empty flags, and it refuses <code>--sign-key</code> without <code>--out</code>.</p>
+<h2 id="how-it-is-proved" class="kb-h">How it is proved<a class="kb-anchor" href="#how-it-is-proved" aria-label="Link to this section">#</a></h2>
+<p>Run the proofs with <code>cargo test --manifest-path nonos-harden/Cargo.toml</code>. They are in the tree's test lanes.</p>
+<ul>
+<li><strong>Fixtures.</strong> The proofs build a sealed release with the seal's own code. <code>sign-kernel</code> makes the signature block and footer, and <code>embed-trailer</code> assembles the attested kernel, inside a real git tree that has its own keys.</li>
+<li><strong>GO cases.</strong> That development release reads <code>GO (development image, not a release), 1 declared limit</code> and exits 5. The release profile reads <code>GO, 1 declared limit</code> and exits 0.</li>
+<li><strong>One flipped byte.</strong> The tree's own <code>tools/nonos-flip-byte</code> flips one byte in a copy of the release, and the copy reads NO-GO:
+<ul>
+<li>A byte flipped in the image names <code>release.sealed</code>.</li>
+<li>A byte flipped in the kernel names both <code>release.sealed</code> and <code>release.kernel-signature</code>.</li>
+</ul></li>
+<li><strong>The adversarial review's attacks.</strong> Each attack from the review is a proof, and each now fails as it should:
+<ul>
+<li>an unsigned kernel on the ESP;</li>
+<li>kernel bytes changed after the record was written;</li>
+<li>other kernel keys in a release tree;</li>
+<li>a tree planted inside the release;</li>
+<li>a file git ignores;</li>
+<li>a rename into the trust set;</li>
+<li>a skip-worktree flag;</li>
+<li>a clean filter;</li>
+<li>a changed executable bit;</li>
+<li>a link in place of a tracked file;</li>
+<li>a link planted beside the verdict;</li>
+<li>a FIFO, a link or an oversized file where a file is read;</li>
+<li>a grandchild process past the time limit.</li>
+</ul></li>
+<li><strong>Fuzzing (proptest).</strong> Every parser of untrusted input gets arbitrary bytes and also mutated or cut copies of the genuine documents. The parsers covered are the record, the receipt, the ledger, the kernel image, the verifier report, the matrix summary, the key file, and the declared-limits list.
+<ul>
+<li>No parser panics.</li>
+<li>A mutated record that is still accepted names only safe paths and well-formed digests.</li>
+<li>No mutation of the kernel is accepted as another kernel or another rollback index.</li>
+<li>Every cut of the kernel is refused.</li>
+</ul></li>
+<li><strong>Mutants.</strong> Each line of <code>nonos-harden/mutants.json</code> breaks one rule and names the proof that catches it. <code>python3 nonos-harden/mutants.py</code> applies each mutant to a copy of the crate and checks that its proof fails. The crate itself is never changed. A separate proof checks that every mutant still applies exactly once.</li>
+</ul>
+<h3 id="mutant-results" class="kb-h">Mutant results<a class="kb-anchor" href="#mutant-results" aria-label="Link to this section">#</a></h3>
+<p><code>python3 nonos-harden/mutants.py</code> was run on the crate as it lands. All 55 mutants are caught, and none escaped.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>mutant</th>
+<th>file</th>
+<th>caught by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>plan-skips-kernel-signature</code></td>
+<td><code>src/plan.rs</code></td>
+<td><code>plan_tests::every_check_runs_in_order_every_time</code></td>
+</tr>
+<tr>
+<td><code>plan-skips-sealed</code></td>
+<td><code>src/plan.rs</code></td>
+<td><code>plan_tests::every_check_runs_in_order_every_time</code></td>
+</tr>
+<tr>
+<td><code>plan-skips-proof-crates</code></td>
+<td><code>src/plan.rs</code></td>
+<td><code>plan_tests::every_check_runs_in_order_every_time</code></td>
+</tr>
+<tr>
+<td><code>decide-not-run-counts-as-pass</code></td>
+<td><code>src/verdict/decide.rs</code></td>
+<td><code>verdict_tests::go_needs_every_check_run_and_passed_and_the_kind_known</code></td>
+</tr>
+<tr>
+<td><code>decide-unknown-kind-is-go</code></td>
+<td><code>src/verdict/decide.rs</code></td>
+<td><code>verdict_tests::go_needs_every_check_run_and_passed_and_the_kind_known</code></td>
+</tr>
+<tr>
+<td><code>decide-no-checks-is-not-refused</code></td>
+<td><code>src/verdict/decide.rs</code></td>
+<td><code>verdict_tests::go_needs_every_check_run_and_passed_and_the_kind_known</code></td>
+</tr>
+<tr>
+<td><code>decide-dev-reads-plain-go</code></td>
+<td><code>src/verdict/decide.rs</code></td>
+<td><code>plan_go_tests::a_passing_development_release_reads_go_not_a_release_and_a_release_go</code></td>
+</tr>
+<tr>
+<td><code>deliver-dev-go-exits-0</code></td>
+<td><code>src/deliver.rs</code></td>
+<td><code>plan_go_tests::a_passing_development_release_reads_go_not_a_release_and_a_release_go</code></td>
+</tr>
+<tr>
+<td><code>judge-ignores-failed-checks</code></td>
+<td><code>src/tree/judge.rs</code></td>
+<td><code>judge_tests::a_failed_check_or_one_of_unknown_status_fails</code></td>
+</tr>
+<tr>
+<td><code>judge-ignores-gaps</code></td>
+<td><code>src/tree/judge.rs</code></td>
+<td><code>judge_tests::a_check_that_could_not_run_does_not_pass_though_the_tool_exits_0</code></td>
+</tr>
+<tr>
+<td><code>judge-ignores-exit-code</code></td>
+<td><code>src/tree/judge.rs</code></td>
+<td><code>judge_more_tests::no_report_an_empty_one_or_a_bad_exit_does_not_pass</code></td>
+</tr>
+<tr>
+<td><code>sealed-accepts-any-digest</code></td>
+<td><code>src/release/sealed.rs</code></td>
+<td><code>sealed_tests::one_flipped_byte_anywhere_fails_and_is_named</code></td>
+</tr>
+<tr>
+<td><code>sealed-dir-allows-extra-files</code></td>
+<td><code>src/release/sealed_dir.rs</code></td>
+<td><code>sealed_tests::a_file_missing_from_the_esp_or_one_added_to_it_fails</code></td>
+</tr>
+<tr>
+<td><code>resolve-follows-symlinks</code></td>
+<td><code>src/release/resolve.rs</code></td>
+<td><code>sealed_link_tests::a_link_in_place_of_a_sealed_file_fails_even_to_the_same_bytes</code></td>
+</tr>
+<tr>
+<td><code>kind-allows-dev-attest-release</code></td>
+<td><code>src/release/kind.rs</code></td>
+<td><code>kind_tests::a_release_profile_carrying_the_development_attestation_is_no_go</code></td>
+</tr>
+<tr>
+<td><code>kernel-ed25519-not-checked</code></td>
+<td><code>src/release/kernel_keys.rs</code></td>
+<td><code>kernel_tests::a_changed_byte_of_either_signature_alone_is_caught</code></td>
+</tr>
+<tr>
+<td><code>kernel-mldsa-not-checked</code></td>
+<td><code>src/release/kernel_keys.rs</code></td>
+<td><code>kernel_tests::a_changed_byte_of_either_signature_alone_is_caught</code></td>
+</tr>
+<tr>
+<td><code>kernel-rollback-not-compared</code></td>
+<td><code>src/release/kernel_check.rs</code></td>
+<td><code>kernel_key_tests::a_rollback_index_the_record_does_not_name_is_refused</code></td>
+</tr>
+<tr>
+<td><code>source-allows-changes-outside-staging</code></td>
+<td><code>src/tree/source.rs</code></td>
+<td><code>source_tests::a_change_or_an_addition_outside_the_trust_set_fails_and_is_named</code></td>
+</tr>
+<tr>
+<td><code>source-allows-commit-not-in-history</code></td>
+<td><code>src/tree/source.rs</code></td>
+<td><code>source_fail_tests::a_commit_the_tree_lacks_or_a_head_before_it_fails</code></td>
+</tr>
+<tr>
+<td><code>ledger-allows-unlisted-files</code></td>
+<td><code>src/tree/ledger.rs</code></td>
+<td><code>ledger_tests::a_changed_missing_or_added_file_fails_and_is_named</code></td>
+</tr>
+<tr>
+<td><code>receipt-allows-unsealed-artifact</code></td>
+<td><code>src/release/receipt_agree.rs</code></td>
+<td><code>receipt_tests::a_receipt_that_disagrees_with_the_release_fails</code></td>
+</tr>
+<tr>
+<td><code>receipt-drops-limits</code></td>
+<td><code>src/release/receipt_check.rs</code></td>
+<td><code>receipt_shape_tests::a_dirty_sealing_tree_is_stated_as_a_limit_and_not_hidden</code></td>
+</tr>
+<tr>
+<td><code>matrix-ignores-failed-steps</code></td>
+<td><code>src/tree/summary.rs</code></td>
+<td><code>matrix_tests::a_row_whose_steps_pass_passes_and_one_that_fails_is_named</code></td>
+</tr>
+<tr>
+<td><code>inputs-ignores-exit-code</code></td>
+<td><code>src/tree/inputs.rs</code></td>
+<td><code>matrix_tests::the_build_inputs_pass_only_when_inputs_py_does</code></td>
+</tr>
+<tr>
+<td><code>sign-key-place-not-refused</code></td>
+<td><code>src/sign/refuse.rs</code></td>
+<td><code>sign_refuse_tests::a_key_where_nonos_keeps_its_keys_is_refused_before_any_check_runs</code></td>
+</tr>
+<tr>
+<td><code>sign-nonos-public-key-not-refused</code></td>
+<td><code>src/sign/refuse.rs</code></td>
+<td><code>sign_refuse_more_tests::a_key_the_trust_set_publishes_is_refused</code></td>
+</tr>
+<tr>
+<td><code>verify-signature-ignores-named-signer</code></td>
+<td><code>src/sign/verify.rs</code></td>
+<td><code>sign_tamper_tests::a_verdict_naming_another_signer_does_not_verify_though_signed</code></td>
+</tr>
+<tr>
+<td><code>deliver-leaves-unsigned-verdict</code></td>
+<td><code>src/deliver.rs</code></td>
+<td><code>sign_tamper_tests::a_signature_that_cannot_be_written_leaves_no_unsigned_verdict</code></td>
+</tr>
+<tr>
+<td><code>cli-allows-repeated-flag</code></td>
+<td><code>src/cli/flags.rs</code></td>
+<td><code>cli_tests::anything_else_is_refused</code></td>
+</tr>
+<tr>
+<td><code>clean-passes-control-characters</code></td>
+<td><code>src/verdict/text.rs</code></td>
+<td><code>verdict_tests::the_text_verdict_cannot_be_steered_by_what_it_quotes</code></td>
+</tr>
+<tr>
+<td><code>path-allows-dot-dot</code></td>
+<td><code>src/release/path.rs</code></td>
+<td><code>record_tests::a_path_that_could_leave_the_release_is_refused</code></td>
+</tr>
+<tr>
+<td><code>judge-accepts-undeclared-gap</code></td>
+<td><code>src/tree/judge.rs</code></td>
+<td><code>declared_tests::a_gap_the_tree_does_not_declare_is_no_go</code></td>
+</tr>
+<tr>
+<td><code>judge-gap-declared-for-any-module</code></td>
+<td><code>src/tree/judge.rs</code></td>
+<td><code>declared_tests::a_gap_declared_for_one_module_is_undeclared_for_another</code></td>
+</tr>
+<tr>
+<td><code>verify-missing-list-reads-as-empty</code></td>
+<td><code>src/tree/verify.rs</code></td>
+<td><code>declared_tests::without_a_declared_list_in_its_format_no_verifier_passes</code></td>
+</tr>
+<tr>
+<td><code>decide-go-line-hides-one-limit</code></td>
+<td><code>src/verdict/decide.rs</code></td>
+<td><code>limits_tests::what_the_unsigned_record_alone_holds_is_a_limit_on_every_go</code></td>
+</tr>
+<tr>
+<td><code>decide-go-line-hides-many-limits</code></td>
+<td><code>src/verdict/decide.rs</code></td>
+<td><code>limits_tests::a_go_over_a_declared_gap_counts_and_lists_it_under_the_verdict</code></td>
+</tr>
+<tr>
+<td><code>text-does-not-list-limits</code></td>
+<td><code>src/verdict/text.rs</code></td>
+<td><code>limits_tests::a_go_over_a_declared_gap_counts_and_lists_it_under_the_verdict</code></td>
+</tr>
+<tr>
+<td><code>kernel-verified-bytes-not-bound</code></td>
+<td><code>src/release/kernel_bind.rs</code></td>
+<td><code>kernel_bind_tests::a_kernel_changed_after_the_record_was_written_fails</code></td>
+</tr>
+<tr>
+<td><code>kernel-esp-copy-not-bound</code></td>
+<td><code>src/release/kernel_bind.rs</code></td>
+<td><code>kernel_bind_tests::an_esp_kernel_other_than_the_signed_one_fails_though_the_record_agrees</code></td>
+</tr>
+<tr>
+<td><code>kernel-rollback-optional</code></td>
+<td><code>src/release/kernel_check.rs</code></td>
+<td><code>kernel_bind_tests::a_record_without_an_esp_kernel_or_a_rollback_index_fails</code></td>
+</tr>
+<tr>
+<td><code>footer-reserved-bytes-unchecked</code></td>
+<td><code>src/release/kernel.rs</code></td>
+<td><code>kernel_footer_tests::reserved_footer_bytes_not_as_embed_trailer_writes_them_are_refused</code></td>
+</tr>
+<tr>
+<td><code>source-blob-hash-ignored</code></td>
+<td><code>src/tree/blob_same.rs</code></td>
+<td><code>source_tests::a_change_or_an_addition_outside_the_trust_set_fails_and_is_named</code></td>
+</tr>
+<tr>
+<td><code>source-exec-bit-ignored</code></td>
+<td><code>src/tree/blob_same.rs</code></td>
+<td><code>source_hide_tests::a_changed_executable_bit_or_a_link_in_place_of_a_file_is_a_change</code></td>
+</tr>
+<tr>
+<td><code>source-untracked-files-ignored</code></td>
+<td><code>src/tree/untracked.rs</code></td>
+<td><code>source_hide_tests::a_file_git_ignores_is_still_a_file_the_commit_does_not_hold</code></td>
+</tr>
+<tr>
+<td><code>source-release-accepts-other-kernel-keys</code></td>
+<td><code>src/tree/source.rs</code></td>
+<td><code>source_keys_tests::a_release_tree_with_other_kernel_keys_than_its_commit_fails</code></td>
+</tr>
+<tr>
+<td><code>choose-allows-tree-inside-release</code></td>
+<td><code>src/tree/mod.rs</code></td>
+<td><code>tree_choice_tests::a_tree_at_or_inside_the_release_is_refused</code></td>
+</tr>
+<tr>
+<td><code>sealed-drops-unbound-limit</code></td>
+<td><code>src/release/sealed.rs</code></td>
+<td><code>limits_tests::what_the_unsigned_record_alone_holds_is_a_limit_on_every_go</code></td>
+</tr>
+<tr>
+<td><code>write-uses-a-predictable-partial-name</code></td>
+<td><code>src/write.rs</code></td>
+<td><code>fs_tests::a_link_planted_beside_the_verdict_is_not_written_through</code></td>
+</tr>
+<tr>
+<td><code>read-follows-a-final-link</code></td>
+<td><code>src/release/read.rs</code></td>
+<td><code>fs_tests::a_fifo_a_link_or_an_oversized_file_is_refused_at_once</code></td>
+</tr>
+<tr>
+<td><code>runner-kills-only-the-child</code></td>
+<td><code>src/tree/system.rs</code></td>
+<td><code>runner_group_tests::a_process_the_verifier_started_is_stopped_with_it</code></td>
+</tr>
+<tr>
+<td><code>runner-builds-in-the-trees-target</code></td>
+<td><code>src/tree/system.rs</code></td>
+<td><code>runner_group_tests::cargo_and_python_write_into_the_runs_own_space</code></td>
+</tr>
+<tr>
+<td><code>choose-keeps-a-relative-tree</code></td>
+<td><code>src/tree/mod.rs</code></td>
+<td><code>boot_gate_tests::a_relative_release_and_tree_reach_every_verifier_as_absolute_paths</code></td>
+</tr>
+<tr>
+<td><code>kernel-ed-key-any-length</code></td>
+<td><code>src/release/kernel_key_files.rs</code></td>
+<td><code>kernel_key_tests::a_key_file_of_the_wrong_kind_is_refused</code></td>
+</tr>
+<tr>
+<td><code>refusal-misses-the-raw-kernel-key</code></td>
+<td><code>src/sign/refuse.rs</code></td>
+<td><code>boot_gate_tests::the_raw_kernel_key_cannot_sign_a_verdict</code></td>
+</tr>
+</tbody>
+</table></div>
+    </div>
+    <nav class="kb-pager" aria-label="Previous and next page"><a class="kb-pg prev" href="/docs/kernel/release/0.9.3.5/" rel="prev"><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Previous</small><b>NØNOS 0.9.3.5 (development state, BETA)</b></a><a class="kb-pg next" href="/docs/kernel/contributing/" rel="next"><small>Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small><b>Contributing to NONOS</b></a></nav>
+    <footer class="kb-foot">
+      <p>Documentation for NØNOS 0.9.3.5. Rendered from <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/release/nonos-harden.md" target="_blank" rel="noopener">docs/release/nonos-harden.md</a> in NON-OS/microkernel at commit
+      <code>637b04b</code>, 2026-11-08. Where a page and the code disagree, the code is what runs.</p>
+    </footer>
+  </article>
+  <aside class="kb-toc" aria-label="On this page"><div class="kb-toc-in"><p>On this page</p><ol><li class="l2"><a href="#what-is-trusted-and-what-is-not">What is trusted, and what is not</a></li><li class="l2"><a href="#what-go-means">What GO means</a></li><li class="l2"><a href="#what-go-does-not-mean">What GO does not mean</a></li><li class="l2"><a href="#declared-limits">Declared limits</a></li><li class="l2"><a href="#no-go">NO-GO</a></li><li class="l2"><a href="#the-checks-in-the-order-they-run">The checks, in the order they run</a></li><li class="l2"><a href="#the-verdict-format-nonos-harden-verdict1">The verdict format, nonos-harden-verdict/1</a></li><li class="l2"><a href="#signing">Signing</a></li><li class="l2"><a href="#exit-status">Exit status</a></li><li class="l2"><a href="#how-it-is-proved">How it is proved</a></li><li class="l3"><a href="#mutant-results">Mutant results</a></li></ol><div class="kb-toc-acts"><a href="https://github.com/NON-OS/microkernel/edit/main/docs/release/nonos-harden.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a><a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Back to top</a></div></div></aside>
+</main>
+</div>
+<div class="kb-search" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="kb-search-box">
+    <label class="kb-search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" placeholder="Search every page" autocomplete="off" spellcheck="false" aria-label="Search every page"><kbd>esc</kbd></label>
+    <div class="kb-results" role="listbox"></div>
+    <p class="kb-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></p>
+  </div>
+</div>
+<div class="kb-lightbox" hidden><button class="kb-icon kb-lb-close" type="button" aria-label="Close">×</button><div class="kb-lb-in"></div></div>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en" class="js roadmap" data-v="20261108a">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proving the NØNOS kernel in Lean · NØNOS</title>
+<meta name="description" content="NØNOS now proves its kernel security core in Lean 4. Five properties are proved over every state the kernel can reach, tied to the real Rust by tables read from the code and an extraction pipeline, with three faults the proofs found now fixed.">
+<link rel="icon" href="/assets/img/favicon.svg?v=202610102033" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/GeistVariable.woff2?v=202610102033" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v=202610102033">
+<link rel="stylesheet" href="/css/roadmap.css?v=202610102033">
+<link rel="stylesheet" href="/css/pages.css?v=202610102033">
+<link rel="stylesheet" href="/css/art.css?v=20261022b">
+
+
+<link rel="canonical" href="https://nonos.software/news/proving-the-nonos-kernel-in-lean/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NØNOS">
+<meta property="og:title" content="Proving the NØNOS kernel in Lean">
+<meta property="og:description" content="NØNOS now proves its kernel security core in Lean 4. Five properties are proved over every state the kernel can reach, tied to the real Rust by tables read from the code and an extraction pipeline, with three faults the proofs found now fixed.">
+<meta property="og:url" content="https://nonos.software/news/proving-the-nonos-kernel-in-lean/">
+<meta property="og:image" content="https://nonos.software/assets/img/news/proving-the-nonos-kernel-in-lean/cover.jpg">
+<meta property="og:image:width" content="3000">
+<meta property="og:image:height" content="1200">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Proving the NØNOS kernel in Lean">
+<meta name="twitter:description" content="NØNOS now proves its kernel security core in Lean 4. Five properties are proved over every state the kernel can reach, tied to the real Rust by tables read from the code and an extraction pipeline, with three faults the proofs found now fixed.">
+<meta name="twitter:image" content="https://nonos.software/assets/img/news/proving-the-nonos-kernel-in-lean/cover.jpg">
+
+<style>.news-fig{margin:2rem 0}.news-fig img{display:block;width:100%;height:auto;border-radius:8px}.news-fig figcaption{font-size:.85rem;opacity:.7;margin-top:.6rem;line-height:1.45}.rm-body hr{border:0;border-top:1px solid currentColor;opacity:.15;margin:2.5rem 0}.rm-body ol{padding-left:1.4rem;margin:1rem 0}.rm-body li{margin:.5rem 0}</style>
+</head>
+<body class="rm doc">
+<div class="progress" aria-hidden="true"><i id="progress"></i></div>
+<header class="mast">
+  <a class="brand" href="/" aria-label="NØNOS home"><svg class="mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></a>
+  <nav class="mast-nav" aria-label="Primary">
+    <a class="pill light" href="/">Home <i class="dot"></i></a>
+    <a class="pill dark" href="/download/">Get 0.9.3.5 <i class="dot"></i></a>
+  </nav>
+</header>
+
+<main class="pg-doc">
+  <section class="pg-plate"><picture class="art-bg"><source type="image/webp" srcset="/assets/art/nonos-library-1200.webp 1200w, /assets/art/nonos-library-2400x1350.webp 2400w" sizes="100vw"><img src="/assets/art/nonos-library-2400x1350.jpg" width="2400" height="1350" alt="A cloaked figure reads at a lit lectern between two towering walls of stone tablets." fetchpriority="high" decoding="async"></picture>
+    <div class="pg-plate-in">
+      <p class="n"><a href="/news/">News</a> · 2 November 2026</p>
+      <h1 class="display pg-title">Proving the NØNOS kernel in Lean</h1>
+    </div>
+  </section>
+  <section class="pg-lead">
+    <svg class="stroke pg-stroke" viewBox="0 0 380 120" aria-hidden="true"><path pathLength="1" d="M4 90 C 60 20, 120 140, 180 70 S 300 30, 372 60"/></svg>
+    <p class="lede pg-lede">NØNOS now proves its kernel security core in Lean 4. Five properties are proved over every state the kernel can reach, tied to the real Rust by tables read from the code and an extraction pipeline, with three faults the proofs found now fixed.</p>
+  </section>
+  <article class="pg-body rm-body">
+<p>NØNOS now proves its kernel security core in Lean 4. Five properties are proved over every state the kernel can reach. The capability table that decides every system call has been taken from the Rust that ships and proved equal, entry by entry, to the table those proofs are about. This article describes what is proved, how it is tied to the code, the three gaps in the kernel the work found, and what is still not covered. The full write-up in the NØNOS repository names the theorem or test behind every claim, and the last section here gives the commands to check them.</p>
+<hr>
+<div class="pg-h2"><svg class="stroke pg-stroke" viewBox="0 0 380 120" aria-hidden="true"><path pathLength="1" d="M6 60 C 120 6, 200 120, 372 40"/></svg><h2>What NØNOS is</h2></div>
+<p>NØNOS is an operating system for x86_64 computers. Its kernel is a capability microkernel written in Rust, running in ring 0. Device drivers, the network stack, the desktop and the apps run in ring 3, each as a signed capsule. A capsule starts with the capabilities its signed manifest asks for, cut down by the publisher certificate and by a ceiling baked into the image  and with nothing else. On machines with Intel VT-d or AMD-Vi, the IOMMU confines each device DMA to the buffers granted to the driver that claimed it. A boot keeps nothing on disk unless the person installs. The browser and the terminal reach the network through the Nym mixnet unless the person picks another route.</p>
+<figure class="news-fig"><img src="/assets/img/news/proving-the-nonos-kernel-in-lean/01.jpg" width="2400" height="1068" alt="The NØNOS kernel in ring 0 and drivers, network stack, desktop and apps as signed capsules in ring 3" loading="lazy" decoding="async"><figcaption>The NØNOS kernel in ring 0 and drivers, network stack, desktop and apps as signed capsules in ring 3</figcaption></figure>
+<p>A kernel built this way makes a few promises that everything else depends on:</p>
+<ol>
+<li>A capsule holds only the authority it was admitted with.</li>
+<li>A system call reaches its handler only if the caller holds the capability the call needs.</li>
+<li>No page is writable and executable at the same time.</li>
+<li>One capsule cannot read or write another capsule memory, except through a surface the owner chose to share.</li>
+</ol>
+<p>The rest of this article is about those promises.</p>
+<hr>
+<div class="pg-h2"><svg class="stroke pg-stroke" viewBox="0 0 380 120" aria-hidden="true"><path pathLength="1" d="M6 60 C 120 6, 200 120, 372 40"/></svg><h2>What was checked before</h2></div>
+<p>The tree already checked a great deal about its own code. verification/lean held 191 Lean modules with 1,503 theorems, each about one mechanism: that the word written on a new process stays under the publisher ceiling, that an unregistered system call is refused, the field arithmetic and FRI folding the attestation verifier rests on. Below that, Verus and Kani checked the bit operations and the extraction tier lowered 978 kernel functions through rustc MIR with Charon and translated them to Lean with Aeneas. The host test crates include the kernel's own source files and run them with cargo test; one of them alone has more than two thousand tests.</p>
+<figure class="news-fig"><img src="/assets/img/news/proving-the-nonos-kernel-in-lean/02.jpg" width="2400" height="1336" alt="Four layers of checks: the whole-kernel model, per-mechanism Lean models, extracted Rust and host tests of the kernel source" loading="lazy" decoding="async"><figcaption>Four layers of checks: the whole-kernel model, per-mechanism Lean models, extracted Rust and host tests of the kernel source</figcaption></figure>
+<p>What the tree did not have was a model of the kernel as a whole. Each module looked at one function. None said what happens when spawn, grant, revoke, map, unmap, IPC, surface sharing and teardown run in any order, which is where the promises above can fail.</p>
+<hr>
+<div class="pg-h2"><svg class="stroke pg-stroke" viewBox="0 0 380 120" aria-hidden="true"><path pathLength="1" d="M6 60 C 120 6, 200 120, 372 40"/></svg><h2>One model of the whole kernel</h2></div>
+<p>The formal/ project is that model. It is a Lean 4.15 project and no dependency beyond core Lean and the existing corpus and it builds from a clean checkout in about six seconds. The state has five parts, each named after the kernel structure it stands for: the live capsules with their words, envelopes, epochs and tokens; the page mappings; the physical frames, each free, private to one process or held by one surface; the surface registry; and each process inbox.</p>
+<figure class="news-fig"><img src="/assets/img/news/proving-the-nonos-kernel-in-lean/03.jpg" width="2400" height="1232" alt="The kernel as one state machine: capsules, mappings, frames, surfaces and inboxes, changed only by the listed steps" loading="lazy" decoding="async"><figcaption>The kernel as one state machine: capsules, mappings, frames, surfaces and inboxes, changed only by the listed steps</figcaption></figure>
+<p>The step relation lists every way the state changes. Spawn adds a capsule if the admission decision passes. Load maps a fresh frame. Call runs a handler for a capsule that passed the syscall gate. Deny is a refused call. Protect changes a page permissions. Quarantine is the kernel own revoke. Teardown removes a process and everything it held. Every theorem is stated over every state these steps can reach from boot.</p>
+<p>What the model cannot compute is a parameter: the signature check, the publisher-key revocation list, the image ceiling, the bits the boot profile keeps. Because these are parameters and not axioms, a theorem that holds for every signature function holds for the real one. What Lean cannot say is that the real one is unforgeable and the model README lists that as an assumption.</p>
+<hr>
+<div class="pg-h2"><svg class="stroke pg-stroke" viewBox="0 0 380 120" aria-hidden="true"><path pathLength="1" d="M6 60 C 120 6, 200 120, 372 40"/></svg><h2>Tables read from the code</h2></div>
+<p>A model of the syscall gate is only as good as its copy of the syscall table. A generator reads it from the Rust instead: the 41 capability bits, the 190 system calls the ABI registry resolves, every arm of the ten groups the capability table consults, and the signature algorithms the production policy requires, which are Ed25519 and ML-DSA-65. The parser refuses any construct it does not recognise, so a new kind of check in the Rust stops the script instead of being dropped.</p>
+<figure class="news-fig"><img src="/assets/img/news/proving-the-nonos-kernel-in-lean/04.jpg" width="2400" height="1040" alt="How the model keeps up with the code: the Rust tables, the generator, the Lean data and the two checks that fail on drift" loading="lazy" decoding="async"><figcaption>How the model keeps up with the code: the Rust tables, the generator, the Lean data and the two checks that fail on drift</figcaption></figure>
+<p>CI reruns the generator and fails on any difference from the committed tables. A host test reads the tables back and asks the real capability table the same question for every system call, both launcher answers and several hundred capability words.</p>
+<hr>
+<div class="pg-h2"><svg class="stroke pg-stroke" viewBox="0 0 380 120" aria-hidden="true"><path pathLength="1" d="M6 60 C 120 6, 200 120, 372 40"/></svg><h2>The five properties</h2></div>
+<p>Each headline theorem uses two of Lean standard axioms, propext and Quot.sound and nothing else. A script fails the build on sorry, on any other axiom and on an axiom declared anywhere in formal/.</p>
+<div class="pg-h2"><svg class="stroke pg-stroke" viewBox="0 0 380 120" aria-hidden="true"><path pathLength="1" d="M6 60 C 120 6, 200 120, 372 40"/></svg><h2>----- Capability monotonicity -----</h2></div>
+<p>In every reachable state, a capsule holds no capability outside what its manifest declared, under the image ceiling and the publisher certificate ceiling and nothing outside the envelope recorded when it was spawned. The proof covers every step, including the grant system call and  no assumption about who holds Admin. The first version of the model could not prove this; the reason is under what the proofs found.</p>
+<div class="pg-h2"><svg class="stroke pg-stroke" viewBox="0 0 380 120" aria-hidden="true"><path pathLength="1" d="M6 60 C 120 6, 200 120, 372 40"/></svg><h2>---- Admission soundness ----</h2></div>
+<p>Every live capsule was admitted on a request that passed every check the kernel's preflight makes. The manifest asks for nothing above the certificate ceiling. The grant stays inside the manifest. The install word is under the image ceiling. There is a verifying Ed25519 signature and a verifying ML-DSA-65 signature, each under a certificate key that is not revoked. The structural checks and the attestation gate passed. The model keeps the request beside the capsule for its whole life, so the theorem describes the capsule that runs, for as long as it runs.</p>
+<div class="pg-h2"><svg class="stroke pg-stroke" viewBox="0 0 380 120" aria-hidden="true"><path pathLength="1" d="M6 60 C 120 6, 200 120, 372 40"/></svg><h2>----  Syscall-gate completeness ----</h2></div>
+<figure class="news-fig"><img src="/assets/img/news/proving-the-nonos-kernel-in-lean/05.jpg" width="2400" height="1120" alt="From a trap to a handler: registry lookup, resolver checks and the allowlist bit before any handler runs" loading="lazy" decoding="async"><figcaption>From a trap to a handler: registry lookup, resolver checks and the allowlist bit before any handler runs</figcaption></figure>
+<p>Every architecture trap handler goes through one entry point. It refuses a number the ABI registry does not know, then runs the resolver: the token signature, expiry and revocation, the boot session, the address-space binding, the revocation epoch and the allowlist bit for the call. Only then does a handler run.</p>
+<p>The theorem says that in every reachable state, a handler runs for a capsule and a number only if the capsule's token is its own and current and the token allowlist permits the number. Outside the list no handler runs; the only outcomes are a refusal with nothing changed, or the caller torn down. A companion theorem ties the gate back to admission: a system call is reached only if the table passes on the word the manifest declared. The one exception is MkAttestDoc, whose requirement refuses a holder of Network and Lean proves it is the only one.</p>
+<div class="pg-h2"><svg class="stroke pg-stroke" viewBox="0 0 380 120" aria-hidden="true"><path pathLength="1" d="M6 60 C 120 6, 200 120, 372 40"/></svg><h2>---- W^X preservation ----</h2></div>
+<p>W^X holds at boot and every step preserves it, so no reachable state maps a page writable and executable. Every path that writes a page-table leaf refuses that combination. The host tests run all 65,536 permission words through the real refusal and the real encoder and check that nothing that passes is encoded as a writable, executable leaf.</p>
+<div class="pg-h2"><svg class="stroke pg-stroke" viewBox="0 0 380 120" aria-hidden="true"><path pathLength="1" d="M6 60 C 120 6, 200 120, 372 40"/></svg><h2>----  Isolation preservation ----</h2></div>
+<figure class="news-fig"><img src="/assets/img/news/proving-the-nonos-kernel-in-lean/06.jpg" width="2400" height="1200" alt="Memory between capsules: private frames mapped once, shared frames only as views of a surface the owner shared" loading="lazy" decoding="async"><figcaption>Memory between capsules: private frames mapped once, shared frames only as views of a surface the owner shared</figcaption></figure>
+<p>The surface registry lets one capsule share a buffer with another and the compositor depends on it. A model that left it out would prove an isolation the kernel does not have, so the invariant states the share as an exception and bounds it. Two different capsules share a frame only as views of one surface and each of them is the owner or a receiver the owner named. A private frame is mapped in one address space at one address. Every token is bound to its own capsule. A process that has exited holds no mapping, frame, view, right or message, so a capsule spawned on a reused process ID inherits nothing.</p>
+<hr>
+<div class="pg-h2"><svg class="stroke pg-stroke" viewBox="0 0 380 120" aria-hidden="true"><path pathLength="1" d="M6 60 C 120 6, 200 120, 372 40"/></svg><h2>What the proofs found</h2></div>
+<p>a) Any Admin holder could grant anything to anyone</p>
+<p>The first attempt to prove capability monotonicity failed and the failure was in the kernel. A capsule holding Admin could OR any bits it held into any live process and nothing compared those bits with the target's manifest. Three capsules request Admin. One of them also holds Driver, Mmio and Irq and parses firmware AML, so a fault in that parser could have handed those capabilities to any process on the machine.</p>
+<figure class="news-fig"><img src="/assets/img/news/proving-the-nonos-kernel-in-lean/07.jpg" width="2400" height="1200" alt="The grant bound before and after: a grant now stays inside the target capsule envelope recorded at spawn" loading="lazy" decoding="async"><figcaption>The grant bound before and after: a grant now stays inside the target capsule envelope recorded at spawn</figcaption></figure>
+<p>The model kept the old rule, so the failure is a theorem: a reachable trace in which two signed capsules are admitted, one grants Admin to the other and the other ends up holding a capability its manifest never named. Every step passes the real admission decision and the real gate.</p>
+<p>The fix records an envelope for each capsule once, at spawn: the manifest bits under the image ceiling, trimmed by the boot profile. The grant system call now refuses a grant unless the caller holds Admin and every bit it grants  and every bit lies inside the target envelope. A second theorem shows the new rule refuses the old trace and capability monotonicity then holds in full. </p>
+<p>No code in the tree called the grant system call, so the fix changed nothing that ran.</p>
+<p>b) One page-table writer had no W^X refusal</p>
+<p>One function wrote a page-table leaf without checking for a writable and executable request. It had no caller, so no running code could reach the gap but nothing would have stopped a future caller. It now refuses such a request and the W^X tests cover it.</p>
+<p>c) Any Admin holder could revoke from anyone</p>
+<p>The revoke system call asked only that the caller hold Admin, then cleared any bits from any process. The least trusted Admin holder could take IPC from the compositor or Network from the network stack. The owner adopted a bound and it is built: a process may drop its own bits; revoking from another process needs Admin and being init or the target's parent; a process that owns the compositor, the input router, policy or a network stack service answers to init alone. The rule is proved over the model, proved to only narrow the old rule, and proved equal to the extracted Rust on all 32 of its inputs.</p>
+<hr>
+<div class="pg-h2"><svg class="stroke pg-stroke" viewBox="0 0 380 120" aria-hidden="true"><path pathLength="1" d="M6 60 C 120 6, 200 120, 372 40"/></svg><h2>From the model to the code</h2></div>
+<p>Until this step, the five properties were proved about the model, and the model was held to the code by the generator and by tests. A test checks the inputs it is given, and a generator can have a bug. For the capability table and the allowlist bitmap, both are now backed by a proof about the code itself.</p>
+<figure class="news-fig"><img src="/assets/img/news/proving-the-nonos-kernel-in-lean/08.jpg" width="2400" height="1280" alt="From the Rust to the model: the kernel source through Charon and Aeneas into Lean, proved equal to the model in 190 rows" loading="lazy" decoding="async"><figcaption>From the Rust to the model: the kernel source through Charon and Aeneas into Lean, proved equal to the model in 190 rows</figcaption></figure>
+<p>An extraction root builds the kernel own capability table, the token type and every check it reads, by path from the kernel tree. Charon lowers that code and Aeneas translates it to Lean. The theorem then states, for every system call the kernel defines, every launcher answer and every process token:</p>
+<figure class="news-fig"><img src="/assets/img/news/proving-the-nonos-kernel-in-lean/09.jpg" width="2400" height="720" alt="The refinement theorem: the extracted is_allowed equals the model capTableAllows for every syscall, launcher answer and token" loading="lazy" decoding="async"><figcaption>The refinement theorem: the extracted is_allowed equals the model capTableAllows for every syscall, launcher answer and token</figcaption></figure>
+<p>The left side is the code rustc compiles, translated. The right side is the function the gate theorem is stated over. A process token carries no expiry, and the theorem takes that as its one hypothesis. A separate theorem proves that the capability word on the right is the word the kernel own Capability::bit builds. </p>
+<p>The allowlist the gate consults is proved the same way. Each process keeps two bitmaps over the registry slots, one answer for a caller that launches apps and one for a caller that does not. The proofs show that a read takes bit s mod 64 of word s div 64 and refuses a slot past the count; that set raises exactly the bits it is asked to and leaves every other slot answer as it was; that the empty list which a token gets when its MAC check fails, permits nothing and that a number with no registry slot is refused. The registry hash table is built by const fn at compile time and Aeneas does not translate it, so these theorems are stated for any slot lookup and any count that fits the bitmap.</p>
+<p>The capability-table proof needed three changes. The table took the launcher answer as a function pointer, which Aeneas cannot translate. Every caller passed a constant, so the parameter is now a plain bool; the live question is still asked lazily where the gate decides and all 2,056 host tests passed before and after. The table chains its ten groups with Option::or_else, and its checks use Iterator::any, Iterator::all, Option::map_or and Vec::is_empty. Aeneas has no model for these and emits each as an axiom unless it is given one, so each is defined in Lean by the behaviour the Rust documentation states. A definition cannot make Lean inconsistent, and each is a few lines a reader can hold against the documentation. Last, the model was made to build on both Lean releases the project uses, so the extraction project imports it unchanged.</p>
+<p>The proof is one theorem per system call, 190 in all, written by a script from the extracted enum and the model's table and checked ten to a module in parallel. CI reruns the script, so a system call or capability added to the kernel fails the build until its row is written and proved. The kernel clock is the one item left opaque. In Lean it is an opaque constant, which asserts only that a clock reading exists and adds no axiom. Every result in this section rests on propext, Classical.choice and Quot.sound alone.</p>
+<hr>
+<div class="pg-h2"><svg class="stroke pg-stroke" viewBox="0 0 380 120" aria-hidden="true"><path pathLength="1" d="M6 60 C 120 6, 200 120, 372 40"/></svg><h2>What is still not proved</h2></div>
+<p>The model covers capsules. Kernel-created processes, threads and the Linux processes the foreign personality supervises are outside it.</p>
+<p>Three parts of the gate are still held to the model by tests, not proofs: the loop that fills the allowlist from the table, the token MAC check and the resolver binding checks. The handlers are in the same position. Device memory, interrupts and the hardware broker are not in the frame model. The IOMMU proofs in the older corpus and the driver tests cover parts of that ground.</p>
+<p>Steps are atomic. Locks, atomics and interleavings across cores are not modelled. The signature primitive is a parameter. The theorems say the check ran and passed. They do not say that Ed25519 or ML-DSA-65 cannot be forged.</p>
+<p>The trusted base for the extracted proofs is rustc, Charon and Aeneas and the six library definitions described above.</p>
+<hr>
+<div class="pg-h2"><svg class="stroke pg-stroke" viewBox="0 0 380 120" aria-hidden="true"><path pathLength="1" d="M6 60 C 120 6, 200 120, 372 40"/></svg><h2>The work in numbers</h2></div>
+<figure class="news-fig"><img src="/assets/img/news/proving-the-nonos-kernel-in-lean/10.jpg" width="2400" height="1120" alt="Figure 10" loading="lazy" decoding="async"></figure>
+<hr>
+<div class="pg-h2"><svg class="stroke pg-stroke" viewBox="0 0 380 120" aria-hidden="true"><path pathLength="1" d="M6 60 C 120 6, 200 120, 372 40"/></svg><h2>Check it yourself</h2></div>
+<figure class="news-fig"><img src="/assets/img/news/proving-the-nonos-kernel-in-lean/11.jpg" width="2400" height="840" alt="Figure 11" loading="lazy" decoding="async"></figure>
+<p>Every result here is rebuilt by CI on each change. The model needs Lean 4.15; the extraction needs Lean 4.30 with Aeneas, Charon and a pinned Rust nightly. Nothing needs a key, hardware or a network beyond fetching the toolchains.</p>
+<hr>
+<p><em>Version 0.9.3.5 is released tomorrow, with these fixes and more Lean proofs.</em></p>
+</article>
+  <nav class="pg-nav"><a class="pg-nav-a" href="/news/nonos-0-9-1/"><small>Earlier</small><span>NØNOS 0.9.1</span></a><span></span></nav>
+</main>
+<footer class="foot">
+  <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Gates, not dates</span><i></i><span>Signed</span><i></i><span>Measured</span><i></i><span>Proved</span><i></i><span>No telemetry</span><i></i><span>AGPL-3.0</span><i></i></div></div>
+  <div class="foot-grid">
+    <div class="foot-col foot-about">
+      <p class="foot-line">A Rust microkernel where the kernel and every program are signed, measured and proved before they run, and the proofs are published so anyone can check them.</p>
+      <p class="foot-meta"><span>v0.9.3.5</span><span>AGPL-3.0</span><span>No telemetry</span></p>
+    </div>
+    <div class="foot-col"><p class="foot-k">Read</p><a href="/">Home</a><a href="/docs/">Documentation</a>
+        <a href="/papers/">Research</a><a href="/docs/run/qemu/">Run it in QEMU</a><a href="/use-cases/">Use cases</a><a href="/security-policy/">Security policy</a><a href="/brand/">Brand</a></div>
+    <div class="foot-col"><p class="foot-k">Hold us to it</p><a href="https://verify.nonos.software">verify.nonos.software</a><a href="https://git.nonos.software/">git.nonos.software</a><a href="https://github.com/NON-OS">GitHub</a></div>
+    <div class="foot-col"><p class="foot-k">Write to us</p><a href="mailto:ek@nonos.systems">ek@nonos.systems</a><a href="mailto:andrea@nonos.systems">andrea@nonos.systems</a>
+        <a href="mailto:edoardo@nonos.systems">edoardo@nonos.systems</a></div>
+  </div>
+  <p class="foot-word" aria-hidden="true"><span class="fw">N</span><span class="fw b">Ø</span><span class="fw">N</span><span class="fw">O</span><span class="fw">S</span></p>
+  <div class="foot-row">
+    <span class="brand"><svg class="mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></span>
+    <nav class="foot-nav" aria-label="Footer"><a href="/">Home</a><a href="https://nonos.software/docs/">Documentation</a><a href="https://git.nonos.software/">Git</a><a href="https://github.com/NON-OS">GitHub</a><a href="https://verify.nonos.software">Verify</a></nav>
+    <span class="foot-legal">© 2026 NØNOS · AGPL-3.0</span>
+  </div>
+</footer>
+<script type="module" src="/js/app/pages.js?v=202610102033"></script>
+</body>
+</html>

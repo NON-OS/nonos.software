@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en" data-v="202610102033">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Local AI with Qwen · NØNOS documentation</title>
+<meta name="description" content="Command-line tools, Linux programs and Local model.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/img/favicon.svg?v=202610102033" type="image/svg+xml">
+<link rel="canonical" href="https://nonos.software/docs/kernel/using/local-ai/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NØNOS">
+<meta property="og:title" content="Local AI with Qwen">
+<meta property="og:description" content="Command-line tools, Linux programs and Local model.">
+<meta property="og:url" content="https://nonos.software/docs/kernel/using/local-ai/">
+<meta property="og:image" content="https://nonos.software/assets/art/nonos-racks-og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/GeistVariable.woff2?v=202610102033" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/kdocs.css?v=202610102033">
+<script type="module" src="/js/app/kdocs.js?v=202610102033"></script>
+</head>
+<body class="kb">
+<a class="kb-skip" href="#kb-content">Skip to the page</a>
+<div class="kb-progress" aria-hidden="true"><i></i></div>
+<header class="kb-top">
+  <button class="kb-icon kb-menu" type="button" aria-label="Open the contents" aria-controls="kb-nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="kb-brand" href="/" aria-label="NØNOS home"><svg class="kb-mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></a>
+  <span class="kb-slash" aria-hidden="true">/</span>
+  <a class="kb-set" href="/docs/">Documentation</a>
+  <nav class="kb-sets" aria-label="Documentation sets">
+    <a href="/docs/" class="on">Kernel</a>
+    <a href="/docs/zkolang/">zKølang</a>
+    <a href="/papers/">Papers</a>
+  </nav>
+  <button class="kb-find" type="button" aria-label="Search the documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Search the docs</span><kbd>⌘K</kbd></button>
+  <a class="kb-icon kb-gh" href="https://github.com/NON-OS/microkernel/tree/main/docs" target="_blank" rel="noopener" aria-label="The documentation on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+  <a class="kb-get" href="/download/">Get 0.9.3.5</a>
+</header>
+<div class="kb-shell">
+  <aside class="kb-nav" id="kb-nav" aria-label="Every page">
+    <div class="kb-nav-in">
+      <a class="kb-home" href="/docs/">Where to start</a>
+      <section class="kb-group"><h2>Start here</h2><ul><li><a href="/docs/kernel/readme-where-to-start/">Where to start</a></li><li><a href="/docs/kernel/readme-a-security-reviewer/">A security reviewer</a></li><li><a href="/docs/kernel/readme-what-nonos-is/">What NONOS is</a></li><li><a href="/docs/kernel/readme-using-nonos/">Using NONOS</a></li><li><a href="/docs/kernel/readme-kernel/">Kernel</a></li><li><a href="/docs/kernel/readme-drivers/">Drivers</a></li><li><a href="/docs/kernel/readme-userland/">Userland</a></li><li><a href="/docs/kernel/readme-architectures/">Architectures</a></li></ul></section>
+      <section class="kb-group"><h2>What NONOS is</h2><ul><li><a href="/docs/kernel/overview/">The NONOS overview</a></li><li><a href="/docs/kernel/overview/glossary/">Glossary</a></li><li><a href="/docs/kernel/overview/mission/">Mission</a></li><li><a href="/docs/kernel/overview/architecture/">Architecture</a></li><li><a href="/docs/kernel/overview/design-principles/">Design principles</a></li><li><a href="/docs/kernel/overview/threat-model/">Threat model</a></li><li><a href="/docs/kernel/overview/faq/">FAQ</a></li><li><a href="/docs/kernel/overview/proving-the-kernel/">Proving the NØNOS kernel core in Lean</a></li><li><a href="/docs/kernel/overview/decisions/">Design decisions</a></li><li><a href="/docs/kernel/overview/diagrams/">Diagrams</a></li></ul></section>
+      <section class="kb-group"><h2>Install</h2><ul><li><a href="/docs/kernel/install/">Installing NONOS</a></li><li><a href="/docs/kernel/install/requirements/">Requirements</a></li><li><a href="/docs/kernel/install/get-an-image/">Get an image</a></li><li><a href="/docs/kernel/install/usb-stick/">Write a USB stick</a></li><li><a href="/docs/kernel/install/boot-modes/">Boot modes</a></li><li><a href="/docs/kernel/install/first-boot/">First boot</a></li><li><a href="/docs/kernel/install/install-to-disk/">Install to disk</a></li><li><a href="/docs/kernel/install/troubleshooting/">Troubleshooting</a></li><li><a href="/docs/kernel/install/update/">Update</a></li><li><a href="/docs/kernel/install/recovery/">Recovery</a></li></ul></section>
+      <section class="kb-group"><h2>Using NONOS</h2><ul><li><a href="/docs/kernel/using/">Using NONOS</a></li><li><a href="/docs/kernel/using/privacy-network/">Privacy networks</a></li><li><a href="/docs/kernel/using/wifi-and-networking/">Wi-Fi and networking</a></li><li><a href="/docs/kernel/using/desktop/">The desktop</a></li><li><a href="/docs/kernel/using/files/">Files</a></li><li><a href="/docs/kernel/using/apps/">Everyday apps</a></li><li><a href="/docs/kernel/using/settings/">Settings</a></li><li><a href="/docs/kernel/using/browser/">The Browser</a></li><li><a href="/docs/kernel/using/terminal/">Terminal</a></li><li><a href="/docs/kernel/using/command-line-tools/">Command-line tools</a></li><li><a href="/docs/kernel/using/linux-programs/">Linux programs</a></li><li><a href="/docs/kernel/using/local-ai/" aria-current="page">Local model</a></li><li><a href="/docs/kernel/using/wallet/">Wallet</a></li><li><a href="/docs/kernel/using/marketplace/">Marketplace</a></li><li><a href="/docs/kernel/using/audio/">Sound and media</a></li><li><a href="/docs/kernel/using/keyboard-layouts/">Keyboard layouts</a></li><li><a href="/docs/kernel/using/audit/">The exposure map</a></li><li><a href="/docs/kernel/using/linux-box/">Run a program in a box</a></li><li><a href="/docs/kernel/using/privacy-apps/">Privacy apps</a></li><li><a href="/docs/kernel/using/monero/">Monero wallet</a></li><li><a href="/docs/kernel/using/simplex/">SimpleX Chat</a></li><li><a href="/docs/kernel/using/darkfi/">DarkFi</a></li></ul></section>
+      <section class="kb-group"><h2>Hardware</h2><ul><li><a href="/docs/kernel/hardware/matrix/">Hardware support matrix</a></li><li><a href="/docs/kernel/hardware/report/">Reporting a machine</a></li><li><a href="/docs/kernel/hardware/coverage/">Hardware coverage map</a></li><li><a href="/docs/kernel/hardware/real-hardware-kit/">The real-hardware kit</a></li><li><a href="/docs/kernel/hardware/mainstream/">Mainstream hardware</a></li><li><a href="/docs/kernel/hardware/real-hardware-checklist/">The real-hardware checklist</a></li><li><a href="/docs/kernel/hardware/gpu/">GPUs: what NONOS drives today, and what comes next</a></li><li><a href="/docs/kernel/hardware/coverage-storage/">Coverage: Storage</a></li><li><a href="/docs/kernel/hardware/coverage-net/">Coverage: Wired Ethernet</a></li><li><a href="/docs/kernel/hardware/coverage-gpu/">Coverage: Graphics</a></li><li><a href="/docs/kernel/hardware/coverage-platform/">Coverage: Platform and IOMMU</a></li><li><a href="/docs/kernel/hardware/bring-up/">Bring-up plans</a></li><li><a href="/docs/kernel/hardware/booted/">Hardware support by class, and the gaps in order (2026-10-24)</a></li><li><a href="/docs/kernel/hardware/coverage-wifi/">Coverage: Wi-Fi</a></li><li><a href="/docs/kernel/hardware/coverage-usb/">Coverage: USB</a></li><li><a href="/docs/kernel/hardware/coverage-audio/">Coverage: Audio</a></li><li><a href="/docs/kernel/hardware/coverage-input/">Coverage: Input, EC and battery</a></li><li><a href="/docs/kernel/hardware/platform-ids/">Platform controller ids</a></li><li><a href="/docs/kernel/hardware/procedure-gop/">Procedure: the firmware framebuffer (GOP) on a real machine</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel</h2><ul><li><a href="/docs/kernel/kernel/">The kernel</a></li><li><a href="/docs/kernel/kernel/boot-handoff/">Boot handoff</a></li><li><a href="/docs/kernel/kernel/memory-and-paging/">Memory and paging</a></li><li><a href="/docs/kernel/kernel/scheduler-and-smp/">Scheduler and SMP</a></li><li><a href="/docs/kernel/kernel/syscalls/">System calls</a></li><li><a href="/docs/kernel/kernel/capabilities/">Capabilities</a></li><li><a href="/docs/kernel/kernel/ipc/">IPC</a></li><li><a href="/docs/kernel/kernel/processes-and-spawn/">Processes and capsule spawn</a></li><li><a href="/docs/kernel/kernel/iommu/">IOMMU</a></li><li><a href="/docs/kernel/kernel/hardware-broker/">The hardware broker</a></li><li><a href="/docs/kernel/kernel/frame-allocator/">Frame allocator</a></li><li><a href="/docs/kernel/kernel/futex/">Futex</a></li><li><a href="/docs/kernel/kernel/timers/">Timers and clocks</a></li><li><a href="/docs/kernel/kernel/logging/">Kernel logging</a></li><li><a href="/docs/kernel/kernel/panic-and-boot-stop/">Panic and boot stop</a></li><li><a href="/docs/kernel/kernel/pci-and-acpi/">PCI and ACPI</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel internals</h2><ul><li><a href="/docs/kernel/internals/">Kernel internals: the source map</a></li><li><a href="/docs/kernel/internals/crypto/">crypto</a></li><li><a href="/docs/kernel/internals/security/">security</a></li><li><a href="/docs/kernel/internals/capabilities/">capabilities</a></li><li><a href="/docs/kernel/internals/fs/">fs</a></li><li><a href="/docs/kernel/internals/ipc/">ipc</a></li><li><a href="/docs/kernel/internals/arch/">arch</a></li><li><a href="/docs/kernel/internals/hardware/">hardware, bus and drivers</a></li><li><a href="/docs/kernel/internals/memory/">memory</a></li><li><a href="/docs/kernel/internals/boot/">boot and entry</a></li><li><a href="/docs/kernel/internals/kernel-core/">kernel_core</a></li><li><a href="/docs/kernel/internals/process/">process, sched, smp and context</a></li><li><a href="/docs/kernel/internals/interrupts/">interrupts</a></li><li><a href="/docs/kernel/internals/syscall/">syscall and usercopy</a></li><li><a href="/docs/kernel/internals/elf/">elf</a></li><li><a href="/docs/kernel/internals/services/">services</a></li><li><a href="/docs/kernel/internals/userspace/">userspace</a></li><li><a href="/docs/kernel/internals/support/">sys, time and log</a></li></ul></section>
+      <section class="kb-group"><h2>Security</h2><ul><li><a href="/docs/kernel/security/">Security</a></li><li><a href="/docs/kernel/security/protections-and-limits/">Protections and limits</a></li><li><a href="/docs/kernel/security/boot-chain-and-signatures/">Boot chain and signatures</a></li><li><a href="/docs/kernel/security/stark-attestation/">STARK attestation</a></li><li><a href="/docs/kernel/security/rollback-protection/">Rollback protection</a></li><li><a href="/docs/kernel/security/measured-boot-and-tpm/">Measured boot and the TPM</a></li><li><a href="/docs/kernel/security/capsule-isolation/">Capsule isolation</a></li><li><a href="/docs/kernel/security/device-secrets-and-keys/">Device secrets and keys</a></li><li><a href="/docs/kernel/security/randomness-and-cryptography/">Randomness and cryptography</a></li><li><a href="/docs/kernel/security/tls-and-certificates/">TLS and certificate trust</a></li><li><a href="/docs/kernel/security/anonymity-transports/">How the Nym and Anyone transports are built</a></li><li><a href="/docs/kernel/security/checking-the-claims/">Checking the security claims yourself</a></li><li><a href="/docs/kernel/security/reporting-a-vulnerability/">Reporting a vulnerability</a></li><li><a href="/docs/kernel/security/privacy-guarantees/">Privacy guarantees</a></li><li><a href="/docs/kernel/security/checking-the-claims-attestation-proofs/">Attestation proofs verify, and altered ones are refused</a></li><li><a href="/docs/kernel/security/privacy/">Privacy: every way off the machine</a></li><li><a href="/docs/kernel/security/service-names/">Service names</a></li><li><a href="/docs/kernel/security/audits/drivers/">Driver audit, 2026-10-11</a></li></ul></section>
+      <section class="kb-group"><h2>nsh: the attested shell</h2><ul><li><a href="/docs/kernel/nsh/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire/">nsh/1 wire format</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire-session/">nsh/1 session frames</a></li><li><a href="/docs/kernel/nsh/nsh-v1-attest/">nsh/1 host attestation</a></li><li><a href="/docs/kernel/nsh/nonosatt-v5/">NONOSATT version 5</a></li><li><a href="/docs/kernel/nsh/nsh-v1-roles/">nsh/1 roles and grants</a></li><li><a href="/docs/kernel/nsh/nsh-v1-record/">nsh/1 session record</a></li><li><a href="/docs/kernel/nsh/nsh-v1-refusals/">nsh/1 refusals</a></li><li><a href="/docs/kernel/nsh/nsh-server-runbook/">nsh in the server profile: the runbook</a></li><li><a href="/docs/kernel/nsh/nsh-front-devkit/">nsh.front / nsh.attest: the in-guest nsh/1 host</a></li><li><a href="/docs/kernel/nsh/nsh-vps-runbook/">nsh on a NØNOS guest: the runbook</a></li></ul></section>
+      <section class="kb-group"><h2>Drivers</h2><ul><li><a href="/docs/kernel/drivers/">Drivers</a></li><li><a href="/docs/kernel/drivers/storage/">Storage drivers</a></li><li><a href="/docs/kernel/drivers/broker-api/">Broker API</a></li><li><a href="/docs/kernel/drivers/writing-a-driver/">Writing a driver</a></li><li><a href="/docs/kernel/drivers/platform/">Platform</a></li><li><a href="/docs/kernel/drivers/display/">Display</a></li><li><a href="/docs/kernel/drivers/audio/">Audio: Intel HD Audio</a></li><li><a href="/docs/kernel/drivers/input/">Input drivers</a></li><li><a href="/docs/kernel/drivers/usb/">USB and the xHCI host controller</a></li><li><a href="/docs/kernel/drivers/wifi/">Wi-Fi drivers</a></li><li><a href="/docs/kernel/drivers/ethernet/">Ethernet drivers</a></li></ul></section>
+      <section class="kb-group"><h2>Userland</h2><ul><li><a href="/docs/kernel/userland/">Userland</a></li><li><a href="/docs/kernel/userland/manifests-and-capabilities/">Manifests and capabilities</a></li><li><a href="/docs/kernel/userland/libc/">libc and the Rust runtimes</a></li><li><a href="/docs/kernel/userland/writing-an-app/">Writing an app</a></li><li><a href="/docs/kernel/userland/shipping-an-app/">Shipping an app</a></li><li><a href="/docs/kernel/userland/signing-and-publisher-keys/">Signing and publisher keys</a></li><li><a href="/docs/kernel/userland/ipc-services/">IPC services</a></li><li><a href="/docs/kernel/userland/prove-job/">The prover job</a></li><li><a href="/docs/kernel/userland/linux-personality/">The Linux personality</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue/">The marketplace catalogue</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue-authentication/">Catalogue authentication</a></li></ul></section>
+      <section class="kb-group"><h2>ABI</h2><ul><li><a href="/docs/kernel/abi/">The ABI</a></li><li><a href="/docs/kernel/abi/capabilities/">Capabilities ABI</a></li><li><a href="/docs/kernel/abi/broker/">Broker</a></li><li><a href="/docs/kernel/abi/syscalls/">Syscalls</a></li><li><a href="/docs/kernel/abi/errors/">Errors</a></li><li><a href="/docs/kernel/abi/ipc/">IPC</a></li><li><a href="/docs/kernel/abi/driver_broker_abi/">Driver Broker ABI</a></li></ul></section>
+      <section class="kb-group"><h2>AgentProof</h2><ul><li><a href="/docs/kernel/agentproof/policy-format/">AgentProof box policies: the nonos-box 1 file</a></li><li><a href="/docs/kernel/agentproof/receipt/">AgentProof receipt v0: the format and the offline verifier</a></li><li><a href="/docs/kernel/agentproof/quickstart/">AgentProof quickstart: run an agent in a box and read what it tried</a></li><li><a href="/docs/kernel/agentproof/gauntlet/">The AgentProof Gauntlet: run an agent in a box on every change</a></li><li><a href="/docs/kernel/agentproof/receipt-verify/">The AgentProof receipt verifier</a></li></ul></section>
+      <section class="kb-group"><h2>Marketplace</h2><ul><li><a href="/docs/kernel/market/app-images/">App images: building and re-pinning one</a></li><li><a href="/docs/kernel/market/catalogue-boot-plan/">05: the boot plan for the 17 catalogue apps (0.9.3)</a></li></ul></section>
+      <section class="kb-group"><h2>Build</h2><ul><li><a href="/docs/kernel/build/">Build NONOS</a></li><li><a href="/docs/kernel/build/profiles/">Profiles</a></li><li><a href="/docs/kernel/build/reproducible-builds/">Reproducible builds</a></li><li><a href="/docs/kernel/build/sbom/">SBOM</a></li><li><a href="/docs/kernel/build/toolchain/">Toolchain</a></li><li><a href="/docs/kernel/build/host-tools/">Host tools</a></li><li><a href="/docs/kernel/build/ci/">CI</a></li><li><a href="/docs/kernel/build/nix-flake/">The Nix flake</a></li><li><a href="/docs/kernel/build/make-targets/">Make targets</a></li><li><a href="/docs/kernel/build/seal/">The seal</a></li><li><a href="/docs/kernel/build/reproduce-the-proofs/">Reproduce the proofs</a></li><li><a href="/docs/kernel/build/dev-mirror/">The development mirror</a></li><li><a href="/docs/kernel/build/feature-inventory/">Features: what the default image carries, and what it does not</a></li></ul></section>
+      <section class="kb-group"><h2>Release notes</h2><ul><li><a href="/docs/kernel/release/0.9.3/">NONOS 0.9.3 release notes</a></li><li><a href="/docs/kernel/release/0.9.2/">NONOS 0.9.2 release notes</a></li><li><a href="/docs/kernel/release/0.9.3.5/">NØNOS 0.9.3.5 (development state, BETA)</a></li><li><a href="/docs/kernel/release/nonos-harden/">nonos-harden: one GO or NO-GO before an image touches a machine</a></li></ul></section>
+      <section class="kb-group"><h2>Contributing</h2><ul><li><a href="/docs/kernel/contributing/">Contributing to NONOS</a></li><li><a href="/docs/kernel/contributing/tests-and-proofs/">Tests and proofs</a></li><li><a href="/docs/kernel/contributing/code-style/">Code style</a></li><li><a href="/docs/kernel/contributing/commits/">Commits</a></li><li><a href="/docs/kernel/contributing/review/">Review</a></li><li><a href="/docs/kernel/contributing/code-style-ui-copy/">Code style: UI copy</a></li></ul></section>
+      <section class="kb-group"><h2>Architectures</h2><ul><li><a href="/docs/kernel/architectures/">Architectures</a></li><li><a href="/docs/kernel/architectures/x86_64/">x86_64</a></li><li><a href="/docs/kernel/architectures/aarch64/">aarch64</a></li><li><a href="/docs/kernel/architectures/riscv64/">riscv64</a></li><li><a href="/docs/kernel/architectures/platform-state/">Platform state: CPU architectures, many cores, GPU</a></li></ul></section>
+    </div>
+  </aside>
+  <div class="kb-scrim" aria-hidden="true"></div>
+  <main class="kb-main" id="kb-content">
+  <article class="kb-article" id="top">
+    <nav class="kb-crumbs" aria-label="Where this page is"><a href="/docs/">Documentation</a><i>/</i><span>Using NONOS</span></nav>
+    <h1 class="kb-title">Local AI with Qwen</h1>
+    <p class="kb-lede">Command-line tools, Linux programs and Local model.</p>
+    <div class="kb-meta">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>10 min read</span>
+      <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/using/local-ai.md" target="_blank" rel="noopener" title="The page as committed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M2 12h6.5M15.5 12H22"/></svg>637b04b</a>
+      <a href="https://github.com/NON-OS/microkernel/edit/main/docs/using/local-ai.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a>
+    </div>
+    <details class="kb-toc-m"><summary>On this page</summary><ol><li class="l2"><a href="#start-a-chat">Start a chat</a></li><li class="l2"><a href="#how-it-runs-and-why-it-is-offline">How it runs, and why it is offline</a></li><li class="l2"><a href="#the-tiers">The tiers</a></li><li class="l2"><a href="#show-it-an-image">Show it an image</a></li><li class="l2"><a href="#install-a-model">Install a model</a></li><li class="l2"><a href="#where-models-are-kept">Where models are kept</a></li><li class="l2"><a href="#what-reads-a-model-file">What reads a model file</a></li><li class="l2"><a href="#when-it-does-not-start">When it does not start</a></li><li class="l2"><a href="#where-this-comes-from">Where this comes from</a></li><li class="l2"><a href="#see-also">See also</a></li></ol></details>
+    <div class="kb-prose">
+<p>Chat with a Qwen language model that runs on your own machine, offline, from the Terminal or in its own window.</p>
+<h2 id="start-a-chat" class="kb-h">Start a chat<a class="kb-anchor" href="#start-a-chat" aria-label="Link to this section">#</a></h2>
+<div class="kb-code"><div class="kb-code-bar"><span>text</span><button class="kb-copy" type="button">Copy</button></div><pre><code>qwen
+qwen qwen3-4b explain what a capability is
+qwen window small</code></pre></div>
+<p>Not tested in this release.</p>
+<ul>
+<li><code>qwen</code> alone runs the default tier. A tier word first picks another; the rest of the line is your first question, and it is not kept in the Terminal's history.</li>
+<li>The answer streams onto the screen as it is written. Enter sends a line. In the chat, <code>/reset</code> starts over, and <code>/exit</code> or <code>/bye</code> ends it. <code>Ctrl+D</code> on an empty line ends the chat; <code>Ctrl+C</code> stops it at once.</li>
+<li><code>qwen window [tier]</code> opens the chat in its own desktop window, and the Terminal prompt comes back at once.</li>
+<li>To ask a question that starts with <code>window</code>, <code>get</code> or <code>tiers</code>, name a tier first.</li>
+</ul>
+<p>These rules are the Terminal's own help for <code>qwen</code>; <code>help qwen</code> prints them.</p>
+<p><code>Qwen</code> in the dock or the Launchpad opens the same window on the default tier, and a toast says when the tier is a default rather than your choice.</p>
+<p>The default tier, when you name none, is chosen in this order:</p>
+<ol type="1">
+<li>the tier chosen at setup, or in Settings under <code>General</code>, in the <code>Qwen model</code> row;</li>
+<li>else <code>qwen3-0.6b</code>, the tier release sticks carry, when it fits this machine;</li>
+<li>else the largest tier that fits this machine's memory;</li>
+<li>else the smallest tier, which then says it does not fit.</li>
+</ol>
+<p>When the tier is a default rather than your choice, the Terminal says so in a line as the chat starts.</p>
+<h2 id="how-it-runs-and-why-it-is-offline" class="kb-h">How it runs, and why it is offline<a class="kb-anchor" href="#how-it-runs-and-why-it-is-offline" aria-label="Link to this section">#</a></h2>
+<p><code>qwen</code> asks the kernel to run the tier through the <a href="/docs/kernel/overview/glossary/#linux-personality">Linux personality</a> as a child of the Terminal. The program is <code>qwenchat</code>, built from llama.cpp at a pinned commit for three instruction sets: x86-64-v3, x86-64-v2 and plain x86-64, which QEMU's software CPU needs. The personality chooses among them.</p>
+<p>A chat makes no network connection:</p>
+<ul>
+<li>A Terminal chat runs in one of two slots, <code>app.linux.term.1</code> and <code>app.linux.term.2</code>, which ask for no capability beyond the personality's own, and the personality's own set has no Network <a href="/docs/kernel/overview/glossary/#capability">capability</a>. Two Terminal chats can run at once; a third is refused with EBUSY.</li>
+<li>A window chat runs in the role <code>app.linux.run</code>, which also asks for nothing more. One window runs at a time; a second is refused with EBUSY. The window stays open when the Terminal that asked for it closes.</li>
+<li>Once a program family opens a model, the personality also refuses it every internet socket, and refuses to open a model while an internet socket is open.</li>
+<li>From the moment a model is opened, the family's console output goes only to the Terminal or window that started it, never to the serial log.</li>
+</ul>
+<p>Only the download of a model needs a network, once per tier.</p>
+<p>The local Qwen model, running offline: Works on an x86_64 laptop (Intel Gemini Lake, 8 GB), maintainer hardware report, 6 October 2026; the image commit was not recorded.</p>
+<h2 id="the-tiers" class="kb-h">The tiers<a class="kb-anchor" href="#the-tiers" aria-label="Link to this section">#</a></h2>
+<p>There are 20 tiers. Every file is a GGUF file published on Hugging Face, pinned by name, length and SHA-256 inside the signed personality. The Qwen team publishes most of them. It publishes Qwen3.5 and Qwen3.6 in safetensors only, so those two tiers are the GGUF files ggml-org, the llama.cpp project, converts and publishes: <code>ggml-org/Qwen3.5-0.8B-GGUF</code> and <code>ggml-org/Qwen3.6-27B-GGUF</code>, each Apache-2.0 on its own model card.</p>
+<p>Sizes are in GiB (2^30 bytes). "Files" is the pinned lengths summed. "To run" is what the model fetcher's rule says a chat needs: the files, a key and value cache for 2048 positions, a 512-token batch and a 64 MiB margin, and for a vision tier 512 MiB more for encoding the image (the peak measured on a vl-2b boot, rounded up). "Installed" is the smallest total memory that fits on an installed NONOS: the run plus 1 GiB kept for the system. These figures come from that rule; they were not measured on a machine, but for the vision margin.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Model and quantisation</th>
+<th style="text-align:right">Files</th>
+<th style="text-align:right">To run</th>
+<th style="text-align:right">Installed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>small</code></td>
+<td>Qwen2.5 0.5B Instruct, Q4_K_M</td>
+<td style="text-align:right">0.46</td>
+<td style="text-align:right">0.57</td>
+<td style="text-align:right">1.57</td>
+</tr>
+<tr>
+<td><code>medium</code></td>
+<td>Qwen2.5 1.5B Instruct, Q4_K_M</td>
+<td style="text-align:right">1.04</td>
+<td style="text-align:right">1.20</td>
+<td style="text-align:right">2.20</td>
+</tr>
+<tr>
+<td><code>large</code></td>
+<td>Qwen2.5 3B Instruct, Q4_K_M</td>
+<td style="text-align:right">1.96</td>
+<td style="text-align:right">2.16</td>
+<td style="text-align:right">3.16</td>
+</tr>
+<tr>
+<td><code>xlarge</code></td>
+<td>Qwen2.5 7B Instruct, Q4_K_M, 2 files</td>
+<td style="text-align:right">4.36</td>
+<td style="text-align:right">4.64</td>
+<td style="text-align:right">5.64</td>
+</tr>
+<tr>
+<td><code>xxl</code></td>
+<td>Qwen2.5 14B Instruct, Q4_K_M, 3 files</td>
+<td style="text-align:right">8.37</td>
+<td style="text-align:right">8.96</td>
+<td style="text-align:right">9.96</td>
+</tr>
+<tr>
+<td><code>max</code></td>
+<td>Qwen2.5 32B Instruct, Q4_K_M, 5 files</td>
+<td style="text-align:right">18.49</td>
+<td style="text-align:right">19.21</td>
+<td style="text-align:right">20.21</td>
+</tr>
+<tr>
+<td><code>qwen3-0.6b</code></td>
+<td>Qwen3 0.6B, Q8_0</td>
+<td style="text-align:right">0.60</td>
+<td style="text-align:right">0.91</td>
+<td style="text-align:right">1.91</td>
+</tr>
+<tr>
+<td><code>qwen3-1.7b</code></td>
+<td>Qwen3 1.7B, Q8_0</td>
+<td style="text-align:right">1.71</td>
+<td style="text-align:right">2.05</td>
+<td style="text-align:right">3.05</td>
+</tr>
+<tr>
+<td><code>qwen3-4b</code></td>
+<td>Qwen3 4B, Q4_K_M</td>
+<td style="text-align:right">2.33</td>
+<td style="text-align:right">2.75</td>
+<td style="text-align:right">3.75</td>
+</tr>
+<tr>
+<td><code>qwen3-8b</code></td>
+<td>Qwen3 8B, Q4_K_M</td>
+<td style="text-align:right">4.68</td>
+<td style="text-align:right">5.15</td>
+<td style="text-align:right">6.15</td>
+</tr>
+<tr>
+<td><code>qwen3-14b</code></td>
+<td>Qwen3 14B, Q4_K_M</td>
+<td style="text-align:right">8.38</td>
+<td style="text-align:right">8.91</td>
+<td style="text-align:right">9.91</td>
+</tr>
+<tr>
+<td><code>qwen3-30b-a3b</code></td>
+<td>Qwen3 30B-A3B, mixture of experts, 3B active, Q4_K_M</td>
+<td style="text-align:right">17.28</td>
+<td style="text-align:right">17.59</td>
+<td style="text-align:right">18.59</td>
+</tr>
+<tr>
+<td><code>qwen3-32b</code></td>
+<td>Qwen3 32B, Q4_K_M</td>
+<td style="text-align:right">18.40</td>
+<td style="text-align:right">19.12</td>
+<td style="text-align:right">20.12</td>
+</tr>
+<tr>
+<td><code>qwen3.5-0.8b</code></td>
+<td>Qwen3.5 0.8B, Q8_0</td>
+<td style="text-align:right">0.78</td>
+<td style="text-align:right">0.97</td>
+<td style="text-align:right">1.97</td>
+</tr>
+<tr>
+<td><code>qwen3.6-27b</code></td>
+<td>Qwen3.6 27B, Q4_K_M</td>
+<td style="text-align:right">17.78</td>
+<td style="text-align:right">18.50</td>
+<td style="text-align:right">19.50</td>
+</tr>
+<tr>
+<td><code>vl-2b</code></td>
+<td>Qwen3-VL 2B Instruct, Q4_K_M, with its vision projector at Q8_0, 2 files</td>
+<td style="text-align:right">1.45</td>
+<td style="text-align:right">2.29</td>
+<td style="text-align:right">3.29</td>
+</tr>
+<tr>
+<td><code>coder-1.5b</code></td>
+<td>Qwen2.5-Coder 1.5B Instruct, Q4_K_M</td>
+<td style="text-align:right">1.04</td>
+<td style="text-align:right">1.20</td>
+<td style="text-align:right">2.20</td>
+</tr>
+<tr>
+<td><code>coder-7b</code></td>
+<td>Qwen2.5-Coder 7B Instruct, Q4_K_M, 2 files</td>
+<td style="text-align:right">4.36</td>
+<td style="text-align:right">4.64</td>
+<td style="text-align:right">5.64</td>
+</tr>
+<tr>
+<td><code>coder-14b</code></td>
+<td>Qwen2.5-Coder 14B Instruct, Q4_K_M, 2 files</td>
+<td style="text-align:right">8.37</td>
+<td style="text-align:right">8.96</td>
+<td style="text-align:right">9.96</td>
+</tr>
+<tr>
+<td><code>coder-32b</code></td>
+<td>Qwen2.5-Coder 32B Instruct, Q4_K_M, 3 files</td>
+<td style="text-align:right">18.49</td>
+<td style="text-align:right">19.21</td>
+<td style="text-align:right">20.21</td>
+</tr>
+</tbody>
+</table></div>
+<p>Qwen3.5 and Qwen3.6 are hybrid models: one layer in four keeps a key and value cache, and the other three keep a small fixed state instead. The rule counts a cache for every layer, as <code>qwenchat</code> does before it loads, so for these two tiers "To run" is more than the cache they hold.</p>
+<p>On a live boot the model files are held in memory too, so a tier fits only when its files and its run together stay within what the kernel leaves free: total memory less the larger of 1 GiB and a quarter of memory. <code>qwen tiers</code> prints, for this machine, each tier's download, the memory it needs, and whether it is here.</p>
+<p>As an example of a pin, <code>qwen3-0.6b</code> is the single file <code>Qwen3-0.6B-Q8_0.gguf</code>, 639,446,688 bytes, SHA-256 <code>9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031</code>.</p>
+<h2 id="show-it-an-image" class="kb-h">Show it an image<a class="kb-anchor" href="#show-it-an-image" aria-label="Link to this section">#</a></h2>
+<p><code>vl-2b</code> is Qwen3-VL 2B: it reads a picture as well as text. In the Terminal, end the question with <code>&lt; FILE</code>:</p>
+<div class="kb-code"><div class="kb-code-bar"><span>text</span><button class="kb-copy" type="button">Copy</button></div><pre><code>qwen vl-2b What colour is this picture? Answer in one word. &lt; red.png</code></pre></div>
+<ul>
+<li>FILE is one PNG or JPEG, named by its ending (<code>.png</code>, <code>.jpg</code>, <code>.jpeg</code>), at most 1 MiB with the question, and 4096 pixels on a side at most. Anything else is refused before a model loads, with a sentence saying why.</li>
+<li>One image a question, and only in the Terminal: opened from the dock or the Store, <code>vl-2b</code> is a text chat in its window (not booted in this release).</li>
+<li>The image is read from your files, handed to the model on its stdin, and kept nowhere: it goes when the chat ends. The model, like every tier, has no network.</li>
+<li>Only <code>vl-2b</code> reads images. A <code>&lt;</code> in any other tier's question is part of the question.</li>
+</ul>
+<p>Booted under QEMU without KVM (<a href="https://github.com/NON-OS/microkernel/blob/main/docs/using/evidence/vision-vl2b/README.md" class="ext" target="_blank" rel="noopener">evidence</a>): a not-an-image refused, a missing file refused, and <code>red</code> for a red 64x64 PNG. That boot loaded the model in 81 minutes and took 237 seconds to the first word, on QEMU's software CPU: no speed is claimed for real hardware. Not tested on real hardware.</p>
+<h2 id="install-a-model" class="kb-h">Install a model<a class="kb-anchor" href="#install-a-model" aria-label="Link to this section">#</a></h2>
+<p>You can install a tier three ways:</p>
+<ul>
+<li>From the Marketplace: the <code>Models</code> tab lists every tier. Select one and press Enter. Its card says what it downloads and the memory it needs. See <a href="/docs/kernel/using/marketplace/">Marketplace</a>.</li>
+<li>From the Terminal: <code>qwen get TIER</code> downloads one or more tiers, and <code>qwen tiers</code> lists them.</li>
+<li>From a release stick: on a live boot from a stick that carries it, <code>qwen3-0.6b</code> is imported from the stick with no network when you open it there.</li>
+</ul>
+<div class="kb-code"><div class="kb-code-bar"><span>text</span><button class="kb-copy" type="button">Copy</button></div><pre><code>qwen tiers
+qwen get qwen3-0.6b
+qwen get --direct qwen3-8b</code></pre></div>
+<p>Not tested in this release.</p>
+<p>What a download needs:</p>
+<ul>
+<li>A system built with the signed model catalogue. It is built from the same pins and signed with the marketplace operator key. Without it, <code>qwen get</code> ends with exit status 3 and says the system <code>was built without a signed model catalogue (no marketplace operator key), so it has nothing to fetch from; put a tier on its disk with tools/nonos-qwen-tier.py instead</code>.</li>
+<li>A <a href="/docs/kernel/overview/glossary/#data-volume">data volume</a>: NONOS installed on a disk, or a live boot, whose volume is held in memory. A machine with no disk that carries NONOS at all has nowhere to keep a model.</li>
+<li>A network. Downloads go over the Anyone network whatever the default network is, and wait up to three minutes for Anyone to build its first circuit. <code>qwen get --direct</code> takes one download directly instead, faster, and the mirror then sees this machine's address. See <a href="/docs/kernel/using/privacy-network/">Privacy networks</a>.</li>
+<li>A boot that runs a network. Air-Gapped, Safe Mode and Recovery boots run none.</li>
+</ul>
+<p>The files come from the NONOS model repository when the build named one, else from each file's own Hugging Face repository: the Qwen team's, or ggml-org's for Qwen3.5 and Qwen3.6.</p>
+<p><code>market uninstall linux.qwen-TIER</code> takes a tier's model off the machine again.</p>
+<h2 id="where-models-are-kept" class="kb-h">Where models are kept<a class="kb-anchor" href="#where-models-are-kept" aria-label="Link to this section">#</a></h2>
+<p>A model is kept on the data volume. The kernel seals every sector of it with ChaCha20-Poly1305 under a random nonce.</p>
+<ul>
+<li>The fetcher streams each file to the kernel, which hashes what it seals. The file is linked only when its SHA-256 is the pinned digest, and the kernel reads it back and hashes it again before writing its <code>&lt;name&gt;.sha256</code> record.</li>
+<li>A download that stops keeps what came: a mark <code>&lt;name&gt;.partial</code> is saved every 64 MiB, and the next <code>qwen get</code> goes on from there.</li>
+<li>On an installed NONOS the volume is on the disk. On a live boot it is held in memory and gone at power off, and it grows only while more than the larger of 1 GiB and a quarter of memory is free.</li>
+<li>The fetcher can write to the volume but holds no FileSystem capability, so it cannot read what the volume holds.</li>
+</ul>
+<h2 id="what-reads-a-model-file" class="kb-h">What reads a model file<a class="kb-anchor" href="#what-reads-a-model-file" aria-label="Link to this section">#</a></h2>
+<p><code>qwenchat</code> reads a model with llama.cpp's own GGUF loader, inside the Linux personality. Only a file whose SHA-256 is the pin reaches it. The strict GGUF header reader in the source tree is used by no capsule in this release.</p>
+<h2 id="when-it-does-not-start" class="kb-h">When it does not start<a class="kb-anchor" href="#when-it-does-not-start" aria-label="Link to this section">#</a></h2>
+<p><code>qwen</code> prints the kernel's reason and its errno name, among them:</p>
+<ul>
+<li><code>Linux and Qwen are off for this boot, at setup or by Safe Mode or Recovery (EACCES)</code></li>
+<li><code>not enough memory to load the model (ENOMEM)</code></li>
+<li><code>every place for a Qwen chat is taken; end or close a running one first (EBUSY)</code></li>
+<li><code>this system was built without the Linux personality that runs Qwen (ENOENT)</code></li>
+</ul>
+<p>Why a download stopped, in the Marketplace's words, is listed on the <a href="/docs/kernel/using/marketplace/">Marketplace</a> page.</p>
+<h2 id="where-this-comes-from" class="kb-h">Where this comes from<a class="kb-anchor" href="#where-this-comes-from" aria-label="Link to this section">#</a></h2>
+<p>The code behind each section, at the commit in the footer.</p>
+<ul>
+<li>Start a chat
+<ul>
+<li>The <code>qwen</code> rules: <code>HELP</code> in <code>userland/capsule_terminal/src/command/builtin/qwen/help.rs:20-53</code>.</li>
+<li>The dock and Launchpad window: <code>open</code> in <code>userland/capsule_desktop_shell/src/apps_off/qwen.rs</code>.</li>
+<li>The default tier order: <code>resolve</code> in <code>userland/capsule_model_fetch/src/default_tier.rs:68-70</code>, the rule itself <code>resolve_in</code> in <code>userland/capsule_model_fetch/src/default_tier/rule.rs:23-46</code>.</li>
+</ul></li>
+<li>How it runs, and why it is offline
+<ul>
+<li>The three <code>qwenchat</code> builds: <code>userland/linux_userland/Userland.mk</code>.</li>
+<li>The two Terminal slots and their capabilities: <code>TERMINAL</code> in <code>src/userspace/capsule_linux/terminal/roles.rs:25-42</code>.</li>
+<li>The window role <code>app.linux.run</code>: <code>src/userspace/capsule_linux/roles.rs</code>.</li>
+<li>No internet socket once a model is open: <code>refuse_inet</code> in <code>userland/capsule_linux/src/linux/net/offline.rs:37-39</code>.</li>
+<li>Console output kept off the serial log: <code>held</code> in <code>userland/capsule_linux/src/linux/file/models/held.rs:31-33</code>.</li>
+</ul></li>
+<li>The tiers
+<ul>
+<li>Name, length and SHA-256 pins: <code>Pinned</code> in <code>userland/capsule_linux/src/linux/file/models/pinned.rs:35-40</code>, with the pins in <code>userland/capsule_linux/src/linux/file/models/pinned_qwen25.rs</code>, <code>userland/capsule_linux/src/linux/file/models/pinned_qwen25_big.rs</code>, <code>userland/capsule_linux/src/linux/file/models/pinned_qwen3.rs</code>, <code>userland/capsule_linux/src/linux/file/models/pinned_qwen35.rs</code> and <code>userland/capsule_linux/src/linux/file/models/pinned_coder.rs</code>.</li>
+<li>The "To run" rule: <code>memory</code> in <code>userland/capsule_model_fetch/src/need.rs:37-42</code>, with each tier's shape in <code>userland/capsule_model_fetch/src/need/shapes.rs</code>.</li>
+<li>The live-boot fit: <code>fits</code> in <code>userland/capsule_model_fetch/src/need.rs:76-81</code>.</li>
+</ul></li>
+<li>Install a model
+<ul>
+<li>The signed model catalogue and the mirror: <code>NONOS_MODEL_MIRROR</code> in <code>mk/22-models.mk</code>.</li>
+<li>Exit status 3: <code>NO_CATALOGUE</code> in <code>userland/capsule_model_fetch/src/exit.rs:35</code>, with its message in <code>userland/capsule_model_fetch/src/catalogue/embed.rs</code>.</li>
+<li><code>qwen get --direct</code>: <code>DIRECT</code> in <code>userland/capsule_terminal/src/command/builtin/qwen/fetch_words.rs:29-36</code>.</li>
+</ul></li>
+<li>Where models are kept
+<ul>
+<li>Sealed sectors: <code>seal</code> in <code>src/fs/cryptoblock/seal.rs:22-46</code>.</li>
+<li>The pin check before a file is linked: <code>src/fs/blockfs_volume/import_feed/finish.rs</code>.</li>
+<li>A <code>.partial</code> mark every 64 MiB: <code>MARK_EVERY</code> in <code>src/fs/blockfs_volume/import_feed/live.rs:35</code>.</li>
+<li>The live-boot volume's growth: <code>reserve</code> in <code>src/fs/cryptoblock/ram.rs:55-59</code>.</li>
+</ul></li>
+<li>What reads a model file
+<ul>
+<li>The unused GGUF header reader: <code>userland/nonos_gguf</code>.</li>
+</ul></li>
+<li>When it does not start
+<ul>
+<li>The reasons: <code>REASONS</code> in <code>userland/capsule_terminal/src/command/builtin/qwen/refused.rs:25-35</code>.</li>
+</ul></li>
+</ul>
+<h2 id="see-also" class="kb-h">See also<a class="kb-anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="/docs/kernel/using/marketplace/">Marketplace</a></li>
+<li><a href="/docs/kernel/using/linux-programs/">Linux programs</a></li>
+<li><a href="/docs/kernel/using/privacy-network/">Privacy networks</a></li>
+<li><a href="/docs/kernel/using/settings/">Settings</a></li>
+<li><a href="/docs/kernel/install/install-to-disk/">Install to disk</a></li>
+</ul>
+    </div>
+    <nav class="kb-pager" aria-label="Previous and next page"><a class="kb-pg prev" href="/docs/kernel/using/linux-programs/" rel="prev"><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Previous</small><b>Linux programs</b></a><a class="kb-pg next" href="/docs/kernel/using/wallet/" rel="next"><small>Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small><b>Wallet</b></a></nav>
+    <footer class="kb-foot">
+      <p>Documentation for NØNOS 0.9.3.5. Rendered from <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/using/local-ai.md" target="_blank" rel="noopener">docs/using/local-ai.md</a> in NON-OS/microkernel at commit
+      <code>637b04b</code>, 2026-11-08. Where a page and the code disagree, the code is what runs.</p>
+    </footer>
+  </article>
+  <aside class="kb-toc" aria-label="On this page"><div class="kb-toc-in"><p>On this page</p><ol><li class="l2"><a href="#start-a-chat">Start a chat</a></li><li class="l2"><a href="#how-it-runs-and-why-it-is-offline">How it runs, and why it is offline</a></li><li class="l2"><a href="#the-tiers">The tiers</a></li><li class="l2"><a href="#show-it-an-image">Show it an image</a></li><li class="l2"><a href="#install-a-model">Install a model</a></li><li class="l2"><a href="#where-models-are-kept">Where models are kept</a></li><li class="l2"><a href="#what-reads-a-model-file">What reads a model file</a></li><li class="l2"><a href="#when-it-does-not-start">When it does not start</a></li><li class="l2"><a href="#where-this-comes-from">Where this comes from</a></li><li class="l2"><a href="#see-also">See also</a></li></ol><div class="kb-toc-acts"><a href="https://github.com/NON-OS/microkernel/edit/main/docs/using/local-ai.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a><a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Back to top</a></div></div></aside>
+</main>
+</div>
+<div class="kb-search" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="kb-search-box">
+    <label class="kb-search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" placeholder="Search every page" autocomplete="off" spellcheck="false" aria-label="Search every page"><kbd>esc</kbd></label>
+    <div class="kb-results" role="listbox"></div>
+    <p class="kb-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></p>
+  </div>
+</div>
+<div class="kb-lightbox" hidden><button class="kb-icon kb-lb-close" type="button" aria-label="Close">×</button><div class="kb-lb-in"></div></div>
+</body>
+</html>

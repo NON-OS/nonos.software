@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en" data-v="202610102033">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>nsh/1 host attestation · NØNOS documentation</title>
+<meta name="description" content="How the client checks a host.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/img/favicon.svg?v=202610102033" type="image/svg+xml">
+<link rel="canonical" href="https://nonos.software/docs/kernel/nsh/nsh-v1-attest/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NØNOS">
+<meta property="og:title" content="nsh/1 host attestation">
+<meta property="og:description" content="How the client checks a host.">
+<meta property="og:url" content="https://nonos.software/docs/kernel/nsh/nsh-v1-attest/">
+<meta property="og:image" content="https://nonos.software/assets/art/nonos-racks-og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/GeistVariable.woff2?v=202610102033" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/kdocs.css?v=202610102033">
+<script type="module" src="/js/app/kdocs.js?v=202610102033"></script>
+</head>
+<body class="kb">
+<a class="kb-skip" href="#kb-content">Skip to the page</a>
+<div class="kb-progress" aria-hidden="true"><i></i></div>
+<header class="kb-top">
+  <button class="kb-icon kb-menu" type="button" aria-label="Open the contents" aria-controls="kb-nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="kb-brand" href="/" aria-label="NØNOS home"><svg class="kb-mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></a>
+  <span class="kb-slash" aria-hidden="true">/</span>
+  <a class="kb-set" href="/docs/">Documentation</a>
+  <nav class="kb-sets" aria-label="Documentation sets">
+    <a href="/docs/" class="on">Kernel</a>
+    <a href="/docs/zkolang/">zKølang</a>
+    <a href="/papers/">Papers</a>
+  </nav>
+  <button class="kb-find" type="button" aria-label="Search the documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Search the docs</span><kbd>⌘K</kbd></button>
+  <a class="kb-icon kb-gh" href="https://github.com/NON-OS/microkernel/tree/main/docs" target="_blank" rel="noopener" aria-label="The documentation on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+  <a class="kb-get" href="/download/">Get 0.9.3.5</a>
+</header>
+<div class="kb-shell">
+  <aside class="kb-nav" id="kb-nav" aria-label="Every page">
+    <div class="kb-nav-in">
+      <a class="kb-home" href="/docs/">Where to start</a>
+      <section class="kb-group"><h2>Start here</h2><ul><li><a href="/docs/kernel/readme-where-to-start/">Where to start</a></li><li><a href="/docs/kernel/readme-a-security-reviewer/">A security reviewer</a></li><li><a href="/docs/kernel/readme-what-nonos-is/">What NONOS is</a></li><li><a href="/docs/kernel/readme-using-nonos/">Using NONOS</a></li><li><a href="/docs/kernel/readme-kernel/">Kernel</a></li><li><a href="/docs/kernel/readme-drivers/">Drivers</a></li><li><a href="/docs/kernel/readme-userland/">Userland</a></li><li><a href="/docs/kernel/readme-architectures/">Architectures</a></li></ul></section>
+      <section class="kb-group"><h2>What NONOS is</h2><ul><li><a href="/docs/kernel/overview/">The NONOS overview</a></li><li><a href="/docs/kernel/overview/glossary/">Glossary</a></li><li><a href="/docs/kernel/overview/mission/">Mission</a></li><li><a href="/docs/kernel/overview/architecture/">Architecture</a></li><li><a href="/docs/kernel/overview/design-principles/">Design principles</a></li><li><a href="/docs/kernel/overview/threat-model/">Threat model</a></li><li><a href="/docs/kernel/overview/faq/">FAQ</a></li><li><a href="/docs/kernel/overview/proving-the-kernel/">Proving the NØNOS kernel core in Lean</a></li><li><a href="/docs/kernel/overview/decisions/">Design decisions</a></li><li><a href="/docs/kernel/overview/diagrams/">Diagrams</a></li></ul></section>
+      <section class="kb-group"><h2>Install</h2><ul><li><a href="/docs/kernel/install/">Installing NONOS</a></li><li><a href="/docs/kernel/install/requirements/">Requirements</a></li><li><a href="/docs/kernel/install/get-an-image/">Get an image</a></li><li><a href="/docs/kernel/install/usb-stick/">Write a USB stick</a></li><li><a href="/docs/kernel/install/boot-modes/">Boot modes</a></li><li><a href="/docs/kernel/install/first-boot/">First boot</a></li><li><a href="/docs/kernel/install/install-to-disk/">Install to disk</a></li><li><a href="/docs/kernel/install/troubleshooting/">Troubleshooting</a></li><li><a href="/docs/kernel/install/update/">Update</a></li><li><a href="/docs/kernel/install/recovery/">Recovery</a></li></ul></section>
+      <section class="kb-group"><h2>Using NONOS</h2><ul><li><a href="/docs/kernel/using/">Using NONOS</a></li><li><a href="/docs/kernel/using/privacy-network/">Privacy networks</a></li><li><a href="/docs/kernel/using/wifi-and-networking/">Wi-Fi and networking</a></li><li><a href="/docs/kernel/using/desktop/">The desktop</a></li><li><a href="/docs/kernel/using/files/">Files</a></li><li><a href="/docs/kernel/using/apps/">Everyday apps</a></li><li><a href="/docs/kernel/using/settings/">Settings</a></li><li><a href="/docs/kernel/using/browser/">The Browser</a></li><li><a href="/docs/kernel/using/terminal/">Terminal</a></li><li><a href="/docs/kernel/using/command-line-tools/">Command-line tools</a></li><li><a href="/docs/kernel/using/linux-programs/">Linux programs</a></li><li><a href="/docs/kernel/using/local-ai/">Local model</a></li><li><a href="/docs/kernel/using/wallet/">Wallet</a></li><li><a href="/docs/kernel/using/marketplace/">Marketplace</a></li><li><a href="/docs/kernel/using/audio/">Sound and media</a></li><li><a href="/docs/kernel/using/keyboard-layouts/">Keyboard layouts</a></li><li><a href="/docs/kernel/using/audit/">The exposure map</a></li><li><a href="/docs/kernel/using/linux-box/">Run a program in a box</a></li><li><a href="/docs/kernel/using/privacy-apps/">Privacy apps</a></li><li><a href="/docs/kernel/using/monero/">Monero wallet</a></li><li><a href="/docs/kernel/using/simplex/">SimpleX Chat</a></li><li><a href="/docs/kernel/using/darkfi/">DarkFi</a></li></ul></section>
+      <section class="kb-group"><h2>Hardware</h2><ul><li><a href="/docs/kernel/hardware/matrix/">Hardware support matrix</a></li><li><a href="/docs/kernel/hardware/report/">Reporting a machine</a></li><li><a href="/docs/kernel/hardware/coverage/">Hardware coverage map</a></li><li><a href="/docs/kernel/hardware/real-hardware-kit/">The real-hardware kit</a></li><li><a href="/docs/kernel/hardware/mainstream/">Mainstream hardware</a></li><li><a href="/docs/kernel/hardware/real-hardware-checklist/">The real-hardware checklist</a></li><li><a href="/docs/kernel/hardware/gpu/">GPUs: what NONOS drives today, and what comes next</a></li><li><a href="/docs/kernel/hardware/coverage-storage/">Coverage: Storage</a></li><li><a href="/docs/kernel/hardware/coverage-net/">Coverage: Wired Ethernet</a></li><li><a href="/docs/kernel/hardware/coverage-gpu/">Coverage: Graphics</a></li><li><a href="/docs/kernel/hardware/coverage-platform/">Coverage: Platform and IOMMU</a></li><li><a href="/docs/kernel/hardware/bring-up/">Bring-up plans</a></li><li><a href="/docs/kernel/hardware/booted/">Hardware support by class, and the gaps in order (2026-10-24)</a></li><li><a href="/docs/kernel/hardware/coverage-wifi/">Coverage: Wi-Fi</a></li><li><a href="/docs/kernel/hardware/coverage-usb/">Coverage: USB</a></li><li><a href="/docs/kernel/hardware/coverage-audio/">Coverage: Audio</a></li><li><a href="/docs/kernel/hardware/coverage-input/">Coverage: Input, EC and battery</a></li><li><a href="/docs/kernel/hardware/platform-ids/">Platform controller ids</a></li><li><a href="/docs/kernel/hardware/procedure-gop/">Procedure: the firmware framebuffer (GOP) on a real machine</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel</h2><ul><li><a href="/docs/kernel/kernel/">The kernel</a></li><li><a href="/docs/kernel/kernel/boot-handoff/">Boot handoff</a></li><li><a href="/docs/kernel/kernel/memory-and-paging/">Memory and paging</a></li><li><a href="/docs/kernel/kernel/scheduler-and-smp/">Scheduler and SMP</a></li><li><a href="/docs/kernel/kernel/syscalls/">System calls</a></li><li><a href="/docs/kernel/kernel/capabilities/">Capabilities</a></li><li><a href="/docs/kernel/kernel/ipc/">IPC</a></li><li><a href="/docs/kernel/kernel/processes-and-spawn/">Processes and capsule spawn</a></li><li><a href="/docs/kernel/kernel/iommu/">IOMMU</a></li><li><a href="/docs/kernel/kernel/hardware-broker/">The hardware broker</a></li><li><a href="/docs/kernel/kernel/frame-allocator/">Frame allocator</a></li><li><a href="/docs/kernel/kernel/futex/">Futex</a></li><li><a href="/docs/kernel/kernel/timers/">Timers and clocks</a></li><li><a href="/docs/kernel/kernel/logging/">Kernel logging</a></li><li><a href="/docs/kernel/kernel/panic-and-boot-stop/">Panic and boot stop</a></li><li><a href="/docs/kernel/kernel/pci-and-acpi/">PCI and ACPI</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel internals</h2><ul><li><a href="/docs/kernel/internals/">Kernel internals: the source map</a></li><li><a href="/docs/kernel/internals/crypto/">crypto</a></li><li><a href="/docs/kernel/internals/security/">security</a></li><li><a href="/docs/kernel/internals/capabilities/">capabilities</a></li><li><a href="/docs/kernel/internals/fs/">fs</a></li><li><a href="/docs/kernel/internals/ipc/">ipc</a></li><li><a href="/docs/kernel/internals/arch/">arch</a></li><li><a href="/docs/kernel/internals/hardware/">hardware, bus and drivers</a></li><li><a href="/docs/kernel/internals/memory/">memory</a></li><li><a href="/docs/kernel/internals/boot/">boot and entry</a></li><li><a href="/docs/kernel/internals/kernel-core/">kernel_core</a></li><li><a href="/docs/kernel/internals/process/">process, sched, smp and context</a></li><li><a href="/docs/kernel/internals/interrupts/">interrupts</a></li><li><a href="/docs/kernel/internals/syscall/">syscall and usercopy</a></li><li><a href="/docs/kernel/internals/elf/">elf</a></li><li><a href="/docs/kernel/internals/services/">services</a></li><li><a href="/docs/kernel/internals/userspace/">userspace</a></li><li><a href="/docs/kernel/internals/support/">sys, time and log</a></li></ul></section>
+      <section class="kb-group"><h2>Security</h2><ul><li><a href="/docs/kernel/security/">Security</a></li><li><a href="/docs/kernel/security/protections-and-limits/">Protections and limits</a></li><li><a href="/docs/kernel/security/boot-chain-and-signatures/">Boot chain and signatures</a></li><li><a href="/docs/kernel/security/stark-attestation/">STARK attestation</a></li><li><a href="/docs/kernel/security/rollback-protection/">Rollback protection</a></li><li><a href="/docs/kernel/security/measured-boot-and-tpm/">Measured boot and the TPM</a></li><li><a href="/docs/kernel/security/capsule-isolation/">Capsule isolation</a></li><li><a href="/docs/kernel/security/device-secrets-and-keys/">Device secrets and keys</a></li><li><a href="/docs/kernel/security/randomness-and-cryptography/">Randomness and cryptography</a></li><li><a href="/docs/kernel/security/tls-and-certificates/">TLS and certificate trust</a></li><li><a href="/docs/kernel/security/anonymity-transports/">How the Nym and Anyone transports are built</a></li><li><a href="/docs/kernel/security/checking-the-claims/">Checking the security claims yourself</a></li><li><a href="/docs/kernel/security/reporting-a-vulnerability/">Reporting a vulnerability</a></li><li><a href="/docs/kernel/security/privacy-guarantees/">Privacy guarantees</a></li><li><a href="/docs/kernel/security/checking-the-claims-attestation-proofs/">Attestation proofs verify, and altered ones are refused</a></li><li><a href="/docs/kernel/security/privacy/">Privacy: every way off the machine</a></li><li><a href="/docs/kernel/security/service-names/">Service names</a></li><li><a href="/docs/kernel/security/audits/drivers/">Driver audit, 2026-10-11</a></li></ul></section>
+      <section class="kb-group"><h2>nsh: the attested shell</h2><ul><li><a href="/docs/kernel/nsh/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire/">nsh/1 wire format</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire-session/">nsh/1 session frames</a></li><li><a href="/docs/kernel/nsh/nsh-v1-attest/" aria-current="page">nsh/1 host attestation</a></li><li><a href="/docs/kernel/nsh/nonosatt-v5/">NONOSATT version 5</a></li><li><a href="/docs/kernel/nsh/nsh-v1-roles/">nsh/1 roles and grants</a></li><li><a href="/docs/kernel/nsh/nsh-v1-record/">nsh/1 session record</a></li><li><a href="/docs/kernel/nsh/nsh-v1-refusals/">nsh/1 refusals</a></li><li><a href="/docs/kernel/nsh/nsh-server-runbook/">nsh in the server profile: the runbook</a></li><li><a href="/docs/kernel/nsh/nsh-front-devkit/">nsh.front / nsh.attest: the in-guest nsh/1 host</a></li><li><a href="/docs/kernel/nsh/nsh-vps-runbook/">nsh on a NØNOS guest: the runbook</a></li></ul></section>
+      <section class="kb-group"><h2>Drivers</h2><ul><li><a href="/docs/kernel/drivers/">Drivers</a></li><li><a href="/docs/kernel/drivers/storage/">Storage drivers</a></li><li><a href="/docs/kernel/drivers/broker-api/">Broker API</a></li><li><a href="/docs/kernel/drivers/writing-a-driver/">Writing a driver</a></li><li><a href="/docs/kernel/drivers/platform/">Platform</a></li><li><a href="/docs/kernel/drivers/display/">Display</a></li><li><a href="/docs/kernel/drivers/audio/">Audio: Intel HD Audio</a></li><li><a href="/docs/kernel/drivers/input/">Input drivers</a></li><li><a href="/docs/kernel/drivers/usb/">USB and the xHCI host controller</a></li><li><a href="/docs/kernel/drivers/wifi/">Wi-Fi drivers</a></li><li><a href="/docs/kernel/drivers/ethernet/">Ethernet drivers</a></li></ul></section>
+      <section class="kb-group"><h2>Userland</h2><ul><li><a href="/docs/kernel/userland/">Userland</a></li><li><a href="/docs/kernel/userland/manifests-and-capabilities/">Manifests and capabilities</a></li><li><a href="/docs/kernel/userland/libc/">libc and the Rust runtimes</a></li><li><a href="/docs/kernel/userland/writing-an-app/">Writing an app</a></li><li><a href="/docs/kernel/userland/shipping-an-app/">Shipping an app</a></li><li><a href="/docs/kernel/userland/signing-and-publisher-keys/">Signing and publisher keys</a></li><li><a href="/docs/kernel/userland/ipc-services/">IPC services</a></li><li><a href="/docs/kernel/userland/prove-job/">The prover job</a></li><li><a href="/docs/kernel/userland/linux-personality/">The Linux personality</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue/">The marketplace catalogue</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue-authentication/">Catalogue authentication</a></li></ul></section>
+      <section class="kb-group"><h2>ABI</h2><ul><li><a href="/docs/kernel/abi/">The ABI</a></li><li><a href="/docs/kernel/abi/capabilities/">Capabilities ABI</a></li><li><a href="/docs/kernel/abi/broker/">Broker</a></li><li><a href="/docs/kernel/abi/syscalls/">Syscalls</a></li><li><a href="/docs/kernel/abi/errors/">Errors</a></li><li><a href="/docs/kernel/abi/ipc/">IPC</a></li><li><a href="/docs/kernel/abi/driver_broker_abi/">Driver Broker ABI</a></li></ul></section>
+      <section class="kb-group"><h2>AgentProof</h2><ul><li><a href="/docs/kernel/agentproof/policy-format/">AgentProof box policies: the nonos-box 1 file</a></li><li><a href="/docs/kernel/agentproof/receipt/">AgentProof receipt v0: the format and the offline verifier</a></li><li><a href="/docs/kernel/agentproof/quickstart/">AgentProof quickstart: run an agent in a box and read what it tried</a></li><li><a href="/docs/kernel/agentproof/gauntlet/">The AgentProof Gauntlet: run an agent in a box on every change</a></li><li><a href="/docs/kernel/agentproof/receipt-verify/">The AgentProof receipt verifier</a></li></ul></section>
+      <section class="kb-group"><h2>Marketplace</h2><ul><li><a href="/docs/kernel/market/app-images/">App images: building and re-pinning one</a></li><li><a href="/docs/kernel/market/catalogue-boot-plan/">05: the boot plan for the 17 catalogue apps (0.9.3)</a></li></ul></section>
+      <section class="kb-group"><h2>Build</h2><ul><li><a href="/docs/kernel/build/">Build NONOS</a></li><li><a href="/docs/kernel/build/profiles/">Profiles</a></li><li><a href="/docs/kernel/build/reproducible-builds/">Reproducible builds</a></li><li><a href="/docs/kernel/build/sbom/">SBOM</a></li><li><a href="/docs/kernel/build/toolchain/">Toolchain</a></li><li><a href="/docs/kernel/build/host-tools/">Host tools</a></li><li><a href="/docs/kernel/build/ci/">CI</a></li><li><a href="/docs/kernel/build/nix-flake/">The Nix flake</a></li><li><a href="/docs/kernel/build/make-targets/">Make targets</a></li><li><a href="/docs/kernel/build/seal/">The seal</a></li><li><a href="/docs/kernel/build/reproduce-the-proofs/">Reproduce the proofs</a></li><li><a href="/docs/kernel/build/dev-mirror/">The development mirror</a></li><li><a href="/docs/kernel/build/feature-inventory/">Features: what the default image carries, and what it does not</a></li></ul></section>
+      <section class="kb-group"><h2>Release notes</h2><ul><li><a href="/docs/kernel/release/0.9.3/">NONOS 0.9.3 release notes</a></li><li><a href="/docs/kernel/release/0.9.2/">NONOS 0.9.2 release notes</a></li><li><a href="/docs/kernel/release/0.9.3.5/">NØNOS 0.9.3.5 (development state, BETA)</a></li><li><a href="/docs/kernel/release/nonos-harden/">nonos-harden: one GO or NO-GO before an image touches a machine</a></li></ul></section>
+      <section class="kb-group"><h2>Contributing</h2><ul><li><a href="/docs/kernel/contributing/">Contributing to NONOS</a></li><li><a href="/docs/kernel/contributing/tests-and-proofs/">Tests and proofs</a></li><li><a href="/docs/kernel/contributing/code-style/">Code style</a></li><li><a href="/docs/kernel/contributing/commits/">Commits</a></li><li><a href="/docs/kernel/contributing/review/">Review</a></li><li><a href="/docs/kernel/contributing/code-style-ui-copy/">Code style: UI copy</a></li></ul></section>
+      <section class="kb-group"><h2>Architectures</h2><ul><li><a href="/docs/kernel/architectures/">Architectures</a></li><li><a href="/docs/kernel/architectures/x86_64/">x86_64</a></li><li><a href="/docs/kernel/architectures/aarch64/">aarch64</a></li><li><a href="/docs/kernel/architectures/riscv64/">riscv64</a></li><li><a href="/docs/kernel/architectures/platform-state/">Platform state: CPU architectures, many cores, GPU</a></li></ul></section>
+    </div>
+  </aside>
+  <div class="kb-scrim" aria-hidden="true"></div>
+  <main class="kb-main" id="kb-content">
+  <article class="kb-article" id="top">
+    <nav class="kb-crumbs" aria-label="Where this page is"><a href="/docs/">Documentation</a><i>/</i><span>nsh: the attested shell</span></nav>
+    <h1 class="kb-title">nsh/1 host attestation</h1>
+    <p class="kb-lede">How the client checks a host.</p>
+    <div class="kb-meta">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>14 min read</span>
+      <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/nsh/nsh-v1-attest.md" target="_blank" rel="noopener" title="The page as committed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M2 12h6.5M15.5 12H22"/></svg>637b04b</a>
+      <a href="https://github.com/NON-OS/microkernel/edit/main/docs/nsh/nsh-v1-attest.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a>
+    </div>
+    <details class="kb-toc-m"><summary>On this page</summary><ol><li class="l2"><a href="#the-host-signature">The host signature</a></li><li class="l2"><a href="#the-challenge">The challenge</a></li><li class="l2"><a href="#what-the-client-checks-in-order">What the client checks, in order</a></li><li class="l3"><a href="#step-1-the-document">Step 1: the document</a></li><li class="l3"><a href="#step-3-the-quote">Step 3: the quote</a></li><li class="l3"><a href="#step-4-the-enrolment-certificate">Step 4: the enrolment certificate</a></li><li class="l3"><a href="#step-5-the-boot-chain">Step 5: the boot chain</a></li><li class="l3"><a href="#step-6-dma">Step 6: DMA</a></li><li class="l3"><a href="#step-7-the-registry">Step 7: the registry</a></li><li class="l2"><a href="#nsh-enrol1">nsh-enrol/1</a></li><li class="l2"><a href="#the-client-policy">The client policy</a></li><li class="l2"><a href="#the-clients-split-of-the-steps">The client&#x27;s split of the steps</a></li><li class="l2"><a href="#enrolment">Enrolment</a></li></ol></details>
+    <div class="kb-prose">
+<p>The client checks the host before it sends any credential. The checks run over the <code>HOST_PROOF</code> frame (<a href="/docs/kernel/nsh/nsh-v1-wire/">nsh-v1-wire.md</a>): the host keys, the enrolment certificate, the <code>NONOSATT</code> version 5 document (<a href="/docs/kernel/nsh/nonosatt-v5/">nonosatt-v5.md</a>) and the registry entries.</p>
+<ul>
+<li>The first failed check ends the session with <code>ABORT(POLICY)</code>. The host is told nothing more.</li>
+<li>The user is shown <code>POLICY (&lt;name&gt;)</code>, where <code>&lt;name&gt;</code> names the check that failed (<a href="/docs/kernel/nsh/nsh-v1-refusals/">nsh-v1-refusals.md</a>).</li>
+<li>No credential has been sent when a check fails.</li>
+</ul>
+<p>Implemented in: <code>userland/nsh_attest/src/lib.rs</code>, <code>userland/nsh_client/src/client/proof.rs</code>.</p>
+<h2 id="the-host-signature" class="kb-h">The host signature<a class="kb-anchor" href="#the-host-signature" aria-label="Link to this section">#</a></h2>
+<p>Before step 1, the client verifies the host keys' signature over the transcript:</p>
+<div class="kb-code"><div class="kb-code-bar"><span>text</span><button class="kb-copy" type="button">Copy</button></div><pre><code>SHA-512("nsh/1 host-sig\0" || TH(HOST_PROOF without its signatures))</code></pre></div>
+<p>Both halves must verify under the host key carried in <code>HOST_PROOF</code>. No other check runs over parts the host keys have not been shown to sign.</p>
+<p>Implemented in: <code>userland/nsh_client/src/client/proof.rs</code>, <code>userland/nsh_attest/src/evidence_verify.rs</code>.</p>
+<h2 id="the-challenge" class="kb-h">The challenge<a class="kb-anchor" href="#the-challenge" aria-label="Link to this section">#</a></h2>
+<p>The document must carry, as its challenge, the 32 bytes:</p>
+<div class="kb-code"><div class="kb-code-bar"><span>text</span><button class="kb-copy" type="button">Copy</button></div><pre><code>challenge = SHA-256("nsh/1 attest\0" || TH(SERVER_HELLO) || H(host keys))
+H(host keys) = SHA-512(host Ed25519 key || host ML-DSA-65 key)</code></pre></div>
+<ul>
+<li><code>TH(SERVER_HELLO)</code> covers both randoms and the X-Wing exchange, so a document made for another session is refused.</li>
+<li><code>H(host keys)</code> names the host keys, so a document made for another key is refused.</li>
+<li>The client reads the challenge from the document itself, at its fixed place, and compares it in constant time.</li>
+</ul>
+<p>Implemented in: <code>userland/nsh_crypto/src/challenge.rs</code>, <code>userland/nsh_attest/src/steps/challenge.rs</code>, <code>userland/nsh_client/src/host_check.rs</code>. Vector: <code>userland/nsh_crypto_proofs/vectors/schedule.txt</code> (<code>challenge</code>).</p>
+<h2 id="what-the-client-checks-in-order" class="kb-h">What the client checks, in order<a class="kb-anchor" href="#what-the-client-checks-in-order" aria-label="Link to this section">#</a></h2>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Check</th>
+<th>Refusal names</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>The document parses as <code>NONOSATT</code> version 5. Any other version is refused, versions 3 and 4 included.</td>
+<td><code>format</code>, <code>version</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>The document's challenge is this handshake's.</td>
+<td><code>challenge</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>The quote is a TPM quote, binds the document's challenge, registry root and DMA posture, is signed by the document's AK, selects exactly the eight PCRs, and its digest covers the document's PCR values.</td>
+<td><code>quote</code>, <code>binding</code>, <code>signer</code>, <code>signature</code>, <code>selection</code>, <code>pcr-digest</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>The enrolment certificate: the fleet authority signed it, for this fleet, host, AK and host keys; it has not run out; it is not revoked.</td>
+<td><code>enrol</code>, <code>enrol-authority</code>, <code>enrol-signature</code>, <code>enrol-fleet</code>, <code>enrol-host</code>, <code>enrol-ak</code>, <code>enrol-host-keys</code>, <code>enrol-expired</code>, <code>enrol-revoked</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>The boot chain: PCR 9 names an accepted release, PCR 8 is that release's, the event log replays to the quoted PCRs, PCR 4 holds the release's loader and only enrolled boot applications, PCR 14 records only vendor-admitted capsules, and PCRs 0, 1, 2 and 7 are the enrolled values.</td>
+<td><code>pcr9</code>, <code>pcr8</code>, <code>log</code>, <code>replay</code>, <code>boot-application</code>, <code>loader</code>, <code>pcr14</code>, <code>path-only</code>, <code>developer</code>, <code>local-build</code>, <code>pcr0</code>, <code>pcr1</code>, <code>pcr2</code>, <code>pcr7</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Device DMA is confined.</td>
+<td><code>dma</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td>The registry entries fold to the quoted root, the registry is complete, the count matches, every entry is vendor-admitted, and every entry holding Network is the release's: its <code>nsh.front</code>, exactly once, or one of its network stack.</td>
+<td><code>registry</code>, <code>registry-complete</code>, <code>capsule-count</code>, <code>not-vendor</code>, <code>network-capsule</code>, <code>front</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td>The device proof, when the client policy asks for it.</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Within step 5 the checks run in the order: PCR 9, PCR 8, the log and its replay, PCR 4's applications, the loader, PCR 14's capsules, then the firmware PCRs.</p>
+<p>The step numbers are fixed. The order in which the checks run differs between the two implementations. Either way, the first failure ends the session with <code>ABORT(POLICY)</code>.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Implementation</th>
+<th>Order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nsh_attest::check</code></td>
+<td>1, 2, 3, 4, 5 (release, log, PCR 14, firmware PCRs), 6, 7</td>
+</tr>
+<tr>
+<td><code>nsh_client</code> with <code>NonosAttester</code></td>
+<td>host signature, 1, 2, 3, 5 (release, log, PCR 14), 6, 7, the challenge read again, 4, 5 (firmware PCRs)</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Not settled by the code:</strong> step 8, the device proof. The code names the step and its refusal (<code>AttestRefusal::DeviceProof</code>), and no checker implements it. Its content and the policy field that asks for it are not defined.</p>
+</blockquote>
+<p>Implemented in: <code>userland/nsh_attest/src/check.rs</code>, <code>userland/nsh_attest/src/steps/</code>, <code>userland/nsh_attest/src/refusal_kind.rs</code>, <code>userland/nsh_attest/src/refusal_name.rs</code>.</p>
+<h3 id="step-1-the-document" class="kb-h">Step 1: the document<a class="kb-anchor" href="#step-1-the-document" aria-label="Link to this section">#</a></h3>
+<p>The document is read exactly as <a href="/docs/kernel/nsh/nonosatt-v5/">nonosatt-v5.md</a> lays it out. These layout rules are part of step 1:</p>
+<ul>
+<li>Big-endian. Every length is capped. Nothing may trail.</li>
+<li>The whole document is at most 1 114 112 bytes.</li>
+<li>Flags (<code>registry_complete</code>, <code>iommu_enforcing</code>) are 0 or 1.</li>
+<li><code>iommu_vendor</code> is at most 3.</li>
+<li><code>pcr_count</code> is exactly 8, with indices 0, 1, 2, 4, 7, 8, 9, 14 in that order.</li>
+<li><code>log</code> is 0 to 1 048 576 bytes. An empty log parses here and is refused in step 5 as <code>log</code>.</li>
+<li><code>attest</code> is 1 to 1024 bytes. <code>signature</code> is 1 to 72 bytes.</li>
+<li><code>ak_public</code> is exactly 64 bytes.</li>
+<li>The version is read before any field after it. A version other than 5 is refused as <code>version</code>.</li>
+</ul>
+<p>Implemented in: <code>userland/nsh_attest/src/doc/parse.rs</code>, <code>userland/nsh_attest/src/consts.rs</code>.</p>
+<h3 id="step-3-the-quote" class="kb-h">Step 3: the quote<a class="kb-anchor" href="#step-3-the-quote" aria-label="Link to this section">#</a></h3>
+<p>The quote is <code>TPMS_ATTEST</code> as the TPM signed it, and the AK's <code>TPMT_SIGNATURE</code> over it. TPM structures are big-endian.</p>
+<p><code>TPMS_ATTEST</code> is read to its last byte:</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Size</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>magic</code></td>
+<td><code>u32</code></td>
+<td><code>0xFF544347</code> (<code>TPM_GENERATED_VALUE</code>), else <code>quote</code></td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td><code>u16</code></td>
+<td><code>0x8018</code> (<code>TPM_ST_ATTEST_QUOTE</code>), else <code>quote</code></td>
+</tr>
+<tr>
+<td><code>qualifiedSigner</code></td>
+<td><code>u16</code> size (0 to 66), bytes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>extraData</code></td>
+<td><code>u16</code> size (0 to 66), bytes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>clockInfo</code></td>
+<td><code>u64</code> clock, <code>u32</code> resetCount, <code>u32</code> restartCount, <code>u8</code> safe (0 or 1)</td>
+<td>read past</td>
+</tr>
+<tr>
+<td><code>firmwareVersion</code></td>
+<td><code>u64</code></td>
+<td>read past</td>
+</tr>
+<tr>
+<td>selections</td>
+<td><code>u32</code> count (1 to 16), then each: <code>u16</code> hash, <code>u8</code> sizeofSelect (0 to 4), bitmap</td>
+<td></td>
+</tr>
+<tr>
+<td><code>pcrDigest</code></td>
+<td><code>u16</code> size (0 to 66), bytes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Then, in order:</p>
+<ol type="1">
+<li><code>extraData</code> must equal <code>qualifying_data(challenge, registry_root, dma)</code> recomputed by the client from the document (<a href="/docs/kernel/nsh/nonosatt-v5/">nonosatt-v5.md</a>, "The binding"). Else <code>binding</code>.</li>
+<li><code>qualifiedSigner</code> must be a SHA-256 name: 34 bytes, the first two <code>0x000B</code>. Else <code>signer</code>.</li>
+<li>The signature must be <code>TPMT_SIGNATURE</code> with <code>sigAlg</code> = <code>0x0018</code> (ECDSA) and <code>hash</code> = <code>0x000B</code> (SHA-256), then <code>r</code> and <code>s</code> each as a <code>u16</code> size (1 to 32) and bytes, left-padded to 32, and nothing after. It must verify as ECDSA P-256 over <code>SHA-256(TPMS_ATTEST)</code> under <code>ak_public</code> (x then y): <code>r</code> and <code>s</code> in 1 to n−1, the key on the curve. Else <code>signature</code>.</li>
+<li>There must be exactly one selection, in the SHA-256 bank (<code>0x000B</code>), with bitmap <code>97 43 00</code> (PCRs 0, 1, 2, 4, 7, 8, 9, 14). Else <code>selection</code>.</li>
+<li><code>pcrDigest</code> must equal SHA-256 of the eight PCR values in the document, in document order. Else <code>pcr-digest</code>.</li>
+</ol>
+<blockquote>
+<p><strong>Not settled by the code:</strong> <code>qualifiedSigner</code>. The code holds it to the shape of a SHA-256 name (34 bytes, algorithm <code>0x000B</code>). Its exact value is not fixed.</p>
+</blockquote>
+<p>Implemented in: <code>userland/nsh_attest/src/steps/quote.rs</code>, <code>userland/nsh_attest/src/quote/</code>, <code>userland/nsh_attest/src/p256/verify.rs</code>.</p>
+<h3 id="step-4-the-enrolment-certificate" class="kb-h">Step 4: the enrolment certificate<a class="kb-anchor" href="#step-4-the-enrolment-certificate" aria-label="Link to this section">#</a></h3>
+<p>The certificate is <code>nsh-enrol/1</code> (below). The client checks:</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Refusal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>It parses.</td>
+<td><code>enrol</code></td>
+</tr>
+<tr>
+<td><code>authority</code> names a key id the client policy holds.</td>
+<td><code>enrol-authority</code></td>
+</tr>
+<tr>
+<td>Both halves of <code>sig</code> verify under that key over <code>SHA-512("nsh/1 enrol\0" || signed bytes)</code>.</td>
+<td><code>enrol-signature</code></td>
+</tr>
+<tr>
+<td><code>fleet_id</code> is the policy's fleet.</td>
+<td><code>enrol-fleet</code></td>
+</tr>
+<tr>
+<td><code>host</code> is the host name the user typed.</td>
+<td><code>enrol-host</code></td>
+</tr>
+<tr>
+<td><code>ak_public</code> is the document's AK.</td>
+<td><code>enrol-ak</code></td>
+</tr>
+<tr>
+<td><code>host_keys</code> is <code>H(host keys)</code> of <code>HOST_PROOF</code>.</td>
+<td><code>enrol-host-keys</code></td>
+</tr>
+<tr>
+<td><code>now_ms &lt; not_after_ms</code>. A certificate is refused from <code>now_ms &gt;= not_after_ms</code>.</td>
+<td><code>enrol-expired</code></td>
+</tr>
+<tr>
+<td>SHA-512 of the whole certificate (signed bytes and both signatures) is not in the policy's revoked list.</td>
+<td><code>enrol-revoked</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>The authority and signature checks come first. Then the rest, in the order above.</li>
+<li>Host names are compared byte for byte. The client lowercases the typed name first.</li>
+<li>A record checked offline has no typed host name and no clock: <code>host</code> and expiry are checked online only. Revocation is checked online and offline.</li>
+</ul>
+<p>Implemented in: <code>userland/nsh_attest/src/steps/enrol.rs</code>, <code>userland/nsh_client/src/enrol_check.rs</code>.</p>
+<h3 id="step-5-the-boot-chain" class="kb-h">Step 5: the boot chain<a class="kb-anchor" href="#step-5-the-boot-chain" aria-label="Link to this section">#</a></h3>
+<p><strong>Release.</strong> PCR 9 names the admitted kernel and so picks the one accepted release. A PCR 9 that is all zeros, or matches no release, is <code>pcr9</code>. PCR 8 (the loader's own measurement) must then be that release's, and not all zeros, else <code>pcr8</code>. A release carries the loader's Authenticode digest, PCR 8, PCR 9 and the <code>nsh.front</code> measurement, not a PCR 4 or PCR 14 value. It carries no rollback index: the document has none to compare, and the loader enforces it against the TPM before PCR 9 can name the kernel.</p>
+<p><strong>Replay.</strong> The event log must parse (<a href="/docs/kernel/nsh/nonosatt-v5/">nonosatt-v5.md</a>, "The event log"), else <code>log</code>. PCRs 0, 1, 2, 4, 7 and 14 must each equal the log's replay, else <code>replay</code>. PCRs 8 and 9 are extended by NØNOS code outside the log and are held to the release instead.</p>
+<ul>
+<li>Every PCR starts at zero. Each extending event, in log order, sets <code>pcr = SHA-256(pcr || event's SHA-256 digest)</code>. <code>EV_NO_ACTION</code> is logged and never extended.</li>
+<li>The header must be PCR 0, <code>EV_NO_ACTION</code>, a 20-byte zero digest, and a body that is exactly a <code>TCG_EfiSpecIDEvent</code>: signature <code>Spec ID Event03\0</code>, version 2.0, <code>uintnSize</code> 1 or 2, at most 8 banks, each bank once with a digest size of 1 to 64, a 32-byte SHA-256 bank among them, then the vendor bytes and nothing after.</li>
+<li>Every event carries exactly the declared banks, each once.</li>
+<li>A PCR index must be below 24.</li>
+<li>A startup-locality event (<code>EV_NO_ACTION</code> whose body starts <code>StartupLocality\0</code>) is honoured once, in PCR 0, before any extend of PCR 0, with a 17-byte body naming locality 0, 3 or 4. PCR 0 then starts with its last byte set to that locality. Any other placement is refused.</li>
+<li>Caps are the loader's: 1 048 576 bytes of log, 4096 events after the header, 65 536 bytes per event body. A log over a cap is refused, never cut.</li>
+</ul>
+<p><strong>PCR 4.</strong> PCR 4 differs between machines, so it is pinned through the log rather than to a release value:</p>
+<ul>
+<li>the log's replay must equal the quoted PCR 4;</li>
+<li>PCR 4 may hold only <code>EV_NO_ACTION</code> (<code>0x00000003</code>), <code>EV_SEPARATOR</code> (<code>0x00000004</code>), <code>EV_EFI_ACTION</code> (<code>0x80000007</code>) and <code>EV_EFI_BOOT_SERVICES_APPLICATION</code> (<code>0x80000003</code>) events. The TPM extends digests and never types, so any other type could hide a measurement;</li>
+<li>a separator or action must carry the SHA-256 of its own body;</li>
+<li>an event that breaks either of these two rules is refused as <code>log</code>;</li>
+<li>every application digest in PCR 4 must be the release's loader or a boot application the machine's enrolment lists (its boot manager, pinned and signed at enrolment), else <code>boot-application</code>;</li>
+<li>the loader must be present among them, else <code>loader</code>. Which application ran last is not enough: an earlier application could load the loader and never start it.</li>
+</ul>
+<p><strong>PCR 14.</strong> PCR 14 holds the kernel's own events, after the firmware's: one per distinct admitted capsule (<a href="/docs/kernel/nsh/nonosatt-v5/">nonosatt-v5.md</a>, "PCR 14").</p>
+<ul>
+<li>An event in PCR 14, or of type <code>0x4E4F4E01</code>, must be both, with a 65-byte body whose SHA-256 is the event's digest, a kind of 1 to 4, and the path-only tag's digest as its verifier exactly when its kind is 2. Else <code>log</code>.</li>
+<li>A release host must have admitted at least one capsule, else <code>pcr14</code>.</li>
+<li>Every capsule must be kind 1 (vendor proof). The first that is not is named: <code>path-only</code> (kind 2), <code>developer</code> (kind 3), <code>local-build</code> (kind 4).</li>
+</ul>
+<p><strong>Firmware PCRs.</strong> PCRs 0, 1, 2 and 7 must be the values the enrolment certificate fixed, in that order. The first that differs is named <code>pcr0</code>, <code>pcr1</code>, <code>pcr2</code> or <code>pcr7</code>. A firmware update moves them, and means the machine is enrolled again.</p>
+<p>Implemented in: <code>userland/nsh_attest/src/steps/release.rs</code>, <code>userland/nsh_attest/src/steps/log.rs</code>, <code>userland/nsh_attest/src/steps/capsules.rs</code>, <code>userland/nsh_attest/src/steps/firmware.rs</code>, <code>userland/nsh_attest/src/log/</code>.</p>
+<h3 id="step-6-dma" class="kb-h">Step 6: DMA<a class="kb-anchor" href="#step-6-dma" aria-label="Link to this section">#</a></h3>
+<p>All of these must hold, else <code>dma</code>:</p>
+<ul>
+<li><code>iommu_vendor</code> is not 0 (an IOMMU is present);</li>
+<li><code>iommu_enforcing</code> is 1;</li>
+<li><code>unconfined_grants</code> is 0;</li>
+<li><code>identity_devices</code> is 0.</li>
+</ul>
+<p>All four values are bound into the quote's <code>extraData</code>.</p>
+<p>Implemented in: <code>userland/nsh_attest/src/steps/dma.rs</code>.</p>
+<h3 id="step-7-the-registry" class="kb-h">Step 7: the registry<a class="kb-anchor" href="#step-7-the-registry" aria-label="Link to this section">#</a></h3>
+<p>The entries come from <code>HOST_PROOF</code> (<a href="/docs/kernel/nsh/nonosatt-v5/">nonosatt-v5.md</a>, "Registry entries").</p>
+<ol type="1">
+<li>The entries fold to the document's <code>registry_root</code>, else <code>registry</code>. The root is bound by the quote.</li>
+<li><code>registry_complete</code> is 1, else <code>registry-complete</code>. The flag is not bound into the quote and is not the evidence: the kernel quotes only when its registry is complete, checked before and after the quote, and so always writes 1.</li>
+<li><code>capsule_count</code> equals the number of entries sent, else <code>capsule-count</code>. <code>capsule_count</code> is not bound into the quote; the entries are.</li>
+<li>Every entry's authority byte is 0 (vendor), Network or not, else <code>not-vendor</code>. This matches step 5's rule that PCR 14's capsules are all kind 1.</li>
+<li>Every entry holding Network (bit 2 of the capability mask) has the release's <code>nsh.front</code> measurement or one in the release's network set, else <code>network-capsule</code>.</li>
+<li>Exactly one entry holding Network has the <code>nsh.front</code> measurement, else <code>front</code>.</li>
+</ol>
+<p>A record checked offline carries no entries. Step 7 then binds only the root, through the quote (<a href="/docs/kernel/nsh/nsh-v1-record/">nsh-v1-record.md</a>, "Checking a record offline").</p>
+<p>Implemented in: <code>userland/nsh_attest/src/steps/registry.rs</code>.</p>
+<h2 id="nsh-enrol1" class="kb-h">nsh-enrol/1<a class="kb-anchor" href="#nsh-enrol1" aria-label="Link to this section">#</a></h2>
+<p>The enrolment certificate: the fleet's enrolment authority states that this TPM attestation key, these host keys, this host name, these firmware PCRs and these boot applications belong together, until <code>not_after_ms</code>. All integers are little-endian.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Size</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>magic</td>
+<td>4</td>
+<td><code>NSHE</code></td>
+</tr>
+<tr>
+<td>version</td>
+<td><code>u16</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td>reserved</td>
+<td>2</td>
+<td>zero</td>
+</tr>
+<tr>
+<td><code>fleet_id</code></td>
+<td>16</td>
+<td>not all zeros</td>
+</tr>
+<tr>
+<td><code>host</code></td>
+<td><code>bytes8(1..253)</code></td>
+<td>host name shape</td>
+</tr>
+<tr>
+<td><code>ak_public</code></td>
+<td>64</td>
+<td>the quote's P-256 AK, x then y</td>
+</tr>
+<tr>
+<td><code>host_keys</code></td>
+<td>64</td>
+<td><code>H(host keys)</code>: SHA-512 of the host <code>HybridPublic</code></td>
+</tr>
+<tr>
+<td><code>pcr0</code></td>
+<td>32</td>
+<td>SHA-256 bank</td>
+</tr>
+<tr>
+<td><code>pcr1</code></td>
+<td>32</td>
+<td></td>
+</tr>
+<tr>
+<td><code>pcr2</code></td>
+<td>32</td>
+<td></td>
+</tr>
+<tr>
+<td><code>pcr7</code></td>
+<td>32</td>
+<td></td>
+</tr>
+<tr>
+<td>boot apps version</td>
+<td><code>u8</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td>boot apps count</td>
+<td><code>u8</code></td>
+<td>0 to 8</td>
+</tr>
+<tr>
+<td>boot apps</td>
+<td>count × 32</td>
+<td>SHA-256 Authenticode digests, none all zeros, none twice, in the order they ran</td>
+</tr>
+<tr>
+<td><code>not_after_ms</code></td>
+<td><code>u64</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>authority</code></td>
+<td>32</td>
+<td>key id of the enrolment authority</td>
+</tr>
+<tr>
+<td><code>sig</code></td>
+<td><code>HybridSig</code>, 3373</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>The signed bytes are every field before <code>sig</code>. The authority signs <code>SHA-512("nsh/1 enrol\0" || signed bytes)</code> with both halves.</li>
+<li>The boot applications section carries its own version. A client that does not know a later version refuses the certificate rather than misreading it.</li>
+<li>The largest certificate is 4205 bytes.</li>
+<li>A revocation names a certificate by SHA-512 of all its bytes.</li>
+</ul>
+<p>Implemented in: <code>userland/nsh_wire/src/enrol.rs</code>, <code>userland/nsh_wire/src/enrol_parse.rs</code>, <code>userland/nsh_wire/src/enrol/boot.rs</code>, <code>tools/nsh-enrol/src/encode.rs</code>.</p>
+<h2 id="the-client-policy" class="kb-h">The client policy<a class="kb-anchor" href="#the-client-policy" aria-label="Link to this section">#</a></h2>
+<p>The client holds <code>nsh-client-policy/1</code>. Once its signature has been checked it gives:</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fleet_id</code></td>
+<td>16 bytes, not all zeros</td>
+</tr>
+<tr>
+<td>enrolment authorities</td>
+<td>1 to 16 hybrid public keys, none twice (by key id)</td>
+</tr>
+<tr>
+<td>accepted releases</td>
+<td>1 to 64; each has a version, PCR 8, PCR 9, loader digest, <code>nsh.front</code> measurement and network set (0 to 32 measurements of the release's network stack, each once, never the front), none all zeros; no two share a PCR 9</td>
+</tr>
+<tr>
+<td>revoked enrolments</td>
+<td>0 to 65 536 SHA-512 certificate digests</td>
+</tr>
+</tbody>
+</table></div>
+<p>A policy that could never admit a host, or could admit an unmeasured one, is refused before use.</p>
+<blockquote>
+<p><strong>Not settled by the code:</strong> the <code>nsh-client-policy/1</code> file. The code defines the policy's contents once read and checked. It does not define the file's byte layout, its signer or its signature label.</p>
+</blockquote>
+<p>Implemented in: <code>userland/nsh_attest/src/policy/</code>, <code>userland/nsh_client/src/policy.rs</code>.</p>
+<h2 id="the-clients-split-of-the-steps" class="kb-h">The client's split of the steps<a class="kb-anchor" href="#the-clients-split-of-the-steps" aria-label="Link to this section">#</a></h2>
+<p><code>nsh_client</code> takes the attestation check through its <code>Attester</code> interface. In go the document, this handshake's challenge, the registry entries and the enrolment certificate as sent, not yet checked. Out come the AK, the quoted PCRs 0, 1, 2 and 7, and the offset of the challenge in the document, or a refusal.</p>
+<ul>
+<li>The attester performs steps 1, 2, 3, the release, log and PCR 14 parts of step 5, 6, 7, and 8 when the policy asks. It reads the certificate only for its boot applications: the ones PCR 4 may hold besides the loader.</li>
+<li>The client then reads the challenge from the document at the offset given and compares it itself, so an attester cannot echo back the challenge it was handed.</li>
+<li>The client performs step 4 and the firmware half of step 5 itself, in that order, including the certificate's signature.</li>
+<li>The same check serves the offline record checker, with no registry entries, no typed host name and no clock.</li>
+<li><code>NonosAttester</code> (feature <code>nonos</code>) is <code>nsh_attest</code> as the client's attester. It runs steps 1, 2, 3, 5 (release, log, PCR 14), 6 and 7, in that order, against the fleet's releases. It runs step 7 only when registry entries are given. It does not run step 8.</li>
+</ul>
+<p>Implemented in: <code>userland/nsh_client/src/attest.rs</code>, <code>userland/nsh_client/src/host_check.rs</code>, <code>userland/nsh_client/src/nonos.rs</code>.</p>
+<h2 id="enrolment" class="kb-h">Enrolment<a class="kb-anchor" href="#enrolment" aria-label="Link to this section">#</a></h2>
+<p>A machine is enrolled by the fleet operator with <code>nsh-enrol</code>, on the operator's own machine.</p>
+<ol type="1">
+<li><p><strong>keygen.</strong> A new enrolment authority key: <code>authority.secret</code> (mode 0600) and <code>authority.public</code> (1984 bytes, Ed25519 then ML-DSA-65). The tool prints the key id.</p></li>
+<li><p><strong>challenge.</strong> A fresh 32-byte nonce and the enrolment challenge for the machine's host keys: <code>SHA-256("nsh-enrol challenge\0" || nonce || H(host keys))</code>. The machine is asked for a <code>NONOSATT</code> version 5 document over it.</p></li>
+<li><p><strong>body.</strong> From the document, the nonce, the AK, the host keys, the host name, the fleet id, the release loader digests, the expected boot applications, a validity of 1 to 3650 days and the authority's public key, the tool makes every field of the certificate before <code>sig</code>. It refuses unless:</p>
+<ul>
+<li>the document parses as version 5, answers the enrolment challenge, its quote passes step 3, and its log replays to PCRs 0, 1, 2, 4, 7 and 14;</li>
+<li>the document's AK is the one given, the AK the registrar activated;</li>
+<li>exactly one of the given release loaders is in PCR 4;</li>
+<li>every other PCR 4 application is one the operator expects and is not all zeros; these become the boot applications, each once, in the order they ran, at most 8;</li>
+<li>the host name has the host shape, the fleet id is not all zeros, and <code>not_after_ms</code> is in the future.</li>
+</ul>
+<p>PCRs 0, 1, 2 and 7 are taken from the document. <code>authority</code> is the key id of the authority's public key. The body is shown with its SHA-256.</p></li>
+<li><p><strong>sign.</strong> Only the body whose SHA-256 is given as <code>--expect</code>, only while it has not run out, and only if its <code>authority</code> is this key's id. Both halves sign <code>SHA-512("nsh/1 enrol\0" || body)</code>. The certificate is then parsed and verified as the client will, shown, and written.</p></li>
+<li><p><strong>show</strong> and <strong>inspect</strong> check and describe a certificate or a document.</p></li>
+</ol>
+<ul>
+<li>The tool does not show that the AK lives in the machine's TPM. That is the registrar's job: MakeCredential to the machine's EK, answered by <code>src/security/tpm/enroll</code> (<code>activate_credential</code>).</li>
+<li>A file is written whole or not at all, and never over an existing one.</li>
+</ul>
+<p>Implemented in: <code>tools/nsh-enrol/src/</code>, <code>tools/nsh-enrol/README.md</code>.</p>
+    </div>
+    <nav class="kb-pager" aria-label="Previous and next page"><a class="kb-pg prev" href="/docs/kernel/nsh/nsh-v1-wire-session/" rel="prev"><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Previous</small><b>nsh/1 session frames</b></a><a class="kb-pg next" href="/docs/kernel/nsh/nonosatt-v5/" rel="next"><small>Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small><b>NONOSATT version 5</b></a></nav>
+    <footer class="kb-foot">
+      <p>Documentation for NØNOS 0.9.3.5. Rendered from <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/nsh/nsh-v1-attest.md" target="_blank" rel="noopener">docs/nsh/nsh-v1-attest.md</a> in NON-OS/microkernel at commit
+      <code>637b04b</code>, 2026-11-08. Where a page and the code disagree, the code is what runs.</p>
+    </footer>
+  </article>
+  <aside class="kb-toc" aria-label="On this page"><div class="kb-toc-in"><p>On this page</p><ol><li class="l2"><a href="#the-host-signature">The host signature</a></li><li class="l2"><a href="#the-challenge">The challenge</a></li><li class="l2"><a href="#what-the-client-checks-in-order">What the client checks, in order</a></li><li class="l3"><a href="#step-1-the-document">Step 1: the document</a></li><li class="l3"><a href="#step-3-the-quote">Step 3: the quote</a></li><li class="l3"><a href="#step-4-the-enrolment-certificate">Step 4: the enrolment certificate</a></li><li class="l3"><a href="#step-5-the-boot-chain">Step 5: the boot chain</a></li><li class="l3"><a href="#step-6-dma">Step 6: DMA</a></li><li class="l3"><a href="#step-7-the-registry">Step 7: the registry</a></li><li class="l2"><a href="#nsh-enrol1">nsh-enrol/1</a></li><li class="l2"><a href="#the-client-policy">The client policy</a></li><li class="l2"><a href="#the-clients-split-of-the-steps">The client&#x27;s split of the steps</a></li><li class="l2"><a href="#enrolment">Enrolment</a></li></ol><div class="kb-toc-acts"><a href="https://github.com/NON-OS/microkernel/edit/main/docs/nsh/nsh-v1-attest.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a><a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Back to top</a></div></div></aside>
+</main>
+</div>
+<div class="kb-search" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="kb-search-box">
+    <label class="kb-search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" placeholder="Search every page" autocomplete="off" spellcheck="false" aria-label="Search every page"><kbd>esc</kbd></label>
+    <div class="kb-results" role="listbox"></div>
+    <p class="kb-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></p>
+  </div>
+</div>
+<div class="kb-lightbox" hidden><button class="kb-icon kb-lb-close" type="button" aria-label="Close">×</button><div class="kb-lb-in"></div></div>
+</body>
+</html>

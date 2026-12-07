@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="en" data-v="202610102033">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Syscalls: Device broker · NØNOS documentation</title>
+<meta name="description" content="These are the calls of the device broker.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/img/favicon.svg?v=202610102033" type="image/svg+xml">
+<link rel="canonical" href="https://nonos.software/docs/kernel/abi/syscalls-device-broker/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NØNOS">
+<meta property="og:title" content="Syscalls: Device broker">
+<meta property="og:description" content="These are the calls of the device broker.">
+<meta property="og:url" content="https://nonos.software/docs/kernel/abi/syscalls-device-broker/">
+<meta property="og:image" content="https://nonos.software/assets/art/nonos-racks-og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/GeistVariable.woff2?v=202610102033" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/kdocs.css?v=202610102033">
+<script type="module" src="/js/app/kdocs.js?v=202610102033"></script>
+</head>
+<body class="kb">
+<a class="kb-skip" href="#kb-content">Skip to the page</a>
+<div class="kb-progress" aria-hidden="true"><i></i></div>
+<header class="kb-top">
+  <button class="kb-icon kb-menu" type="button" aria-label="Open the contents" aria-controls="kb-nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="kb-brand" href="/" aria-label="NØNOS home"><svg class="kb-mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></a>
+  <span class="kb-slash" aria-hidden="true">/</span>
+  <a class="kb-set" href="/docs/">Documentation</a>
+  <nav class="kb-sets" aria-label="Documentation sets">
+    <a href="/docs/" class="on">Kernel</a>
+    <a href="/docs/zkolang/">zKølang</a>
+    <a href="/papers/">Papers</a>
+  </nav>
+  <button class="kb-find" type="button" aria-label="Search the documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Search the docs</span><kbd>⌘K</kbd></button>
+  <a class="kb-icon kb-gh" href="https://github.com/NON-OS/microkernel/tree/main/docs" target="_blank" rel="noopener" aria-label="The documentation on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+  <a class="kb-get" href="/download/">Get 0.9.3.5</a>
+</header>
+<div class="kb-shell">
+  <aside class="kb-nav" id="kb-nav" aria-label="Every page">
+    <div class="kb-nav-in">
+      <a class="kb-home" href="/docs/">Where to start</a>
+      <section class="kb-group"><h2>Start here</h2><ul><li><a href="/docs/kernel/readme-where-to-start/">Where to start</a></li><li><a href="/docs/kernel/readme-a-security-reviewer/">A security reviewer</a></li><li><a href="/docs/kernel/readme-what-nonos-is/">What NONOS is</a></li><li><a href="/docs/kernel/readme-using-nonos/">Using NONOS</a></li><li><a href="/docs/kernel/readme-kernel/">Kernel</a></li><li><a href="/docs/kernel/readme-drivers/">Drivers</a></li><li><a href="/docs/kernel/readme-userland/">Userland</a></li><li><a href="/docs/kernel/readme-architectures/">Architectures</a></li></ul></section>
+      <section class="kb-group"><h2>What NONOS is</h2><ul><li><a href="/docs/kernel/overview/">The NONOS overview</a></li><li><a href="/docs/kernel/overview/glossary/">Glossary</a></li><li><a href="/docs/kernel/overview/mission/">Mission</a></li><li><a href="/docs/kernel/overview/architecture/">Architecture</a></li><li><a href="/docs/kernel/overview/design-principles/">Design principles</a></li><li><a href="/docs/kernel/overview/threat-model/">Threat model</a></li><li><a href="/docs/kernel/overview/faq/">FAQ</a></li><li><a href="/docs/kernel/overview/proving-the-kernel/">Proving the NØNOS kernel core in Lean</a></li><li><a href="/docs/kernel/overview/decisions/">Design decisions</a></li><li><a href="/docs/kernel/overview/diagrams/">Diagrams</a></li></ul></section>
+      <section class="kb-group"><h2>Install</h2><ul><li><a href="/docs/kernel/install/">Installing NONOS</a></li><li><a href="/docs/kernel/install/requirements/">Requirements</a></li><li><a href="/docs/kernel/install/get-an-image/">Get an image</a></li><li><a href="/docs/kernel/install/usb-stick/">Write a USB stick</a></li><li><a href="/docs/kernel/install/boot-modes/">Boot modes</a></li><li><a href="/docs/kernel/install/first-boot/">First boot</a></li><li><a href="/docs/kernel/install/install-to-disk/">Install to disk</a></li><li><a href="/docs/kernel/install/troubleshooting/">Troubleshooting</a></li><li><a href="/docs/kernel/install/update/">Update</a></li><li><a href="/docs/kernel/install/recovery/">Recovery</a></li></ul></section>
+      <section class="kb-group"><h2>Using NONOS</h2><ul><li><a href="/docs/kernel/using/">Using NONOS</a></li><li><a href="/docs/kernel/using/privacy-network/">Privacy networks</a></li><li><a href="/docs/kernel/using/wifi-and-networking/">Wi-Fi and networking</a></li><li><a href="/docs/kernel/using/desktop/">The desktop</a></li><li><a href="/docs/kernel/using/files/">Files</a></li><li><a href="/docs/kernel/using/apps/">Everyday apps</a></li><li><a href="/docs/kernel/using/settings/">Settings</a></li><li><a href="/docs/kernel/using/browser/">The Browser</a></li><li><a href="/docs/kernel/using/terminal/">Terminal</a></li><li><a href="/docs/kernel/using/command-line-tools/">Command-line tools</a></li><li><a href="/docs/kernel/using/linux-programs/">Linux programs</a></li><li><a href="/docs/kernel/using/local-ai/">Local model</a></li><li><a href="/docs/kernel/using/wallet/">Wallet</a></li><li><a href="/docs/kernel/using/marketplace/">Marketplace</a></li><li><a href="/docs/kernel/using/audio/">Sound and media</a></li><li><a href="/docs/kernel/using/keyboard-layouts/">Keyboard layouts</a></li><li><a href="/docs/kernel/using/audit/">The exposure map</a></li><li><a href="/docs/kernel/using/linux-box/">Run a program in a box</a></li><li><a href="/docs/kernel/using/privacy-apps/">Privacy apps</a></li><li><a href="/docs/kernel/using/monero/">Monero wallet</a></li><li><a href="/docs/kernel/using/simplex/">SimpleX Chat</a></li><li><a href="/docs/kernel/using/darkfi/">DarkFi</a></li></ul></section>
+      <section class="kb-group"><h2>Hardware</h2><ul><li><a href="/docs/kernel/hardware/matrix/">Hardware support matrix</a></li><li><a href="/docs/kernel/hardware/report/">Reporting a machine</a></li><li><a href="/docs/kernel/hardware/coverage/">Hardware coverage map</a></li><li><a href="/docs/kernel/hardware/real-hardware-kit/">The real-hardware kit</a></li><li><a href="/docs/kernel/hardware/mainstream/">Mainstream hardware</a></li><li><a href="/docs/kernel/hardware/real-hardware-checklist/">The real-hardware checklist</a></li><li><a href="/docs/kernel/hardware/gpu/">GPUs: what NONOS drives today, and what comes next</a></li><li><a href="/docs/kernel/hardware/coverage-storage/">Coverage: Storage</a></li><li><a href="/docs/kernel/hardware/coverage-net/">Coverage: Wired Ethernet</a></li><li><a href="/docs/kernel/hardware/coverage-gpu/">Coverage: Graphics</a></li><li><a href="/docs/kernel/hardware/coverage-platform/">Coverage: Platform and IOMMU</a></li><li><a href="/docs/kernel/hardware/bring-up/">Bring-up plans</a></li><li><a href="/docs/kernel/hardware/booted/">Hardware support by class, and the gaps in order (2026-10-24)</a></li><li><a href="/docs/kernel/hardware/coverage-wifi/">Coverage: Wi-Fi</a></li><li><a href="/docs/kernel/hardware/coverage-usb/">Coverage: USB</a></li><li><a href="/docs/kernel/hardware/coverage-audio/">Coverage: Audio</a></li><li><a href="/docs/kernel/hardware/coverage-input/">Coverage: Input, EC and battery</a></li><li><a href="/docs/kernel/hardware/platform-ids/">Platform controller ids</a></li><li><a href="/docs/kernel/hardware/procedure-gop/">Procedure: the firmware framebuffer (GOP) on a real machine</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel</h2><ul><li><a href="/docs/kernel/kernel/">The kernel</a></li><li><a href="/docs/kernel/kernel/boot-handoff/">Boot handoff</a></li><li><a href="/docs/kernel/kernel/memory-and-paging/">Memory and paging</a></li><li><a href="/docs/kernel/kernel/scheduler-and-smp/">Scheduler and SMP</a></li><li><a href="/docs/kernel/kernel/syscalls/">System calls</a></li><li><a href="/docs/kernel/kernel/capabilities/">Capabilities</a></li><li><a href="/docs/kernel/kernel/ipc/">IPC</a></li><li><a href="/docs/kernel/kernel/processes-and-spawn/">Processes and capsule spawn</a></li><li><a href="/docs/kernel/kernel/iommu/">IOMMU</a></li><li><a href="/docs/kernel/kernel/hardware-broker/">The hardware broker</a></li><li><a href="/docs/kernel/kernel/frame-allocator/">Frame allocator</a></li><li><a href="/docs/kernel/kernel/futex/">Futex</a></li><li><a href="/docs/kernel/kernel/timers/">Timers and clocks</a></li><li><a href="/docs/kernel/kernel/logging/">Kernel logging</a></li><li><a href="/docs/kernel/kernel/panic-and-boot-stop/">Panic and boot stop</a></li><li><a href="/docs/kernel/kernel/pci-and-acpi/">PCI and ACPI</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel internals</h2><ul><li><a href="/docs/kernel/internals/">Kernel internals: the source map</a></li><li><a href="/docs/kernel/internals/crypto/">crypto</a></li><li><a href="/docs/kernel/internals/security/">security</a></li><li><a href="/docs/kernel/internals/capabilities/">capabilities</a></li><li><a href="/docs/kernel/internals/fs/">fs</a></li><li><a href="/docs/kernel/internals/ipc/">ipc</a></li><li><a href="/docs/kernel/internals/arch/">arch</a></li><li><a href="/docs/kernel/internals/hardware/">hardware, bus and drivers</a></li><li><a href="/docs/kernel/internals/memory/">memory</a></li><li><a href="/docs/kernel/internals/boot/">boot and entry</a></li><li><a href="/docs/kernel/internals/kernel-core/">kernel_core</a></li><li><a href="/docs/kernel/internals/process/">process, sched, smp and context</a></li><li><a href="/docs/kernel/internals/interrupts/">interrupts</a></li><li><a href="/docs/kernel/internals/syscall/">syscall and usercopy</a></li><li><a href="/docs/kernel/internals/elf/">elf</a></li><li><a href="/docs/kernel/internals/services/">services</a></li><li><a href="/docs/kernel/internals/userspace/">userspace</a></li><li><a href="/docs/kernel/internals/support/">sys, time and log</a></li></ul></section>
+      <section class="kb-group"><h2>Security</h2><ul><li><a href="/docs/kernel/security/">Security</a></li><li><a href="/docs/kernel/security/protections-and-limits/">Protections and limits</a></li><li><a href="/docs/kernel/security/boot-chain-and-signatures/">Boot chain and signatures</a></li><li><a href="/docs/kernel/security/stark-attestation/">STARK attestation</a></li><li><a href="/docs/kernel/security/rollback-protection/">Rollback protection</a></li><li><a href="/docs/kernel/security/measured-boot-and-tpm/">Measured boot and the TPM</a></li><li><a href="/docs/kernel/security/capsule-isolation/">Capsule isolation</a></li><li><a href="/docs/kernel/security/device-secrets-and-keys/">Device secrets and keys</a></li><li><a href="/docs/kernel/security/randomness-and-cryptography/">Randomness and cryptography</a></li><li><a href="/docs/kernel/security/tls-and-certificates/">TLS and certificate trust</a></li><li><a href="/docs/kernel/security/anonymity-transports/">How the Nym and Anyone transports are built</a></li><li><a href="/docs/kernel/security/checking-the-claims/">Checking the security claims yourself</a></li><li><a href="/docs/kernel/security/reporting-a-vulnerability/">Reporting a vulnerability</a></li><li><a href="/docs/kernel/security/privacy-guarantees/">Privacy guarantees</a></li><li><a href="/docs/kernel/security/checking-the-claims-attestation-proofs/">Attestation proofs verify, and altered ones are refused</a></li><li><a href="/docs/kernel/security/privacy/">Privacy: every way off the machine</a></li><li><a href="/docs/kernel/security/service-names/">Service names</a></li><li><a href="/docs/kernel/security/audits/drivers/">Driver audit, 2026-10-11</a></li></ul></section>
+      <section class="kb-group"><h2>nsh: the attested shell</h2><ul><li><a href="/docs/kernel/nsh/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire/">nsh/1 wire format</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire-session/">nsh/1 session frames</a></li><li><a href="/docs/kernel/nsh/nsh-v1-attest/">nsh/1 host attestation</a></li><li><a href="/docs/kernel/nsh/nonosatt-v5/">NONOSATT version 5</a></li><li><a href="/docs/kernel/nsh/nsh-v1-roles/">nsh/1 roles and grants</a></li><li><a href="/docs/kernel/nsh/nsh-v1-record/">nsh/1 session record</a></li><li><a href="/docs/kernel/nsh/nsh-v1-refusals/">nsh/1 refusals</a></li><li><a href="/docs/kernel/nsh/nsh-server-runbook/">nsh in the server profile: the runbook</a></li><li><a href="/docs/kernel/nsh/nsh-front-devkit/">nsh.front / nsh.attest: the in-guest nsh/1 host</a></li><li><a href="/docs/kernel/nsh/nsh-vps-runbook/">nsh on a NØNOS guest: the runbook</a></li></ul></section>
+      <section class="kb-group"><h2>Drivers</h2><ul><li><a href="/docs/kernel/drivers/">Drivers</a></li><li><a href="/docs/kernel/drivers/storage/">Storage drivers</a></li><li><a href="/docs/kernel/drivers/broker-api/">Broker API</a></li><li><a href="/docs/kernel/drivers/writing-a-driver/">Writing a driver</a></li><li><a href="/docs/kernel/drivers/platform/">Platform</a></li><li><a href="/docs/kernel/drivers/display/">Display</a></li><li><a href="/docs/kernel/drivers/audio/">Audio: Intel HD Audio</a></li><li><a href="/docs/kernel/drivers/input/">Input drivers</a></li><li><a href="/docs/kernel/drivers/usb/">USB and the xHCI host controller</a></li><li><a href="/docs/kernel/drivers/wifi/">Wi-Fi drivers</a></li><li><a href="/docs/kernel/drivers/ethernet/">Ethernet drivers</a></li></ul></section>
+      <section class="kb-group"><h2>Userland</h2><ul><li><a href="/docs/kernel/userland/">Userland</a></li><li><a href="/docs/kernel/userland/manifests-and-capabilities/">Manifests and capabilities</a></li><li><a href="/docs/kernel/userland/libc/">libc and the Rust runtimes</a></li><li><a href="/docs/kernel/userland/writing-an-app/">Writing an app</a></li><li><a href="/docs/kernel/userland/shipping-an-app/">Shipping an app</a></li><li><a href="/docs/kernel/userland/signing-and-publisher-keys/">Signing and publisher keys</a></li><li><a href="/docs/kernel/userland/ipc-services/">IPC services</a></li><li><a href="/docs/kernel/userland/prove-job/">The prover job</a></li><li><a href="/docs/kernel/userland/linux-personality/">The Linux personality</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue/">The marketplace catalogue</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue-authentication/">Catalogue authentication</a></li></ul></section>
+      <section class="kb-group"><h2>ABI</h2><ul><li><a href="/docs/kernel/abi/">The ABI</a></li><li><a href="/docs/kernel/abi/capabilities/">Capabilities ABI</a></li><li><a href="/docs/kernel/abi/broker/">Broker</a></li><li><a href="/docs/kernel/abi/syscalls/">Syscalls</a><ul style="padding-left:12px"><li><a href="/docs/kernel/abi/syscalls-numbers/">Numbers</a></li><li><a href="/docs/kernel/abi/syscalls-the-capability-check/">The capability check</a></li><li><a href="/docs/kernel/abi/syscalls-ipc-and-services/">IPC and services</a></li><li><a href="/docs/kernel/abi/syscalls-storage-and-the/">Storage and the data volume</a></li><li><a href="/docs/kernel/abi/syscalls-device-broker/" aria-current="page">Device broker</a></li><li><a href="/docs/kernel/abi/syscalls-foreign-processes/">Foreign processes</a></li><li><a href="/docs/kernel/abi/syscalls-graphics-and-input/">Graphics and input structures</a></li></ul></li><li><a href="/docs/kernel/abi/errors/">Errors</a></li><li><a href="/docs/kernel/abi/ipc/">IPC</a></li><li><a href="/docs/kernel/abi/driver_broker_abi/">Driver Broker ABI</a></li></ul></section>
+      <section class="kb-group"><h2>AgentProof</h2><ul><li><a href="/docs/kernel/agentproof/policy-format/">AgentProof box policies: the nonos-box 1 file</a></li><li><a href="/docs/kernel/agentproof/receipt/">AgentProof receipt v0: the format and the offline verifier</a></li><li><a href="/docs/kernel/agentproof/quickstart/">AgentProof quickstart: run an agent in a box and read what it tried</a></li><li><a href="/docs/kernel/agentproof/gauntlet/">The AgentProof Gauntlet: run an agent in a box on every change</a></li><li><a href="/docs/kernel/agentproof/receipt-verify/">The AgentProof receipt verifier</a></li></ul></section>
+      <section class="kb-group"><h2>Marketplace</h2><ul><li><a href="/docs/kernel/market/app-images/">App images: building and re-pinning one</a></li><li><a href="/docs/kernel/market/catalogue-boot-plan/">05: the boot plan for the 17 catalogue apps (0.9.3)</a></li></ul></section>
+      <section class="kb-group"><h2>Build</h2><ul><li><a href="/docs/kernel/build/">Build NONOS</a></li><li><a href="/docs/kernel/build/profiles/">Profiles</a></li><li><a href="/docs/kernel/build/reproducible-builds/">Reproducible builds</a></li><li><a href="/docs/kernel/build/sbom/">SBOM</a></li><li><a href="/docs/kernel/build/toolchain/">Toolchain</a></li><li><a href="/docs/kernel/build/host-tools/">Host tools</a></li><li><a href="/docs/kernel/build/ci/">CI</a></li><li><a href="/docs/kernel/build/nix-flake/">The Nix flake</a></li><li><a href="/docs/kernel/build/make-targets/">Make targets</a></li><li><a href="/docs/kernel/build/seal/">The seal</a></li><li><a href="/docs/kernel/build/reproduce-the-proofs/">Reproduce the proofs</a></li><li><a href="/docs/kernel/build/dev-mirror/">The development mirror</a></li><li><a href="/docs/kernel/build/feature-inventory/">Features: what the default image carries, and what it does not</a></li></ul></section>
+      <section class="kb-group"><h2>Release notes</h2><ul><li><a href="/docs/kernel/release/0.9.3/">NONOS 0.9.3 release notes</a></li><li><a href="/docs/kernel/release/0.9.2/">NONOS 0.9.2 release notes</a></li><li><a href="/docs/kernel/release/0.9.3.5/">NØNOS 0.9.3.5 (development state, BETA)</a></li><li><a href="/docs/kernel/release/nonos-harden/">nonos-harden: one GO or NO-GO before an image touches a machine</a></li></ul></section>
+      <section class="kb-group"><h2>Contributing</h2><ul><li><a href="/docs/kernel/contributing/">Contributing to NONOS</a></li><li><a href="/docs/kernel/contributing/tests-and-proofs/">Tests and proofs</a></li><li><a href="/docs/kernel/contributing/code-style/">Code style</a></li><li><a href="/docs/kernel/contributing/commits/">Commits</a></li><li><a href="/docs/kernel/contributing/review/">Review</a></li><li><a href="/docs/kernel/contributing/code-style-ui-copy/">Code style: UI copy</a></li></ul></section>
+      <section class="kb-group"><h2>Architectures</h2><ul><li><a href="/docs/kernel/architectures/">Architectures</a></li><li><a href="/docs/kernel/architectures/x86_64/">x86_64</a></li><li><a href="/docs/kernel/architectures/aarch64/">aarch64</a></li><li><a href="/docs/kernel/architectures/riscv64/">riscv64</a></li><li><a href="/docs/kernel/architectures/platform-state/">Platform state: CPU architectures, many cores, GPU</a></li></ul></section>
+    </div>
+  </aside>
+  <div class="kb-scrim" aria-hidden="true"></div>
+  <main class="kb-main" id="kb-content">
+  <article class="kb-article" id="top">
+    <nav class="kb-crumbs" aria-label="Where this page is"><a href="/docs/">Documentation</a><i>/</i><span>ABI</span></nav>
+    <h1 class="kb-title">Syscalls: Device broker</h1>
+    <p class="kb-lede">These are the calls of the device broker.</p>
+    <div class="kb-meta">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>9 min read</span>
+      <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/abi/syscalls-device-broker.md" target="_blank" rel="noopener" title="The page as committed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M2 12h6.5M15.5 12H22"/></svg>637b04b</a>
+      <a href="https://github.com/NON-OS/microkernel/edit/main/docs/abi/syscalls-device-broker.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a>
+    </div>
+    <details class="kb-toc-m"><summary>On this page</summary><ol><li class="l3"><a href="#device-broker">Device broker</a></li><li class="l3"><a href="#acpi-capsule">ACPI capsule</a></li><li class="l3"><a href="#graphics-and-input">Graphics and input</a></li></ol></details>
+    <div class="kb-prose">
+<p>Part of <a href="/docs/kernel/abi/syscalls/">Syscalls</a>.</p>
+<h3 id="device-broker" class="kb-h">Device broker<a class="kb-anchor" href="#device-broker" aria-label="Link to this section">#</a></h3>
+<p>These are the calls of the device broker. <code>MkDeviceClaim</code> returns a <a href="/docs/kernel/overview/glossary/#claim-epoch">claim epoch</a> that the later calls on the device pass back. See <a href="/docs/kernel/abi/broker/">Broker</a> for the arguments and the records.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Number</th>
+<th>Name</th>
+<th>Capability</th>
+<th>Gate</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MDLS</code></td>
+<td><code>0x534C444D</code></td>
+<td><code>MkDeviceList</code></td>
+<td>DeviceEnum</td>
+<td><code>can_device_enum</code> <code>src/syscall/contract/cap_table/mk_device.rs:24</code></td>
+<td>List broker devices, all or one class.</td>
+</tr>
+<tr>
+<td><code>MDCL</code></td>
+<td><code>0x4C43444D</code></td>
+<td><code>MkDeviceClaim</code></td>
+<td>Driver</td>
+<td><code>can_driver</code> <code>src/syscall/contract/cap_table/mk_device.rs:25</code></td>
+<td>Claim a device; returns the claim epoch.</td>
+</tr>
+<tr>
+<td><code>MDRL</code></td>
+<td><code>0x4C52444D</code></td>
+<td><code>MkDeviceRelease</code></td>
+<td>Driver</td>
+<td><code>can_driver</code> <code>src/syscall/contract/cap_table/mk_device.rs:25</code></td>
+<td>Release a claimed device and every grant on it.</td>
+</tr>
+<tr>
+<td><code>MBFB</code></td>
+<td><code>0x4246424D</code></td>
+<td><code>MkBootFramebuffer</code></td>
+<td>Mmio</td>
+<td><code>can_mmio</code> <code>src/syscall/contract/cap_table/mk_platform.rs:71</code></td>
+<td>The boot framebuffer's geometry, for the holder of its claim.</td>
+</tr>
+<tr>
+<td><code>MMMP</code></td>
+<td><code>0x504D4D4D</code></td>
+<td><code>MkMmioMap</code></td>
+<td>Mmio</td>
+<td><code>can_mmio</code> <code>src/syscall/contract/cap_table/mk_device.rs:26</code></td>
+<td>Map part of a claimed device's MMIO BAR; <code>flags</code> bit 0 (<code>MK_MMIO_MAP_WC</code>) asks write-combining, given only on a prefetchable BAR (<code>src/hardware/broker/mmio/cache.rs</code>), and the kernel's own type where it maps the range (<code>src/hardware/broker/mmio/memory_type.rs</code>).</td>
+</tr>
+<tr>
+<td><code>MMUM</code></td>
+<td><code>0x4D554D4D</code></td>
+<td><code>MkMmioUnmap</code></td>
+<td>Mmio</td>
+<td><code>can_mmio</code> <code>src/syscall/contract/cap_table/mk_device.rs:26</code></td>
+<td>Unmap an MMIO grant.</td>
+</tr>
+<tr>
+<td><code>MIRB</code></td>
+<td><code>0x4252494D</code></td>
+<td><code>MkIrqBind</code></td>
+<td>Irq</td>
+<td><code>can_irq</code> <code>src/syscall/contract/cap_table/mk_device.rs:30</code></td>
+<td>Bind a claimed device's interrupt: INTx, MSI or MSI-X.</td>
+</tr>
+<tr>
+<td><code>MIRU</code></td>
+<td><code>0x5552494D</code></td>
+<td><code>MkIrqUnbind</code></td>
+<td>Irq</td>
+<td><code>can_irq</code> <code>src/syscall/contract/cap_table/mk_device.rs:30</code></td>
+<td>Unbind an interrupt grant.</td>
+</tr>
+<tr>
+<td><code>MIRA</code></td>
+<td><code>0x4152494D</code></td>
+<td><code>MkIrqAck</code></td>
+<td>Irq</td>
+<td><code>can_irq</code> <code>src/syscall/contract/cap_table/mk_device.rs:30</code></td>
+<td>Acknowledge an interrupt on a grant.</td>
+</tr>
+<tr>
+<td><code>MIRP</code></td>
+<td><code>0x5052494D</code></td>
+<td><code>MkIrqPoll</code></td>
+<td>Irq</td>
+<td><code>can_irq</code> <code>src/syscall/contract/cap_table/mk_device.rs:30</code></td>
+<td>Read a grant's interrupt sequence without waiting.</td>
+</tr>
+<tr>
+<td><code>MIRW</code></td>
+<td><code>0x5752494D</code></td>
+<td><code>MkIrqWait</code></td>
+<td>Irq</td>
+<td><code>can_irq</code> <code>src/syscall/contract/cap_table/mk_device.rs:31</code></td>
+<td>Wait for an interrupt on one grant or on all of the caller's.</td>
+</tr>
+<tr>
+<td><code>MDMM</code></td>
+<td><code>0x4D4D444D</code></td>
+<td><code>MkDmaMap</code></td>
+<td>Dma</td>
+<td><code>can_dma</code> <code>src/syscall/contract/cap_table/mk_device.rs:32</code></td>
+<td>Get a DMA buffer for a claimed device.</td>
+</tr>
+<tr>
+<td><code>MDMU</code></td>
+<td><code>0x554D444D</code></td>
+<td><code>MkDmaUnmap</code></td>
+<td>Dma</td>
+<td><code>can_dma</code> <code>src/syscall/contract/cap_table/mk_device.rs:32</code></td>
+<td>Free a DMA grant.</td>
+</tr>
+<tr>
+<td><code>MDIS</code></td>
+<td><code>0x5349444D</code></td>
+<td><code>MkDmaImportSurface</code></td>
+<td>Dma, GraphicsSurfaceMap</td>
+<td><code>can_dma</code> and <code>can_surface_map</code> <code>src/syscall/contract/cap_table/mk_device.rs:35</code></td>
+<td>Lend a claimed device a surface the caller holds attached, read only, at one IOVA run in its IOMMU domain, for direct scanout (<code>src/hardware/broker/dma/import/</code>). <code>ENODEV</code> when no IOMMU confines the device; <code>EPERM</code> without the claim or the attach. Writes <code>{device_addr, length, import_id}</code>.</td>
+</tr>
+<tr>
+<td><code>MDUS</code></td>
+<td><code>0x5355444D</code></td>
+<td><code>MkDmaUnimportSurface</code></td>
+<td>Dma, GraphicsSurfaceMap</td>
+<td><code>can_dma</code> and <code>can_surface_map</code> <code>src/syscall/contract/cap_table/mk_device.rs:35</code></td>
+<td>Give an import back: out of the device's domain, the IOTLB invalidation waited on, before it returns. A release of the attach, a device release and the holder's exit do the same.</td>
+</tr>
+<tr>
+<td><code>MPCR</code></td>
+<td><code>0x5243504D</code></td>
+<td><code>MkPciConfigRead</code></td>
+<td>Driver</td>
+<td><code>can_driver</code> <code>src/syscall/contract/cap_table/mk_device.rs:33</code></td>
+<td>Read an allowed PCI configuration register of a claimed device.</td>
+</tr>
+<tr>
+<td><code>MPCW</code></td>
+<td><code>0x5743504D</code></td>
+<td><code>MkPciConfigWrite</code></td>
+<td>Driver</td>
+<td><code>can_driver</code> <code>src/syscall/contract/cap_table/mk_device.rs:33</code></td>
+<td>Write an allowed 16-bit PCI configuration register.</td>
+</tr>
+<tr>
+<td><code>MPGT</code></td>
+<td><code>0x5447504D</code></td>
+<td><code>MkPioGrant</code></td>
+<td>Pio</td>
+<td><code>can_pio</code> <code>src/syscall/contract/cap_table/mk_device.rs:38</code></td>
+<td>Get a grant over a claimed device's port BAR; x86_64 only.</td>
+</tr>
+<tr>
+<td><code>MPRD</code></td>
+<td><code>0x4452504D</code></td>
+<td><code>MkPioRead</code></td>
+<td>Pio</td>
+<td><code>can_pio</code> <code>src/syscall/contract/cap_table/mk_device.rs:38</code></td>
+<td>Read 1, 2 or 4 bytes from a granted port.</td>
+</tr>
+<tr>
+<td><code>MPWR</code></td>
+<td><code>0x5257504D</code></td>
+<td><code>MkPioWrite</code></td>
+<td>Pio</td>
+<td><code>can_pio</code> <code>src/syscall/contract/cap_table/mk_device.rs:38</code></td>
+<td>Write 1, 2 or 4 bytes to a granted port.</td>
+</tr>
+<tr>
+<td><code>MPRL</code></td>
+<td><code>0x4C52504D</code></td>
+<td><code>MkPioRelease</code></td>
+<td>Pio</td>
+<td><code>can_pio</code> <code>src/syscall/contract/cap_table/mk_device.rs:38</code></td>
+<td>Drop a port grant.</td>
+</tr>
+<tr>
+<td><code>MHVB</code></td>
+<td><code>0x4256484D</code></td>
+<td><code>MkHvBackdoor</code></td>
+<td>Pio</td>
+<td><code>can_pio</code> <code>src/syscall/contract/cap_table/mk_device.rs:38</code></td>
+<td>One VMware backdoor call from the absolute pointer's set, where the host answers it; -19 elsewhere.</td>
+</tr>
+<tr>
+<td><code>MHVP</code></td>
+<td><code>0x5056484D</code></td>
+<td><code>MkHvPost</code></td>
+<td>Driver</td>
+<td><code>can_driver</code> <code>src/syscall/contract/cap_table/mk_platform.rs:69</code></td>
+<td>Post a VMBus message: the bus's on the root, a channel's own on its record.</td>
+</tr>
+<tr>
+<td><code>MHVR</code></td>
+<td><code>0x5256484D</code></td>
+<td><code>MkHvRecv</code></td>
+<td>Driver</td>
+<td><code>can_driver</code> <code>src/syscall/contract/cap_table/mk_platform.rs:69</code></td>
+<td>Take the oldest VMBus message: the core's on the root, a channel's answers on its record.</td>
+</tr>
+<tr>
+<td><code>MHVE</code></td>
+<td><code>0x4556484D</code></td>
+<td><code>MkHvEvents</code></td>
+<td>Driver</td>
+<td><code>can_driver</code> <code>src/syscall/contract/cap_table/mk_platform.rs:69</code></td>
+<td>Take and clear VMBus's channel event flags: the core's on the root, a channel's on its record.</td>
+</tr>
+<tr>
+<td><code>MHVS</code></td>
+<td><code>0x5356484D</code></td>
+<td><code>MkHvSignal</code></td>
+<td>Driver</td>
+<td><code>can_driver</code> <code>src/syscall/contract/cap_table/mk_platform.rs:69</code></td>
+<td>Signal the host on a channel's connection: any on the root, the channel's own on its record.</td>
+</tr>
+<tr>
+<td><code>MHVC</code></td>
+<td><code>0x4356484D</code></td>
+<td><code>MkHvChannel</code></td>
+<td>Driver</td>
+<td><code>can_driver</code> <code>src/syscall/contract/cap_table/mk_platform.rs:69</code></td>
+<td>Give a channel the host offered a record of its own, for its driver; the VMBus root's holder only, never a host service.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="acpi-capsule" class="kb-h">ACPI capsule<a class="kb-anchor" href="#acpi-capsule" aria-label="Link to this section">#</a></h3>
+<p>These are capsule_acpi's calls (<code>src/syscall/microkernel/acpi/dispatch.rs</code>). Every one but <code>MADN</code>, <code>MUPF</code> and <code>MAMT</code> also answers EPERM to anyone outside the <code>acpi</code> service owner's thread group (<code>src/syscall/microkernel/acpi/owner_gate.rs</code>). Where there is no ACPI, as on aarch64 and riscv64, each answers ENOSYS.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Number</th>
+<th>Name</th>
+<th>Capability</th>
+<th>Gate</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MTBL</code></td>
+<td><code>0x4C42544D</code></td>
+<td><code>MkAcpiTable</code></td>
+<td>AcpiOwner</td>
+<td><code>can_acpi_owner</code> <code>src/syscall/contract/cap_table/mk_platform.rs:61</code></td>
+<td>A copy of one firmware table, checked against its own length and checksum; a null buffer asks the length, a short one gets ERANGE.</td>
+</tr>
+<tr>
+<td><code>MRGN</code></td>
+<td><code>0x4E47524D</code></td>
+<td><code>MkAcpiRegion</code></td>
+<td>AcpiOwner</td>
+<td><code>can_acpi_owner</code> <code>src/syscall/contract/cap_table/mk_platform.rs:61</code></td>
+<td>Grant one OperationRegion window the broker's rule allows: SystemMemory is mapped and its address and MMIO grant id written out; SystemIO is recorded for <code>MkAcpiPort</code>.</td>
+</tr>
+<tr>
+<td><code>MRIO</code></td>
+<td><code>0x4F49524D</code></td>
+<td><code>MkAcpiPort</code></td>
+<td>AcpiOwner</td>
+<td><code>can_acpi_owner</code> <code>src/syscall/contract/cap_table/mk_platform.rs:61</code></td>
+<td>One <code>in</code> or <code>out</code> of 1, 2 or 4 bytes on a SystemIO window <code>MkAcpiRegion</code> granted.</td>
+</tr>
+<tr>
+<td><code>MRPC</code></td>
+<td><code>0x4350524D</code></td>
+<td><code>MkAcpiPci</code></td>
+<td>AcpiOwner</td>
+<td><code>can_acpi_owner</code> <code>src/syscall/contract/cap_table/mk_platform.rs:61</code></td>
+<td>One PCI_Config access; the address is an ECAM offset with the segment in bits 32-47.</td>
+</tr>
+<tr>
+<td><code>MAPW</code></td>
+<td><code>0x5750414D</code></td>
+<td><code>MkAcpiPower</code></td>
+<td>AcpiOwner</td>
+<td><code>can_acpi_owner</code> <code>src/syscall/contract/cap_table/mk_platform.rs:61</code></td>
+<td>The latest battery and AC reading, kept for <code>MkBatteryStatus</code>.</td>
+</tr>
+<tr>
+<td><code>MAEV</code></td>
+<td><code>0x5645414D</code></td>
+<td><code>MkAcpiEvent</code></td>
+<td>AcpiOwner</td>
+<td><code>can_acpi_owner</code> <code>src/syscall/contract/cap_table/mk_platform.rs:61</code></td>
+<td>A button, the lid, the hottest thermal zone or a low battery; a critical zone or battery asks the desktop to shut down.</td>
+</tr>
+<tr>
+<td><code>MASL</code></td>
+<td><code>0x4C53414D</code></td>
+<td><code>MkAcpiSleep</code></td>
+<td>AcpiOwner</td>
+<td><code>can_acpi_owner</code> <code>src/syscall/contract/cap_table/mk_platform.rs:61</code></td>
+<td><code>\_S5</code>'s SLP_TYP values for the kernel's soft-off; state 5 only.</td>
+</tr>
+<tr>
+<td><code>MSMB</code></td>
+<td><code>0x424D534D</code></td>
+<td><code>MkSmbiosTable</code></td>
+<td>AcpiOwner</td>
+<td><code>can_acpi_owner</code> <code>src/syscall/contract/cap_table/mk_platform.rs:61</code></td>
+<td>The SMBIOS entry point (0) or its structure table (1), checked and copied; a null buffer asks the length.</td>
+</tr>
+<tr>
+<td><code>MACP</code></td>
+<td><code>0x5043414D</code></td>
+<td><code>MkAcpiCpu</code></td>
+<td>AcpiOwner</td>
+<td><code>can_acpi_owner</code> <code>src/syscall/contract/cap_table/mk_platform.rs:61</code></td>
+<td>One processor's performance and idle states (_PSS, _PCT, _PPC, _CST, _CPC, _LPI) as <code>cpu_layout</code> lays them out.</td>
+</tr>
+<tr>
+<td><code>MAHO</code></td>
+<td><code>0x4F48414D</code></td>
+<td><code>MkAcpiHolds</code></td>
+<td>AcpiOwner</td>
+<td><code>can_acpi_owner</code> <code>src/syscall/contract/cap_table/mk_platform.rs:61</code></td>
+<td>Whether a PCI function is claimed, by anyone (mode 0) or by a pid (mode 1); 1 or 0.</td>
+</tr>
+<tr>
+<td><code>MPPF</code></td>
+<td><code>0x4650504D</code></td>
+<td><code>MkPciProbeFunction</code></td>
+<td>AcpiOwner</td>
+<td><code>can_acpi_owner</code> <code>src/syscall/contract/cap_table/mk_platform.rs:61</code></td>
+<td>Read one function after its _PS0 and add it to the device table; returns its device id.</td>
+</tr>
+<tr>
+<td><code>MPDP</code></td>
+<td><code>0x5044504D</code></td>
+<td><code>MkPciDepart</code></td>
+<td>AcpiOwner</td>
+<td><code>can_acpi_owner</code> <code>src/syscall/contract/cap_table/mk_platform.rs:61</code></td>
+<td>A device leaves the table (modes 0 and 2, its holder's grants revoked first), or EBUSY before <code>_EJ0</code> while it is held (modes 1 and 3).</td>
+</tr>
+<tr>
+<td><code>MAFO</code></td>
+<td><code>0x4F46414D</code></td>
+<td><code>MkAcpiFunctionOf</code></td>
+<td>AcpiOwner</td>
+<td><code>can_acpi_owner</code> <code>src/syscall/contract/cap_table/mk_platform.rs:61</code></td>
+<td>The PCI function behind a broker device id, as segment &lt;&lt; 16</td>
+</tr>
+<tr>
+<td><code>MAHE</code></td>
+<td><code>0x4548414D</code></td>
+<td><code>MkAcpiHwError</code></td>
+<td>AcpiOwner</td>
+<td><code>can_acpi_owner</code> <code>src/syscall/contract/cap_table/mk_platform.rs:61</code></td>
+<td>One decoded hardware error record, counted on the posture line by its severity.</td>
+</tr>
+<tr>
+<td><code>MAPD</code></td>
+<td><code>0x4450414D</code></td>
+<td><code>MkAcpiPlatformDevice</code></td>
+<td>AcpiOwner</td>
+<td><code>can_acpi_owner</code> <code>src/syscall/contract/cap_table/mk_platform.rs:61</code></td>
+<td>Add a platform controller described by its evaluated <code>_CRS</code> to the device table; returns its device id.</td>
+</tr>
+<tr>
+<td><code>MADN</code></td>
+<td><code>0x4E44414D</code></td>
+<td><code>MkAcpiDeviceName</code></td>
+<td>DeviceEnum</td>
+<td><code>can_device_enum</code> <code>src/syscall/contract/cap_table/mk_platform.rs:31</code></td>
+<td>An ACPI-bus device's <code>_HID</code>, <code>_UID</code> and namespace path; mode 1 (a holder's question) is the acpi owner's alone.</td>
+</tr>
+<tr>
+<td><code>MAUP</code></td>
+<td><code>0x5055414D</code></td>
+<td><code>MkAcpiUsbPorts</code></td>
+<td>AcpiOwner</td>
+<td><code>can_acpi_owner</code> <code>src/syscall/contract/cap_table/mk_platform.rs:61</code></td>
+<td>Publish a USB host's port facts (<code>_UPC</code>, <code>_PLD</code>), eight bytes a port; returns the host's device id.</td>
+</tr>
+<tr>
+<td><code>MUPF</code></td>
+<td><code>0x4650554D</code></td>
+<td><code>MkUsbPortFacts</code></td>
+<td>DeviceEnum</td>
+<td><code>can_device_enum</code> <code>src/syscall/contract/cap_table/mk_platform.rs:31</code></td>
+<td>Read back the port facts <code>MkAcpiUsbPorts</code> published for a USB host.</td>
+</tr>
+<tr>
+<td><code>MAXP</code></td>
+<td><code>0x5058414D</code></td>
+<td><code>MkAcpiExternalPort</code></td>
+<td>AcpiOwner</td>
+<td><code>can_acpi_owner</code> <code>src/syscall/contract/cap_table/mk_platform.rs:61</code></td>
+<td>Mark a PCIe port whose <code>_DSD</code> says ExternalFacingPort, and every function behind it, external; returns how many.</td>
+</tr>
+<tr>
+<td><code>MAMR</code></td>
+<td><code>0x524D414D</code></td>
+<td><code>MkAcpiReserved</code></td>
+<td>AcpiOwner</td>
+<td><code>can_acpi_owner</code> <code>src/syscall/contract/cap_table/mk_platform.rs:61</code></td>
+<td>The I/O and memory the motherboard resource devices keep, 24 bytes a range; the broker refuses any grant into one from then on.</td>
+</tr>
+<tr>
+<td><code>MAPX</code></td>
+<td><code>0x5850414D</code></td>
+<td><code>MkAcpiProximity</code></td>
+<td>AcpiOwner</td>
+<td><code>can_acpi_owner</code> <code>src/syscall/contract/cap_table/mk_platform.rs:61</code></td>
+<td>A PCI root bridge's buses and its _PXM, for each record's <code>numa_node</code>.</td>
+</tr>
+<tr>
+<td><code>MNNO</code></td>
+<td><code>0x4F4E4E4D</code></td>
+<td><code>MkNumaNodeOf</code></td>
+<td>DeviceEnum</td>
+<td><code>can_device_enum</code> <code>src/syscall/contract/cap_table/mk_platform.rs:31</code></td>
+<td>The NUMA domain of a physical range, from the SRAT; ENOENT where the SRAT names no memory there, EXDEV when the range spans two domains.</td>
+</tr>
+<tr>
+<td><code>MNDS</code></td>
+<td><code>0x53444E4D</code></td>
+<td><code>MkNumaDistance</code></td>
+<td>DeviceEnum</td>
+<td><code>can_device_enum</code> <code>src/syscall/contract/cap_table/mk_platform.rs:31</code></td>
+<td>The SLIT distance from one domain to another; ENOENT without a SLIT or past its localities.</td>
+</tr>
+<tr>
+<td><code>MDNN</code></td>
+<td><code>0x4E4E444D</code></td>
+<td><code>MkDeviceNode</code></td>
+<td>DeviceEnum</td>
+<td><code>can_device_enum</code> <code>src/syscall/contract/cap_table/mk_platform.rs:31</code></td>
+<td>The full NUMA domain of a broker device, which the record's one byte cannot name past 254; ENOENT when nothing names one.</td>
+</tr>
+<tr>
+<td><code>MNHM</code></td>
+<td><code>0x4D484E4D</code></td>
+<td><code>MkNumaHmat</code></td>
+<td>DeviceEnum</td>
+<td><code>can_device_enum</code> <code>src/syscall/contract/cap_table/mk_platform.rs:31</code></td>
+<td>The HMAT latency (kinds 0 to 2, in picoseconds) or bandwidth (kinds 3 to 5, in MB/s) from an initiator domain to a target domain, at a memory level 0 to 3, packed as <code>level &lt;&lt; 8 | kind</code>; ENOENT where the HMAT gives no value, ERANGE when the target cannot be reached, EINVAL for a kind or level out of range.</td>
+</tr>
+<tr>
+<td><code>MAOG</code></td>
+<td><code>0x474F414D</code></td>
+<td><code>MkAcpiOscGrant</code></td>
+<td>AcpiOwner</td>
+<td><code>can_acpi_owner</code> <code>src/syscall/contract/cap_table/mk_platform.rs:61</code></td>
+<td>What a root bridge's _OSC offered and what NONOS committed; a grant past the kernel's claim is cut to it.</td>
+</tr>
+<tr>
+<td><code>MALP</code></td>
+<td><code>0x504C414D</code></td>
+<td><code>MkAcpiLpit</code></td>
+<td>AcpiOwner</td>
+<td><code>can_acpi_owner</code> <code>src/syscall/contract/cap_table/mk_platform.rs:61</code></td>
+<td>One field of LPIT's indexed low-power idle state, for suspend-to-idle.</td>
+</tr>
+<tr>
+<td><code>MAFP</code></td>
+<td><code>0x5046414D</code></td>
+<td><code>MkAcpiFirstPass</code></td>
+<td>AcpiOwner</td>
+<td><code>can_acpi_owner</code> <code>src/syscall/contract/cap_table/mk_platform.rs:61</code></td>
+<td>The capsule's first publish pass is done; nothing clears it.</td>
+</tr>
+<tr>
+<td><code>MRSL</code></td>
+<td><code>0x4C53524D</code></td>
+<td><code>MkAcpiSlot</code></td>
+<td>AcpiOwner</td>
+<td><code>can_acpi_owner</code> <code>src/syscall/contract/cap_table/mk_platform.rs:61</code></td>
+<td>A native hot-plug slot's four registers, and what is below it.</td>
+</tr>
+<tr>
+<td><code>MAMT</code></td>
+<td><code>0x544D414D</code></td>
+<td><code>MkAcpiMeasured</code></td>
+<td>AttestRead</td>
+<td><code>can_attest_read</code> <code>src/syscall/contract/cap_table/mk.rs:57</code></td>
+<td>The measured firmware tables, 44 bytes each, for the About screen and a verifier; a short buffer is refused unwritten.</td>
+</tr>
+<tr>
+<td><code>MALD</code></td>
+<td><code>0x444C414D</code></td>
+<td><code>MkAcpiLoaded</code></td>
+<td>AcpiOwner</td>
+<td><code>can_acpi_owner</code> <code>src/syscall/contract/cap_table/mk_platform.rs:61</code></td>
+<td>A table AML loads at run time, copied, checked whole and measured before it loads.</td>
+</tr>
+<tr>
+<td><code>MATL</code></td>
+<td><code>0x4C54414D</code></td>
+<td><code>MkAcpiThermalLimit</code></td>
+<td>AcpiOwner</td>
+<td><code>can_acpi_owner</code> <code>src/syscall/contract/cap_table/mk_platform.rs:61</code></td>
+<td>The ceiling passive cooling allows one processor, in percent; 100 lifts it.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="graphics-and-input" class="kb-h">Graphics and input<a class="kb-anchor" href="#graphics-and-input" aria-label="Link to this section">#</a></h3>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Number</th>
+<th>Name</th>
+<th>Capability</th>
+<th>Gate</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MSRG</code></td>
+<td><code>0x4752534D</code></td>
+<td><code>MkSurfaceRegister</code></td>
+<td>GraphicsSurfaceCreate</td>
+<td><code>can_surface_create</code> <code>src/syscall/contract/cap_table/mk_trust.rs:41</code></td>
+<td>Register the caller's own memory as a surface; returns its id. A range in a broker window is refused unless it lies wholly inside one DMA grant the caller's process holds (a GPU driver's scanout); such a surface's frames stay the grant's, and when the grant goes they wait for the last process mapping them before the broker frees them (<code>src/kernel_core/surface_registry/pin/grant_run.rs</code>).</td>
+</tr>
+<tr>
+<td><code>MSSH</code></td>
+<td><code>0x4853534D</code></td>
+<td><code>MkSurfaceShare</code></td>
+<td>GraphicsSurfaceCreate</td>
+<td><code>can_surface_create</code> <code>src/syscall/contract/cap_table/mk_trust.rs:41</code></td>
+<td>Share a surface the caller owns with <code>receiver_pid</code>, a live process other than the caller's, and return its handle; <code>flags</code> bit 0 maps that receiver's view writable, any other bit is <code>EINVAL</code>, a fifth receiver of one surface <code>ENOMEM</code>. Naming the caller's own process names nobody and only returns the handle (<code>do_share</code> in <code>src/syscall/dispatch/router/surface_handlers/share.rs</code>, <code>receiver</code> in <code>src/syscall/dispatch/router/surface_handlers/receiver.rs</code>).</td>
+</tr>
+<tr>
+<td><code>MSAT</code></td>
+<td><code>0x5441534D</code></td>
+<td><code>MkSurfaceAttach</code></td>
+<td>GraphicsSurfaceMap</td>
+<td><code>can_surface_map</code> <code>src/syscall/contract/cap_table/mk_trust.rs:42</code></td>
+<td>Map a surface into the caller and write its descriptor: only its owner or a receiver the project named, read-only unless named to write; anyone else gets <code>EPERM</code> whether or not the handle names a surface (<code>attach</code> in <code>src/kernel_core/surface_registry/share/rights_attach.rs</code>).</td>
+</tr>
+<tr>
+<td><code>MSRL</code></td>
+<td><code>0x4C52534D</code></td>
+<td><code>MkSurfaceRelease</code></td>
+<td>GraphicsSurfaceCreate</td>
+<td><code>can_surface_create</code> <code>src/syscall/contract/cap_table/mk_trust.rs:41</code></td>
+<td>Drop the caller's reference to a surface. the project's release takes back every receiver's right; a view already mapped stays until that receiver releases it (<code>owner_releases</code> in <code>src/kernel_core/surface_registry/share/rights.rs</code>).</td>
+</tr>
+<tr>
+<td><code>MSPR</code></td>
+<td><code>0x5250534D</code></td>
+<td><code>MkSurfacePresent</code></td>
+<td>GraphicsPresent</td>
+<td><code>can_present</code> <code>src/syscall/contract/cap_table/mk_trust.rs:43</code></td>
+<td>Present a surface, whole or one damage rectangle.</td>
+</tr>
+<tr>
+<td><code>MDVW</code></td>
+<td><code>0x5756444D</code></td>
+<td><code>MkDisplayVsyncWait</code></td>
+<td>GraphicsDisplayQuery</td>
+<td><code>can_display_query</code> <code>src/syscall/contract/cap_table/mk_trust.rs:44</code></td>
+<td>Sleep to the next tick of the kernel's 60 Hz frame clock; not the display's own sync.</td>
+</tr>
+<tr>
+<td><code>MSFR</code></td>
+<td><code>0x5246534D</code></td>
+<td><code>MkSurfaceFenceRelease</code></td>
+<td>GraphicsSurfaceMap</td>
+<td><code>can_surface_map</code> <code>src/syscall/contract/cap_table/mk_surface.rs:33</code></td>
+<td>A process holding the surface attached is done reading it: the surface's release count moves on and its owner's waiters wake (<code>src/kernel_core/surface_registry/fence/</code>). Returns the new count.</td>
+</tr>
+<tr>
+<td><code>MSFW</code></td>
+<td><code>0x5746534D</code></td>
+<td><code>MkSurfaceFenceWait</code></td>
+<td>GraphicsSurfaceCreate</td>
+<td><code>can_surface_create</code> <code>src/syscall/contract/cap_table/mk_surface.rs:34</code></td>
+<td>the project of a surface (by sid), or for a surface <code>MkPeerPin</code> made the guest's supervisor, waits until its release count is not <code>seen</code>, at most <code>timeout_ms</code> (0 only reads it, 60 s at most). Returns the count; a surface freed meanwhile answers <code>EINVAL</code>.</td>
+</tr>
+<tr>
+<td><code>MIEP</code></td>
+<td><code>0x5045494D</code></td>
+<td><code>MkInputEventPost</code></td>
+<td>InputSource</td>
+<td><code>can_input_source</code> <code>src/syscall/contract/cap_table/mk_surface.rs:36</code></td>
+<td>Post one input event to the kernel's input ring.</td>
+</tr>
+<tr>
+<td><code>MIED</code></td>
+<td><code>0x4445494D</code></td>
+<td><code>MkInputEventDrain</code></td>
+<td>InputConsumer</td>
+<td><code>can_input_consumer</code> <code>src/syscall/contract/cap_table/mk_surface.rs:37</code></td>
+<td>Drain input events from the ring.</td>
+</tr>
+<tr>
+<td><code>MIEW</code></td>
+<td><code>0x5745494D</code></td>
+<td><code>MkInputEventWait</code></td>
+<td>InputConsumer</td>
+<td><code>can_input_consumer</code> <code>src/syscall/contract/cap_table/mk_surface.rs:38</code></td>
+<td>Wait for new input events.</td>
+</tr>
+<tr>
+<td><code>GDIM</code></td>
+<td><code>0x4D494447</code></td>
+<td><code>GraphicsDisplayDimensions</code></td>
+<td>GraphicsDisplayQuery</td>
+<td><code>Capability::GraphicsDisplayQuery</code> <code>src/syscall/contract/cap_table/graphics.rs:29</code></td>
+<td>The display's width and height, and its physical size when the firmware gives it; with no framebuffer, ENOTSUP and, in the optional fifth argument, why (<code>nonos_display_refusal</code>).</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both display calls know display 0 only. <code>wait_for_vsync</code> sleeps to the next multiple of a period taken from <code>TARGET_HZ</code>, 60 by default, and reads no hardware sync (<code>src/kernel_core/surface_registry/vsync.rs:19-58</code>). <code>handle_display_dimensions</code> refuses any other display with <code>EINVAL</code> (<code>src/syscall/dispatch/router/graphics_backend.rs:47-50</code>).</p>
+    </div>
+    <nav class="kb-pager" aria-label="Previous and next page"><a class="kb-pg prev" href="/docs/kernel/abi/syscalls-storage-and-the/" rel="prev"><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Previous</small><b>Syscalls: Storage and the data volume</b></a><a class="kb-pg next" href="/docs/kernel/abi/syscalls-foreign-processes/" rel="next"><small>Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small><b>Syscalls: Foreign processes</b></a></nav>
+    <footer class="kb-foot">
+      <p>Documentation for NØNOS 0.9.3.5. Rendered from <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/abi/syscalls-device-broker.md" target="_blank" rel="noopener">docs/abi/syscalls-device-broker.md</a> in NON-OS/microkernel at commit
+      <code>637b04b</code>, 2026-11-08. Where a page and the code disagree, the code is what runs.</p>
+    </footer>
+  </article>
+  <aside class="kb-toc" aria-label="On this page"><div class="kb-toc-in"><p>On this page</p><ol><li class="l3"><a href="#device-broker">Device broker</a></li><li class="l3"><a href="#acpi-capsule">ACPI capsule</a></li><li class="l3"><a href="#graphics-and-input">Graphics and input</a></li></ol><div class="kb-toc-acts"><a href="https://github.com/NON-OS/microkernel/edit/main/docs/abi/syscalls-device-broker.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a><a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Back to top</a></div></div></aside>
+</main>
+</div>
+<div class="kb-search" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="kb-search-box">
+    <label class="kb-search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" placeholder="Search every page" autocomplete="off" spellcheck="false" aria-label="Search every page"><kbd>esc</kbd></label>
+    <div class="kb-results" role="listbox"></div>
+    <p class="kb-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></p>
+  </div>
+</div>
+<div class="kb-lightbox" hidden><button class="kb-icon kb-lb-close" type="button" aria-label="Close">×</button><div class="kb-lb-in"></div></div>
+</body>
+</html>

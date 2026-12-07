@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en" class="js roadmap" data-v="202610102033">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research · NØNOS</title>
+<meta name="description" content="The NØNOS whitepaper, the NØNOS Shield whitepaper, the launch-pool milestone note and the zKølang paper, with the code, transactions and tests behind every number.">
+<link rel="icon" href="/assets/img/favicon.svg?v=202610102033" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/GeistVariable.woff2?v=202610102033" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v=202610102033">
+<link rel="stylesheet" href="/css/roadmap.css?v=202610102033">
+<link rel="stylesheet" href="/css/pages.css?v=202610102033">
+<link rel="stylesheet" href="/css/research.css?v=20261022d">
+<link rel="stylesheet" href="/css/art.css?v=20261022b">
+<link rel="alternate" type="application/atom+xml" title="NØNOS research" href="/papers/feed.xml">
+
+
+<link rel="canonical" href="https://nonos.software/papers/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NØNOS">
+<meta property="og:title" content="Research">
+<meta property="og:description" content="The NØNOS whitepaper, the NØNOS Shield whitepaper, the launch-pool milestone note and the zKølang paper, with the code, transactions and tests behind every number.">
+<meta property="og:url" content="https://nonos.software/papers/">
+<meta property="og:image" content="https://nonos.software/assets/art/nonos-library-og-1200x630.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Research">
+<meta name="twitter:description" content="The NØNOS whitepaper, the NØNOS Shield whitepaper, the launch-pool milestone note and the zKølang paper, with the code, transactions and tests behind every number.">
+<meta name="twitter:image" content="https://nonos.software/assets/art/nonos-library-og-1200x630.jpg">
+
+<link rel="preload" as="image" type="image/webp" imagesrcset="/assets/art/nonos-library-1200.webp 1200w, /assets/art/nonos-library-2400x1350.webp 2400w" imagesizes="100vw" fetchpriority="high">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "NØNOS research", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "ScholarlyArticle", "headline": "NØNOS: A Computer That Can Prove What It Runs", "author": {"@type": "Organization", "name": "NØNOS"}, "datePublished": "2026-10-21", "dateModified": "2026-10-22", "version": "release 0.9.2", "about": ["operating system", "microkernel", "STARK", "attestation"], "url": "https://nonos.software/papers/#whitepaper", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://nonos.software/assets/papers/nonos-whitepaper/0.9.2/nonos-whitepaper-0.9.2.pdf"}}}, {"@type": "ListItem", "position": 2, "item": {"@type": "ScholarlyArticle", "headline": "NØNOS Shield: Private Transfers on Ethereum L1, Proved on the Device and Verified by a Direct STARK", "author": {"@type": "Organization", "name": "NØNOS"}, "datePublished": "2026-10-21", "dateModified": "2026-10-21", "version": "1.0", "about": ["shielded pool", "STARK", "Ethereum"], "url": "https://nonos.software/papers/#shield", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://nonos.software/assets/papers/shield-whitepaper/v1.0/nonos-shield-whitepaper.pdf"}}}, {"@type": "ListItem", "position": 3, "item": {"@type": "ScholarlyArticle", "headline": "Private Transfers on the Launch Pool", "author": [{"@type": "Person", "name": "ek"}, {"@type": "Organization", "name": "NØNOS"}], "datePublished": "2026-09-24", "about": ["shielded pool", "STARK", "Sepolia"], "url": "https://nonos.software/papers/#papers", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://nonos.software/assets/papers/private-transfers/private-transfers.pdf"}}}, {"@type": "ListItem", "position": 4, "item": {"@type": "ScholarlyArticle", "headline": "zKølang: Programs Whose Runs Are Proven", "author": {"@type": "Organization", "name": "NØNOS Contributors"}, "datePublished": "2026-10", "version": "Edition 2026", "about": ["programming language", "STARK", "verifiable computation"], "url": "https://nonos.software/papers/#papers", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://nonos.software/assets/papers/zkolang/edition-2026/zkolang-2026.pdf"}}}]}</script>
+</head>
+<body class="rm doc">
+<div class="progress" aria-hidden="true"><i id="progress"></i></div>
+<header class="mast">
+  <a class="brand" href="/" aria-label="NØNOS home"><svg class="mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></a>
+  <nav class="mast-nav" aria-label="Primary">
+    <a class="pill light" href="/">Home <i class="dot"></i></a>
+    <a class="pill dark" href="/download/">Get 0.9.3.5 <i class="dot"></i></a>
+  </nav>
+</header>
+
+<main class="pg-doc rs">
+  <section class="pg-plate rs-plate">
+    <picture class="art-bg"><source type="image/webp" srcset="/assets/art/nonos-library-1200.webp 1200w, /assets/art/nonos-library-2400x1350.webp 2400w" sizes="100vw"><img src="/assets/art/nonos-library-2400x1350.jpg" width="2400" height="1350" alt="A cloaked figure reads at a lit lectern between two towering walls of stone tablets." fetchpriority="high" decoding="async"></picture>
+    <div class="pg-plate-in">
+      <p class="n">Research</p>
+      <h1 class="display pg-title">The documents the implementation is held to.</h1>
+    </div>
+  </section>
+
+  <section class="rs-intro">
+    <div>
+      <p class="rs-lede">Papers, the evidence behind them, and the sheets that map the system. Everything here is checkable against the repository, and where a claim rests on a proof the proof is published with it.</p>
+      <p class="rs-check">Checkable means every number on this page names its source: a transaction you can open, a contract, a test or a section of a paper. Release builds of NØNOS are checked at <a href="https://verify.nonos.software/">verify.nonos.software</a>.</p>
+    </div>
+    <nav class="rs-toc" aria-label="On this page">
+      <p class="rs-toc-k">On this page</p>
+      <ol>
+        <li><a href="#whitepaper"><span>01</span>The whitepaper</a></li>
+        <li><a href="#papers"><span>02</span>Papers</a></li>
+        <li><a href="#cost"><span>03</span>Cost over time</a></li>
+        <li><a href="#challenge"><span>04</span>Open challenge</a></li>
+        <li><a href="#evidence"><span>05</span>Evidence</a></li>
+        <li><a href="#checked"><span>06</span>Machine-checked</a></li>
+        <li><a href="#work"><span>07</span>Under work</a></li>
+      </ol>
+    </nav>
+  </section>
+
+  <section id="whitepaper" class="rs-sec">
+    <header class="rs-sh"><span class="no">01</span><h2>The whitepaper</h2><p>What NØNOS is, how its trust chain works, and how much of it the evidence covers. Read this first.</p></header>
+    <div class="rs-wp">
+      <a class="rs-cover big" href="/assets/papers/nonos-whitepaper/0.9.2/nonos-whitepaper-0.9.2.pdf" aria-label="Open the NØNOS whitepaper PDF">
+        <img src="/assets/papers/covers/nonos-whitepaper-0.9.2-720.webp" srcset="/assets/papers/covers/nonos-whitepaper-0.9.2-360.webp 360w, /assets/papers/covers/nonos-whitepaper-0.9.2-720.webp 720w" sizes="(max-width: 900px) 70vw, 360px" width="720" height="1018" alt="First page of the NØNOS whitepaper on release 0.9.2.">
+      </a>
+      <div class="rs-wp-body">
+        <p class="rs-kind">Whitepaper · release 0.9.2 · 21 October 2026 <span class="rs-badge cur">Current</span></p>
+        <h3 class="rs-wp-title">NØNOS: A Computer That Can Prove What It Runs</h3>
+        <p class="rs-abs">An operating system for x86_64 computers whose software state can be checked, by the machine itself and by someone else, before that software is trusted with keys, money or traffic. The paper covers the kernel, its trust chain, the evidence so far, and a direction for verifiable Ethereum endpoints. Every technical statement cites a file and line range at commit <a href="https://github.com/NON-OS/microkernel/tree/4c79c48cbe90daa4800dac3d37e3210ca9ac7c57">4c79c48cbe90</a>.</p>
+        <div class="rs-acts">
+          <a class="pill dark" href="/assets/papers/nonos-whitepaper/0.9.2/nonos-whitepaper-0.9.2.pdf">Read the PDF <i class="dot"></i></a>
+          <span class="rs-meta">22 pages · 0.6 MB</span>
+        </div>
+        <details class="rs-cite">
+          <summary>Cite this paper</summary>
+<pre>@techreport{nonos2026whitepaper,
+  title       = {{N{\O}NOS}: A Computer That Can Prove What It Runs},
+  author      = {{N{\O}NOS}},
+  institution = {N{\O}NOS},
+  type        = {Whitepaper on release 0.9.2},
+  note        = {Repository commit 4c79c48cbe90},
+  year        = {2026},
+  month       = oct,
+  day         = {21},
+  url         = {https://nonos.software/assets/papers/nonos-whitepaper/0.9.2/nonos-whitepaper-0.9.2.pdf}
+}</pre>
+          <button type="button" class="rs-copy" hidden>Copy BibTeX</button>
+          <p class="plain">NØNOS. NØNOS: A Computer That Can Prove What It Runs. Whitepaper on release 0.9.2, repository commit 4c79c48cbe90, 21 October 2026. https://nonos.software/assets/papers/nonos-whitepaper/0.9.2/nonos-whitepaper-0.9.2.pdf</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="rs-results">
+      <p class="rs-table-k">Key results</p>
+      <table class="rs-table">
+        <thead><tr><th scope="col">Result</th><th scope="col">Figure</th><th scope="col">Source</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Capsules</th><td data-k="Figure">Drivers, the network stack, the desktop, a wallet and a Linux personality run in ring 3 as capsules. Each carries a manifest signed with Ed25519 and ML-DSA-65, and a STARK proof that its measurement and capability word belong to the set one policy root fixed.</td><td data-k="Source">Whitepaper, sections 4 to 6</td></tr>
+          <tr><th scope="row">Spawn</th><td data-k="Figure">The kernel verifies that proof at every spawn and links only a verifier. The prover runs on the enrolling host.</td><td data-k="Source">Whitepaper, sections 5 and 6</td></tr>
+          <tr><th scope="row">System calls</th><td data-k="Figure">Every one of the <span class="num">130</span> system calls checks the caller's token against a <span class="num">36</span>-bit capability word, in five steps.</td><td data-k="Source">Whitepaper, section 4</td></tr>
+          <tr><th scope="row">Boot</th><td data-k="Figure">A TPM 2.0 records which kernel the loader admitted, and the kernel checks the loader that started it.</td><td data-k="Source">Whitepaper, section 5</td></tr>
+          <tr><th scope="row">Ethereum</th><td data-k="Figure">A direction, neither built nor scheduled: a contract could check a STARK about what a machine runs, the way the Shield pool already checks one about a private transfer.</td><td data-k="Source">Whitepaper, section 10</td></tr>
+          <tr><th scope="row">Status</th><td data-k="Figure">Built and held by host test suites. One maintainer hardware report so far, and no external audit. Each component's state is in table 2.</td><td data-k="Source">Whitepaper, section 11</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="papers" class="rs-sec">
+    <header class="rs-sh"><span class="no">02</span><h2>Papers</h2><p>NØNOS Shield, the first public evidence of it, and the language NØNOS proves computation in.</p></header>
+    <ol class="rs-index">
+      <li class="rs-entry">
+        <a class="rs-cover" href="/assets/papers/shield-whitepaper/v1.0/nonos-shield-whitepaper.pdf" aria-label="Open the NØNOS Shield whitepaper PDF">
+          <img src="/assets/papers/covers/shield-whitepaper-v1.0-360.webp" srcset="/assets/papers/covers/shield-whitepaper-v1.0-360.webp 360w, /assets/papers/covers/shield-whitepaper-v1.0-720.webp 720w" sizes="180px" width="360" height="510" alt="First page of the NØNOS Shield whitepaper, version 1.0." loading="lazy">
+        </a>
+        <div class="rs-entry-body">
+          <p class="rs-kind">Whitepaper · version 1.0 · 21 October 2026 <span class="rs-badge cur">Current</span></p>
+          <h3 id="shield"><a href="/assets/papers/shield-whitepaper/v1.0/nonos-shield-whitepaper.pdf">NØNOS Shield: Private Transfers on Ethereum L1, Proved on the Device and Verified by a Direct STARK</a></h3>
+          <p class="rs-by">NØNOS</p>
+          <p class="rs-result">One STARK per settlement, verified in one L1 transaction with no trusted setup, pairing or wrapper. <span class="num">80</span> provable bits for every proof shape; <span class="num">3,934,660</span> gas for the first production transfer under EIP-7623. Live on Sepolia since 30 September 2026, with no external audit and no mainnet deployment yet.</p>
+          <p class="rs-src">Source: the whitepaper, sections 6 and 7; the first production transfer <a href="https://sepolia.etherscan.io/tx/0x93bd48eab8253ce497afbdc3fca7071a1d24a73599c866bd599101e301d2ec0d">0x93bd…ec0d</a>; the pool <a href="https://sepolia.etherscan.io/address/0xaEe51E82965Ec1DeD870F3f4c248Ad4AdDc3e1cb">0xaEe5…e1cb</a>.</p>
+          <div class="rs-links">
+            <a href="/assets/papers/shield-whitepaper/v1.0/nonos-shield-whitepaper.pdf">PDF <span>26 pages · 1.4 MB</span></a>
+            <details class="rs-cite">
+              <summary>Cite</summary>
+<pre>@techreport{nonos2026shield,
+  title       = {{N{\O}NOS} Shield: Private Transfers on Ethereum {L1}, Proved on the Device and Verified by a Direct {STARK}},
+  author      = {{N{\O}NOS}},
+  institution = {N{\O}NOS},
+  type        = {Whitepaper},
+  number      = {version 1.0},
+  year        = {2026},
+  month       = oct,
+  day         = {21},
+  url         = {https://nonos.software/assets/papers/shield-whitepaper/v1.0/nonos-shield-whitepaper.pdf}
+}</pre>
+              <button type="button" class="rs-copy" hidden>Copy BibTeX</button>
+              <p class="plain">NØNOS. NØNOS Shield: Private Transfers on Ethereum L1, Proved on the Device and Verified by a Direct STARK. Whitepaper, version 1.0, 21 October 2026. https://nonos.software/assets/papers/shield-whitepaper/v1.0/nonos-shield-whitepaper.pdf</p>
+            </details>
+          </div>
+        </div>
+      </li>
+      <li class="rs-entry">
+        <a class="rs-cover" href="/assets/papers/private-transfers/private-transfers.pdf?v=202610102033" aria-label="Open the launch-pool note PDF">
+          <img src="/assets/papers/covers/private-transfers-360.webp" srcset="/assets/papers/covers/private-transfers-360.webp 360w, /assets/papers/covers/private-transfers-720.webp 720w" sizes="180px" width="360" height="510" alt="First page of Private Transfers on the Launch Pool." loading="lazy">
+        </a>
+        <div class="rs-entry-body">
+          <p class="rs-kind">Milestone note · 24 September 2026 <span class="rs-badge cur">Current</span></p>
+          <h3><a href="/assets/papers/private-transfers/private-transfers.pdf?v=202610102033">Private Transfers on the Launch Pool</a></h3>
+          <p class="rs-by">ek · NØNOS</p>
+          <p class="rs-result"><span class="num">41</span> private transfers settled on Sepolia on 24 September 2026, each one STARK verified in one transaction, at <span class="num">7,066,977</span> to <span class="num">7,882,382</span> gas under EIP-7623. 40 of them are an <a href="#challenge">open challenge</a>.</p>
+          <p class="rs-src">Source: the note's settlement tables and appendix B; launch pool <a href="https://sepolia.etherscan.io/address/0x8e377752c8890e23a1e9f40ebbd41183fc6949e2">0x8e37…49e2</a>.</p>
+          <div class="rs-links">
+            <a href="/assets/papers/private-transfers/private-transfers.pdf?v=202610102033">PDF <span>22 pages · 0.8 MB</span></a>
+            <details class="rs-cite">
+              <summary>Cite</summary>
+<pre>@techreport{nonos2026launchpool,
+  title       = {Private Transfers on the Launch Pool},
+  author      = {{ek} and {N{\O}NOS}},
+  institution = {N{\O}NOS},
+  type        = {Milestone note},
+  year        = {2026},
+  month       = sep,
+  day         = {24},
+  url         = {https://nonos.software/assets/papers/private-transfers/private-transfers.pdf}
+}</pre>
+              <button type="button" class="rs-copy" hidden>Copy BibTeX</button>
+              <p class="plain">ek, NØNOS. Private Transfers on the Launch Pool. Milestone note, 24 September 2026. https://nonos.software/assets/papers/private-transfers/private-transfers.pdf</p>
+            </details>
+          </div>
+        </div>
+      </li>
+      <li class="rs-entry">
+        <a class="rs-cover" href="/assets/papers/zkolang/edition-2026/zkolang-2026.pdf" aria-label="Open the zKølang paper PDF">
+          <img src="/assets/papers/covers/zkolang-2026-360.webp" srcset="/assets/papers/covers/zkolang-2026-360.webp 360w, /assets/papers/covers/zkolang-2026-720.webp 720w" sizes="180px" width="360" height="510" alt="First page of zKølang: Programs Whose Runs Are Proven." loading="lazy">
+        </a>
+        <div class="rs-entry-body">
+          <p class="rs-kind">Language paper · Edition 2026 · October 2026 <span class="rs-badge cur">Current</span></p>
+          <h3><a href="/assets/papers/zkolang/edition-2026/zkolang-2026.pdf">zKølang: Programs Whose Runs Are Proven</a></h3>
+          <p class="rs-by">NØNOS Contributors</p>
+          <p class="rs-result">One algebraic representation of <span class="num">51</span> columns and <span class="num">62</span> transition constraints proves a step of any program, and a <span class="num">143 KB</span> WebAssembly verifier checks a run in about <span class="num">5 ms</span>. There is no on-chain verifier for zKølang yet.</p>
+          <p class="rs-src">Source: the abstract and sections 8 and 9; every program and number reproduces from <a href="https://github.com/NON-OS/zkolang">NON-OS/zkolang</a>, appendix B.</p>
+          <div class="rs-links">
+            <a href="/assets/papers/zkolang/edition-2026/zkolang-2026.pdf">PDF <span>34 pages · 0.9 MB</span></a>
+            <details class="rs-cite">
+              <summary>Cite</summary>
+<pre>@techreport{nonos2026zkolang,
+  title       = {z{K}{\o}lang: Programs Whose Runs Are Proven},
+  author      = {{N{\O}NOS Contributors}},
+  institution = {N{\O}NOS},
+  type        = {Language paper},
+  number      = {Edition 2026},
+  year        = {2026},
+  month       = oct,
+  url         = {https://nonos.software/assets/papers/zkolang/edition-2026/zkolang-2026.pdf}
+}</pre>
+              <button type="button" class="rs-copy" hidden>Copy BibTeX</button>
+              <p class="plain">NØNOS Contributors. zKølang: Programs Whose Runs Are Proven. Edition 2026, October 2026. https://nonos.software/assets/papers/zkolang/edition-2026/zkolang-2026.pdf</p>
+            </details>
+          </div>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section id="cost" class="rs-sec">
+    <header class="rs-sh"><span class="no">03</span><h2>Cost over time</h2><p>Gas to settle one private transfer, by design. Log scale. Each figure carries the pricing it was paid under.</p></header>
+    <figure class="rs-chart">
+      <ol class="rs-bars">
+        <li class="rs-bar"><div class="lab"><b>Split verifier</b><span>15 September 2026 · 21 transactions on Sepolia</span></div>
+          <div class="rs-track"><i class="grid"></i><i class="rs-fill" style="--w:95.3%"></i><span class="rs-val in" style="--w:95.3%">80,456,311</span></div></li>
+        <li class="rs-bar"><div class="lab"><b>One transaction, local node</b><span>22 September 2026 · one receipt</span></div>
+          <div class="rs-track"><i class="grid"></i><i class="rs-fill" style="--w:49.1%"></i><span class="rs-val" style="--w:49.1%">9,582,160</span></div></li>
+        <li class="rs-bar"><div class="lab"><b>Launch pool</b><span>24 September 2026 · Sepolia, EIP-7623</span></div>
+          <div class="rs-track"><i class="grid"></i><i class="rs-fill range" style="--w:44.8%;--from:94.7%"></i><span class="rs-val" style="--w:44.8%">7,066,977 to 7,882,382</span></div></li>
+        <li class="rs-bar"><div class="lab"><b>Production pool</b><span>30 September 2026 · Sepolia, EIP-7623</span></div>
+          <div class="rs-track"><i class="grid"></i><i class="rs-fill" style="--w:29.7%"></i><span class="rs-val" style="--w:29.7%">3,934,660</span></div></li>
+        <li class="rs-bar"><div class="lab"><b>Production pool, repriced</b><span>from 6 October 2026 · 64 gas per input byte</span></div>
+          <div class="rs-track"><i class="grid"></i><i class="rs-fill repriced" style="--w:40.0%"></i><span class="rs-val" style="--w:40.0%">6,314,904</span></div></li>
+      </ol>
+      <div class="rs-axis" aria-hidden="true"><span></span><div class="ticks"><span style="left:0">1M</span><span style="left:50%">10M</span><span style="left:100%">100M</span></div></div>
+      <figcaption class="rs-foot">A settlement's cost is almost all calldata. Under EIP-7623 a production settlement cost 3.91 to 3.96 million gas. Sepolia's upgrade at block 11,856,337 on 6 October 2026 prices every input byte at 64 gas, so a settlement now costs exactly 15,000 plus 64 gas per byte, about 6.3 million. Our contracts did not change, and we are working to bring the cost back down. Ethereum mainnet had not taken that upgrade as of 21 October 2026.
+        <span class="src">Sources: the NOX Shield systems paper and the One Transaction preprint (<a href="/papers/archive/">archived</a>), the launch-pool note, receipts <a href="https://sepolia.etherscan.io/tx/0x93bd48eab8253ce497afbdc3fca7071a1d24a73599c866bd599101e301d2ec0d">0x93bd…ec0d</a> and <a href="https://sepolia.etherscan.io/tx/0xbbb6e9f997968121d3f21034e336e913972ba61172120ce6adadfd4b6abee629">0xbbb6…e629</a>.</span></figcaption>
+    </figure>
+  </section>
+
+  <section id="challenge" class="rs-sec">
+    <header class="rs-sh"><span class="no">04</span><h2>Open challenge</h2><p>Round 1 of the launch-pool linkage challenge. Open now.</p></header>
+    <div class="rs-ch">
+      <div class="rs-ch-text">
+        <h3>Link one sender to its receiver.</h3>
+        <p>40 of the 41 launch-pool transfers are a challenge: 40 senders, 40 receivers, the same amounts. The pairing of each batch was fixed and committed before its first deposit.</p>
+        <ol class="rs-rules">
+          <li>For each settlement in tables 7 and 10 of the note, name the sender whose notes it spent. An answer is a matching within each group of ten, one group per asset per batch.</li>
+          <li>Use anything public: receipts, calldata, gas, timing, the mempool, the funding graph.</li>
+          <li>A random matching of ten gets one pair right on average. More pairs right than luck explains, in several groups at once, counts as a break. Table 13 of the note gives the odds.</li>
+          <li>At the reveal, each answer key is published: a compact JSON document with sorted keys, the pairs and a 32-byte salt. Its hash must equal the commitment here, as printed in table 14 of the note.</li>
+        </ol>
+        <p class="rs-ch-round"><b>Round 2</b> follows the withdrawals: each receiver takes part of its note out to a fresh address, and the question becomes which deposit became which withdrawal.</p>
+        <div class="rs-acts">
+          <a class="pill light" href="mailto:ek@nonos.systems?subject=Launch-pool%20linkage%20challenge">Submit a matching <i class="dot"></i></a>
+          <a class="pill line" href="/assets/papers/private-transfers/private-transfers.pdf?v=202610102033">The note, section 7</a>
+        </div>
+      </div>
+      <div class="rs-ch-keys">
+        <p class="rs-table-k">The four answer-key commitments</p>
+        <ul class="rs-keys">
+          <li><span>Batch 1 · sender to withdrawal address · Keccak-256 · before the first deposit</span><code>0x0002c8f1f90d7f88baa1a5d451bf2c35d6f3f168b189b182e84fc8247a1ab945</code></li>
+          <li><span>Batch 2 · sender to receiver · SHA-256 · before the first deposit</span><code>0x9148f74801f314bc4648b2b5afbfb3c0600ba7335256d9c4f42b2effd0c1ebbe</code></li>
+          <li><span>Batch 2, round 1 · sender to settlement number · SHA-256 · before the first settlement</span><code>0xef49566e22010eea1374a0be742a0692941e5fbf0454cb0257e99c1807a0e8a9</code></li>
+          <li><span>Batch 1, round 1 · sender to settlement number · SHA-256 · after the last settlement</span><code>0x1a525abb677f493faa7e2b609c9521a84234c237fabf08389bb74f50d03de85c</code></li>
+        </ul>
+<pre>shasum -a 256 key.json
+cast keccak "$(cat key.json)"   # batch 1</pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="evidence" class="rs-sec">
+    <header class="rs-sh"><span class="no">05</span><h2>Evidence</h2><p>The contracts, transactions and commands behind each paper. Live settlements are on <a href="https://explorer.nonos.software/">explorer.nonos.software</a>.</p></header>
+    <div class="rs-table-wrap">
+      <table class="rs-table rs-ledger">
+        <thead><tr><th scope="col">Paper</th><th scope="col">On chain</th><th scope="col">Check it</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">NØNOS whitepaper</th>
+            <td data-k="On chain">None: the paper is about the operating system. Every statement cites a file and line range in <a href="https://github.com/NON-OS/microkernel/tree/4c79c48cbe90daa4800dac3d37e3210ca9ac7c57">NON-OS/microkernel at 4c79c48cbe90</a></td>
+            <td data-k="Check it"><code class="cmd">git clone https://github.com/NON-OS/microkernel &amp;&amp; git -C microkernel checkout 4c79c48cbe90</code>Component status: section 11, table 2. The kernel README, <a href="https://github.com/NON-OS/microkernel#where-092-stands">Where 0.9.2 stands</a></td></tr>
+          <tr><th scope="row">Shield whitepaper</th>
+            <td data-k="On chain">Pool <a class="mono" href="https://sepolia.etherscan.io/address/0xaEe51E82965Ec1DeD870F3f4c248Ad4AdDc3e1cb">0xaEe51E82965Ec1DeD870F3f4c248Ad4AdDc3e1cb</a><br>Verifier <a class="mono" href="https://sepolia.etherscan.io/address/0xDA9dD4A3e957AFD2179131273C93dabBA1186A44#code">0xDA9dD4A3e957AFD2179131273C93dabBA1186A44</a><br>First production transfer, block 11,817,581</td>
+            <td data-k="Check it"><code class="cmd">cast receipt 0x93bd48eab8253ce497afbdc3fca7071a1d24a73599c866bd599101e301d2ec0d gasUsed --rpc-url $RPC</code><br>Facts and tests: <a href="https://github.com/NON-OS/shield-core">NON-OS/shield-core</a></td></tr>
+          <tr><th scope="row">Launch-pool note</th>
+            <td data-k="On chain">Launch pool <a class="mono" href="https://sepolia.etherscan.io/address/0x8e377752c8890e23a1e9f40ebbd41183fc6949e2">0x8e377752c8890e23a1e9f40ebbd41183fc6949e2</a><br>Every settlement, full hashes: appendix B, table 15<br>Every receiver note's opening: appendix C, table 16</td>
+            <td data-k="Check it"><code class="cmd">cast call 0xf64c399696E10C84C73B66350b45bA0fCD860927 "soundnessBits()(uint256,uint256)" --rpc-url $RPC</code><br>More commands: the note, appendix A</td></tr>
+          <tr><th scope="row">zKølang</th>
+            <td data-k="On chain">No on-chain verifier yet</td>
+            <td data-k="Check it">Source: <a href="https://github.com/NON-OS/zkolang">NON-OS/zkolang</a>. The test <code>paper_tests.rs</code> holds each program the paper shows to what it says. How to reproduce each number: appendix B</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="checked" class="rs-sec">
+    <header class="rs-sh"><span class="no">06</span><h2>Machine-checked</h2><p>What each codebase proves, and where the count comes from.</p></header>
+    <div class="rs-stats">
+      <div>
+        <p class="rs-table-k">The kernel · <a href="https://github.com/NON-OS/microkernel">NON-OS/microkernel</a></p>
+        <ul class="rs-nums">
+          <li><b>1,511</b>Lean 4 theorems in <code>verification/lean</code></li>
+          <li><b>0</b><code>sorry</code> in any Lean tree</li>
+          <li><b>106</b>Kani harnesses in the source</li>
+          <li><b>90</b>proof crates that run the shipped source</li>
+        </ul>
+        <p class="rs-foot">Source: the README, <a href="https://github.com/NON-OS/microkernel#lean-4-and-the-proofs">Lean 4 and the proofs</a>. Which suites run in CI: <a href="https://github.com/NON-OS/microkernel/blob/main/docs/security/checking-the-claims.md">checking the claims</a>.</p>
+      </div>
+      <div>
+        <p class="rs-table-k">The Shield wallet core · <a href="https://github.com/NON-OS/shield-core">NON-OS/shield-core</a></p>
+        <ul class="rs-nums">
+          <li><b>20</b>Lean 4 theorems on the Rust that ships, CI workflow <a href="https://github.com/NON-OS/shield-core/actions/workflows/verify.yml">verify</a></li>
+          <li><b>7</b>Kani harnesses, verified on 1 October 2026</li>
+          <li><b>1,102,290</b>states in the TLA+ account model</li>
+          <li><b>243,473</b>states in the TLA+ notes model</li>
+        </ul>
+        <p class="rs-foot">Source: the README, its table of claims. The Kani harnesses belong to the <code>kani</code> job of the <a href="https://github.com/NON-OS/shield-core/actions/workflows/check.yml">check</a> workflow, which runs them once the core workflows, disabled by hand since 26 September, are enabled again.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="rs-sec">
+    <header class="rs-sh"><span class="no">07</span><h2>Under work</h2><p>Each appears here when it can be checked, not before.</p></header>
+    <ul class="rs-work">
+      <li><b>The STARK attestation stack</b><span>How NØNOS proves what it booted and ran, and how anyone checks that proof.</span></li>
+      <li><b>The capsule model</b><span>What a NØNOS capsule may reach, and how the kernel enforces it.</span></li>
+    </ul>
+  </section>
+
+  <section class="rs-earlier">
+    <p>The NOX Shield systems paper, the One Transaction preprint and the first zKølang paper are kept at their original addresses and marked superseded.</p>
+    <a class="pill light" href="/papers/archive/">Earlier papers <i class="dot"></i></a>
+  </section>
+</main>
+<footer class="foot">
+  <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Gates, not dates</span><i></i><span>Signed</span><i></i><span>Measured</span><i></i><span>Proved</span><i></i><span>No telemetry</span><i></i><span>AGPL-3.0</span><i></i></div></div>
+  <div class="foot-grid">
+    <div class="foot-col foot-about">
+      <p class="foot-line">A Rust microkernel where the kernel and every program are signed, measured and proved before they run, and the proofs are published so anyone can check them.</p>
+      <p class="foot-meta"><span>v0.9.3.5</span><span>AGPL-3.0</span><span>No telemetry</span></p>
+    </div>
+    <div class="foot-col"><p class="foot-k">Read</p><a href="/">Home</a><a href="/docs/">Documentation</a>
+        <a href="/papers/">Research</a><a href="/papers/feed.xml">Research feed</a><a href="/docs/run/qemu/">Run it in QEMU</a><a href="/use-cases/">Use cases</a><a href="/security-policy/">Security policy</a><a href="/brand/">Brand</a></div>
+    <div class="foot-col"><p class="foot-k">Hold us to it</p><a href="https://verify.nonos.software">verify.nonos.software</a><a href="https://git.nonos.software/">git.nonos.software</a><a href="https://github.com/NON-OS">GitHub</a></div>
+    <div class="foot-col"><p class="foot-k">Write to us</p><a href="mailto:ek@nonos.systems">ek@nonos.systems</a><a href="mailto:andrea@nonos.systems">andrea@nonos.systems</a>
+        <a href="mailto:edoardo@nonos.systems">edoardo@nonos.systems</a></div>
+  </div>
+  <p class="foot-word" aria-hidden="true"><span class="fw">N</span><span class="fw b">Ø</span><span class="fw">N</span><span class="fw">O</span><span class="fw">S</span></p>
+  <div class="foot-row">
+    <span class="brand"><svg class="mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></span>
+    <nav class="foot-nav" aria-label="Footer"><a href="/">Home</a><a href="https://nonos.software/docs/">Documentation</a><a href="https://git.nonos.software/">Git</a><a href="https://github.com/NON-OS">GitHub</a><a href="https://verify.nonos.software">Verify</a></nav>
+    <span class="foot-legal">© 2026 NØNOS · AGPL-3.0</span>
+  </div>
+</footer>
+<script type="module" src="/js/app/pages.js?v=202610102033"></script>
+<script type="module" src="/js/app/cite.js?v=20261021"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" class="js roadmap" data-v="202610102033">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attestation reaches the kernel · NØNOS</title>
+<meta name="description" content="NØNOS now proves both the kernel and every capsule with a transparent, post-quantum STARK, checked by one shared verifier and four independent proof tools, and wired into a new configurable build.">
+<link rel="icon" href="/assets/img/favicon.svg?v=202610102033" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/GeistVariable.woff2?v=202610102033" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v=202610102033">
+<link rel="stylesheet" href="/css/roadmap.css?v=202610102033">
+<link rel="stylesheet" href="/css/pages.css?v=202610102033">
+<link rel="stylesheet" href="/css/art.css?v=20261022b">
+
+
+<link rel="canonical" href="https://nonos.software/news/stark-attestation-kernel/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NØNOS">
+<meta property="og:title" content="Attestation reaches the kernel">
+<meta property="og:description" content="NØNOS now proves both the kernel and every capsule with a transparent, post-quantum STARK, checked by one shared verifier and four independent proof tools, and wired into a new configurable build.">
+<meta property="og:url" content="https://nonos.software/news/stark-attestation-kernel/">
+<meta property="og:image" content="https://nonos.software/assets/art/nonos-library-og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Attestation reaches the kernel">
+<meta name="twitter:description" content="NØNOS now proves both the kernel and every capsule with a transparent, post-quantum STARK, checked by one shared verifier and four independent proof tools, and wired into a new configurable build.">
+<meta name="twitter:image" content="https://nonos.software/assets/art/nonos-library-og-1200x630.jpg">
+
+</head>
+<body class="rm doc">
+<div class="progress" aria-hidden="true"><i id="progress"></i></div>
+<header class="mast">
+  <a class="brand" href="/" aria-label="NØNOS home"><svg class="mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></a>
+  <nav class="mast-nav" aria-label="Primary">
+    <a class="pill light" href="/">Home <i class="dot"></i></a>
+    <a class="pill dark" href="/download/">Get 0.9.3.5 <i class="dot"></i></a>
+  </nav>
+</header>
+
+<main class="pg-doc">
+  <section class="pg-plate"><picture class="art-bg"><source type="image/webp" srcset="/assets/art/nonos-library-1200.webp 1200w, /assets/art/nonos-library-2400x1350.webp 2400w" sizes="100vw"><img src="/assets/art/nonos-library-2400x1350.jpg" width="2400" height="1350" alt="A cloaked figure reads at a lit lectern between two towering walls of stone tablets." fetchpriority="high" decoding="async"></picture>
+    <div class="pg-plate-in">
+      <p class="n"><a href="/news/">News</a> · 17 July 2026</p>
+      <h1 class="display pg-title">Attestation reaches the kernel</h1>
+    </div>
+  </section>
+  <section class="pg-lead">
+    <svg class="stroke pg-stroke" viewBox="0 0 380 120" aria-hidden="true"><path pathLength="1" d="M4 90 C 60 20, 120 140, 180 70 S 300 30, 372 60"/></svg>
+    <p class="lede pg-lede">NØNOS now proves both the kernel and every capsule with a transparent, post-quantum STARK, checked by one shared verifier and four independent proof tools, and wired into a new configurable build.</p>
+  </section>
+  <article class="pg-body rm-body">
+<p>Every program on NØNOS already had to prove it was exactly the approved program before it could run. Today that guarantee reaches the kernel itself, the proof survives a quantum computer, and the code that checks the proof has been machine-checked by four separate tools. One transparent STARK, one shared prover and verifier, verified end to end.</p>
+<div class="pg-h2"><svg class="stroke pg-stroke" viewBox="0 0 380 120" aria-hidden="true"><path pathLength="1" d="M6 60 C 120 6, 200 120, 372 40"/></svg><h2>Two layers, one guarantee</h2></div>
+<blockquote class="pull reveal">Kernel self-attestation</blockquote><p><strong>Kernel self-attestation.</strong> The bootloader already measures the kernel with BLAKE3. Before it jumps, it now verifies the kernel's STARK trailer, carried in the image footer, against the enrolled kernel root, bound to the measurement and the boot epoch. If the kernel is not exactly what was enrolled, it does not run. The code is in <code>nonos-bootloader/src/kernel_verify/stark_attest.rs</code>.</p>
+<p><strong>Capsule attestation.</strong> The kernel gates every spawn. It verifies each capsule's STARK trailer against the policy root, bound to the capsule's ELF measurement, its granted capabilities, and the policy epoch. This replaced the old PLONK path, which was forgeable. The code is in <code>src/security/capsule_attest/stark.rs</code>. No unsigned path, no override: no code runs, kernel or application, unless it proves what it is.</p>
+<h2>One verifier, no drift</h2>
+<p>A proof only means something if the code that writes it and the code that reads it agree to the bit. We moved the whole STARK implementation, 101 files, into a single shared crate, <code>nonos-stark</code>, linked by both the kernel and the bootloader. It carries its own Keccak and BLAKE3 so prover and verifier digests are byte-identical. There is no second implementation to drift, and only seven external hash call sites had to change to adopt it.</p>
+<div class="pg-h2"><svg class="stroke pg-stroke" viewBox="0 0 380 120" aria-hidden="true"><path pathLength="1" d="M4 90 C 60 20, 120 140, 180 70 S 300 30, 372 60"/></svg><h2>The cryptography</h2></div>
+<p>Transparent FRI-STARK: hash-based, post-quantum, and with no trusted setup. It works over the Goldilocks field, p = 2^64 minus 2^32 plus 1, with a quadratic extension for the challenges. The statement is Merkle membership: a measurement, the BLAKE3 of an image, is a leaf of a tree whose root the verifier trusts, bound to a context. Soundness is money-grade, through extension-field challenges near 2^-128, proof-of-work grinding, and a blown-up FRI rate. Keccak drives the Fiat-Shamir transcript and the Merkle trees, BLAKE3 measures the image, and Poseidon is the in-circuit sponge.</p>
+<h2>Proven, not asserted</h2>
+<p>The trusted path is checked in continuous integration by four independent tools:</p>
+<ul><li><strong>Lean 4</strong>, 203 theorems, covering Merkle soundness, context and capability</li></ul>
+<p>binding, the money-grade soundness budget, the wire format, the composed gate, and signing-key lifecycle.</p>
+<ul><li><strong>Verus</strong>: the parser never over-reserves, the cursor stays in bounds, and the</li></ul>
+<p>gate accepts only when all three checks hold.</p>
+<ul><li><strong>Kani</strong>: the untrusted-input parser is total, with no panic or undefined</li></ul>
+<p>behavior on any input.</p>
+<ul><li><strong>165 runnable tests</strong> against the real code, including a denial-of-service</li></ul>
+<p>proof of concept.</p>
+<p>Design, arithmetic, and parser are each checked by a different tool.</p>
+<div class="pg-h2"><svg class="stroke pg-stroke" viewBox="0 0 380 120" aria-hidden="true"><path pathLength="1" d="M8 30 C 80 120, 180 10, 372 88"/></svg><h2>A real bug, closed</h2></div>
+<p>The proof deserializer read a 32-bit length from an untrusted capsule trailer and handed it to an allocation before any data backed it: a multi-gigabyte allocation that a hostile capsule could trigger at the spawn gate itself. Every length is now capped at the bytes actually remaining. It is proven closed three ways, by Kani totality, a runnable proof of concept, and a Verus invariant. The trusted gate cannot be turned into a denial of service. The fix is in <code>nonos-stark/src/air/deserialize_ext.rs</code>.</p>
+<h2>Build it yourself</h2>
+<p>A configurable build system ships with this work. <code>make menuconfig</code> is a dependency-free, step-by-step feature picker that writes a <code>.nonos-config</code>. <code>make from-config</code> builds exactly the profile and options you chose. <code>make nonos-mk-zerostate</code> produces the canonical image with the gate enforced, dual Ed25519 and ML-DSA-65 signatures, an anti-rollback index, and TPM measured boot. Under the hood, 45 profile recipes that repeated the same command now route through one build macro. One interactive command, your own verified kernel.</p>
+<div class="pg-h2"><svg class="stroke pg-stroke" viewBox="0 0 380 120" aria-hidden="true"><path pathLength="1" d="M6 60 C 120 6, 200 120, 372 40"/></svg><h2>Honest status</h2></div>
+<p>We say precisely where this stands.</p>
+<ul><li><strong>Proven today:</strong> the Lean, Verus, Kani, and runnable proofs; kernel and</li></ul>
+<p>bootloader compiling with the gate; the enrollment loop; <code>menuconfig</code>; the DoS fix.</p>
+<ul><li><strong>Wired, not yet boot-proven:</strong> the capsule pipeline switch, kernel</li></ul>
+<p>self-attestation, and the default build flip.</p>
+<ul><li><strong>Pending:</strong> landing the build submodule patch, and a full QEMU boot proving</li></ul>
+<p>bootloader to kernel self-attestation to desktop, end to end.</p>
+<h2>The numbers</h2>
+<p>203 Lean theorems, four proof tools, 165 runnable tests, one shared verifier crate, 101 files extracted, seven coupling points, 45 build recipes folded to one macro, one real denial-of-service bug closed, a depth-8 policy tree, and a dual Ed25519 and ML-DSA-65 signature.</p>
+<p>The work landed across four pull requests: <a href="https://github.com/NON-OS/nonos-micro-kernel/pull/375">#375</a>, <a href="https://github.com/NON-OS/nonos-micro-kernel/pull/376">#376</a>, <a href="https://github.com/NON-OS/nonos-micro-kernel/pull/377">#377</a>, and <a href="https://github.com/NON-OS/nonos-micro-kernel/pull/378">#378</a>.</p>
+  </article>
+  <nav class="pg-nav"><a class="pg-nav-a" href="/news/wifi-stack-bringup/"><small>Earlier</small><span>From radio silence to a real IP: bringing up WiFi on NØNOS</span></a><a class="pg-nav-a right" href="/news/discord-community/"><small>Later</small><span>A place to build this together</span></a></nav>
+</main>
+<footer class="foot">
+  <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Gates, not dates</span><i></i><span>Signed</span><i></i><span>Measured</span><i></i><span>Proved</span><i></i><span>No telemetry</span><i></i><span>AGPL-3.0</span><i></i></div></div>
+  <div class="foot-grid">
+    <div class="foot-col foot-about">
+      <p class="foot-line">A Rust microkernel where the kernel and every program are signed, measured and proved before they run, and the proofs are published so anyone can check them.</p>
+      <p class="foot-meta"><span>v0.9.3.5</span><span>AGPL-3.0</span><span>No telemetry</span></p>
+    </div>
+    <div class="foot-col"><p class="foot-k">Read</p><a href="/">Home</a><a href="/docs/">Documentation</a>
+        <a href="/papers/">Research</a><a href="/docs/run/qemu/">Run it in QEMU</a><a href="/use-cases/">Use cases</a><a href="/security-policy/">Security policy</a><a href="/brand/">Brand</a></div>
+    <div class="foot-col"><p class="foot-k">Hold us to it</p><a href="https://verify.nonos.software">verify.nonos.software</a><a href="https://git.nonos.software/">git.nonos.software</a><a href="https://github.com/NON-OS">GitHub</a></div>
+    <div class="foot-col"><p class="foot-k">Write to us</p><a href="mailto:ek@nonos.systems">ek@nonos.systems</a><a href="mailto:andrea@nonos.systems">andrea@nonos.systems</a>
+        <a href="mailto:edoardo@nonos.systems">edoardo@nonos.systems</a></div>
+  </div>
+  <p class="foot-word" aria-hidden="true"><span class="fw">N</span><span class="fw b">Ø</span><span class="fw">N</span><span class="fw">O</span><span class="fw">S</span></p>
+  <div class="foot-row">
+    <span class="brand"><svg class="mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></span>
+    <nav class="foot-nav" aria-label="Footer"><a href="/">Home</a><a href="https://nonos.software/docs/">Documentation</a><a href="https://git.nonos.software/">Git</a><a href="https://github.com/NON-OS">GitHub</a><a href="https://verify.nonos.software">Verify</a></nav>
+    <span class="foot-legal">© 2026 NØNOS · AGPL-3.0</span>
+  </div>
+</footer>
+<script type="module" src="/js/app/pages.js?v=202610102033"></script>
+</body>
+</html>

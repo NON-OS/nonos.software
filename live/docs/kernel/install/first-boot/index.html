@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en" data-v="202610102033">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>First boot · NØNOS documentation</title>
+<meta name="description" content="Then Boot modes and First boot. Once the desktop is up, Using NONOS takes over, with Wi-Fi and networking for getting online.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/img/favicon.svg?v=202610102033" type="image/svg+xml">
+<link rel="canonical" href="https://nonos.software/docs/kernel/install/first-boot/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NØNOS">
+<meta property="og:title" content="First boot">
+<meta property="og:description" content="Then Boot modes and First boot. Once the desktop is up, Using NONOS takes over, with Wi-Fi and networking for getting online.">
+<meta property="og:url" content="https://nonos.software/docs/kernel/install/first-boot/">
+<meta property="og:image" content="https://nonos.software/assets/art/nonos-racks-og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/GeistVariable.woff2?v=202610102033" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/kdocs.css?v=202610102033">
+<script type="module" src="/js/app/kdocs.js?v=202610102033"></script>
+</head>
+<body class="kb">
+<a class="kb-skip" href="#kb-content">Skip to the page</a>
+<div class="kb-progress" aria-hidden="true"><i></i></div>
+<header class="kb-top">
+  <button class="kb-icon kb-menu" type="button" aria-label="Open the contents" aria-controls="kb-nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="kb-brand" href="/" aria-label="NØNOS home"><svg class="kb-mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></a>
+  <span class="kb-slash" aria-hidden="true">/</span>
+  <a class="kb-set" href="/docs/">Documentation</a>
+  <nav class="kb-sets" aria-label="Documentation sets">
+    <a href="/docs/" class="on">Kernel</a>
+    <a href="/docs/zkolang/">zKølang</a>
+    <a href="/papers/">Papers</a>
+  </nav>
+  <button class="kb-find" type="button" aria-label="Search the documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Search the docs</span><kbd>⌘K</kbd></button>
+  <a class="kb-icon kb-gh" href="https://github.com/NON-OS/microkernel/tree/main/docs" target="_blank" rel="noopener" aria-label="The documentation on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+  <a class="kb-get" href="/download/">Get 0.9.3.5</a>
+</header>
+<div class="kb-shell">
+  <aside class="kb-nav" id="kb-nav" aria-label="Every page">
+    <div class="kb-nav-in">
+      <a class="kb-home" href="/docs/">Where to start</a>
+      <section class="kb-group"><h2>Start here</h2><ul><li><a href="/docs/kernel/readme-where-to-start/">Where to start</a></li><li><a href="/docs/kernel/readme-a-security-reviewer/">A security reviewer</a></li><li><a href="/docs/kernel/readme-what-nonos-is/">What NONOS is</a></li><li><a href="/docs/kernel/readme-using-nonos/">Using NONOS</a></li><li><a href="/docs/kernel/readme-kernel/">Kernel</a></li><li><a href="/docs/kernel/readme-drivers/">Drivers</a></li><li><a href="/docs/kernel/readme-userland/">Userland</a></li><li><a href="/docs/kernel/readme-architectures/">Architectures</a></li></ul></section>
+      <section class="kb-group"><h2>What NONOS is</h2><ul><li><a href="/docs/kernel/overview/">The NONOS overview</a></li><li><a href="/docs/kernel/overview/glossary/">Glossary</a></li><li><a href="/docs/kernel/overview/mission/">Mission</a></li><li><a href="/docs/kernel/overview/architecture/">Architecture</a></li><li><a href="/docs/kernel/overview/design-principles/">Design principles</a></li><li><a href="/docs/kernel/overview/threat-model/">Threat model</a></li><li><a href="/docs/kernel/overview/faq/">FAQ</a></li><li><a href="/docs/kernel/overview/proving-the-kernel/">Proving the NØNOS kernel core in Lean</a></li><li><a href="/docs/kernel/overview/decisions/">Design decisions</a></li><li><a href="/docs/kernel/overview/diagrams/">Diagrams</a></li></ul></section>
+      <section class="kb-group"><h2>Install</h2><ul><li><a href="/docs/kernel/install/">Installing NONOS</a></li><li><a href="/docs/kernel/install/requirements/">Requirements</a></li><li><a href="/docs/kernel/install/get-an-image/">Get an image</a></li><li><a href="/docs/kernel/install/usb-stick/">Write a USB stick</a></li><li><a href="/docs/kernel/install/boot-modes/">Boot modes</a></li><li><a href="/docs/kernel/install/first-boot/" aria-current="page">First boot</a></li><li><a href="/docs/kernel/install/install-to-disk/">Install to disk</a></li><li><a href="/docs/kernel/install/troubleshooting/">Troubleshooting</a></li><li><a href="/docs/kernel/install/update/">Update</a></li><li><a href="/docs/kernel/install/recovery/">Recovery</a></li></ul></section>
+      <section class="kb-group"><h2>Using NONOS</h2><ul><li><a href="/docs/kernel/using/">Using NONOS</a></li><li><a href="/docs/kernel/using/privacy-network/">Privacy networks</a></li><li><a href="/docs/kernel/using/wifi-and-networking/">Wi-Fi and networking</a></li><li><a href="/docs/kernel/using/desktop/">The desktop</a></li><li><a href="/docs/kernel/using/files/">Files</a></li><li><a href="/docs/kernel/using/apps/">Everyday apps</a></li><li><a href="/docs/kernel/using/settings/">Settings</a></li><li><a href="/docs/kernel/using/browser/">The Browser</a></li><li><a href="/docs/kernel/using/terminal/">Terminal</a></li><li><a href="/docs/kernel/using/command-line-tools/">Command-line tools</a></li><li><a href="/docs/kernel/using/linux-programs/">Linux programs</a></li><li><a href="/docs/kernel/using/local-ai/">Local model</a></li><li><a href="/docs/kernel/using/wallet/">Wallet</a></li><li><a href="/docs/kernel/using/marketplace/">Marketplace</a></li><li><a href="/docs/kernel/using/audio/">Sound and media</a></li><li><a href="/docs/kernel/using/keyboard-layouts/">Keyboard layouts</a></li><li><a href="/docs/kernel/using/audit/">The exposure map</a></li><li><a href="/docs/kernel/using/linux-box/">Run a program in a box</a></li><li><a href="/docs/kernel/using/privacy-apps/">Privacy apps</a></li><li><a href="/docs/kernel/using/monero/">Monero wallet</a></li><li><a href="/docs/kernel/using/simplex/">SimpleX Chat</a></li><li><a href="/docs/kernel/using/darkfi/">DarkFi</a></li></ul></section>
+      <section class="kb-group"><h2>Hardware</h2><ul><li><a href="/docs/kernel/hardware/matrix/">Hardware support matrix</a></li><li><a href="/docs/kernel/hardware/report/">Reporting a machine</a></li><li><a href="/docs/kernel/hardware/coverage/">Hardware coverage map</a></li><li><a href="/docs/kernel/hardware/real-hardware-kit/">The real-hardware kit</a></li><li><a href="/docs/kernel/hardware/mainstream/">Mainstream hardware</a></li><li><a href="/docs/kernel/hardware/real-hardware-checklist/">The real-hardware checklist</a></li><li><a href="/docs/kernel/hardware/gpu/">GPUs: what NONOS drives today, and what comes next</a></li><li><a href="/docs/kernel/hardware/coverage-storage/">Coverage: Storage</a></li><li><a href="/docs/kernel/hardware/coverage-net/">Coverage: Wired Ethernet</a></li><li><a href="/docs/kernel/hardware/coverage-gpu/">Coverage: Graphics</a></li><li><a href="/docs/kernel/hardware/coverage-platform/">Coverage: Platform and IOMMU</a></li><li><a href="/docs/kernel/hardware/bring-up/">Bring-up plans</a></li><li><a href="/docs/kernel/hardware/booted/">Hardware support by class, and the gaps in order (2026-10-24)</a></li><li><a href="/docs/kernel/hardware/coverage-wifi/">Coverage: Wi-Fi</a></li><li><a href="/docs/kernel/hardware/coverage-usb/">Coverage: USB</a></li><li><a href="/docs/kernel/hardware/coverage-audio/">Coverage: Audio</a></li><li><a href="/docs/kernel/hardware/coverage-input/">Coverage: Input, EC and battery</a></li><li><a href="/docs/kernel/hardware/platform-ids/">Platform controller ids</a></li><li><a href="/docs/kernel/hardware/procedure-gop/">Procedure: the firmware framebuffer (GOP) on a real machine</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel</h2><ul><li><a href="/docs/kernel/kernel/">The kernel</a></li><li><a href="/docs/kernel/kernel/boot-handoff/">Boot handoff</a></li><li><a href="/docs/kernel/kernel/memory-and-paging/">Memory and paging</a></li><li><a href="/docs/kernel/kernel/scheduler-and-smp/">Scheduler and SMP</a></li><li><a href="/docs/kernel/kernel/syscalls/">System calls</a></li><li><a href="/docs/kernel/kernel/capabilities/">Capabilities</a></li><li><a href="/docs/kernel/kernel/ipc/">IPC</a></li><li><a href="/docs/kernel/kernel/processes-and-spawn/">Processes and capsule spawn</a></li><li><a href="/docs/kernel/kernel/iommu/">IOMMU</a></li><li><a href="/docs/kernel/kernel/hardware-broker/">The hardware broker</a></li><li><a href="/docs/kernel/kernel/frame-allocator/">Frame allocator</a></li><li><a href="/docs/kernel/kernel/futex/">Futex</a></li><li><a href="/docs/kernel/kernel/timers/">Timers and clocks</a></li><li><a href="/docs/kernel/kernel/logging/">Kernel logging</a></li><li><a href="/docs/kernel/kernel/panic-and-boot-stop/">Panic and boot stop</a></li><li><a href="/docs/kernel/kernel/pci-and-acpi/">PCI and ACPI</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel internals</h2><ul><li><a href="/docs/kernel/internals/">Kernel internals: the source map</a></li><li><a href="/docs/kernel/internals/crypto/">crypto</a></li><li><a href="/docs/kernel/internals/security/">security</a></li><li><a href="/docs/kernel/internals/capabilities/">capabilities</a></li><li><a href="/docs/kernel/internals/fs/">fs</a></li><li><a href="/docs/kernel/internals/ipc/">ipc</a></li><li><a href="/docs/kernel/internals/arch/">arch</a></li><li><a href="/docs/kernel/internals/hardware/">hardware, bus and drivers</a></li><li><a href="/docs/kernel/internals/memory/">memory</a></li><li><a href="/docs/kernel/internals/boot/">boot and entry</a></li><li><a href="/docs/kernel/internals/kernel-core/">kernel_core</a></li><li><a href="/docs/kernel/internals/process/">process, sched, smp and context</a></li><li><a href="/docs/kernel/internals/interrupts/">interrupts</a></li><li><a href="/docs/kernel/internals/syscall/">syscall and usercopy</a></li><li><a href="/docs/kernel/internals/elf/">elf</a></li><li><a href="/docs/kernel/internals/services/">services</a></li><li><a href="/docs/kernel/internals/userspace/">userspace</a></li><li><a href="/docs/kernel/internals/support/">sys, time and log</a></li></ul></section>
+      <section class="kb-group"><h2>Security</h2><ul><li><a href="/docs/kernel/security/">Security</a></li><li><a href="/docs/kernel/security/protections-and-limits/">Protections and limits</a></li><li><a href="/docs/kernel/security/boot-chain-and-signatures/">Boot chain and signatures</a></li><li><a href="/docs/kernel/security/stark-attestation/">STARK attestation</a></li><li><a href="/docs/kernel/security/rollback-protection/">Rollback protection</a></li><li><a href="/docs/kernel/security/measured-boot-and-tpm/">Measured boot and the TPM</a></li><li><a href="/docs/kernel/security/capsule-isolation/">Capsule isolation</a></li><li><a href="/docs/kernel/security/device-secrets-and-keys/">Device secrets and keys</a></li><li><a href="/docs/kernel/security/randomness-and-cryptography/">Randomness and cryptography</a></li><li><a href="/docs/kernel/security/tls-and-certificates/">TLS and certificate trust</a></li><li><a href="/docs/kernel/security/anonymity-transports/">How the Nym and Anyone transports are built</a></li><li><a href="/docs/kernel/security/checking-the-claims/">Checking the security claims yourself</a></li><li><a href="/docs/kernel/security/reporting-a-vulnerability/">Reporting a vulnerability</a></li><li><a href="/docs/kernel/security/privacy-guarantees/">Privacy guarantees</a></li><li><a href="/docs/kernel/security/checking-the-claims-attestation-proofs/">Attestation proofs verify, and altered ones are refused</a></li><li><a href="/docs/kernel/security/privacy/">Privacy: every way off the machine</a></li><li><a href="/docs/kernel/security/service-names/">Service names</a></li><li><a href="/docs/kernel/security/audits/drivers/">Driver audit, 2026-10-11</a></li></ul></section>
+      <section class="kb-group"><h2>nsh: the attested shell</h2><ul><li><a href="/docs/kernel/nsh/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire/">nsh/1 wire format</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire-session/">nsh/1 session frames</a></li><li><a href="/docs/kernel/nsh/nsh-v1-attest/">nsh/1 host attestation</a></li><li><a href="/docs/kernel/nsh/nonosatt-v5/">NONOSATT version 5</a></li><li><a href="/docs/kernel/nsh/nsh-v1-roles/">nsh/1 roles and grants</a></li><li><a href="/docs/kernel/nsh/nsh-v1-record/">nsh/1 session record</a></li><li><a href="/docs/kernel/nsh/nsh-v1-refusals/">nsh/1 refusals</a></li><li><a href="/docs/kernel/nsh/nsh-server-runbook/">nsh in the server profile: the runbook</a></li><li><a href="/docs/kernel/nsh/nsh-front-devkit/">nsh.front / nsh.attest: the in-guest nsh/1 host</a></li><li><a href="/docs/kernel/nsh/nsh-vps-runbook/">nsh on a NØNOS guest: the runbook</a></li></ul></section>
+      <section class="kb-group"><h2>Drivers</h2><ul><li><a href="/docs/kernel/drivers/">Drivers</a></li><li><a href="/docs/kernel/drivers/storage/">Storage drivers</a></li><li><a href="/docs/kernel/drivers/broker-api/">Broker API</a></li><li><a href="/docs/kernel/drivers/writing-a-driver/">Writing a driver</a></li><li><a href="/docs/kernel/drivers/platform/">Platform</a></li><li><a href="/docs/kernel/drivers/display/">Display</a></li><li><a href="/docs/kernel/drivers/audio/">Audio: Intel HD Audio</a></li><li><a href="/docs/kernel/drivers/input/">Input drivers</a></li><li><a href="/docs/kernel/drivers/usb/">USB and the xHCI host controller</a></li><li><a href="/docs/kernel/drivers/wifi/">Wi-Fi drivers</a></li><li><a href="/docs/kernel/drivers/ethernet/">Ethernet drivers</a></li></ul></section>
+      <section class="kb-group"><h2>Userland</h2><ul><li><a href="/docs/kernel/userland/">Userland</a></li><li><a href="/docs/kernel/userland/manifests-and-capabilities/">Manifests and capabilities</a></li><li><a href="/docs/kernel/userland/libc/">libc and the Rust runtimes</a></li><li><a href="/docs/kernel/userland/writing-an-app/">Writing an app</a></li><li><a href="/docs/kernel/userland/shipping-an-app/">Shipping an app</a></li><li><a href="/docs/kernel/userland/signing-and-publisher-keys/">Signing and publisher keys</a></li><li><a href="/docs/kernel/userland/ipc-services/">IPC services</a></li><li><a href="/docs/kernel/userland/prove-job/">The prover job</a></li><li><a href="/docs/kernel/userland/linux-personality/">The Linux personality</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue/">The marketplace catalogue</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue-authentication/">Catalogue authentication</a></li></ul></section>
+      <section class="kb-group"><h2>ABI</h2><ul><li><a href="/docs/kernel/abi/">The ABI</a></li><li><a href="/docs/kernel/abi/capabilities/">Capabilities ABI</a></li><li><a href="/docs/kernel/abi/broker/">Broker</a></li><li><a href="/docs/kernel/abi/syscalls/">Syscalls</a></li><li><a href="/docs/kernel/abi/errors/">Errors</a></li><li><a href="/docs/kernel/abi/ipc/">IPC</a></li><li><a href="/docs/kernel/abi/driver_broker_abi/">Driver Broker ABI</a></li></ul></section>
+      <section class="kb-group"><h2>AgentProof</h2><ul><li><a href="/docs/kernel/agentproof/policy-format/">AgentProof box policies: the nonos-box 1 file</a></li><li><a href="/docs/kernel/agentproof/receipt/">AgentProof receipt v0: the format and the offline verifier</a></li><li><a href="/docs/kernel/agentproof/quickstart/">AgentProof quickstart: run an agent in a box and read what it tried</a></li><li><a href="/docs/kernel/agentproof/gauntlet/">The AgentProof Gauntlet: run an agent in a box on every change</a></li><li><a href="/docs/kernel/agentproof/receipt-verify/">The AgentProof receipt verifier</a></li></ul></section>
+      <section class="kb-group"><h2>Marketplace</h2><ul><li><a href="/docs/kernel/market/app-images/">App images: building and re-pinning one</a></li><li><a href="/docs/kernel/market/catalogue-boot-plan/">05: the boot plan for the 17 catalogue apps (0.9.3)</a></li></ul></section>
+      <section class="kb-group"><h2>Build</h2><ul><li><a href="/docs/kernel/build/">Build NONOS</a></li><li><a href="/docs/kernel/build/profiles/">Profiles</a></li><li><a href="/docs/kernel/build/reproducible-builds/">Reproducible builds</a></li><li><a href="/docs/kernel/build/sbom/">SBOM</a></li><li><a href="/docs/kernel/build/toolchain/">Toolchain</a></li><li><a href="/docs/kernel/build/host-tools/">Host tools</a></li><li><a href="/docs/kernel/build/ci/">CI</a></li><li><a href="/docs/kernel/build/nix-flake/">The Nix flake</a></li><li><a href="/docs/kernel/build/make-targets/">Make targets</a></li><li><a href="/docs/kernel/build/seal/">The seal</a></li><li><a href="/docs/kernel/build/reproduce-the-proofs/">Reproduce the proofs</a></li><li><a href="/docs/kernel/build/dev-mirror/">The development mirror</a></li><li><a href="/docs/kernel/build/feature-inventory/">Features: what the default image carries, and what it does not</a></li></ul></section>
+      <section class="kb-group"><h2>Release notes</h2><ul><li><a href="/docs/kernel/release/0.9.3/">NONOS 0.9.3 release notes</a></li><li><a href="/docs/kernel/release/0.9.2/">NONOS 0.9.2 release notes</a></li><li><a href="/docs/kernel/release/0.9.3.5/">NØNOS 0.9.3.5 (development state, BETA)</a></li><li><a href="/docs/kernel/release/nonos-harden/">nonos-harden: one GO or NO-GO before an image touches a machine</a></li></ul></section>
+      <section class="kb-group"><h2>Contributing</h2><ul><li><a href="/docs/kernel/contributing/">Contributing to NONOS</a></li><li><a href="/docs/kernel/contributing/tests-and-proofs/">Tests and proofs</a></li><li><a href="/docs/kernel/contributing/code-style/">Code style</a></li><li><a href="/docs/kernel/contributing/commits/">Commits</a></li><li><a href="/docs/kernel/contributing/review/">Review</a></li><li><a href="/docs/kernel/contributing/code-style-ui-copy/">Code style: UI copy</a></li></ul></section>
+      <section class="kb-group"><h2>Architectures</h2><ul><li><a href="/docs/kernel/architectures/">Architectures</a></li><li><a href="/docs/kernel/architectures/x86_64/">x86_64</a></li><li><a href="/docs/kernel/architectures/aarch64/">aarch64</a></li><li><a href="/docs/kernel/architectures/riscv64/">riscv64</a></li><li><a href="/docs/kernel/architectures/platform-state/">Platform state: CPU architectures, many cores, GPU</a></li></ul></section>
+    </div>
+  </aside>
+  <div class="kb-scrim" aria-hidden="true"></div>
+  <main class="kb-main" id="kb-content">
+  <article class="kb-article" id="top">
+    <nav class="kb-crumbs" aria-label="Where this page is"><a href="/docs/">Documentation</a><i>/</i><span>Install</span></nav>
+    <h1 class="kb-title">First boot</h1>
+    <p class="kb-lede">Then Boot modes and First boot. Once the desktop is up, Using NONOS takes over, with Wi-Fi and networking for getting online.</p>
+    <div class="kb-meta">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>10 min read</span>
+      <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/install/first-boot.md" target="_blank" rel="noopener" title="The page as committed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M2 12h6.5M15.5 12H22"/></svg>637b04b</a>
+      <a href="https://github.com/NON-OS/microkernel/edit/main/docs/install/first-boot.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a>
+    </div>
+    <details class="kb-toc-m"><summary>On this page</summary><ol><li class="l2"><a href="#what-starts-before-setup">What starts before setup</a></li><li class="l2"><a href="#keys-in-setup">Keys in setup</a></li><li class="l2"><a href="#the-steps">The steps</a></li><li class="l2"><a href="#what-is-kept-and-where">What is kept, and where</a></li><li class="l2"><a href="#when-setup-cannot-start">When setup cannot start</a></li><li class="l2"><a href="#after-setup">After setup</a></li><li class="l2"><a href="#where-this-comes-from">Where this comes from</a></li><li class="l2"><a href="#see-also">See also</a></li></ol></details>
+    <div class="kb-prose">
+<p>Answer the thirteen steps of first-boot setup, in order: what each answer changes, and where it is kept.</p>
+<h2 id="what-starts-before-setup" class="kb-h">What starts before setup<a class="kb-anchor" href="#what-starts-before-setup" aria-label="Link to this section">#</a></h2>
+<p>After the boot menu, the loader checks the kernel, shows its proofs panel for a moment and hands over. The kernel starts the compositor and the input router, and setup runs on them before any desktop app.</p>
+<p>Setup does not run:</p>
+<ul>
+<li>on a Recovery boot, which goes straight to the desktop with a Terminal open;</li>
+<li>when the disk this boot came from keeps setup's answers, as a disk the installer wrote does: setup restores them and exits without drawing, and the kernel log says <code>[SETUP] kept from an earlier boot; starting the desktop</code>, or <code>opening the installer</code> on a boot from the menu's <code>Install NØNOS</code> entry. A stick keeps none, so it runs setup on every boot; one that kept answers under an earlier release keeps skipping setup until the image is written to it again;</li>
+<li>on an image built with <code>install = false</code> in <code>nonos.toml</code>, which has no setup and no installer.</li>
+</ul>
+<p>There is no login and no password. The <code>login</code> service starts with nothing on screen, and no program in this release asks it to start or end a session.</p>
+<h2 id="keys-in-setup" class="kb-h">Keys in setup<a class="kb-anchor" href="#keys-in-setup" aria-label="Link to this section">#</a></h2>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enter</td>
+<td>go to the next step</td>
+</tr>
+<tr>
+<td>Escape</td>
+<td>go back to the step before</td>
+</tr>
+<tr>
+<td>Up and Down, or <code>k</code> and <code>j</code></td>
+<td>move in a list</td>
+</tr>
+<tr>
+<td>Home and End</td>
+<td>jump to either end of a list</td>
+</tr>
+<tr>
+<td>a digit</td>
+<td>pick that row of a list</td>
+</tr>
+<tr>
+<td>Ctrl+Alt+Space</td>
+<td>cycle the keyboard layout, at any time, in the PS/2 and the USB keyboard drivers alike</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-steps" class="kb-h">The steps<a class="kb-anchor" href="#the-steps" aria-label="Link to this section">#</a></h2>
+<ol type="1">
+<li><p>Keyboard. Six layouts: US QWERTY, UK, German, French AZERTY, Italian and Spanish, the ones the keyboard drivers have tables for. The choice takes effect when you press Enter. See <a href="/docs/kernel/using/keyboard-layouts/">Keyboard layouts</a>.</p></li>
+<li><p>Your name. The account name the Terminal shows as name@host: lowercase letters, digits, <code>-</code> and <code>_</code>, starting with a letter, 1 to 32 characters. Left empty, it is <code>nonos</code>. A refused key is named on the screen.</p></li>
+<li><p>Time zone. Whole hours from UTC, from UTC-12 to UTC+14, for the menu bar clock. <code>j</code> or Down adds an hour, and <code>k</code> or Up takes one off.</p></li>
+<li><p>Mode. Where this machine keeps what you do:</p>
+<ul>
+<li><code>Amnesic (default)</code>: RAM only. Nothing is written to any disk, and setup runs again on the next boot.</li>
+<li><code>USB live (unavailable)</code>: cannot be chosen. It would keep an encrypted volume on the boot stick, and its screen says why it cannot: NONOS keeps state only on an NVMe, SATA or virtio disk today, and has no passphrase-keyed volume. It is the one mode that would keep the answers on the stick itself.</li>
+<li><code>Install to this computer</code>: opens the installer when setup ends. Your answers are held in memory, and the installer writes them into the <a href="/docs/kernel/overview/glossary/#store">package store</a> of the disk it installs, so setup does not run there. The disk this boot came from keeps none of them: started from the stick again, NONOS is amnesic and runs setup.</li>
+</ul>
+<p>After the boot menu's <code>Install NØNOS</code> entry, this step starts on Install.</p></li>
+<li><p>Network. The first row is <code>No network (default, private)</code>. Under it come up to six Wi-Fi networks the card has heard, strongest first. The list refreshes every 2 seconds, and <code>s</code> looks again.</p>
+<ul>
+<li>Enter on an open network sends the join at once, but the join fails: the drivers' join engine refuses a network with no RSN element.</li>
+<li>A secured network asks for its passphrase: 8 to 63 characters, or a 64-digit hex key, shown as stars. Tab shows it, Escape clears it, Enter joins. A join takes up to 30 seconds. A failed join says why and wipes what you typed.</li>
+<li>With the Install mode chosen, <code>r</code> remembers the joined network, sealed with a key the <a href="/docs/kernel/overview/glossary/#tpm">TPM</a> derives. It is kept in the stick's store, and the installer does not carry it to the disk it writes, so join again from Settings once the installed system boots.</li>
+<li>The step's own note reads <code>Enterprise (802.1X) networks cannot be joined.</code> WPA2- and WPA3-Personal networks are joined: SAE whenever the access point offers it, and a network saved as WPA3 is never joined with WPA2 (<code>userland/nonos_wifi_core/src/rsn/select/joinpolicy.rs</code>).</li>
+<li>A wired card is used as soon as a cable is plugged in, without asking. On QEMU, virtio-net, e1000, e1000e, igb, RTL8139, PCnet, vmxnet3 and Tulip each got an address that way (<code>docs/release-evidence/0.9.3/drivers/</code>). The RTL8169 driver's fix for <a href="/docs/kernel/drivers/ethernet/#the-receive-fault">the receive fault</a> is proven on the host only, since QEMU has no model of that chip.</li>
+</ul>
+<p>On Safe Mode and Air-Gapped boots the step says <code>This boot runs no network: the boot menu chose it.</code> See <a href="/docs/kernel/using/wifi-and-networking/">Wi-Fi and networking</a>.</p></li>
+<li><p>Network route. Which network the browser and the Terminal use. The screen describes Qwen downloads under each choice, but they do not follow it: downloads for an install, a Qwen model or a Linux package go over the <a href="/docs/kernel/overview/glossary/#anyone-network">Anyone network</a> whatever this step says, unless you ask for one download to go direct.</p>
+<ul>
+<li><code>Nym mixnet (default)</code>: hides who you talk to, even from someone watching the whole internet. Pages and downloads are slow.</li>
+<li><code>Anyone network</code>: onion routing through three relays, much faster than the mixnet. Someone watching both ends at once could match the traffic.</li>
+<li><code>Direct</code>: no anonymity network. Every site and your own network see this machine's address. The wallet still reads the chain over <a href="/docs/kernel/overview/glossary/#nym-mixnet">Nym</a> or Anyone.</li>
+</ul>
+<p>A route that fails never falls back to another, and Settings changes the choice later. See <a href="/docs/kernel/using/privacy-network/">Privacy networks</a>.</p></li>
+<li><p>Privacy. Three statements, with no switch:</p>
+<ul>
+<li>The e1000, RTL8169 and RTL8821CE drivers send from a random MAC address drawn at each start. So do the RTL8139, virtio-net and iwlwifi drivers, which the screen does not name.</li>
+<li>Shutdown and reboot wipe process memory, kernel stacks and held keys. The <a href="/docs/kernel/overview/glossary/#data-volume">data volume</a> key and a few other kernel statics stay. The desktop's Power Off and the installers' restart run that wipe (<a href="/docs/kernel/security/device-secrets-and-keys/#wiped-at-shutdown-and-reboot">Device secrets and keys</a>).</li>
+<li>NONOS has no telemetry.</li>
+</ul></li>
+<li><p>Appearance. Which of the four wallpapers this machine keeps, and which one is the desktop's: <code>Canyon neon</code> until you pick another. Space keeps or drops the highlighted one, <code>a</code> keeps them all, <code>n</code> keeps only the desktop's, and Enter makes the highlighted one the desktop's and goes on.</p></li>
+<li><p>Qwen model. Which Qwen tier the Terminal's <code>qwen</code> runs when you name none. The list starts with <code>None for now</code>, then the tiers that fit this machine's memory, smallest first. The step starts on Qwen3 0.6B, the tier the stick carries, when it fits, and otherwise on the largest tier that fits. On an amnesic stick the model is held in memory and is gone at power off. With no NONOS disk at all, no tier is offered. See <a href="/docs/kernel/using/local-ai/">Local AI</a>.</p></li>
+<li><p>Apps. Each optional app is on until you turn it off with Space. An app turned off is not started, and its dock icon does not open it. With Linux and Qwen off, <code>qwen</code> and Linux packages do not run. Required apps are listed without a switch. On a Safe Mode boot no optional app starts, whatever this step says.</p></li>
+<li><p>Installed software. <code>Only NONOS software</code>, the default, or <code>Also software installed here</code>, which lets programs from the Marketplace run. The screen notes that this machine proves them.</p></li>
+<li><p>Computer name. The host in name@host: lowercase letters, digits and <code>-</code>, starting with a letter and ending with a letter or digit, up to 63 characters. Left empty, it is <code>nonos</code>.</p></li>
+<li><p>Review. Your answers in a table, and lines that say what is kept. Enter applies them and starts the desktop, or opens the installer on Install. If the settings service refused an answer, the screen names it once, after <code>Not applied to this session:</code>, and the next Enter goes on without it.</p></li>
+</ol>
+<h2 id="what-is-kept-and-where" class="kb-h">What is kept, and where<a class="kb-anchor" href="#what-is-kept-and-where" aria-label="Link to this section">#</a></h2>
+<p>Every answer is handed to the settings service, which applies it to this session in either mode. What reaches a disk depends on the Mode step:</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>What</th>
+<th>Path</th>
+<th>When it is written</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The answers: keyboard, time zone, wallpaper and the wallpapers kept, name, Qwen tier, apps turned off, computer name, network route</td>
+<td><code>/nonos/setup/answers</code></td>
+<td>Never to the disk this boot came from. Amnesic and Install hold them in memory, and the installer writes them to the disk it installs. Gone at shutdown</td>
+</tr>
+<tr>
+<td>The marker that setup is done</td>
+<td><code>/nonos/setup/done</code></td>
+<td>Never to the disk this boot came from. The installer writes it beside the answers on the disk it installs</td>
+</tr>
+<tr>
+<td>Consent to run installed software</td>
+<td><code>/nonos/consent/local.token</code></td>
+<td>Install, with <code>Also software installed here</code> chosen: to the store of the disk this boot came from. The installer does not carry it</td>
+</tr>
+<tr>
+<td>A remembered Wi-Fi network</td>
+<td><code>/nonos/wifi/saved</code></td>
+<td>Install, with <code>r</code> checked and a TPM present: to the store of the disk this boot came from. The installer does not carry it</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>The answers and the marker reach the installed disk together, in the store the installer writes.</li>
+<li>The answers and the marker are not encrypted. The store is written to the disk as it is.</li>
+<li>The Wi-Fi passphrase is never written in the clear. It is shown as stars, never sent to the console, and wiped from memory on Escape, after a failed join, and once review has used it.</li>
+<li>Until you install, your answers are only in memory. The installer carries them to the disk it writes, so setup does not run there, and the stick keeps none: started from it again, NONOS runs setup.</li>
+<li>A stick that kept answers under an earlier release skips setup until the image is written to it again: a freshly written store holds no answers.</li>
+</ul>
+<h2 id="when-setup-cannot-start" class="kb-h">When setup cannot start<a class="kb-anchor" href="#when-setup-cannot-start" aria-label="Link to this section">#</a></h2>
+<p>Setup first waits up to 30 seconds for this boot's store to load. If setup cannot draw at all, it writes <code>[SETUP] not started:</code> and the reason to the kernel log, and the desktop starts without it.</p>
+<h2 id="after-setup" class="kb-h">After setup<a class="kb-anchor" href="#after-setup" aria-label="Link to this section">#</a></h2>
+<figure class="kb-mmd"><div class="kb-mmd-in"><svg style="--w:293.96875px" aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 293.96875 580.734375" height="580.734375" class="flowchart" xmlns="http://www.w3.org/2000/svg" id="mab2324364a"><style>#mab2324364a{font-family:Geist,system-ui,sans-serif;font-size:14px;fill:#0a0b0d;}#mab2324364a .error-icon{fill:#fafbfc;}#mab2324364a .error-text{fill:#050403;stroke:#050403;}#mab2324364a .edge-thickness-normal{stroke-width:1px;}#mab2324364a .edge-thickness-thick{stroke-width:3.5px;}#mab2324364a .edge-pattern-solid{stroke-dasharray:0;}#mab2324364a .edge-thickness-invisible{stroke-width:0;fill:none;}#mab2324364a .edge-pattern-dashed{stroke-dasharray:3;}#mab2324364a .edge-pattern-dotted{stroke-dasharray:2;}#mab2324364a .marker{fill:#7a808a;stroke:#7a808a;}#mab2324364a .marker.cross{stroke:#7a808a;}#mab2324364a svg{font-family:Geist,system-ui,sans-serif;font-size:14px;}#mab2324364a p{margin:0;}#mab2324364a .label{font-family:Geist,system-ui,sans-serif;color:#0a0b0d;}#mab2324364a .cluster-label text{fill:#050403;}#mab2324364a .cluster-label span{color:#050403;}#mab2324364a .cluster-label span p{background-color:transparent;}#mab2324364a .label text,#mab2324364a span{fill:#0a0b0d;color:#0a0b0d;}#mab2324364a .node rect,#mab2324364a .node circle,#mab2324364a .node ellipse,#mab2324364a .node polygon,#mab2324364a .node path{fill:#f7f8fa;stroke:#a3a9b3;stroke-width:1px;}#mab2324364a .rough-node .label text,#mab2324364a .node .label text,#mab2324364a .image-shape .label,#mab2324364a .icon-shape .label{text-anchor:middle;}#mab2324364a .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#mab2324364a .rough-node .label,#mab2324364a .node .label,#mab2324364a .image-shape .label,#mab2324364a .icon-shape .label{text-align:center;}#mab2324364a .node.clickable{cursor:pointer;}#mab2324364a .root .anchor path{fill:#7a808a!important;stroke-width:0;stroke:#7a808a;}#mab2324364a .arrowheadPath{fill:#000000;}#mab2324364a .edgePath .path{stroke:#7a808a;stroke-width:2.0px;}#mab2324364a .flowchart-link{stroke:#7a808a;fill:none;}#mab2324364a .edgeLabel{background-color:#ffffff;text-align:center;}#mab2324364a .edgeLabel p{background-color:#ffffff;}#mab2324364a .edgeLabel rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#mab2324364a .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#mab2324364a .cluster rect{fill:#fafbfc;stroke:#d4d8df;stroke-width:1px;}#mab2324364a .cluster text{fill:#050403;}#mab2324364a .cluster span{color:#050403;}#mab2324364a div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Geist,system-ui,sans-serif;font-size:12px;background:#fafbfc;border:1px solid hsl(210, 0%, 88.431372549%);border-radius:2px;pointer-events:none;z-index:100;}#mab2324364a .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#0a0b0d;}#mab2324364a rect.text{fill:none;stroke-width:0;}#mab2324364a .icon-shape,#mab2324364a .image-shape{background-color:#ffffff;text-align:center;}#mab2324364a .icon-shape p,#mab2324364a .image-shape p{background-color:#ffffff;padding:2px;}#mab2324364a .icon-shape rect,#mab2324364a .image-shape rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#mab2324364a :root{--mermaid-font-family:Geist,system-ui,sans-serif;}</style><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mab2324364a_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="mab2324364a_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="mab2324364a_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="mab2324364a_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mab2324364a_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="mab2324364a_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#mab2324364a_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_review_mode_0" d="M106.797,59L106.797,63.167C106.797,67.333,106.797,75.667,106.867,83.417C106.937,91.167,107.078,98.334,107.148,101.917L107.218,105.501"></path><path marker-end="url(#mab2324364a_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_mode_desk_1" d="M81.805,202.742L74.072,212.824C66.339,222.906,50.872,243.07,43.139,263.319C35.406,283.568,35.406,303.901,35.406,324.234C35.406,344.568,35.406,364.901,35.406,385.234C35.406,405.568,35.406,425.901,35.406,444.484C35.406,463.068,35.406,479.901,40.752,492.099C46.098,504.298,56.79,511.861,62.137,515.643L67.483,519.424"></path><path marker-end="url(#mab2324364a_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_mode_held_2" d="M132.789,202.742L140.355,212.824C147.922,222.906,163.055,243.07,170.621,258.402C178.188,273.734,178.188,284.234,178.188,289.484L178.188,294.734"></path><path marker-end="url(#mab2324364a_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_held_inst_3" d="M178.188,349.734L178.188,355.651C178.188,361.568,178.188,373.401,178.188,384.568C178.188,395.734,178.188,406.234,178.188,411.484L178.188,416.734"></path><path marker-end="url(#mab2324364a_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_inst_desk_4" d="M178.188,471.734L178.188,475.901C178.188,480.068,178.188,488.401,172.841,496.349C167.495,504.298,156.803,511.861,151.457,515.643L146.111,519.424"></path></g><g class="edgeLabels"><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g transform="translate(35.40625, 385.234375)" class="edgeLabel"><g transform="translate(-27.40625, -10.5)" class="label"><foreignObject height="21" width="54.8125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Amnesic</p></span></div></foreignObject></g></g><g transform="translate(178.1875, 263.234375)" class="edgeLabel"><g transform="translate(-19.4765625, -10.5)" class="label"><foreignObject height="21" width="38.953125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Install</p></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(106.796875, 33.5)" id="flowchart-review-454" class="node default"><rect height="51" width="106.359375" y="-25.5" x="-53.1796875" style="" class="basic label-container"></rect><g transform="translate(-23.1796875, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="46.359375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Review</p></span></div></foreignObject></g></g><g transform="translate(106.796875, 168.3671875)" id="flowchart-mode-455" class="node default"><polygon transform="translate(-59.3671875,59.3671875)" class="label-container" points="59.3671875,0 118.734375,-59.3671875 59.3671875,-118.734375 0,-59.3671875"></polygon><g transform="translate(-33.8671875, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="67.734375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Mode step</p></span></div></foreignObject></g></g><g transform="translate(106.796875, 547.234375)" id="flowchart-desk-457" class="node default"><rect height="51" width="112.046875" y="-25.5" x="-56.0234375" style="" class="basic label-container"></rect><g transform="translate(-26.0234375, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="52.046875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>desktop</p></span></div></foreignObject></g></g><g transform="translate(178.1875, 324.234375)" id="flowchart-held-459" class="node default"><rect height="51" width="215.5625" y="-25.5" x="-107.78125" style="" class="basic label-container"></rect><g transform="translate(-77.78125, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="155.5625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>answers held in memory</p></span></div></foreignObject></g></g><g transform="translate(178.1875, 446.234375)" id="flowchart-inst-461" class="node default"><rect height="51" width="111.53125" y="-25.5" x="-55.765625" style="" class="basic label-container"></rect><g transform="translate(-25.765625, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="51.53125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>installer</p></span></div></foreignObject></g></g></g></g></g></svg></div><button class="kb-zoom" type="button" aria-label="Open the diagram full size"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></figure>
+<p>Amnesic starts the desktop. Install holds the answers in memory for the installer, then hands the whole screen to it with no desktop behind it. If you leave the installer without installing, the desktop starts.</p>
+<h2 id="where-this-comes-from" class="kb-h">Where this comes from<a class="kb-anchor" href="#where-this-comes-from" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>What starts before setup
+<ul>
+<li>The proofs panel before the handoff: <code>show_proofs</code>, <code>nonos-bootloader/src/display/boot/proofs/show.rs:32-47</code>.</li>
+<li>Setup before any desktop app, and none on Recovery: <code>spawn_desktop</code> and <code>skips_setup</code>, <code>src/userspace/init/spawn_plan/wizard_plan.rs:27-38</code>.</li>
+<li>Kept answers skip setup: <code>already_done</code> and <code>install_boot</code>, <code>userland/capsule_setup_wizard/src/main.rs:29-42</code>.</li>
+<li>No setup with <code>install = false</code>: <code>installFeatures</code>, <code>tools/nix/config.nix:143</code>.</li>
+<li>The <code>login</code> service starts clear: <code>paint_clear</code>, <code>userland/capsule_login/src/setup/run.rs:37-39</code>.</li>
+</ul></li>
+<li>Keys in setup
+<ul>
+<li>Enter and Escape: <code>default_key</code>, <code>userland/capsule_setup_wizard/src/server/step.rs:23-28</code>.</li>
+<li>Moving in a list: <code>list_nav</code>, <code>userland/capsule_setup_wizard/src/server/step.rs:31-58</code>.</li>
+<li>Ctrl+Alt+Space: <code>cycle</code>, <code>userland/capsule_driver_ps2_input/src/poll/absorb.rs:66-74</code>, <code>userland/capsule_driver_usb_hid/src/hid/keyboard/push_key.rs:26-29</code>.</li>
+</ul></li>
+<li>The steps
+<ul>
+<li>The step names: <code>STEP_LABELS</code>, <code>userland/capsule_setup_wizard/src/render/theme.rs:29</code>; each screen is a file under <code>userland/capsule_setup_wizard/src/render/screens/</code>.</li>
+<li>Keyboard layouts: <code>POLICY_LAYOUTS</code>, <code>userland/nonos_keymap/src/policy.rs:28</code>.</li>
+<li>Time zone keys: <code>on_key</code>, <code>userland/capsule_setup_wizard/src/render/screens/timezone.rs:44-50</code>.</li>
+<li>The three modes: <code>MODES</code>, <code>userland/capsule_setup_wizard/src/render/screens/mode.rs:17-18</code>, and the start on Install, <code>mode_sel</code>, <code>userland/capsule_setup_wizard/src/state.rs:70</code>.</li>
+<li>The network list, every 2 seconds, strongest first: <code>POLL_MS</code> and <code>refresh</code>, <code>userland/capsule_setup_wizard/src/network/poll.rs:13-55</code>.</li>
+<li>Open networks refused: <code>OpenNetwork</code>, <code>userland/nonos_wifi_core/src/mlme/beacon.rs:50-51</code>.</li>
+<li>The remembered network stays behind: <code>gather</code>, <code>userland/nonos_disk/src/carry/gather.rs:35-90</code>.</li>
+<li>Downloads over Anyone: <code>for_installs</code>, <code>userland/nonos_route_link/src/chosen.rs:50-52</code>.</li>
+<li>The privacy statements: <code>FACTS</code>, <code>userland/capsule_setup_wizard/src/render/screens/privacy.rs:10-18</code>.</li>
+<li>Random MAC addresses: <code>draw</code>, <code>userland/capsule_driver_e1000/src/init/station_address.rs:24-26</code>; <code>program</code>, <code>userland/capsule_driver_rtl8169/src/init/mac.rs:27-29</code>; <code>draw</code>, <code>userland/capsule_driver_rtl8821ce/src/station.rs:24-26</code>; for the drivers the screen does not name, <code>apply</code>, <code>userland/nonos_mac/src/local.rs:53</code>.</li>
+<li>The Qwen step's starting row: <code>default_row</code>, <code>userland/capsule_setup_wizard/src/qwen/default.rs:78-86</code>, and <code>STICK_TIER</code>, <code>userland/capsule_model_fetch/src/need.rs:96</code>.</li>
+<li>Installed software: <code>MODES</code>, <code>userland/capsule_setup_wizard/src/render/screens/local_software.rs:24-30</code>.</li>
+<li>A refused answer named once on Review: <code>unsaved_told</code>, <code>userland/capsule_setup_wizard/src/render/screens/review.rs:69-80</code>.</li>
+</ul></li>
+<li>What is kept, and where
+<ul>
+<li>Applied to this session: <code>commit</code>, <code>userland/capsule_setup_wizard/src/render/screens/commit.rs:21</code>.</li>
+<li>Where the answers go by mode, Install holding them in memory: <code>answers_for</code>, <code>userland/capsule_setup_wizard/src/keep/choice.rs:43-49</code>, and <code>stage</code>, <code>userland/capsule_setup_wizard/src/keep/save.rs:52-66</code>.</li>
+<li>The installer adds the marker beside the answers: <code>carry</code>, <code>userland/nonos_disk/src/carry/setup.rs:42-49</code>.</li>
+<li>The paths: <code>ANSWERS_PATH</code> and <code>DONE_PATH</code>, <code>userland/policy_proto/src/setup_record/layout.rs:33-34</code>; <code>TOKEN</code>, <code>userland/capsule_setup_wizard/src/consent/restore.rs:24</code>; <code>PATH</code>, <code>userland/nonos_wifi_client/src/saved/file.rs:21</code>.</li>
+<li>Answers first, marker last, in the one mode that would keep them on this disk, USB live: <code>save</code>, <code>userland/capsule_setup_wizard/src/keep/save.rs:30-45</code>.</li>
+<li>The store written as it is: <code>block_device::write</code>, <code>src/syscall/microkernel/store_write.rs:55</code>.</li>
+</ul></li>
+<li>When setup cannot start
+<ul>
+<li>The 30-second wait: <code>STORE_WAIT_MS</code>, <code>userland/capsule_setup_wizard/src/keep/skip.rs:29</code>.</li>
+<li>The <code>[SETUP] not started:</code> line: <code>say</code>, <code>userland/capsule_setup_wizard/src/main.rs:51-53</code>.</li>
+</ul></li>
+<li>After setup
+<ul>
+<li>Install hands the screen to the installer: <code>Ended::Installer</code> and <code>hand_over</code>, <code>src/userspace/init/supervisor/after_setup.rs:37-44</code>.</li>
+<li>Leaving the installer starts the desktop: <code>spawn_post_wizard</code>, <code>src/userspace/init/supervisor/after_install.rs:41-46</code>.</li>
+</ul></li>
+</ul>
+<h2 id="see-also" class="kb-h">See also<a class="kb-anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="/docs/kernel/install/boot-modes/">Boot modes</a></li>
+<li><a href="/docs/kernel/install/install-to-disk/">Install to disk</a></li>
+<li><a href="/docs/kernel/using/desktop/">The desktop</a></li>
+<li><a href="/docs/kernel/using/settings/">Settings</a></li>
+<li><a href="/docs/kernel/using/keyboard-layouts/">Keyboard layouts</a></li>
+</ul>
+    </div>
+    <nav class="kb-pager" aria-label="Previous and next page"><a class="kb-pg prev" href="/docs/kernel/install/boot-modes/" rel="prev"><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Previous</small><b>Boot modes</b></a><a class="kb-pg next" href="/docs/kernel/install/install-to-disk/" rel="next"><small>Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small><b>Install to disk</b></a></nav>
+    <footer class="kb-foot">
+      <p>Documentation for NØNOS 0.9.3.5. Rendered from <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/install/first-boot.md" target="_blank" rel="noopener">docs/install/first-boot.md</a> in NON-OS/microkernel at commit
+      <code>637b04b</code>, 2026-11-08. Where a page and the code disagree, the code is what runs.</p>
+    </footer>
+  </article>
+  <aside class="kb-toc" aria-label="On this page"><div class="kb-toc-in"><p>On this page</p><ol><li class="l2"><a href="#what-starts-before-setup">What starts before setup</a></li><li class="l2"><a href="#keys-in-setup">Keys in setup</a></li><li class="l2"><a href="#the-steps">The steps</a></li><li class="l2"><a href="#what-is-kept-and-where">What is kept, and where</a></li><li class="l2"><a href="#when-setup-cannot-start">When setup cannot start</a></li><li class="l2"><a href="#after-setup">After setup</a></li><li class="l2"><a href="#where-this-comes-from">Where this comes from</a></li><li class="l2"><a href="#see-also">See also</a></li></ol><div class="kb-toc-acts"><a href="https://github.com/NON-OS/microkernel/edit/main/docs/install/first-boot.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a><a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Back to top</a></div></div></aside>
+</main>
+</div>
+<div class="kb-search" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="kb-search-box">
+    <label class="kb-search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" placeholder="Search every page" autocomplete="off" spellcheck="false" aria-label="Search every page"><kbd>esc</kbd></label>
+    <div class="kb-results" role="listbox"></div>
+    <p class="kb-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></p>
+  </div>
+</div>
+<div class="kb-lightbox" hidden><button class="kb-icon kb-lb-close" type="button" aria-label="Close">×</button><div class="kb-lb-in"></div></div>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" class="js roadmap" data-v="202610102033">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security policy. · NØNOS</title>
+<meta name="description" content="How to report a vulnerability in NØNOS privately, what is in scope, and what to expect after you report.">
+<link rel="icon" href="/assets/img/favicon.svg?v=202610102033" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/GeistVariable.woff2?v=202610102033" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v=202610102033">
+<link rel="stylesheet" href="/css/roadmap.css?v=202610102033">
+<link rel="stylesheet" href="/css/pages.css?v=202610102033">
+<link rel="stylesheet" href="/css/art.css?v=20261022b">
+
+
+<link rel="canonical" href="https://nonos.software/security-policy/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NØNOS">
+<meta property="og:title" content="Security policy.">
+<meta property="og:description" content="How to report a vulnerability in NØNOS privately, what is in scope, and what to expect after you report.">
+<meta property="og:url" content="https://nonos.software/security-policy/">
+<meta property="og:image" content="https://nonos.software/assets/art/nonos-vault-og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Security policy.">
+<meta name="twitter:description" content="How to report a vulnerability in NØNOS privately, what is in scope, and what to expect after you report.">
+<meta name="twitter:image" content="https://nonos.software/assets/art/nonos-vault-og-1200x630.jpg">
+
+</head>
+<body class="rm doc">
+<div class="progress" aria-hidden="true"><i id="progress"></i></div>
+<header class="mast">
+  <a class="brand" href="/" aria-label="NØNOS home"><svg class="mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></a>
+  <nav class="mast-nav" aria-label="Primary">
+    <a class="pill light" href="/">Home <i class="dot"></i></a>
+    <a class="pill dark" href="/download/">Get 0.9.3.5 <i class="dot"></i></a>
+  </nav>
+</header>
+
+<main class="pg-doc">
+  <section class="pg-plate"><picture class="art-bg"><source type="image/webp" srcset="/assets/art/nonos-vault-1200.webp 1200w, /assets/art/nonos-vault-2400x1350.webp 2400w" sizes="100vw"><img src="/assets/art/nonos-vault-2400x1350.jpg" width="2400" height="1350" alt="A sealed vault door the size of a wall, the NØNOS mark glowing at its centre." fetchpriority="high" decoding="async"></picture>
+    <div class="pg-plate-in">
+      <p class="n">Security · responsible disclosure</p>
+      <h1 class="display pg-title">Security policy.</h1>
+    </div>
+  </section>
+  <section class="pg-lead">
+    <svg class="stroke pg-stroke" viewBox="0 0 380 120" aria-hidden="true"><path pathLength="1" d="M4 90 C 60 20, 120 140, 180 70 S 300 30, 372 60"/></svg>
+    <p class="lede pg-lede">How to report a vulnerability in NØNOS privately, what is in scope, and what to expect after you report.</p>
+  </section>
+  <article class="pg-body rm-body">
+<p>NØNOS is built to hold keys and sign transactions, so security reports are taken seriously and handled privately. If you have found a vulnerability, please disclose it to us before making it public.</p>
+<div class="pg-h2"><svg class="stroke pg-stroke" viewBox="0 0 380 120" aria-hidden="true"><path pathLength="1" d="M6 60 C 120 6, 200 120, 372 40"/></svg><h2>Report privately</h2></div>
+<p>There are two private channels and either is fine.</p>
+<ul><li><strong>GitHub</strong>, if you already have an account. Open a private report from the Security tab of the <a href="https://github.com/NON-OS">kernel repository</a>. It stays between you and the maintainers, and it keeps the report, the fix and the advisory in one place.</li><li><strong>Email</strong>, if you prefer: <a href="mailto:team@nonos.systems">team@nonos.systems</a>.</li></ul>
+<p>Either way, please include a description of the issue and where it is, the steps to reproduce it, the impact you believe it has, and anything that would help us confirm it: a proof of concept, logs, the commit you tested.</p>
+<blockquote><p>Do not open a public GitHub issue, a pull request, or a social post for a security problem. Give us a chance to fix it first.</p></blockquote>
+<h2>What is in scope</h2>
+<ul><li>The kernel and the trusted path: the bootloader, signature verification, the capability system, the syscall boundary, the hardware broker.</li><li>The crypto stack and the attestation gate.</li><li>The host signing and verification tools.</li><li>The NOX contracts, the staking console and the verify page.</li><li>The live in-browser boot service, including guest isolation.</li></ul>
+<p>Out of scope: the marketing site content, third-party services we link to, and issues that require an already-compromised host or physical access.</p>
+<div class="pg-h2"><svg class="stroke pg-stroke" viewBox="0 0 380 120" aria-hidden="true"><path pathLength="1" d="M4 90 C 60 20, 120 140, 180 70 S 300 30, 372 60"/></svg><h2>What to expect</h2></div>
+<ul><li>We acknowledge reports and work with you on a fix and a disclosure timeline.</li><li>Credit is given to reporters who want it, once a fix has shipped.</li><li>The project is AGPL and run by a small team, so we ask for reasonable time to patch before public disclosure.</li></ul>
+<h2>Verify what you run</h2>
+<p>Much of the trust model is designed so you do not have to take our word for it. Every release carries SHA-256 and BLAKE3 checksums, and the trust chain verifies from a clean checkout: rebuild the kernel from the tagged source and compare it with ours, then verify the Ed25519 and ML-DSA-65 signatures and the STARK attestations carried in the image. Checking a proof does not require reproducing it. The <a href="/download/">download page</a> walks through confirming exactly what you booted, and <a href="https://verify.nonos.software/">verify.nonos.software</a> checks a kernel trailer in the browser.</p>
+  </article>
+</main>
+<footer class="foot">
+  <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Gates, not dates</span><i></i><span>Signed</span><i></i><span>Measured</span><i></i><span>Proved</span><i></i><span>No telemetry</span><i></i><span>AGPL-3.0</span><i></i></div></div>
+  <div class="foot-grid">
+    <div class="foot-col foot-about">
+      <p class="foot-line">A Rust microkernel where the kernel and every program are signed, measured and proved before they run, and the proofs are published so anyone can check them.</p>
+      <p class="foot-meta"><span>v0.9.3.5</span><span>AGPL-3.0</span><span>No telemetry</span></p>
+    </div>
+    <div class="foot-col"><p class="foot-k">Read</p><a href="/">Home</a><a href="/docs/">Documentation</a>
+        <a href="/papers/">Research</a><a href="/docs/run/qemu/">Run it in QEMU</a><a href="/use-cases/">Use cases</a><a href="/security-policy/">Security policy</a><a href="/brand/">Brand</a></div>
+    <div class="foot-col"><p class="foot-k">Hold us to it</p><a href="https://verify.nonos.software">verify.nonos.software</a><a href="https://git.nonos.software/">git.nonos.software</a><a href="https://github.com/NON-OS">GitHub</a></div>
+    <div class="foot-col"><p class="foot-k">Write to us</p><a href="mailto:ek@nonos.systems">ek@nonos.systems</a><a href="mailto:andrea@nonos.systems">andrea@nonos.systems</a>
+        <a href="mailto:edoardo@nonos.systems">edoardo@nonos.systems</a></div>
+  </div>
+  <p class="foot-word" aria-hidden="true"><span class="fw">N</span><span class="fw b">Ø</span><span class="fw">N</span><span class="fw">O</span><span class="fw">S</span></p>
+  <div class="foot-row">
+    <span class="brand"><svg class="mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></span>
+    <nav class="foot-nav" aria-label="Footer"><a href="/">Home</a><a href="https://nonos.software/docs/">Documentation</a><a href="https://git.nonos.software/">Git</a><a href="https://github.com/NON-OS">GitHub</a><a href="https://verify.nonos.software">Verify</a></nav>
+    <span class="foot-legal">© 2026 NØNOS · AGPL-3.0</span>
+  </div>
+</footer>
+<script type="module" src="/js/app/pages.js?v=202610102033"></script>
+</body>
+</html>

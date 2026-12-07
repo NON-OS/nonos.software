@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /community/api/
+Disallow: /api/
+
+Sitemap: https://nonos.software/sitemap.xml

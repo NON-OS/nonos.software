@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="en" data-v="202610102033">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Terminal · NØNOS documentation</title>
+<meta name="description" content="Command-line tools, Linux programs and Local model.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/img/favicon.svg?v=202610102033" type="image/svg+xml">
+<link rel="canonical" href="https://nonos.software/docs/kernel/using/terminal/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NØNOS">
+<meta property="og:title" content="Terminal">
+<meta property="og:description" content="Command-line tools, Linux programs and Local model.">
+<meta property="og:url" content="https://nonos.software/docs/kernel/using/terminal/">
+<meta property="og:image" content="https://nonos.software/assets/art/nonos-racks-og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/GeistVariable.woff2?v=202610102033" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/kdocs.css?v=202610102033">
+<script type="module" src="/js/app/kdocs.js?v=202610102033"></script>
+</head>
+<body class="kb">
+<a class="kb-skip" href="#kb-content">Skip to the page</a>
+<div class="kb-progress" aria-hidden="true"><i></i></div>
+<header class="kb-top">
+  <button class="kb-icon kb-menu" type="button" aria-label="Open the contents" aria-controls="kb-nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="kb-brand" href="/" aria-label="NØNOS home"><svg class="kb-mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></a>
+  <span class="kb-slash" aria-hidden="true">/</span>
+  <a class="kb-set" href="/docs/">Documentation</a>
+  <nav class="kb-sets" aria-label="Documentation sets">
+    <a href="/docs/" class="on">Kernel</a>
+    <a href="/docs/zkolang/">zKølang</a>
+    <a href="/papers/">Papers</a>
+  </nav>
+  <button class="kb-find" type="button" aria-label="Search the documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Search the docs</span><kbd>⌘K</kbd></button>
+  <a class="kb-icon kb-gh" href="https://github.com/NON-OS/microkernel/tree/main/docs" target="_blank" rel="noopener" aria-label="The documentation on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+  <a class="kb-get" href="/download/">Get 0.9.3.5</a>
+</header>
+<div class="kb-shell">
+  <aside class="kb-nav" id="kb-nav" aria-label="Every page">
+    <div class="kb-nav-in">
+      <a class="kb-home" href="/docs/">Where to start</a>
+      <section class="kb-group"><h2>Start here</h2><ul><li><a href="/docs/kernel/readme-where-to-start/">Where to start</a></li><li><a href="/docs/kernel/readme-a-security-reviewer/">A security reviewer</a></li><li><a href="/docs/kernel/readme-what-nonos-is/">What NONOS is</a></li><li><a href="/docs/kernel/readme-using-nonos/">Using NONOS</a></li><li><a href="/docs/kernel/readme-kernel/">Kernel</a></li><li><a href="/docs/kernel/readme-drivers/">Drivers</a></li><li><a href="/docs/kernel/readme-userland/">Userland</a></li><li><a href="/docs/kernel/readme-architectures/">Architectures</a></li></ul></section>
+      <section class="kb-group"><h2>What NONOS is</h2><ul><li><a href="/docs/kernel/overview/">The NONOS overview</a></li><li><a href="/docs/kernel/overview/glossary/">Glossary</a></li><li><a href="/docs/kernel/overview/mission/">Mission</a></li><li><a href="/docs/kernel/overview/architecture/">Architecture</a></li><li><a href="/docs/kernel/overview/design-principles/">Design principles</a></li><li><a href="/docs/kernel/overview/threat-model/">Threat model</a></li><li><a href="/docs/kernel/overview/faq/">FAQ</a></li><li><a href="/docs/kernel/overview/proving-the-kernel/">Proving the NØNOS kernel core in Lean</a></li><li><a href="/docs/kernel/overview/decisions/">Design decisions</a></li><li><a href="/docs/kernel/overview/diagrams/">Diagrams</a></li></ul></section>
+      <section class="kb-group"><h2>Install</h2><ul><li><a href="/docs/kernel/install/">Installing NONOS</a></li><li><a href="/docs/kernel/install/requirements/">Requirements</a></li><li><a href="/docs/kernel/install/get-an-image/">Get an image</a></li><li><a href="/docs/kernel/install/usb-stick/">Write a USB stick</a></li><li><a href="/docs/kernel/install/boot-modes/">Boot modes</a></li><li><a href="/docs/kernel/install/first-boot/">First boot</a></li><li><a href="/docs/kernel/install/install-to-disk/">Install to disk</a></li><li><a href="/docs/kernel/install/troubleshooting/">Troubleshooting</a></li><li><a href="/docs/kernel/install/update/">Update</a></li><li><a href="/docs/kernel/install/recovery/">Recovery</a></li></ul></section>
+      <section class="kb-group"><h2>Using NONOS</h2><ul><li><a href="/docs/kernel/using/">Using NONOS</a></li><li><a href="/docs/kernel/using/privacy-network/">Privacy networks</a></li><li><a href="/docs/kernel/using/wifi-and-networking/">Wi-Fi and networking</a></li><li><a href="/docs/kernel/using/desktop/">The desktop</a></li><li><a href="/docs/kernel/using/files/">Files</a></li><li><a href="/docs/kernel/using/apps/">Everyday apps</a></li><li><a href="/docs/kernel/using/settings/">Settings</a></li><li><a href="/docs/kernel/using/browser/">The Browser</a></li><li><a href="/docs/kernel/using/terminal/" aria-current="page">Terminal</a></li><li><a href="/docs/kernel/using/command-line-tools/">Command-line tools</a></li><li><a href="/docs/kernel/using/linux-programs/">Linux programs</a></li><li><a href="/docs/kernel/using/local-ai/">Local model</a></li><li><a href="/docs/kernel/using/wallet/">Wallet</a></li><li><a href="/docs/kernel/using/marketplace/">Marketplace</a></li><li><a href="/docs/kernel/using/audio/">Sound and media</a></li><li><a href="/docs/kernel/using/keyboard-layouts/">Keyboard layouts</a></li><li><a href="/docs/kernel/using/audit/">The exposure map</a></li><li><a href="/docs/kernel/using/linux-box/">Run a program in a box</a></li><li><a href="/docs/kernel/using/privacy-apps/">Privacy apps</a></li><li><a href="/docs/kernel/using/monero/">Monero wallet</a></li><li><a href="/docs/kernel/using/simplex/">SimpleX Chat</a></li><li><a href="/docs/kernel/using/darkfi/">DarkFi</a></li></ul></section>
+      <section class="kb-group"><h2>Hardware</h2><ul><li><a href="/docs/kernel/hardware/matrix/">Hardware support matrix</a></li><li><a href="/docs/kernel/hardware/report/">Reporting a machine</a></li><li><a href="/docs/kernel/hardware/coverage/">Hardware coverage map</a></li><li><a href="/docs/kernel/hardware/real-hardware-kit/">The real-hardware kit</a></li><li><a href="/docs/kernel/hardware/mainstream/">Mainstream hardware</a></li><li><a href="/docs/kernel/hardware/real-hardware-checklist/">The real-hardware checklist</a></li><li><a href="/docs/kernel/hardware/gpu/">GPUs: what NONOS drives today, and what comes next</a></li><li><a href="/docs/kernel/hardware/coverage-storage/">Coverage: Storage</a></li><li><a href="/docs/kernel/hardware/coverage-net/">Coverage: Wired Ethernet</a></li><li><a href="/docs/kernel/hardware/coverage-gpu/">Coverage: Graphics</a></li><li><a href="/docs/kernel/hardware/coverage-platform/">Coverage: Platform and IOMMU</a></li><li><a href="/docs/kernel/hardware/bring-up/">Bring-up plans</a></li><li><a href="/docs/kernel/hardware/booted/">Hardware support by class, and the gaps in order (2026-10-24)</a></li><li><a href="/docs/kernel/hardware/coverage-wifi/">Coverage: Wi-Fi</a></li><li><a href="/docs/kernel/hardware/coverage-usb/">Coverage: USB</a></li><li><a href="/docs/kernel/hardware/coverage-audio/">Coverage: Audio</a></li><li><a href="/docs/kernel/hardware/coverage-input/">Coverage: Input, EC and battery</a></li><li><a href="/docs/kernel/hardware/platform-ids/">Platform controller ids</a></li><li><a href="/docs/kernel/hardware/procedure-gop/">Procedure: the firmware framebuffer (GOP) on a real machine</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel</h2><ul><li><a href="/docs/kernel/kernel/">The kernel</a></li><li><a href="/docs/kernel/kernel/boot-handoff/">Boot handoff</a></li><li><a href="/docs/kernel/kernel/memory-and-paging/">Memory and paging</a></li><li><a href="/docs/kernel/kernel/scheduler-and-smp/">Scheduler and SMP</a></li><li><a href="/docs/kernel/kernel/syscalls/">System calls</a></li><li><a href="/docs/kernel/kernel/capabilities/">Capabilities</a></li><li><a href="/docs/kernel/kernel/ipc/">IPC</a></li><li><a href="/docs/kernel/kernel/processes-and-spawn/">Processes and capsule spawn</a></li><li><a href="/docs/kernel/kernel/iommu/">IOMMU</a></li><li><a href="/docs/kernel/kernel/hardware-broker/">The hardware broker</a></li><li><a href="/docs/kernel/kernel/frame-allocator/">Frame allocator</a></li><li><a href="/docs/kernel/kernel/futex/">Futex</a></li><li><a href="/docs/kernel/kernel/timers/">Timers and clocks</a></li><li><a href="/docs/kernel/kernel/logging/">Kernel logging</a></li><li><a href="/docs/kernel/kernel/panic-and-boot-stop/">Panic and boot stop</a></li><li><a href="/docs/kernel/kernel/pci-and-acpi/">PCI and ACPI</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel internals</h2><ul><li><a href="/docs/kernel/internals/">Kernel internals: the source map</a></li><li><a href="/docs/kernel/internals/crypto/">crypto</a></li><li><a href="/docs/kernel/internals/security/">security</a></li><li><a href="/docs/kernel/internals/capabilities/">capabilities</a></li><li><a href="/docs/kernel/internals/fs/">fs</a></li><li><a href="/docs/kernel/internals/ipc/">ipc</a></li><li><a href="/docs/kernel/internals/arch/">arch</a></li><li><a href="/docs/kernel/internals/hardware/">hardware, bus and drivers</a></li><li><a href="/docs/kernel/internals/memory/">memory</a></li><li><a href="/docs/kernel/internals/boot/">boot and entry</a></li><li><a href="/docs/kernel/internals/kernel-core/">kernel_core</a></li><li><a href="/docs/kernel/internals/process/">process, sched, smp and context</a></li><li><a href="/docs/kernel/internals/interrupts/">interrupts</a></li><li><a href="/docs/kernel/internals/syscall/">syscall and usercopy</a></li><li><a href="/docs/kernel/internals/elf/">elf</a></li><li><a href="/docs/kernel/internals/services/">services</a></li><li><a href="/docs/kernel/internals/userspace/">userspace</a></li><li><a href="/docs/kernel/internals/support/">sys, time and log</a></li></ul></section>
+      <section class="kb-group"><h2>Security</h2><ul><li><a href="/docs/kernel/security/">Security</a></li><li><a href="/docs/kernel/security/protections-and-limits/">Protections and limits</a></li><li><a href="/docs/kernel/security/boot-chain-and-signatures/">Boot chain and signatures</a></li><li><a href="/docs/kernel/security/stark-attestation/">STARK attestation</a></li><li><a href="/docs/kernel/security/rollback-protection/">Rollback protection</a></li><li><a href="/docs/kernel/security/measured-boot-and-tpm/">Measured boot and the TPM</a></li><li><a href="/docs/kernel/security/capsule-isolation/">Capsule isolation</a></li><li><a href="/docs/kernel/security/device-secrets-and-keys/">Device secrets and keys</a></li><li><a href="/docs/kernel/security/randomness-and-cryptography/">Randomness and cryptography</a></li><li><a href="/docs/kernel/security/tls-and-certificates/">TLS and certificate trust</a></li><li><a href="/docs/kernel/security/anonymity-transports/">How the Nym and Anyone transports are built</a></li><li><a href="/docs/kernel/security/checking-the-claims/">Checking the security claims yourself</a></li><li><a href="/docs/kernel/security/reporting-a-vulnerability/">Reporting a vulnerability</a></li><li><a href="/docs/kernel/security/privacy-guarantees/">Privacy guarantees</a></li><li><a href="/docs/kernel/security/checking-the-claims-attestation-proofs/">Attestation proofs verify, and altered ones are refused</a></li><li><a href="/docs/kernel/security/privacy/">Privacy: every way off the machine</a></li><li><a href="/docs/kernel/security/service-names/">Service names</a></li><li><a href="/docs/kernel/security/audits/drivers/">Driver audit, 2026-10-11</a></li></ul></section>
+      <section class="kb-group"><h2>nsh: the attested shell</h2><ul><li><a href="/docs/kernel/nsh/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire/">nsh/1 wire format</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire-session/">nsh/1 session frames</a></li><li><a href="/docs/kernel/nsh/nsh-v1-attest/">nsh/1 host attestation</a></li><li><a href="/docs/kernel/nsh/nonosatt-v5/">NONOSATT version 5</a></li><li><a href="/docs/kernel/nsh/nsh-v1-roles/">nsh/1 roles and grants</a></li><li><a href="/docs/kernel/nsh/nsh-v1-record/">nsh/1 session record</a></li><li><a href="/docs/kernel/nsh/nsh-v1-refusals/">nsh/1 refusals</a></li><li><a href="/docs/kernel/nsh/nsh-server-runbook/">nsh in the server profile: the runbook</a></li><li><a href="/docs/kernel/nsh/nsh-front-devkit/">nsh.front / nsh.attest: the in-guest nsh/1 host</a></li><li><a href="/docs/kernel/nsh/nsh-vps-runbook/">nsh on a NØNOS guest: the runbook</a></li></ul></section>
+      <section class="kb-group"><h2>Drivers</h2><ul><li><a href="/docs/kernel/drivers/">Drivers</a></li><li><a href="/docs/kernel/drivers/storage/">Storage drivers</a></li><li><a href="/docs/kernel/drivers/broker-api/">Broker API</a></li><li><a href="/docs/kernel/drivers/writing-a-driver/">Writing a driver</a></li><li><a href="/docs/kernel/drivers/platform/">Platform</a></li><li><a href="/docs/kernel/drivers/display/">Display</a></li><li><a href="/docs/kernel/drivers/audio/">Audio: Intel HD Audio</a></li><li><a href="/docs/kernel/drivers/input/">Input drivers</a></li><li><a href="/docs/kernel/drivers/usb/">USB and the xHCI host controller</a></li><li><a href="/docs/kernel/drivers/wifi/">Wi-Fi drivers</a></li><li><a href="/docs/kernel/drivers/ethernet/">Ethernet drivers</a></li></ul></section>
+      <section class="kb-group"><h2>Userland</h2><ul><li><a href="/docs/kernel/userland/">Userland</a></li><li><a href="/docs/kernel/userland/manifests-and-capabilities/">Manifests and capabilities</a></li><li><a href="/docs/kernel/userland/libc/">libc and the Rust runtimes</a></li><li><a href="/docs/kernel/userland/writing-an-app/">Writing an app</a></li><li><a href="/docs/kernel/userland/shipping-an-app/">Shipping an app</a></li><li><a href="/docs/kernel/userland/signing-and-publisher-keys/">Signing and publisher keys</a></li><li><a href="/docs/kernel/userland/ipc-services/">IPC services</a></li><li><a href="/docs/kernel/userland/prove-job/">The prover job</a></li><li><a href="/docs/kernel/userland/linux-personality/">The Linux personality</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue/">The marketplace catalogue</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue-authentication/">Catalogue authentication</a></li></ul></section>
+      <section class="kb-group"><h2>ABI</h2><ul><li><a href="/docs/kernel/abi/">The ABI</a></li><li><a href="/docs/kernel/abi/capabilities/">Capabilities ABI</a></li><li><a href="/docs/kernel/abi/broker/">Broker</a></li><li><a href="/docs/kernel/abi/syscalls/">Syscalls</a></li><li><a href="/docs/kernel/abi/errors/">Errors</a></li><li><a href="/docs/kernel/abi/ipc/">IPC</a></li><li><a href="/docs/kernel/abi/driver_broker_abi/">Driver Broker ABI</a></li></ul></section>
+      <section class="kb-group"><h2>AgentProof</h2><ul><li><a href="/docs/kernel/agentproof/policy-format/">AgentProof box policies: the nonos-box 1 file</a></li><li><a href="/docs/kernel/agentproof/receipt/">AgentProof receipt v0: the format and the offline verifier</a></li><li><a href="/docs/kernel/agentproof/quickstart/">AgentProof quickstart: run an agent in a box and read what it tried</a></li><li><a href="/docs/kernel/agentproof/gauntlet/">The AgentProof Gauntlet: run an agent in a box on every change</a></li><li><a href="/docs/kernel/agentproof/receipt-verify/">The AgentProof receipt verifier</a></li></ul></section>
+      <section class="kb-group"><h2>Marketplace</h2><ul><li><a href="/docs/kernel/market/app-images/">App images: building and re-pinning one</a></li><li><a href="/docs/kernel/market/catalogue-boot-plan/">05: the boot plan for the 17 catalogue apps (0.9.3)</a></li></ul></section>
+      <section class="kb-group"><h2>Build</h2><ul><li><a href="/docs/kernel/build/">Build NONOS</a></li><li><a href="/docs/kernel/build/profiles/">Profiles</a></li><li><a href="/docs/kernel/build/reproducible-builds/">Reproducible builds</a></li><li><a href="/docs/kernel/build/sbom/">SBOM</a></li><li><a href="/docs/kernel/build/toolchain/">Toolchain</a></li><li><a href="/docs/kernel/build/host-tools/">Host tools</a></li><li><a href="/docs/kernel/build/ci/">CI</a></li><li><a href="/docs/kernel/build/nix-flake/">The Nix flake</a></li><li><a href="/docs/kernel/build/make-targets/">Make targets</a></li><li><a href="/docs/kernel/build/seal/">The seal</a></li><li><a href="/docs/kernel/build/reproduce-the-proofs/">Reproduce the proofs</a></li><li><a href="/docs/kernel/build/dev-mirror/">The development mirror</a></li><li><a href="/docs/kernel/build/feature-inventory/">Features: what the default image carries, and what it does not</a></li></ul></section>
+      <section class="kb-group"><h2>Release notes</h2><ul><li><a href="/docs/kernel/release/0.9.3/">NONOS 0.9.3 release notes</a></li><li><a href="/docs/kernel/release/0.9.2/">NONOS 0.9.2 release notes</a></li><li><a href="/docs/kernel/release/0.9.3.5/">NØNOS 0.9.3.5 (development state, BETA)</a></li><li><a href="/docs/kernel/release/nonos-harden/">nonos-harden: one GO or NO-GO before an image touches a machine</a></li></ul></section>
+      <section class="kb-group"><h2>Contributing</h2><ul><li><a href="/docs/kernel/contributing/">Contributing to NONOS</a></li><li><a href="/docs/kernel/contributing/tests-and-proofs/">Tests and proofs</a></li><li><a href="/docs/kernel/contributing/code-style/">Code style</a></li><li><a href="/docs/kernel/contributing/commits/">Commits</a></li><li><a href="/docs/kernel/contributing/review/">Review</a></li><li><a href="/docs/kernel/contributing/code-style-ui-copy/">Code style: UI copy</a></li></ul></section>
+      <section class="kb-group"><h2>Architectures</h2><ul><li><a href="/docs/kernel/architectures/">Architectures</a></li><li><a href="/docs/kernel/architectures/x86_64/">x86_64</a></li><li><a href="/docs/kernel/architectures/aarch64/">aarch64</a></li><li><a href="/docs/kernel/architectures/riscv64/">riscv64</a></li><li><a href="/docs/kernel/architectures/platform-state/">Platform state: CPU architectures, many cores, GPU</a></li></ul></section>
+    </div>
+  </aside>
+  <div class="kb-scrim" aria-hidden="true"></div>
+  <main class="kb-main" id="kb-content">
+  <article class="kb-article" id="top">
+    <nav class="kb-crumbs" aria-label="Where this page is"><a href="/docs/">Documentation</a><i>/</i><span>Using NONOS</span></nav>
+    <h1 class="kb-title">Terminal</h1>
+    <p class="kb-lede">Command-line tools, Linux programs and Local model.</p>
+    <div class="kb-meta">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>17 min read</span>
+      <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/using/terminal.md" target="_blank" rel="noopener" title="The page as committed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M2 12h6.5M15.5 12H22"/></svg>637b04b</a>
+      <a href="https://github.com/NON-OS/microkernel/edit/main/docs/using/terminal.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a>
+    </div>
+    <details class="kb-toc-m"><summary>On this page</summary><ol><li class="l2"><a href="#what-it-is">What it is</a></li><li class="l2"><a href="#the-prompt">The prompt</a></li><li class="l2"><a href="#tabs-and-windows">Tabs and windows</a></li><li class="l2"><a href="#editing-a-line">Editing a line</a></li><li class="l2"><a href="#pipes-redirects-and-chains">Pipes, redirects and chains</a></li><li class="l2"><a href="#background-jobs">Background jobs</a></li><li class="l2"><a href="#what-ctrlc-does">What Ctrl+C does</a></li><li class="l2"><a href="#built-in-commands">Built-in commands</a></li><li class="l2"><a href="#neofetch">neofetch</a></li><li class="l2"><a href="#linux-programs">Linux programs</a></li><li class="l2"><a href="#git">Git</a></li><li class="l2"><a href="#the-network-a-command-uses">The network a command uses</a></li><li class="l2"><a href="#what-is-kept">What is kept</a></li><li class="l2"><a href="#where-this-comes-from">Where this comes from</a></li><li class="l2"><a href="#see-also">See also</a></li></ol></details>
+    <div class="kb-prose">
+<p>How to use the NONOS shell: tabs, line editing, pipes and redirects, background jobs, every built-in command, git over HTTPS, and what <code>Ctrl+C</code> does.</p>
+<h2 id="what-it-is" class="kb-h">What it is<a class="kb-anchor" href="#what-it-is" aria-label="Link to this section">#</a></h2>
+<p>Terminal (<code>app.terminal</code>) is one <a href="/docs/kernel/overview/glossary/#capsule">capsule</a>. The parser, the built-in commands and job control all run inside it; there is no separate shell process. It also starts programs that are not built in, and runs them as foreground or background jobs with the keyboard as their input.</p>
+<p>A typed name runs through one of four routes, and <code>type &lt;name&gt;</code> says which:</p>
+<figure class="kb-mmd"><div class="kb-mmd-in"><svg style="--w:361.109375px" aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 361.109375 370" height="370" class="flowchart" xmlns="http://www.w3.org/2000/svg" id="m90111476ae"><style>#m90111476ae{font-family:Geist,system-ui,sans-serif;font-size:14px;fill:#0a0b0d;}#m90111476ae .error-icon{fill:#fafbfc;}#m90111476ae .error-text{fill:#050403;stroke:#050403;}#m90111476ae .edge-thickness-normal{stroke-width:1px;}#m90111476ae .edge-thickness-thick{stroke-width:3.5px;}#m90111476ae .edge-pattern-solid{stroke-dasharray:0;}#m90111476ae .edge-thickness-invisible{stroke-width:0;fill:none;}#m90111476ae .edge-pattern-dashed{stroke-dasharray:3;}#m90111476ae .edge-pattern-dotted{stroke-dasharray:2;}#m90111476ae .marker{fill:#7a808a;stroke:#7a808a;}#m90111476ae .marker.cross{stroke:#7a808a;}#m90111476ae svg{font-family:Geist,system-ui,sans-serif;font-size:14px;}#m90111476ae p{margin:0;}#m90111476ae .label{font-family:Geist,system-ui,sans-serif;color:#0a0b0d;}#m90111476ae .cluster-label text{fill:#050403;}#m90111476ae .cluster-label span{color:#050403;}#m90111476ae .cluster-label span p{background-color:transparent;}#m90111476ae .label text,#m90111476ae span{fill:#0a0b0d;color:#0a0b0d;}#m90111476ae .node rect,#m90111476ae .node circle,#m90111476ae .node ellipse,#m90111476ae .node polygon,#m90111476ae .node path{fill:#f7f8fa;stroke:#a3a9b3;stroke-width:1px;}#m90111476ae .rough-node .label text,#m90111476ae .node .label text,#m90111476ae .image-shape .label,#m90111476ae .icon-shape .label{text-anchor:middle;}#m90111476ae .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#m90111476ae .rough-node .label,#m90111476ae .node .label,#m90111476ae .image-shape .label,#m90111476ae .icon-shape .label{text-align:center;}#m90111476ae .node.clickable{cursor:pointer;}#m90111476ae .root .anchor path{fill:#7a808a!important;stroke-width:0;stroke:#7a808a;}#m90111476ae .arrowheadPath{fill:#000000;}#m90111476ae .edgePath .path{stroke:#7a808a;stroke-width:2.0px;}#m90111476ae .flowchart-link{stroke:#7a808a;fill:none;}#m90111476ae .edgeLabel{background-color:#ffffff;text-align:center;}#m90111476ae .edgeLabel p{background-color:#ffffff;}#m90111476ae .edgeLabel rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#m90111476ae .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#m90111476ae .cluster rect{fill:#fafbfc;stroke:#d4d8df;stroke-width:1px;}#m90111476ae .cluster text{fill:#050403;}#m90111476ae .cluster span{color:#050403;}#m90111476ae div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Geist,system-ui,sans-serif;font-size:12px;background:#fafbfc;border:1px solid hsl(210, 0%, 88.431372549%);border-radius:2px;pointer-events:none;z-index:100;}#m90111476ae .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#0a0b0d;}#m90111476ae rect.text{fill:none;stroke-width:0;}#m90111476ae .icon-shape,#m90111476ae .image-shape{background-color:#ffffff;text-align:center;}#m90111476ae .icon-shape p,#m90111476ae .image-shape p{background-color:#ffffff;padding:2px;}#m90111476ae .icon-shape rect,#m90111476ae .image-shape rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#m90111476ae :root{--mermaid-font-family:Geist,system-ui,sans-serif;}</style><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="m90111476ae_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="m90111476ae_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="m90111476ae_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="m90111476ae_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="m90111476ae_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="m90111476ae_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#m90111476ae_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_line_qwen_0" d="M84.187,159.5L96.192,138.5C108.198,117.5,132.208,75.5,149.215,54.5C166.221,33.5,176.224,33.5,181.225,33.5L186.227,33.5"></path><path marker-end="url(#m90111476ae_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_line_tool_1" d="M113.343,159.5L120.489,155.333C127.635,151.167,141.927,142.833,154.989,138.667C168.052,134.5,179.885,134.5,185.802,134.5L191.719,134.5"></path><path marker-end="url(#m90111476ae_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_line_store_2" d="M113.343,210.5L120.489,214.667C127.635,218.833,141.927,227.167,156.818,231.333C171.708,235.5,187.198,235.5,194.943,235.5L202.688,235.5"></path><path marker-end="url(#m90111476ae_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_line_builtin_3" d="M84.187,210.5L96.192,231.5C108.198,252.5,132.208,294.5,147.713,315.5C163.219,336.5,170.219,336.5,173.719,336.5L177.219,336.5"></path></g><g class="edgeLabels"><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(69.609375, 185)" id="flowchart-line-1445" class="node default"><rect height="51" width="123.21875" y="-25.5" x="-61.609375" style="" class="basic label-container"></rect><g transform="translate(-31.609375, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="63.21875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>typed line</p></span></div></foreignObject></g></g><g transform="translate(267.1640625, 33.5)" id="flowchart-qwen-1446" class="node default"><rect height="51" width="153.875" y="-25.5" x="-76.9375" style="" class="basic label-container"></rect><g transform="translate(-46.9375, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="93.875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>qwen question</p></span></div></foreignObject></g></g><g transform="translate(267.1640625, 134.5)" id="flowchart-tool-1448" class="node default"><rect height="51" width="142.890625" y="-25.5" x="-71.4453125" style="" class="basic label-container"></rect><g transform="translate(-41.4453125, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="82.890625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>installed tool</p></span></div></foreignObject></g></g><g transform="translate(267.1640625, 235.5)" id="flowchart-store-1450" class="node default"><rect height="51" width="120.953125" y="-25.5" x="-60.4765625" style="" class="basic label-container"></rect><g transform="translate(-30.4765625, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="60.953125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>store tool</p></span></div></foreignObject></g></g><g transform="translate(267.1640625, 336.5)" id="flowchart-builtin-1452" class="node default"><rect height="51" width="171.890625" y="-25.5" x="-85.9453125" style="" class="basic label-container"></rect><g transform="translate(-55.9453125, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="111.890625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>built-in command</p></span></div></foreignObject></g></g></g></g></g></svg></div><button class="kb-zoom" type="button" aria-label="Open the diagram full size"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></figure>
+<ul>
+<li>A line that starts with <code>qwen</code> is a question for the local model. It is sent to the model as typed, and history keeps only <code>qwen</code> and the tier, never the question. See <a href="/docs/kernel/using/local-ai/">Local model</a>.</li>
+<li>An installed tool is a separate signed program, started as <code>tool.&lt;name&gt;</code>: <code>grex</code>, <code>dotenv-linter</code>, <code>pastel</code>, <code>jsonxf</code>, <code>tokei</code>, <code>huniq</code>, <code>csview</code>, and <code>linux</code>. <a href="/docs/kernel/using/command-line-tools/">Command-line tools</a> covers the first seven, and <a href="/docs/kernel/using/linux-programs/">Linux programs</a> the last.</li>
+<li>A store tool is one of <code>sd</code>, <code>tokio-smoke</code> and <code>std_proof</code>, loaded from the package store when the store holds it.</li>
+<li>Everything else is a built-in command, listed below.</li>
+</ul>
+<h2 id="the-prompt" class="kb-h">The prompt<a class="kb-anchor" href="#the-prompt" aria-label="Link to this section">#</a></h2>
+<p>The prompt reads <code>nonos@nonos ~/workspace/project main 1 job %</code>: who and where you are, then the git branch when the working directory or one up to four levels above it holds a <code>.git</code> (the first seven characters of the commit when no branch is checked out), then how many jobs run in the background, when any do. Each part shows only when it says something; on a narrow window the job count goes first, then the branch, and the path keeps its room. The <code>%</code> is green after a command that worked and red after one that failed. The branch is read again after every line you run.</p>
+<h2 id="tabs-and-windows" class="kb-h">Tabs and windows<a class="kb-anchor" href="#tabs-and-windows" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>The window opens at 1240 by 720 pixels, centred between the menu bar and the dock on a 1920 by 1080 screen: about 130 columns and 30 rows. On a smaller screen it opens as large as fits, centred. The prompt sits on the line under the last output and moves down with it until the window is full.</li>
+<li><code>Ctrl+Alt+T</code> brings the Terminal forward from anywhere on the desktop, or opens it.</li>
+<li><code>F12</code> drops the window down under the menu bar, the full width of the screen and 45% of its height, drawn whole before it shows; <code>F12</code> again, or <code>Esc</code> on an empty line with nothing else open, puts it back where it was. <code>F12</code> is the drop-down's even while a program runs.</li>
+<li>A new tab opens on a splash: the NONOS banner, the system's facts with a <code>start</code> row naming <code>help</code>, <code>Tab</code>, <code>Ctrl+R</code> and <code>Ctrl+K</code>, and, when the window is wide enough, the same slashed zero drawn at the screen's own resolution.</li>
+<li>A window holds up to nine tabs. <code>Ctrl+Shift+T</code> opens one, <code>Ctrl+Shift+W</code> closes one, <code>Ctrl+PgUp</code> and <code>Ctrl+PgDn</code> switch, and <code>Ctrl+1</code> to <code>Ctrl+9</code> jump to a tab.</li>
+<li><code>Ctrl+Shift+D</code> splits the window: a new tab opens beside the one you were in, each pane with its own size, so a program in it sees its own rows and columns. The pane with the keys has a line of the accent along its top; <code>Ctrl+Shift+Left</code> and <code>Ctrl+Shift+Right</code>, or a click, give the keys to the other. <code>Ctrl+Shift+D</code> again shows one tab; closing a pane's tab leaves the other in front.</li>
+<li>Closing a tab, or the window, sends SIGTERM to every program that tab started. Closing the last tab closes the window.</li>
+<li><code>Ctrl+B</code> shows or hides the side rail. <code>Ctrl+K</code> opens a palette that filters, as you type, twelve common commands, the last twelve lines run in this tab, the open tabs, and a few actions: a new tab, the side rail, the theme picker, and split side by side. <code>Enter</code> picks, <code>Esc</code> closes it.</li>
+<li><code>Ctrl+=</code> and <code>Ctrl+-</code> change the font size, from scale 1 to 6.</li>
+<li><code>theme</code> switches the colours: <code>dark</code>, <code>dim</code>, <code>light</code> or <code>abyss</code>. <code>theme</code> alone opens a picker beside the prompt, each theme with swatches of its colours: <code>Up</code> and <code>Down</code> put each one on the window as you reach it, <code>Enter</code> keeps it, and <code>Esc</code> goes back to the one you had. On every theme all text, the dimmed hints and times included, is at least 4.5 to 1 against what it is drawn on, the WCAG AA level.</li>
+</ul>
+<h2 id="editing-a-line" class="kb-h">Editing a line<a class="kb-anchor" href="#editing-a-line" aria-label="Link to this section">#</a></h2>
+<p><code>help keys</code> prints a short form of this list. The bar under the prompt names the keys that matter for what you are doing: at the prompt, <code>Tab</code>, <code>Ctrl+R</code>, <code>Ctrl+K</code> and the find and tab keys; in a history search, how to run, step and leave; in the find bar, how to move and close; and while a program runs, <code>Ctrl+C</code> to stop it and the copy and paste keys. <code>Ctrl+K</code> opens the palette and <code>Ctrl+Shift+K</code> cuts to the end of the line.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Keys</th>
+<th>What they do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ctrl+A</code>, <code>Ctrl+E</code></td>
+<td>Start or end of the line. With the cursor at the end, <code>Ctrl+E</code> takes the line history suggests.</td>
+</tr>
+<tr>
+<td><code>Ctrl+F</code>, <code>Alt+B</code>, <code>Alt+F</code>, <code>Ctrl+Left</code>, <code>Ctrl+Right</code></td>
+<td>One character forward, or one word back or forward.</td>
+</tr>
+<tr>
+<td><code>Ctrl+W</code>, <code>Alt+D</code>, <code>Ctrl+Shift+K</code>, <code>Ctrl+U</code></td>
+<td>Cut a word back, a word forward, to the end of the line, or the whole line.</td>
+</tr>
+<tr>
+<td><code>Ctrl+Y</code></td>
+<td>Put back what the last cut took.</td>
+</tr>
+<tr>
+<td><code>Ctrl+D</code>, <code>Ctrl+H</code></td>
+<td>Delete the character under the cursor, or the one before it.</td>
+</tr>
+<tr>
+<td><code>Tab</code></td>
+<td>Complete a command or a path. When several fit and none can be filled in further, they are listed in columns beside the prompt, a path by its last part, up to eight rows with a count of the rest; the next key clears the list, and nothing is written into the scrollback.</td>
+</tr>
+<tr>
+<td><code>Up</code>, <code>Down</code>, <code>Ctrl+P</code>, <code>Ctrl+N</code></td>
+<td>Walk the history.</td>
+</tr>
+<tr>
+<td><code>Ctrl+R</code></td>
+<td>Search the history. Press it again for the next match. The prompt says <code>history</code> and what you typed, or <code>no match</code> when nothing holds it; then <code>Enter</code> runs nothing. <code>Esc</code> or <code>Ctrl+C</code> leaves the search and puts back the line you had.</td>
+</tr>
+<tr>
+<td><code>Ctrl+L</code></td>
+<td>Empty the scrollback.</td>
+</tr>
+<tr>
+<td><code>Ctrl+V</code>, <code>Ctrl+Shift+V</code>, <code>Shift+Insert</code></td>
+<td>Paste.</td>
+</tr>
+<tr>
+<td><code>Ctrl+Shift+C</code></td>
+<td>Copy the selection, or the line when nothing is selected.</td>
+</tr>
+<tr>
+<td><code>Ctrl+Shift+F</code></td>
+<td>Find in the scrollback. <code>Enter</code> goes to older matches, <code>Shift+Enter</code> to newer.</td>
+</tr>
+</tbody>
+</table></div>
+<p>With the mouse: drag to select, double-click a word, triple-click a line, <code>Alt</code>+drag a block. <code>Ctrl+D</code> never closes the terminal; <code>exit</code> does.</p>
+<p>A paste at the prompt takes the first line of the clipboard only, and says <code>paste: first line only</code> when it leaves the rest. While a program runs in the foreground, <code>Ctrl+V</code> is the program's own key, and <code>Ctrl+Shift+V</code> pastes to the program instead, up to 16 KiB. The clipboard itself, what it holds and for how long, is on <a href="/docs/kernel/using/desktop/#copy-and-paste">Copy and paste</a>.</p>
+<p>History expansion works as in other shells: <code>!!</code> is the last command, <code>!n</code> the nth, <code>!text</code> the last one starting with text. The expanded line is shown before it runs. A reference that matches nothing runs nothing and prints <code>no matching history entry</code>.</p>
+<h2 id="pipes-redirects-and-chains" class="kb-h">Pipes, redirects and chains<a class="kb-anchor" href="#pipes-redirects-and-chains" aria-label="Link to this section">#</a></h2>
+<p><code>help shell</code> prints the syntax.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Syntax</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a | b</code></td>
+<td>Feed the output of <code>a</code> to <code>b</code>.</td>
+</tr>
+<tr>
+<td><code>a &gt; f</code>, <code>a &gt;&gt; f</code>, <code>a &lt; f</code></td>
+<td>Write to, append to, or read from a file. <code>/dev/null</code> is nothing.</td>
+</tr>
+<tr>
+<td><code>a &amp;&amp; b</code>, <code>a || b</code>, <code>a ; b</code></td>
+<td>Run <code>b</code> on success, on failure, or always.</td>
+</tr>
+<tr>
+<td><code>a &amp;</code></td>
+<td>Run <code>a</code> in the background.</td>
+</tr>
+<tr>
+<td><code>$name</code>, <code>$?</code></td>
+<td>A shell variable set with <code>set</code>, or the last exit status.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A line holds up to 64 words; a longer one runs nothing and says so, rather than running with its last words dropped.</p>
+<p>After a <code>|</code>, only ten built-ins read the piped lines: <code>grep</code>, <code>sort</code>, <code>uniq</code>, <code>cut</code>, <code>nl</code>, <code>wc</code>, <code>head</code>, <code>tail</code>, <code>tac</code> and <code>rev</code>. Any other command after a <code>|</code> stops the pipeline and says so. Redirects also work for Linux programs and the installed tools.</p>
+<h2 id="background-jobs" class="kb-h">Background jobs<a class="kb-anchor" href="#background-jobs" aria-label="Link to this section">#</a></h2>
+<p><code>a &amp;</code> starts a job and gives the prompt back. <code>jobs</code> lists the jobs, and <code>fg &lt;id&gt;</code> brings one to the foreground. Nothing is ever stopped, so <code>bg &lt;id&gt;</code> only says that a job runs on.</p>
+<p>The built-ins that wait on the network or on an install run as jobs even in the foreground, so the window keeps drawing and <code>Ctrl+C</code> is read: <code>ping</code>, <code>install</code>, <code>curl</code> with its other names, <code>git clone</code>, and <code>pkg install</code> or <code>pkg remove</code>.</p>
+<h2 id="what-ctrlc-does" class="kb-h">What Ctrl+C does<a class="kb-anchor" href="#what-ctrlc-does" aria-label="Link to this section">#</a></h2>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>While</th>
+<th><code>Ctrl+C</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>typing a line</td>
+<td>Drops the line and prints <code>^C</code>.</td>
+</tr>
+<tr>
+<td>searching the history</td>
+<td>Leaves the search and puts the line back as it was. <code>Esc</code> does the same.</td>
+</tr>
+<tr>
+<td>a Linux program runs in the foreground</td>
+<td>Sends the byte 0x03 to the program's terminal, which turns it into SIGINT for the foreground group. The shell stays.</td>
+</tr>
+<tr>
+<td>an installed tool runs in the foreground</td>
+<td>Sends SIGINT (2) to it and ends the job.</td>
+</tr>
+<tr>
+<td>a built-in job runs</td>
+<td>Cancels the job. A <code>git clone</code> closes its connection and writes nothing.</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>Ctrl+Shift+C</code> copies and never interrupts.</p>
+<p><code>Ctrl+D</code> on an empty input line ends the input of a Linux program. Any other program has no end of input yet, and the terminal prints <code>^D (end of input is not delivered to this program)</code>.</p>
+<h2 id="built-in-commands" class="kb-h">Built-in commands<a class="kb-anchor" href="#built-in-commands" aria-label="Link to this section">#</a></h2>
+<p><code>help</code> lists the commands in groups, and <code>help &lt;command&gt;</code> shows one command's usage. These are the 70 commands it documents, grouped here much as <code>help</code> groups them.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Files</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ls</code></td>
+<td>List a directory. <code>-l</code> long, <code>-a</code> hidden, <code>-h</code> human sizes, <code>-R</code> recurse, <code>-t</code> by time, <code>-S</code> by size.</td>
+</tr>
+<tr>
+<td><code>tree</code></td>
+<td>Draw a directory and everything under it.</td>
+</tr>
+<tr>
+<td><code>cat</code></td>
+<td>Print files. <code>-n</code> numbers the lines.</td>
+</tr>
+<tr>
+<td><code>cd</code></td>
+<td>Change directory. With no argument, go to <code>$HOME</code>, <code>/home/nonos</code>.</td>
+</tr>
+<tr>
+<td><code>pwd</code></td>
+<td>Print the working directory.</td>
+</tr>
+<tr>
+<td><code>mkdir</code></td>
+<td>Make directories. <code>-p</code> makes parents too.</td>
+</tr>
+<tr>
+<td><code>touch</code></td>
+<td>Create empty files. A file that exists is left as it is.</td>
+</tr>
+<tr>
+<td><code>rm</code></td>
+<td>Remove. <code>-r</code> recurses into directories, <code>-f</code> ignores what is missing.</td>
+</tr>
+<tr>
+<td><code>rmdir</code></td>
+<td>Remove empty directories.</td>
+</tr>
+<tr>
+<td><code>mv</code></td>
+<td>Move or rename.</td>
+</tr>
+<tr>
+<td><code>cp</code></td>
+<td>Copy. <code>-r</code> recurses into directories.</td>
+</tr>
+<tr>
+<td><code>stat</code></td>
+<td>Kind, size, write bit and modification time of one path.</td>
+</tr>
+<tr>
+<td><code>find</code></td>
+<td>Walk a tree, filtering by <code>-name &lt;pattern&gt;</code>, <code>-type f</code> or <code>-type d</code>.</td>
+</tr>
+<tr>
+<td><code>du</code></td>
+<td>How many bytes the files under a path hold.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Text</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>head</code>, <code>tail</code></td>
+<td>First or last lines, ten by default, <code>-n &lt;count&gt;</code> for another number.</td>
+</tr>
+<tr>
+<td><code>grep</code></td>
+<td>Search. <code>-i</code> ignores case, <code>-n</code> numbers, <code>-r</code> recurses, <code>-v</code> inverts, <code>-c</code> counts. No <code>-r</code> in a pipe.</td>
+</tr>
+<tr>
+<td><code>wc</code></td>
+<td>Count lines, words and bytes, with a total for several files. <code>-l</code>, <code>-w</code>, <code>-c</code>.</td>
+</tr>
+<tr>
+<td><code>echo</code></td>
+<td>Write the arguments back.</td>
+</tr>
+<tr>
+<td><code>sort</code></td>
+<td>Sort lines. <code>-n</code> numeric, <code>-r</code> reverse, <code>-u</code> unique.</td>
+</tr>
+<tr>
+<td><code>uniq</code></td>
+<td>Collapse repeated neighbouring lines. <code>-c</code> counts each run.</td>
+</tr>
+<tr>
+<td><code>cut</code></td>
+<td>The nth field of each line. <code>-d &lt;char&gt;</code> sets the separator, <code>-f &lt;n&gt;</code> the field; a space and field 1 by default.</td>
+</tr>
+<tr>
+<td><code>nl</code></td>
+<td>Number the lines.</td>
+</tr>
+<tr>
+<td><code>tac</code></td>
+<td>Reverse the order of the lines.</td>
+</tr>
+<tr>
+<td><code>rev</code></td>
+<td>Reverse the characters in each line.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>System and identity</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>capsules</code></td>
+<td>Every running capsule, with the capabilities the kernel granted it.</td>
+</tr>
+<tr>
+<td><code>service &lt;name&gt;</code></td>
+<td>The port and pid answering a service name.</td>
+</tr>
+<tr>
+<td><code>ps</code></td>
+<td>Every process in the kernel's table, with its parent and state.</td>
+</tr>
+<tr>
+<td><code>kill &lt;pid or name&gt; [signal]</code></td>
+<td>Signal a process, as in <code>kill browser</code>. Signal 9 by default.</td>
+</tr>
+<tr>
+<td><code>sys</code></td>
+<td>Version and build identity together.</td>
+</tr>
+<tr>
+<td><code>battery</code></td>
+<td>The charge, when the kernel gives one. In this release it prints <code>No battery</code> or <code>Battery status unavailable</code>, never a charge.</td>
+</tr>
+<tr>
+<td><code>about</code></td>
+<td>What this terminal is and how it reaches the rest of the system.</td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td>The release this terminal was built in, and who signed it.</td>
+</tr>
+<tr>
+<td><code>receipt [--hex]</code></td>
+<td>Every capsule as the kernel recorded it: measurement, signer, capabilities.</td>
+</tr>
+<tr>
+<td><code>audit [--agent &lt;name&gt;]</code></td>
+<td>Who can reach the network, storage and devices now, and the signed ceiling that authority came from (<a href="/docs/kernel/using/audit/">The exposure map</a>). The device column is capability bits, not live grants.</td>
+</tr>
+<tr>
+<td><code>log [word ...]</code></td>
+<td>The kernel's console lines, newest last. With words, only the lines naming one.</td>
+</tr>
+<tr>
+<td><code>bench</code></td>
+<td>Cycle costs of the kernel primitives, as percentiles.</td>
+</tr>
+<tr>
+<td><code>whoami</code>, <code>id</code></td>
+<td>Your name, then this capsule and who the kernel says signed it.</td>
+</tr>
+<tr>
+<td><code>date</code></td>
+<td>The real-time clock, as year-month-day hour:minute:second UTC.</td>
+</tr>
+<tr>
+<td><code>uptime</code></td>
+<td>How long the system has run, from the monotonic clock.</td>
+</tr>
+<tr>
+<td><code>latency</code></td>
+<td>How long the last keys typed in this tab took to reach the screen, from the key's arrival to the frame it changed being painted: the middle, the 95th percentile and the worst, in milliseconds, over up to 64 keys. A key that changes only the line repaints the input row alone.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Network</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ping &lt;host&gt;</code></td>
+<td>Round trip to a host. Direct network only.</td>
+</tr>
+<tr>
+<td><code>ifconfig</code></td>
+<td>Interfaces, addresses and link state.</td>
+</tr>
+<tr>
+<td><code>nslookup &lt;name&gt;</code></td>
+<td>Resolve a name. Direct network only.</td>
+</tr>
+<tr>
+<td><code>curl &lt;url&gt;</code></td>
+<td>Fetch a URL over the chosen network. <code>http</code>, <code>get</code> and <code>fetch</code> are the same command.</td>
+</tr>
+<tr>
+<td><code>nym</code></td>
+<td>Mixnet client state: directory, gateway and route.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Apps</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>market</code></td>
+<td><code>market list</code>, <code>market info &lt;id&gt;</code>, <code>market install &lt;id&gt;</code>, <code>market uninstall &lt;id&gt;</code>. See <a href="/docs/kernel/using/marketplace/">Marketplace</a>.</td>
+</tr>
+<tr>
+<td><code>install &lt;name&gt; [argv...]</code></td>
+<td>Verify, load and start the capsule held at <code>/capsules/&lt;name&gt;.*</code> in the store.</td>
+</tr>
+<tr>
+<td><code>pkg</code></td>
+<td><code>pkg install &lt;path&gt; [--yes]</code>, <code>pkg remove &lt;name&gt;</code>, <code>pkg status</code>. See <a href="/docs/kernel/using/marketplace/#install-a-package-file">Install a package file</a>.</td>
+</tr>
+<tr>
+<td><code>git</code></td>
+<td>A git client over HTTPS. See <a href="#git">Git</a>.</td>
+</tr>
+<tr>
+<td><code>nox [command]</code></td>
+<td>The nox command index, or a command by its nox name.</td>
+</tr>
+<tr>
+<td><code>qwen [tier] [question]</code></td>
+<td>Chat with a Qwen model on this machine, offline.</td>
+</tr>
+<tr>
+<td><code>run &lt;app&gt;</code>, <code>open &lt;app&gt;</code></td>
+<td>Bring an app's window forward: <code>files</code>, <code>editor</code>, <code>settings</code>, <code>calc</code>, <code>about</code>, <code>procs</code>, <code>term</code>.</td>
+</tr>
+<tr>
+<td><code>exec &lt;name&gt; [argv...]</code></td>
+<td>Load a store capsule as this terminal's child and run it in the foreground.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Shell</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>type &lt;name...&gt;</code>, <code>which &lt;name...&gt;</code></td>
+<td>Say which of the four routes a name runs through.</td>
+</tr>
+<tr>
+<td><code>history</code></td>
+<td>The commands run in this tab.</td>
+</tr>
+<tr>
+<td><code>jobs</code>, <code>fg &lt;id&gt;</code>, <code>bg &lt;id&gt;</code></td>
+<td>List, bring forward, or report background jobs.</td>
+</tr>
+<tr>
+<td><code>env</code></td>
+<td>The shell variables that are set.</td>
+</tr>
+<tr>
+<td><code>set [name value]</code>, <code>unset &lt;name&gt;</code></td>
+<td>List, set or remove a shell variable.</td>
+</tr>
+<tr>
+<td><code>alias [name expansion]</code>, <code>unalias &lt;name&gt;</code></td>
+<td>List, define or remove an alias, as in <code>alias ll ls -l</code>.</td>
+</tr>
+<tr>
+<td><code>theme [name]</code></td>
+<td>Switch the terminal's colours, or list them.</td>
+</tr>
+<tr>
+<td><code>clear</code></td>
+<td>Empty the scrollback.</td>
+</tr>
+<tr>
+<td><code>help [command]</code></td>
+<td>The grouped list, or one command in detail.</td>
+</tr>
+<tr>
+<td><code>exit</code></td>
+<td>Close this terminal. <code>quit</code> is the same.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The shell also answers to names <code>help</code> does not list: <code>dir</code> (<code>ls</code>), <code>del</code> (<code>rm</code>), <code>caps</code> (<code>capsules</code>), <code>svc</code> (<code>service</code>), <code>host</code> (<code>nslookup</code>), <code>ip</code> (<code>ifconfig</code>), <code>bat</code> (<code>battery</code>), <code>profile</code> (<code>theme</code>), <code>commands</code> (<code>help</code>), and the nox names <code>where</code>, <code>in</code>, <code>read</code>, <code>copy</code>, <code>mk</code> and <code>move</code>. It also has <code>write &lt;file&gt; &lt;text&gt;</code>, <code>keep &lt;path&gt;</code> (see <a href="/docs/kernel/using/files/">Files</a>), <code>basename</code>, <code>dirname</code>, <code>apps</code>, <code>display</code>, <code>motd</code>, <code>neofetch</code>, and <code>pull</code> and <code>push</code>, which copy a file from or to a host over plain TCP.</p>
+<h2 id="neofetch" class="kb-h">neofetch<a class="kb-anchor" href="#neofetch" aria-label="Link to this section">#</a></h2>
+<p><code>neofetch</code> prints the NONOS emblem, the logo's slashed zero in three dimensions, drawn in 24-bit colour two pixels to a cell, its face lit from the upper left and its side falling to the lower right, beside what the system reports: who and where, the release, the architecture, who signed this terminal, uptime, memory in use against the machine's, the number of processes and the load from the kernel's process table, the shell, this terminal's size in cells and its theme, then the sixteen colours. A figure the kernel did not give says <code>unknown</code>. Sent to a file, it writes the emblem as plain blocks and no colour codes.</p>
+<h2 id="linux-programs" class="kb-h">Linux programs<a class="kb-anchor" href="#linux-programs" aria-label="Link to this section">#</a></h2>
+<p><code>linux</code> followed by a program name runs that program through the <a href="/docs/kernel/overview/glossary/#linux-personality">Linux personality</a>. The program reads the keyboard as a terminal. One that draws a full screen reads keys raw, as an xterm would send them.</p>
+<div class="kb-code"><div class="kb-code-bar"><span>shell</span><button class="kb-copy" type="button">Copy</button></div><pre><code><span class="hf">linux</span> sh
+<span class="hf">linux</span> python3</code></pre></div>
+<p>Not tested in this release.</p>
+<p>Which programs ship and which Linux calls are refused is on <a href="/docs/kernel/using/linux-programs/">Linux programs</a>.</p>
+<h2 id="git" class="kb-h">Git<a class="kb-anchor" href="#git" aria-label="Link to this section">#</a></h2>
+<p><code>git</code> is a client written for NONOS. It works on a repository in the current directory of the file store.</p>
+<div class="kb-code"><div class="kb-code-bar"><span>shell</span><button class="kb-copy" type="button">Copy</button></div><pre><code><span class="hf">cd</span> /home/nonos/workspace
+<span class="hf">git</span> clone https://example.org/team/project.git
+<span class="hf">cd</span> project
+<span class="hf">write</span> notes.txt remember the backup
+<span class="hf">git</span> add notes.txt
+<span class="hf">git</span> commit <span class="ha">-m</span> <span class="hs">"first note"</span>
+<span class="hf">git</span> push</code></pre></div>
+<p>Not tested in this release.</p>
+<ul>
+<li>Subcommands: <code>init</code>, <code>clone &lt;url&gt; [branch]</code>, <code>add</code>, <code>status</code>, <code>commit -m &lt;msg&gt;</code>, <code>log</code>, <code>push [url]</code>, <code>remote</code>.</li>
+<li>Only <code>https://</code> addresses. SSH and <code>git://</code> are not supported, nor are merge and rebase.</li>
+<li><code>git clone</code> fetches only the tip, depth 1, of branch <code>main</code> unless you name another, into a folder named after the address's last part, with <code>.git</code> dropped. One response may be at most 64 MiB.</li>
+<li>Clone and push leave through the network chosen in Settings. When that network is not running, nothing is sent and the reason is printed.</li>
+<li>Git cannot send credentials in this release. When a server answers HTTP 401 or 403, git prints <code>the server wants credentials, which this cannot send yet</code>. So <code>git push</code> works only to a server that takes a push without them.</li>
+<li><code>git clone</code> runs as a job and <code>Ctrl+C</code> stops it. <code>git push</code> does not: the window waits until it ends.</li>
+<li>The repository lives in the file store, in memory. See <a href="/docs/kernel/using/files/">Files</a> for what survives a reboot.</li>
+</ul>
+<h2 id="the-network-a-command-uses" class="kb-h">The network a command uses<a class="kb-anchor" href="#the-network-a-command-uses" aria-label="Link to this section">#</a></h2>
+<p><code>curl</code> and <code>git</code> connect through the network chosen in Settings: the Nym mixnet, the Anyone network, or Direct. <code>ping</code>, <code>nslookup</code>, <code>pull</code> and <code>push</code> reach a host directly and cannot cross an anonymity network, so they run only when Direct is chosen. Otherwise they print the reason and <code>so nothing was sent</code>. See <a href="/docs/kernel/using/privacy-network/">Privacy networks</a>.</p>
+<h2 id="what-is-kept" class="kb-h">What is kept<a class="kb-anchor" href="#what-is-kept" aria-label="Link to this section">#</a></h2>
+<p>History, aliases, variables and scrollback live in the tab's memory and go with it. The theme, the font size and whether the side rail shows are written to <code>/etc/terminal/prefs.dat</code>, which outlives a reboot only on a machine where <code>Keep data across reboots</code> is on.</p>
+<h2 id="where-this-comes-from" class="kb-h">Where this comes from<a class="kb-anchor" href="#where-this-comes-from" aria-label="Link to this section">#</a></h2>
+<p>The source behind the facts above, at the commit in the footer.</p>
+<ul>
+<li>What it is
+<ul>
+<li>One capsule, no separate shell process: <code>capsule_terminal</code> in <code>userland/capsule_terminal/README.md:5-11</code>.</li>
+<li>The four routes <code>type</code> names: <code>describe</code> in <code>userland/capsule_terminal/src/command/builtin/which.rs:46-55</code>.</li>
+<li>History keeps only <code>qwen</code> and the tier: <code>recorded</code> in <code>userland/capsule_terminal/src/command/builtin/qwen/ask.rs:41</code>.</li>
+<li>The eight installed tools: <code>TOOLS</code> in <code>userland/capsule_terminal/src/command/builtin/tool.rs:25-34</code>.</li>
+<li>The three store tools: <code>STORE_TOOLS</code> in <code>userland/capsule_terminal/src/jobs/classify.rs:173</code>.</li>
+</ul></li>
+<li>The prompt
+<ul>
+<li>The branch and the job count, and which fit: <code>branch</code>, <code>heads</code> and <code>fit</code> in <code>userland/capsule_terminal/src/term/prompt_bits.rs</code>; read after each line by <code>probe</code> in <code>userland/capsule_terminal/src/term/git_probe.rs</code>.</li>
+</ul></li>
+<li>Tabs and windows
+<ul>
+<li>The drop-down: <code>key</code> and <code>rect</code> in <code>userland/capsule_terminal/src/term/drop.rs</code>; the window placed by <code>RectAsk::step</code> in <code>userland/app_skeleton/src/runner/rect_ask.rs</code>.</li>
+<li>The split: <code>halves</code>, <code>sides</code>, <code>retarget</code> and <code>after_close</code> in <code>userland/capsule_terminal/src/term/split.rs</code>.</li>
+<li>The size and place it opens at: <code>manifest</code> in <code>userland/capsule_terminal/src/term/manifest.rs</code>.</li>
+<li>The prompt under the last output: <code>follow</code> in <code>userland/capsule_terminal/src/layout/follow.rs</code>.</li>
+<li>Nine tabs at most: <code>MAX_TABS</code> in <code>userland/capsule_terminal/src/term/terminal/tabs.rs:25</code>.</li>
+<li>SIGTERM to the programs of a closed tab: <code>hang_up</code> in <code>userland/capsule_terminal/src/jobs/hang_up.rs:27-38</code>.</li>
+<li>What the palette lists: <code>build</code> in <code>userland/capsule_terminal/src/palette/index.rs:33-39</code>.</li>
+<li>Font scale 1 to 6: <code>MAX_FONT_SCALE</code> in <code>userland/capsule_terminal/src/term/dimensions.rs:26</code>.</li>
+</ul></li>
+<li>Editing a line
+<ul>
+<li><code>Esc</code> leaving a search, and <code>Enter</code> running nothing on <code>no match</code>: <code>escape</code> and <code>runs</code> in <code>userland/capsule_terminal/src/term/search_step.rs</code>.</li>
+<li>What the prompt shows while searching: <code>head</code> in <code>userland/capsule_terminal/src/paint/search_head.rs</code>.</li>
+<li>The keys list: <code>KEYS</code> in <code>userland/capsule_terminal/src/command/builtin/help_pages.rs</code>.</li>
+<li>The keys the bar names in each state: <code>hints</code> in <code>userland/capsule_terminal/src/paint/hint_sets.rs</code>.</li>
+<li><code>Ctrl+K</code> opens the palette, <code>Ctrl+Shift+K</code> cuts: <code>opens</code> in <code>userland/capsule_terminal/src/term/terminal/palette_key.rs:67-70</code>.</li>
+</ul></li>
+<li>Tab's list
+<ul>
+<li>Its columns, rows and place: <code>grid</code>, <code>cell</code>, <code>label</code> and <code>top</code> in <code>userland/capsule_terminal/src/term/complete_list.rs</code>.</li>
+</ul></li>
+<li>Pipes, redirects and chains
+<ul>
+<li>The ten built-ins that read a pipe, <code>grep</code> and the rest: <code>userland/capsule_terminal/README.md:52-57</code>.</li>
+</ul></li>
+<li>Background jobs
+<ul>
+<li>Built-ins that run as jobs: <code>is_job_command</code> in <code>userland/capsule_terminal/src/jobs/classify.rs:47-55</code>; <code>network</code> in <code>userland/capsule_terminal/src/jobs/classify.rs:123-137</code>; <code>package</code> in <code>userland/capsule_terminal/src/jobs/classify.rs:150-156</code>.</li>
+</ul></li>
+<li>What Ctrl+C does
+<ul>
+<li>Each case in the table: <code>interrupt</code> in <code>userland/capsule_terminal/src/event/interrupt.rs:25-35</code>.</li>
+</ul></li>
+<li>Built-in commands
+<ul>
+<li>The 70 documented commands: <code>USAGE</code> in <code>userland/capsule_terminal/src/command/builtin/help_one.rs:35</code>.</li>
+<li>The other names, <code>write</code>, <code>keep</code>, <code>pull</code> and <code>push</code>: <code>dispatch</code> in <code>userland/capsule_terminal/src/command/builtin/nox/dispatch.rs:27-59</code>.</li>
+</ul></li>
+<li>neofetch
+<ul>
+<li>The splash's emblem: <code>beside</code> in <code>userland/capsule_terminal/src/paint/fetch_emblem.rs</code>.</li>
+<li>The emblem: <code>emblem_shape.rs</code>, <code>emblem_light.rs</code>, <code>emblem.rs</code> and <code>emblem_cell.rs</code> in <code>userland/capsule_terminal/src/command/builtin/neofetch/</code>; the figures: <code>facts.rs</code> and <code>gather.rs</code> there.</li>
+</ul></li>
+<li>Git
+<ul>
+<li>A client written for NONOS: <code>nonos_git</code> in <code>userland/nonos_git/README.md:3-5</code>.</li>
+<li>The subcommands: <code>usage</code> in <code>userland/capsule_terminal/src/command/builtin/git/dispatch.rs:54-56</code>.</li>
+<li>64 MiB per response: <code>MAX_RESPONSE</code> in <code>userland/capsule_terminal/src/command/builtin/git/clone/job.rs:49</code>.</li>
+<li>The credentials message: <code>say_failure</code> in <code>userland/capsule_terminal/src/command/builtin/git/clone/fail.rs:40-51</code>.</li>
+</ul></li>
+<li>The network a command uses
+<ul>
+<li>The refusal that ends <code>so nothing was sent</code>: <code>refusal_line</code> in <code>userland/capsule_terminal/src/command/builtin/direct_gate.rs:46-54</code>.</li>
+</ul></li>
+<li>Colour
+<ul>
+<li>The picker's keys: <code>Pick::key</code> in <code>userland/capsule_terminal/src/term/theme_pick.rs</code>.</li>
+<li>Every theme's text at 4.5 to 1 or more: <code>contrast_tests.rs</code> in <code>userland/terminal_line_proofs/src/paint/</code>.</li>
+</ul></li>
+<li>What is kept
+<ul>
+<li>The kept preferences: <code>load</code> and <code>save</code> in <code>userland/capsule_terminal/src/term/prefs/store.rs:32-49</code>.</li>
+</ul></li>
+</ul>
+<h2 id="see-also" class="kb-h">See also<a class="kb-anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="/docs/kernel/using/desktop/">The desktop</a></li>
+<li><a href="/docs/kernel/using/command-line-tools/">Command-line tools</a></li>
+<li><a href="/docs/kernel/using/files/">Files</a></li>
+<li><a href="/docs/kernel/using/linux-programs/">Linux programs</a></li>
+<li><a href="/docs/kernel/using/local-ai/">Local model</a></li>
+<li><a href="/docs/kernel/using/privacy-network/">Privacy networks</a></li>
+<li><a href="/docs/kernel/userland/linux-personality/">Linux personality</a></li>
+</ul>
+    </div>
+    <nav class="kb-pager" aria-label="Previous and next page"><a class="kb-pg prev" href="/docs/kernel/using/browser/" rel="prev"><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Previous</small><b>The Browser</b></a><a class="kb-pg next" href="/docs/kernel/using/command-line-tools/" rel="next"><small>Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small><b>Command-line tools</b></a></nav>
+    <footer class="kb-foot">
+      <p>Documentation for NØNOS 0.9.3.5. Rendered from <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/using/terminal.md" target="_blank" rel="noopener">docs/using/terminal.md</a> in NON-OS/microkernel at commit
+      <code>637b04b</code>, 2026-11-08. Where a page and the code disagree, the code is what runs.</p>
+    </footer>
+  </article>
+  <aside class="kb-toc" aria-label="On this page"><div class="kb-toc-in"><p>On this page</p><ol><li class="l2"><a href="#what-it-is">What it is</a></li><li class="l2"><a href="#the-prompt">The prompt</a></li><li class="l2"><a href="#tabs-and-windows">Tabs and windows</a></li><li class="l2"><a href="#editing-a-line">Editing a line</a></li><li class="l2"><a href="#pipes-redirects-and-chains">Pipes, redirects and chains</a></li><li class="l2"><a href="#background-jobs">Background jobs</a></li><li class="l2"><a href="#what-ctrlc-does">What Ctrl+C does</a></li><li class="l2"><a href="#built-in-commands">Built-in commands</a></li><li class="l2"><a href="#neofetch">neofetch</a></li><li class="l2"><a href="#linux-programs">Linux programs</a></li><li class="l2"><a href="#git">Git</a></li><li class="l2"><a href="#the-network-a-command-uses">The network a command uses</a></li><li class="l2"><a href="#what-is-kept">What is kept</a></li><li class="l2"><a href="#where-this-comes-from">Where this comes from</a></li><li class="l2"><a href="#see-also">See also</a></li></ol><div class="kb-toc-acts"><a href="https://github.com/NON-OS/microkernel/edit/main/docs/using/terminal.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a><a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Back to top</a></div></div></aside>
+</main>
+</div>
+<div class="kb-search" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="kb-search-box">
+    <label class="kb-search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" placeholder="Search every page" autocomplete="off" spellcheck="false" aria-label="Search every page"><kbd>esc</kbd></label>
+    <div class="kb-results" role="listbox"></div>
+    <p class="kb-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></p>
+  </div>
+</div>
+<div class="kb-lightbox" hidden><button class="kb-icon kb-lb-close" type="button" aria-label="Close">×</button><div class="kb-lb-in"></div></div>
+</body>
+</html>

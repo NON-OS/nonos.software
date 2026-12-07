@@ -1,0 +1,976 @@
+<!doctype html>
+<html lang="en" data-v="202610102033">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>nsh/1 wire format · NØNOS documentation</title>
+<meta name="description" content="Framing, the handshake frames, keys.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/img/favicon.svg?v=202610102033" type="image/svg+xml">
+<link rel="canonical" href="https://nonos.software/docs/kernel/nsh/nsh-v1-wire/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NØNOS">
+<meta property="og:title" content="nsh/1 wire format">
+<meta property="og:description" content="Framing, the handshake frames, keys.">
+<meta property="og:url" content="https://nonos.software/docs/kernel/nsh/nsh-v1-wire/">
+<meta property="og:image" content="https://nonos.software/assets/art/nonos-racks-og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/GeistVariable.woff2?v=202610102033" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/kdocs.css?v=202610102033">
+<script type="module" src="/js/app/kdocs.js?v=202610102033"></script>
+</head>
+<body class="kb">
+<a class="kb-skip" href="#kb-content">Skip to the page</a>
+<div class="kb-progress" aria-hidden="true"><i></i></div>
+<header class="kb-top">
+  <button class="kb-icon kb-menu" type="button" aria-label="Open the contents" aria-controls="kb-nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="kb-brand" href="/" aria-label="NØNOS home"><svg class="kb-mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></a>
+  <span class="kb-slash" aria-hidden="true">/</span>
+  <a class="kb-set" href="/docs/">Documentation</a>
+  <nav class="kb-sets" aria-label="Documentation sets">
+    <a href="/docs/" class="on">Kernel</a>
+    <a href="/docs/zkolang/">zKølang</a>
+    <a href="/papers/">Papers</a>
+  </nav>
+  <button class="kb-find" type="button" aria-label="Search the documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Search the docs</span><kbd>⌘K</kbd></button>
+  <a class="kb-icon kb-gh" href="https://github.com/NON-OS/microkernel/tree/main/docs" target="_blank" rel="noopener" aria-label="The documentation on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+  <a class="kb-get" href="/download/">Get 0.9.3.5</a>
+</header>
+<div class="kb-shell">
+  <aside class="kb-nav" id="kb-nav" aria-label="Every page">
+    <div class="kb-nav-in">
+      <a class="kb-home" href="/docs/">Where to start</a>
+      <section class="kb-group"><h2>Start here</h2><ul><li><a href="/docs/kernel/readme-where-to-start/">Where to start</a></li><li><a href="/docs/kernel/readme-a-security-reviewer/">A security reviewer</a></li><li><a href="/docs/kernel/readme-what-nonos-is/">What NONOS is</a></li><li><a href="/docs/kernel/readme-using-nonos/">Using NONOS</a></li><li><a href="/docs/kernel/readme-kernel/">Kernel</a></li><li><a href="/docs/kernel/readme-drivers/">Drivers</a></li><li><a href="/docs/kernel/readme-userland/">Userland</a></li><li><a href="/docs/kernel/readme-architectures/">Architectures</a></li></ul></section>
+      <section class="kb-group"><h2>What NONOS is</h2><ul><li><a href="/docs/kernel/overview/">The NONOS overview</a></li><li><a href="/docs/kernel/overview/glossary/">Glossary</a></li><li><a href="/docs/kernel/overview/mission/">Mission</a></li><li><a href="/docs/kernel/overview/architecture/">Architecture</a></li><li><a href="/docs/kernel/overview/design-principles/">Design principles</a></li><li><a href="/docs/kernel/overview/threat-model/">Threat model</a></li><li><a href="/docs/kernel/overview/faq/">FAQ</a></li><li><a href="/docs/kernel/overview/proving-the-kernel/">Proving the NØNOS kernel core in Lean</a></li><li><a href="/docs/kernel/overview/decisions/">Design decisions</a></li><li><a href="/docs/kernel/overview/diagrams/">Diagrams</a></li></ul></section>
+      <section class="kb-group"><h2>Install</h2><ul><li><a href="/docs/kernel/install/">Installing NONOS</a></li><li><a href="/docs/kernel/install/requirements/">Requirements</a></li><li><a href="/docs/kernel/install/get-an-image/">Get an image</a></li><li><a href="/docs/kernel/install/usb-stick/">Write a USB stick</a></li><li><a href="/docs/kernel/install/boot-modes/">Boot modes</a></li><li><a href="/docs/kernel/install/first-boot/">First boot</a></li><li><a href="/docs/kernel/install/install-to-disk/">Install to disk</a></li><li><a href="/docs/kernel/install/troubleshooting/">Troubleshooting</a></li><li><a href="/docs/kernel/install/update/">Update</a></li><li><a href="/docs/kernel/install/recovery/">Recovery</a></li></ul></section>
+      <section class="kb-group"><h2>Using NONOS</h2><ul><li><a href="/docs/kernel/using/">Using NONOS</a></li><li><a href="/docs/kernel/using/privacy-network/">Privacy networks</a></li><li><a href="/docs/kernel/using/wifi-and-networking/">Wi-Fi and networking</a></li><li><a href="/docs/kernel/using/desktop/">The desktop</a></li><li><a href="/docs/kernel/using/files/">Files</a></li><li><a href="/docs/kernel/using/apps/">Everyday apps</a></li><li><a href="/docs/kernel/using/settings/">Settings</a></li><li><a href="/docs/kernel/using/browser/">The Browser</a></li><li><a href="/docs/kernel/using/terminal/">Terminal</a></li><li><a href="/docs/kernel/using/command-line-tools/">Command-line tools</a></li><li><a href="/docs/kernel/using/linux-programs/">Linux programs</a></li><li><a href="/docs/kernel/using/local-ai/">Local model</a></li><li><a href="/docs/kernel/using/wallet/">Wallet</a></li><li><a href="/docs/kernel/using/marketplace/">Marketplace</a></li><li><a href="/docs/kernel/using/audio/">Sound and media</a></li><li><a href="/docs/kernel/using/keyboard-layouts/">Keyboard layouts</a></li><li><a href="/docs/kernel/using/audit/">The exposure map</a></li><li><a href="/docs/kernel/using/linux-box/">Run a program in a box</a></li><li><a href="/docs/kernel/using/privacy-apps/">Privacy apps</a></li><li><a href="/docs/kernel/using/monero/">Monero wallet</a></li><li><a href="/docs/kernel/using/simplex/">SimpleX Chat</a></li><li><a href="/docs/kernel/using/darkfi/">DarkFi</a></li></ul></section>
+      <section class="kb-group"><h2>Hardware</h2><ul><li><a href="/docs/kernel/hardware/matrix/">Hardware support matrix</a></li><li><a href="/docs/kernel/hardware/report/">Reporting a machine</a></li><li><a href="/docs/kernel/hardware/coverage/">Hardware coverage map</a></li><li><a href="/docs/kernel/hardware/real-hardware-kit/">The real-hardware kit</a></li><li><a href="/docs/kernel/hardware/mainstream/">Mainstream hardware</a></li><li><a href="/docs/kernel/hardware/real-hardware-checklist/">The real-hardware checklist</a></li><li><a href="/docs/kernel/hardware/gpu/">GPUs: what NONOS drives today, and what comes next</a></li><li><a href="/docs/kernel/hardware/coverage-storage/">Coverage: Storage</a></li><li><a href="/docs/kernel/hardware/coverage-net/">Coverage: Wired Ethernet</a></li><li><a href="/docs/kernel/hardware/coverage-gpu/">Coverage: Graphics</a></li><li><a href="/docs/kernel/hardware/coverage-platform/">Coverage: Platform and IOMMU</a></li><li><a href="/docs/kernel/hardware/bring-up/">Bring-up plans</a></li><li><a href="/docs/kernel/hardware/booted/">Hardware support by class, and the gaps in order (2026-10-24)</a></li><li><a href="/docs/kernel/hardware/coverage-wifi/">Coverage: Wi-Fi</a></li><li><a href="/docs/kernel/hardware/coverage-usb/">Coverage: USB</a></li><li><a href="/docs/kernel/hardware/coverage-audio/">Coverage: Audio</a></li><li><a href="/docs/kernel/hardware/coverage-input/">Coverage: Input, EC and battery</a></li><li><a href="/docs/kernel/hardware/platform-ids/">Platform controller ids</a></li><li><a href="/docs/kernel/hardware/procedure-gop/">Procedure: the firmware framebuffer (GOP) on a real machine</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel</h2><ul><li><a href="/docs/kernel/kernel/">The kernel</a></li><li><a href="/docs/kernel/kernel/boot-handoff/">Boot handoff</a></li><li><a href="/docs/kernel/kernel/memory-and-paging/">Memory and paging</a></li><li><a href="/docs/kernel/kernel/scheduler-and-smp/">Scheduler and SMP</a></li><li><a href="/docs/kernel/kernel/syscalls/">System calls</a></li><li><a href="/docs/kernel/kernel/capabilities/">Capabilities</a></li><li><a href="/docs/kernel/kernel/ipc/">IPC</a></li><li><a href="/docs/kernel/kernel/processes-and-spawn/">Processes and capsule spawn</a></li><li><a href="/docs/kernel/kernel/iommu/">IOMMU</a></li><li><a href="/docs/kernel/kernel/hardware-broker/">The hardware broker</a></li><li><a href="/docs/kernel/kernel/frame-allocator/">Frame allocator</a></li><li><a href="/docs/kernel/kernel/futex/">Futex</a></li><li><a href="/docs/kernel/kernel/timers/">Timers and clocks</a></li><li><a href="/docs/kernel/kernel/logging/">Kernel logging</a></li><li><a href="/docs/kernel/kernel/panic-and-boot-stop/">Panic and boot stop</a></li><li><a href="/docs/kernel/kernel/pci-and-acpi/">PCI and ACPI</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel internals</h2><ul><li><a href="/docs/kernel/internals/">Kernel internals: the source map</a></li><li><a href="/docs/kernel/internals/crypto/">crypto</a></li><li><a href="/docs/kernel/internals/security/">security</a></li><li><a href="/docs/kernel/internals/capabilities/">capabilities</a></li><li><a href="/docs/kernel/internals/fs/">fs</a></li><li><a href="/docs/kernel/internals/ipc/">ipc</a></li><li><a href="/docs/kernel/internals/arch/">arch</a></li><li><a href="/docs/kernel/internals/hardware/">hardware, bus and drivers</a></li><li><a href="/docs/kernel/internals/memory/">memory</a></li><li><a href="/docs/kernel/internals/boot/">boot and entry</a></li><li><a href="/docs/kernel/internals/kernel-core/">kernel_core</a></li><li><a href="/docs/kernel/internals/process/">process, sched, smp and context</a></li><li><a href="/docs/kernel/internals/interrupts/">interrupts</a></li><li><a href="/docs/kernel/internals/syscall/">syscall and usercopy</a></li><li><a href="/docs/kernel/internals/elf/">elf</a></li><li><a href="/docs/kernel/internals/services/">services</a></li><li><a href="/docs/kernel/internals/userspace/">userspace</a></li><li><a href="/docs/kernel/internals/support/">sys, time and log</a></li></ul></section>
+      <section class="kb-group"><h2>Security</h2><ul><li><a href="/docs/kernel/security/">Security</a></li><li><a href="/docs/kernel/security/protections-and-limits/">Protections and limits</a></li><li><a href="/docs/kernel/security/boot-chain-and-signatures/">Boot chain and signatures</a></li><li><a href="/docs/kernel/security/stark-attestation/">STARK attestation</a></li><li><a href="/docs/kernel/security/rollback-protection/">Rollback protection</a></li><li><a href="/docs/kernel/security/measured-boot-and-tpm/">Measured boot and the TPM</a></li><li><a href="/docs/kernel/security/capsule-isolation/">Capsule isolation</a></li><li><a href="/docs/kernel/security/device-secrets-and-keys/">Device secrets and keys</a></li><li><a href="/docs/kernel/security/randomness-and-cryptography/">Randomness and cryptography</a></li><li><a href="/docs/kernel/security/tls-and-certificates/">TLS and certificate trust</a></li><li><a href="/docs/kernel/security/anonymity-transports/">How the Nym and Anyone transports are built</a></li><li><a href="/docs/kernel/security/checking-the-claims/">Checking the security claims yourself</a></li><li><a href="/docs/kernel/security/reporting-a-vulnerability/">Reporting a vulnerability</a></li><li><a href="/docs/kernel/security/privacy-guarantees/">Privacy guarantees</a></li><li><a href="/docs/kernel/security/checking-the-claims-attestation-proofs/">Attestation proofs verify, and altered ones are refused</a></li><li><a href="/docs/kernel/security/privacy/">Privacy: every way off the machine</a></li><li><a href="/docs/kernel/security/service-names/">Service names</a></li><li><a href="/docs/kernel/security/audits/drivers/">Driver audit, 2026-10-11</a></li></ul></section>
+      <section class="kb-group"><h2>nsh: the attested shell</h2><ul><li><a href="/docs/kernel/nsh/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire/" aria-current="page">nsh/1 wire format</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire-session/">nsh/1 session frames</a></li><li><a href="/docs/kernel/nsh/nsh-v1-attest/">nsh/1 host attestation</a></li><li><a href="/docs/kernel/nsh/nonosatt-v5/">NONOSATT version 5</a></li><li><a href="/docs/kernel/nsh/nsh-v1-roles/">nsh/1 roles and grants</a></li><li><a href="/docs/kernel/nsh/nsh-v1-record/">nsh/1 session record</a></li><li><a href="/docs/kernel/nsh/nsh-v1-refusals/">nsh/1 refusals</a></li><li><a href="/docs/kernel/nsh/nsh-server-runbook/">nsh in the server profile: the runbook</a></li><li><a href="/docs/kernel/nsh/nsh-front-devkit/">nsh.front / nsh.attest: the in-guest nsh/1 host</a></li><li><a href="/docs/kernel/nsh/nsh-vps-runbook/">nsh on a NØNOS guest: the runbook</a></li></ul></section>
+      <section class="kb-group"><h2>Drivers</h2><ul><li><a href="/docs/kernel/drivers/">Drivers</a></li><li><a href="/docs/kernel/drivers/storage/">Storage drivers</a></li><li><a href="/docs/kernel/drivers/broker-api/">Broker API</a></li><li><a href="/docs/kernel/drivers/writing-a-driver/">Writing a driver</a></li><li><a href="/docs/kernel/drivers/platform/">Platform</a></li><li><a href="/docs/kernel/drivers/display/">Display</a></li><li><a href="/docs/kernel/drivers/audio/">Audio: Intel HD Audio</a></li><li><a href="/docs/kernel/drivers/input/">Input drivers</a></li><li><a href="/docs/kernel/drivers/usb/">USB and the xHCI host controller</a></li><li><a href="/docs/kernel/drivers/wifi/">Wi-Fi drivers</a></li><li><a href="/docs/kernel/drivers/ethernet/">Ethernet drivers</a></li></ul></section>
+      <section class="kb-group"><h2>Userland</h2><ul><li><a href="/docs/kernel/userland/">Userland</a></li><li><a href="/docs/kernel/userland/manifests-and-capabilities/">Manifests and capabilities</a></li><li><a href="/docs/kernel/userland/libc/">libc and the Rust runtimes</a></li><li><a href="/docs/kernel/userland/writing-an-app/">Writing an app</a></li><li><a href="/docs/kernel/userland/shipping-an-app/">Shipping an app</a></li><li><a href="/docs/kernel/userland/signing-and-publisher-keys/">Signing and publisher keys</a></li><li><a href="/docs/kernel/userland/ipc-services/">IPC services</a></li><li><a href="/docs/kernel/userland/prove-job/">The prover job</a></li><li><a href="/docs/kernel/userland/linux-personality/">The Linux personality</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue/">The marketplace catalogue</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue-authentication/">Catalogue authentication</a></li></ul></section>
+      <section class="kb-group"><h2>ABI</h2><ul><li><a href="/docs/kernel/abi/">The ABI</a></li><li><a href="/docs/kernel/abi/capabilities/">Capabilities ABI</a></li><li><a href="/docs/kernel/abi/broker/">Broker</a></li><li><a href="/docs/kernel/abi/syscalls/">Syscalls</a></li><li><a href="/docs/kernel/abi/errors/">Errors</a></li><li><a href="/docs/kernel/abi/ipc/">IPC</a></li><li><a href="/docs/kernel/abi/driver_broker_abi/">Driver Broker ABI</a></li></ul></section>
+      <section class="kb-group"><h2>AgentProof</h2><ul><li><a href="/docs/kernel/agentproof/policy-format/">AgentProof box policies: the nonos-box 1 file</a></li><li><a href="/docs/kernel/agentproof/receipt/">AgentProof receipt v0: the format and the offline verifier</a></li><li><a href="/docs/kernel/agentproof/quickstart/">AgentProof quickstart: run an agent in a box and read what it tried</a></li><li><a href="/docs/kernel/agentproof/gauntlet/">The AgentProof Gauntlet: run an agent in a box on every change</a></li><li><a href="/docs/kernel/agentproof/receipt-verify/">The AgentProof receipt verifier</a></li></ul></section>
+      <section class="kb-group"><h2>Marketplace</h2><ul><li><a href="/docs/kernel/market/app-images/">App images: building and re-pinning one</a></li><li><a href="/docs/kernel/market/catalogue-boot-plan/">05: the boot plan for the 17 catalogue apps (0.9.3)</a></li></ul></section>
+      <section class="kb-group"><h2>Build</h2><ul><li><a href="/docs/kernel/build/">Build NONOS</a></li><li><a href="/docs/kernel/build/profiles/">Profiles</a></li><li><a href="/docs/kernel/build/reproducible-builds/">Reproducible builds</a></li><li><a href="/docs/kernel/build/sbom/">SBOM</a></li><li><a href="/docs/kernel/build/toolchain/">Toolchain</a></li><li><a href="/docs/kernel/build/host-tools/">Host tools</a></li><li><a href="/docs/kernel/build/ci/">CI</a></li><li><a href="/docs/kernel/build/nix-flake/">The Nix flake</a></li><li><a href="/docs/kernel/build/make-targets/">Make targets</a></li><li><a href="/docs/kernel/build/seal/">The seal</a></li><li><a href="/docs/kernel/build/reproduce-the-proofs/">Reproduce the proofs</a></li><li><a href="/docs/kernel/build/dev-mirror/">The development mirror</a></li><li><a href="/docs/kernel/build/feature-inventory/">Features: what the default image carries, and what it does not</a></li></ul></section>
+      <section class="kb-group"><h2>Release notes</h2><ul><li><a href="/docs/kernel/release/0.9.3/">NONOS 0.9.3 release notes</a></li><li><a href="/docs/kernel/release/0.9.2/">NONOS 0.9.2 release notes</a></li><li><a href="/docs/kernel/release/0.9.3.5/">NØNOS 0.9.3.5 (development state, BETA)</a></li><li><a href="/docs/kernel/release/nonos-harden/">nonos-harden: one GO or NO-GO before an image touches a machine</a></li></ul></section>
+      <section class="kb-group"><h2>Contributing</h2><ul><li><a href="/docs/kernel/contributing/">Contributing to NONOS</a></li><li><a href="/docs/kernel/contributing/tests-and-proofs/">Tests and proofs</a></li><li><a href="/docs/kernel/contributing/code-style/">Code style</a></li><li><a href="/docs/kernel/contributing/commits/">Commits</a></li><li><a href="/docs/kernel/contributing/review/">Review</a></li><li><a href="/docs/kernel/contributing/code-style-ui-copy/">Code style: UI copy</a></li></ul></section>
+      <section class="kb-group"><h2>Architectures</h2><ul><li><a href="/docs/kernel/architectures/">Architectures</a></li><li><a href="/docs/kernel/architectures/x86_64/">x86_64</a></li><li><a href="/docs/kernel/architectures/aarch64/">aarch64</a></li><li><a href="/docs/kernel/architectures/riscv64/">riscv64</a></li><li><a href="/docs/kernel/architectures/platform-state/">Platform state: CPU architectures, many cores, GPU</a></li></ul></section>
+    </div>
+  </aside>
+  <div class="kb-scrim" aria-hidden="true"></div>
+  <main class="kb-main" id="kb-content">
+  <article class="kb-article" id="top">
+    <nav class="kb-crumbs" aria-label="Where this page is"><a href="/docs/">Documentation</a><i>/</i><span>nsh: the attested shell</span></nav>
+    <h1 class="kb-title">nsh/1 wire format</h1>
+    <p class="kb-lede">Framing, the handshake frames, keys.</p>
+    <div class="kb-meta">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>12 min read</span>
+      <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/nsh/nsh-v1-wire.md" target="_blank" rel="noopener" title="The page as committed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M2 12h6.5M15.5 12H22"/></svg>637b04b</a>
+      <a href="https://github.com/NON-OS/microkernel/edit/main/docs/nsh/nsh-v1-wire.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a>
+    </div>
+    <details class="kb-toc-m"><summary>On this page</summary><ol><li class="l2"><a href="#encoding-rules">Encoding rules</a></li><li class="l2"><a href="#names">Names</a></li><li class="l2"><a href="#capability-lists">Capability lists</a></li><li class="l2"><a href="#frames">Frames</a></li><li class="l3"><a href="#frame-types">Frame types</a></li><li class="l3"><a href="#caps-per-stage">Caps per stage</a></li><li class="l2"><a href="#the-hellos">The hellos</a></li><li class="l2"><a href="#the-transcript">The transcript</a></li><li class="l2"><a href="#keys">Keys</a></li><li class="l2"><a href="#labels">Labels</a></li><li class="l2"><a href="#sealed-frames">Sealed frames</a></li><li class="l3"><a href="#limits-per-direction">Limits per direction</a></li><li class="l3"><a href="#failure">Failure</a></li><li class="l2"><a href="#host_proof">HOST_PROOF</a></li><li class="l2"><a href="#user_auth">USER_AUTH</a></li><li class="l2"><a href="#auth_ok">AUTH_OK</a></li><li class="l2"><a href="#auth_refused">AUTH_REFUSED</a></li><li class="l2"><a href="#abort">ABORT</a></li><li class="l2"><a href="#constants">Constants</a></li></ol></details>
+    <div class="kb-prose">
+<p>This part covers framing, the handshake frames and the cryptography under them. Session frames are in <a href="/docs/kernel/nsh/nsh-v1-wire-session/">nsh-v1-wire-session.md</a>.</p>
+<h2 id="encoding-rules" class="kb-h">Encoding rules<a class="kb-anchor" href="#encoding-rules" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Every integer in an nsh/1 body is little-endian. (The attestation document inside <code>HOST_PROOF</code> is big-endian; see <a href="/docs/kernel/nsh/nonosatt-v5/">nonosatt-v5.md</a>.)</li>
+<li>Every body is read exactly. Bytes left after the last field are refused.</li>
+<li>A reserved field or flag that is not zero is refused.</li>
+<li>A length is judged against its cap before any byte it covers is read. A length over the cap is refused whether or not the bytes follow.</li>
+<li>A body is refused whole. No field of a refused body is used.</li>
+</ul>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Notation</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>u8</code>, <code>u16</code>, <code>u32</code>, <code>u64</code></td>
+<td>Unsigned integer, little-endian.</td>
+</tr>
+<tr>
+<td><code>i32</code></td>
+<td>Signed integer, little-endian, two's complement.</td>
+</tr>
+<tr>
+<td><code>bytes8(min..max)</code></td>
+<td>A <code>u8</code> length, then that many bytes.</td>
+</tr>
+<tr>
+<td><code>bytes16(min..max)</code></td>
+<td>A <code>u16</code> length, then that many bytes.</td>
+</tr>
+<tr>
+<td><code>bytes32(min..max)</code></td>
+<td>A <code>u32</code> length, then that many bytes.</td>
+</tr>
+<tr>
+<td><code>HybridPublic</code></td>
+<td>Ed25519 public key (32), then ML-DSA-65 public key (1952): 1984 bytes.</td>
+</tr>
+<tr>
+<td><code>HybridSig</code></td>
+<td>Ed25519 signature (64), then ML-DSA-65 signature (3309): 3373 bytes.</td>
+</tr>
+<tr>
+<td>key id</td>
+<td>SHA-256 of a <code>HybridPublic</code>: 32 bytes.</td>
+</tr>
+<tr>
+<td>key digest</td>
+<td>SHA-512 of a <code>HybridPublic</code>: 64 bytes.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A versioned body starts with a preamble: a 4-byte magic, a <code>u16</code> version and two reserved zero bytes. A wrong magic and a wrong version are told apart from a malformed body, but each is answered <code>PROTOCOL</code>.</p>
+<p>Implemented in: <code>userland/nsh_wire/src/reader.rs</code>, <code>userland/nsh_wire/src/reader_fields.rs</code>, <code>userland/nsh_wire/src/keys.rs</code>.</p>
+<h2 id="names" class="kb-h">Names<a class="kb-anchor" href="#names" aria-label="Link to this section">#</a></h2>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Shape</th>
+<th>Length</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>user</td>
+<td><code>[a-z][a-z0-9._-]*</code></td>
+<td>1 to 32</td>
+</tr>
+<tr>
+<td>role</td>
+<td><code>[a-z][a-z0-9-]*</code></td>
+<td>1 to 16</td>
+</tr>
+<tr>
+<td>host</td>
+<td>Lowercase DNS name: labels of 1 to 63 of <code>[a-z0-9-]</code>, not starting or ending with <code>-</code>, joined by single dots, no final dot.</td>
+<td>1 to 253</td>
+</tr>
+<tr>
+<td>capability</td>
+<td><code>[A-Z][A-Za-z0-9]*</code></td>
+<td>1 to 32</td>
+</tr>
+</tbody>
+</table></div>
+<p>A name of another shape is refused.</p>
+<p>Implemented in: <code>userland/nsh_wire/src/names.rs</code>.</p>
+<h2 id="capability-lists" class="kb-h">Capability lists<a class="kb-anchor" href="#capability-lists" aria-label="Link to this section">#</a></h2>
+<p>A capability list names kernel capabilities by name, never by bit number.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>count</td>
+<td><code>u8</code>, 0 to 41</td>
+</tr>
+<tr>
+<td>each name</td>
+<td><code>bytes8(1..32)</code>, capability shape</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Names are in strictly ascending byte order. A list therefore names no capability twice, and one set has one encoding.</li>
+<li>41 is the number of kernel capabilities. Whether a list may be empty is set by the body that carries it.</li>
+</ul>
+<p>Implemented in: <code>userland/nsh_wire/src/cap_names.rs</code>, <code>userland/nsh_wire/src/cap_names_write.rs</code>.</p>
+<h2 id="frames" class="kb-h">Frames<a class="kb-anchor" href="#frames" aria-label="Link to this section">#</a></h2>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Size</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>len</code></td>
+<td><code>u32</code> LE</td>
+<td>Number of bytes after this field.</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>1</td>
+<td>Frame type. Sealed after the hellos.</td>
+</tr>
+<tr>
+<td><code>body</code></td>
+<td><code>len - 1</code> (plaintext) or <code>len - 17</code> (sealed)</td>
+<td>Sealed after the hellos.</td>
+</tr>
+<tr>
+<td><code>tag</code></td>
+<td>16</td>
+<td>Poly1305 tag. Sealed frames only.</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>The two hellos are plaintext: <code>len = 1 + body length</code>.</li>
+<li>Every frame after the hellos is sealed: <code>len = 1 + body length + 16</code>.</li>
+<li>The receiver judges <code>len</code> against its stage's cap as soon as the four bytes arrive, before it keeps any body byte. It refuses <code>len &gt; cap + t</code> (oversize) and <code>len &lt; 1 + t</code> (short), where <code>t</code> is 16 for a sealed stage and 0 otherwise.</li>
+<li>After opening, the type byte and body together may not exceed the cap.</li>
+<li>A type byte that names no frame type is refused. A known type that the receiving stage does not admit is refused as out of order. Both are answered <code>PROTOCOL</code>.</li>
+<li>A sender computes <code>len</code> from the cap of the stage the receiver is in, and does not send a frame the receiver would refuse for size.</li>
+</ul>
+<p>Implemented in: <code>userland/nsh_wire/src/frame.rs</code>, <code>userland/nsh_client/src/framer.rs</code>.</p>
+<h3 id="frame-types" class="kb-h">Frame types<a class="kb-anchor" href="#frame-types" aria-label="Link to this section">#</a></h3>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Name</th>
+<th>Sent by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0x01</code></td>
+<td><code>CLIENT_HELLO</code></td>
+<td>client</td>
+</tr>
+<tr>
+<td><code>0x02</code></td>
+<td><code>SERVER_HELLO</code></td>
+<td>server</td>
+</tr>
+<tr>
+<td><code>0x10</code></td>
+<td><code>HOST_PROOF</code></td>
+<td>server</td>
+</tr>
+<tr>
+<td><code>0x20</code></td>
+<td><code>USER_AUTH</code></td>
+<td>client</td>
+</tr>
+<tr>
+<td><code>0x21</code></td>
+<td><code>AUTH_OK</code></td>
+<td>server</td>
+</tr>
+<tr>
+<td><code>0x22</code></td>
+<td><code>AUTH_REFUSED</code></td>
+<td>server</td>
+</tr>
+<tr>
+<td><code>0x30</code></td>
+<td><code>INPUT</code></td>
+<td>client</td>
+</tr>
+<tr>
+<td><code>0x31</code></td>
+<td><code>OUTPUT</code></td>
+<td>server</td>
+</tr>
+<tr>
+<td><code>0x32</code></td>
+<td><code>WINDOW</code></td>
+<td>client</td>
+</tr>
+<tr>
+<td><code>0x33</code></td>
+<td><code>SIGNAL</code></td>
+<td>client</td>
+</tr>
+<tr>
+<td><code>0x40</code></td>
+<td><code>ESCALATE</code></td>
+<td>client</td>
+</tr>
+<tr>
+<td><code>0x41</code></td>
+<td><code>ESCALATE_RESULT</code></td>
+<td>server</td>
+</tr>
+<tr>
+<td><code>0x50</code></td>
+<td><code>EXIT</code></td>
+<td>server</td>
+</tr>
+<tr>
+<td><code>0x51</code></td>
+<td><code>RECORD</code></td>
+<td>server</td>
+</tr>
+<tr>
+<td><code>0x52</code></td>
+<td><code>CLOSE</code></td>
+<td>both</td>
+</tr>
+<tr>
+<td><code>0x7F</code></td>
+<td><code>ABORT</code></td>
+<td>both</td>
+</tr>
+</tbody>
+</table></div>
+<p>Implemented in: <code>userland/nsh_wire/src/kind.rs</code>.</p>
+<h3 id="caps-per-stage" class="kb-h">Caps per stage<a class="kb-anchor" href="#caps-per-stage" aria-label="Link to this section">#</a></h3>
+<p>The cap counts the type byte and the body, not the length field or the tag.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Receiving stage</th>
+<th>Who is in it</th>
+<th>Admits</th>
+<th>Cap</th>
+<th>Sealed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ClientHello</code></td>
+<td>server, before anything</td>
+<td><code>CLIENT_HELLO</code></td>
+<td><code>HELLO_CAP</code> = 2048</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>ServerHello</code></td>
+<td>client, after its hello</td>
+<td><code>SERVER_HELLO</code>, <code>ABORT</code></td>
+<td><code>HELLO_CAP</code> = 2048</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>HostProof</code></td>
+<td>client, after <code>SERVER_HELLO</code></td>
+<td><code>HOST_PROOF</code>, <code>ABORT</code></td>
+<td><code>AUTH_CAP</code> = 1 179 648 (1152 KiB)</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>UserAuth</code></td>
+<td>server, after <code>HOST_PROOF</code></td>
+<td><code>USER_AUTH</code>, <code>ABORT</code></td>
+<td><code>USER_AUTH_CAP</code> = 10 405</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>AuthResult</code></td>
+<td>client, after <code>USER_AUTH</code></td>
+<td><code>AUTH_OK</code>, <code>AUTH_REFUSED</code>, <code>ABORT</code></td>
+<td><code>AUTH_RESULT_CAP</code> = 1 474</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>ServerSession</code></td>
+<td>server, after <code>AUTH_OK</code></td>
+<td><code>INPUT</code>, <code>WINDOW</code>, <code>SIGNAL</code>, <code>ESCALATE</code>, <code>CLOSE</code>, <code>ABORT</code></td>
+<td><code>SESSION_CAP</code> = 16 385</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>ClientSession</code></td>
+<td>client, after <code>AUTH_OK</code></td>
+<td><code>OUTPUT</code>, <code>ESCALATE_RESULT</code>, <code>EXIT</code>, <code>RECORD</code>, <code>CLOSE</code>, <code>ABORT</code></td>
+<td><code>SESSION_CAP</code> = 16 385</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>SESSION_CAP</code> is 1 + <code>MAX_DATA</code>, where <code>MAX_DATA</code> = 16 384.</p>
+<p><code>USER_AUTH_CAP</code> is 1 + the largest legal <code>USER_AUTH</code> body: the user's hybrid key (1984), the grant's <code>u16</code> length (2), the largest base grant (<code>MAX_BASE_GRANT</code> = 5045, which is <code>MAX_GRANT</code> less the two approvals only an escalation carries) and the signature (3373). An escalation grant always carries an approval, so a <code>USER_AUTH</code> holding one is refused at its length. <code>AUTH_RESULT_CAP</code> is 1 + the largest <code>AUTH_OK</code> body: the session id (16), the idle timeout (4) and a full capability list (1 + 44 × 33). <code>AUTH_REFUSED</code> and <code>ABORT</code> are three bytes framed. Only <code>HOST_PROOF</code>, which carries the attestation document, needs <code>AUTH_CAP</code>.</p>
+<p>Implemented in: <code>userland/nsh_wire/src/expect.rs</code>, <code>userland/nsh_wire/src/limits.rs</code>.</p>
+<h2 id="the-hellos" class="kb-h">The hellos<a class="kb-anchor" href="#the-hellos" aria-label="Link to this section">#</a></h2>
+<p>Both hellos share a 10-byte preamble.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Offset</th>
+<th>Field</th>
+<th>Size</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>magic</td>
+<td>4</td>
+<td><code>NSH1</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>version</td>
+<td><code>u16</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td>6</td>
+<td>suite</td>
+<td><code>u16</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td>8</td>
+<td>flags</td>
+<td><code>u16</code></td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>CLIENT_HELLO</code> body, 1258 bytes:</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Offset</th>
+<th>Field</th>
+<th>Size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>preamble</td>
+<td>10</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>client_random</code></td>
+<td>32</td>
+</tr>
+<tr>
+<td>42</td>
+<td>X-Wing encapsulation key</td>
+<td>1216</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>SERVER_HELLO</code> body, 1162 bytes:</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Offset</th>
+<th>Field</th>
+<th>Size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>preamble</td>
+<td>10</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>server_random</code></td>
+<td>32</td>
+</tr>
+<tr>
+<td>42</td>
+<td>X-Wing ciphertext</td>
+<td>1120</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>The preamble is judged first. A wrong magic is <code>PROTOCOL</code>. A version other than 2 or a suite other than 1 is <code>VERSION</code>, whatever the hello's size. Non-zero flags are <code>PROTOCOL</code>.</li>
+<li>After the preamble, the body must be exactly the random and the key or ciphertext: nothing short, nothing more.</li>
+<li>The client makes its X-Wing key pair from 32 fresh random bytes made for this one connection. The key pair is used once: decapsulation consumes it.</li>
+<li>The server encapsulates to the client's key with 64 fresh random bytes used for nothing else. An encapsulation key that is not a valid X-Wing key is refused.</li>
+<li>Both sides then hold the same 32-byte shared secret <code>ss</code>.</li>
+</ul>
+<p>Implemented in: <code>userland/nsh_wire/src/hello.rs</code>, <code>userland/nsh_wire/src/hello_preamble.rs</code>, <code>userland/nsh_crypto/src/kem.rs</code>, <code>userland/nsh_client/src/client/new.rs</code>, <code>userland/nsh_client/src/client/hello.rs</code>.</p>
+<h2 id="the-transcript" class="kb-h">The transcript<a class="kb-anchor" href="#the-transcript" aria-label="Link to this section">#</a></h2>
+<p>The transcript is a SHA-512 chain over every handshake frame, in the order the frames crossed the wire.</p>
+<div class="kb-code"><div class="kb-code-bar"><span>text</span><button class="kb-copy" type="button">Copy</button></div><pre><code>TH0      = SHA-512("nsh/1 transcript\0")
+TH(F)    = SHA-512(TH(previous) || n || type || body)
+n        = u32 LE, 1 + body length</code></pre></div>
+<ul>
+<li><code>n</code> is the plaintext length of type and body, whether or not the frame was sealed. The tag is not included.</li>
+<li><code>TH(F)</code> is the chain value after frame <code>F</code> is added.</li>
+<li>The frames added are <code>CLIENT_HELLO</code>, <code>SERVER_HELLO</code>, <code>HOST_PROOF</code>, <code>USER_AUTH</code> and <code>AUTH_OK</code>, in that order. Session frames are not added.</li>
+<li><code>TH(F without its signatures)</code> is one link over the bytes of <code>F</code>'s body before its trailing <code>HybridSig</code>, with <code>n = 1 + that length</code>, made from the chain as it stood before <code>F</code>. It does not change the chain.</li>
+<li><code>HOST_PROOF</code> is added only after the client has accepted the host.</li>
+</ul>
+<p>Implemented in: <code>userland/nsh_crypto/src/transcript.rs</code>, <code>userland/nsh_client/src/client/proof.rs</code>, <code>userland/nsh_client/src/client/user.rs</code>, <code>userland/nsh_client/src/client/auth.rs</code>.</p>
+<h2 id="keys" class="kb-h">Keys<a class="kb-anchor" href="#keys" aria-label="Link to this section">#</a></h2>
+<p>HKDF is HKDF-SHA-512. <code>Extract(salt, ikm)</code> is <code>HMAC-SHA-512(salt, ikm)</code>. <code>Expand(prk, info, 32)</code> gives 32 bytes. The info strings carry no terminating zero byte.</p>
+<div class="kb-code"><div class="kb-code-bar"><span>text</span><button class="kb-copy" type="button">Copy</button></div><pre><code>hs        = Extract(salt = TH(SERVER_HELLO), ikm = ss)
+c2s_hs    = Expand(hs, "nsh/1 c2s hs",   32)
+s2c_hs    = Expand(hs, "nsh/1 s2c hs",   32)
+
+ts        = Extract(salt = TH(AUTH_OK), ikm = hs)
+c2s_data  = Expand(ts, "nsh/1 c2s data", 32)
+s2c_data  = Expand(ts, "nsh/1 s2c data", 32)</code></pre></div>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Keys</th>
+<th>Seal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>s2c_hs</code></td>
+<td><code>HOST_PROOF</code>, <code>AUTH_OK</code>, <code>AUTH_REFUSED</code>, and the server's <code>ABORT</code> before <code>AUTH_OK</code>.</td>
+</tr>
+<tr>
+<td><code>c2s_hs</code></td>
+<td><code>USER_AUTH</code>, and the client's <code>ABORT</code> before <code>AUTH_OK</code>.</td>
+</tr>
+<tr>
+<td><code>s2c_data</code></td>
+<td>Every server frame after <code>AUTH_OK</code>.</td>
+</tr>
+<tr>
+<td><code>c2s_data</code></td>
+<td>Every client frame after <code>AUTH_OK</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Each direction has its own key. A frame sealed one way does not open the other way.</li>
+<li>Taking the session keys consumes <code>hs</code>, which is then wiped. The handshake keys are dropped when the session keys are made.</li>
+<li>Each new key starts its own frame and byte counts at zero.</li>
+</ul>
+<p>Implemented in: <code>userland/nsh_crypto/src/schedule.rs</code>, <code>userland/nsh_client/src/client/hello.rs</code>, <code>userland/nsh_client/src/client/auth.rs</code>. Vectors: <code>userland/nsh_crypto_proofs/vectors/schedule.txt</code>.</p>
+<h2 id="labels" class="kb-h">Labels<a class="kb-anchor" href="#labels" aria-label="Link to this section">#</a></h2>
+<p>Every digest a hybrid key signs is <code>SHA-512(label || inner)</code>. Each label names one purpose and ends in a zero byte, so a signature made for one purpose cannot be presented for another.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Label</th>
+<th>Signed by</th>
+<th><code>inner</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nsh/1 host-sig\0</code></td>
+<td>host keys</td>
+<td><code>TH(HOST_PROOF without its signatures)</code></td>
+</tr>
+<tr>
+<td><code>nsh/1 user-sig\0</code></td>
+<td>user key</td>
+<td><code>TH(USER_AUTH without its signatures)</code></td>
+</tr>
+<tr>
+<td><code>nsh/1 record-sig\0</code></td>
+<td>host keys</td>
+<td><code>SHA-512(record bytes before the footer signature)</code></td>
+</tr>
+<tr>
+<td><code>nsh/1 record-ckpt\0</code></td>
+<td>host keys</td>
+<td><code>SHA-512(checkpoint bytes before its signature)</code></td>
+</tr>
+<tr>
+<td><code>nsh/1 grant\0</code></td>
+<td>role authority</td>
+<td>the grant's bytes up to and including <code>issuer</code></td>
+</tr>
+<tr>
+<td><code>nsh/1 approve\0</code></td>
+<td>approver</td>
+<td>`SHA-512("nsh/1 grant\0"</td>
+</tr>
+<tr>
+<td><code>nsh/1 enrol\0</code></td>
+<td>enrolment authority</td>
+<td>the certificate's bytes before its signature</td>
+</tr>
+<tr>
+<td><code>nsh/1 policy\0</code></td>
+<td>role authority</td>
+<td>the role table's bytes before its signature</td>
+</tr>
+<tr>
+<td><code>nsh/1 revoke\0</code></td>
+<td>role authority</td>
+<td>the revocation list's bytes before its signature</td>
+</tr>
+</tbody>
+</table></div>
+<p>Other fixed strings:</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>String</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nsh/1 transcript\0</code></td>
+<td>Start of the transcript chain.</td>
+</tr>
+<tr>
+<td><code>nsh/1 attest\0</code></td>
+<td>Attestation challenge (<a href="/docs/kernel/nsh/nsh-v1-attest/">nsh-v1-attest.md</a>).</td>
+</tr>
+<tr>
+<td><code>nsh/1 record\0</code></td>
+<td>Start of the record chain (<a href="/docs/kernel/nsh/nsh-v1-record/">nsh-v1-record.md</a>).</td>
+</tr>
+<tr>
+<td><code>nsh-enrol challenge\0</code></td>
+<td>Challenge for an enrolment document (<a href="/docs/kernel/nsh/nsh-v1-attest/">nsh-v1-attest.md</a>).</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both halves of a hybrid signature sign the same 64-byte digest.</p>
+<p>Implemented in: <code>userland/nsh_crypto/src/labels.rs</code>, <code>userland/nsh_crypto/src/challenge.rs</code>, <code>userland/nsh_client/src/record/walk.rs</code>, <code>tools/nsh-enrol/src/challenge.rs</code>. Vectors: <code>userland/nsh_crypto_proofs/vectors/schedule.txt</code> (all labels but <code>policy</code> and <code>revoke</code>).</p>
+<h2 id="sealed-frames" class="kb-h">Sealed frames<a class="kb-anchor" href="#sealed-frames" aria-label="Link to this section">#</a></h2>
+<div class="kb-code"><div class="kb-code-bar"><span>text</span><button class="kb-copy" type="button">Copy</button></div><pre><code>len  = u32 LE (1 + body length + 16)
+out  = len || ChaCha20-Poly1305(key, nonce, aad = len, type || body) || tag</code></pre></div>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Nonce byte</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 to 3</td>
+<td>zero</td>
+</tr>
+<tr>
+<td>4 to 11</td>
+<td><code>seq</code>, <code>u64</code> LE</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><code>seq</code> is the number of frames sealed before this one in this direction under this key, from 0. It is never sent. Both sides count.</li>
+<li>The associated data is the four bytes of the length field.</li>
+<li>The length field must equal the number of sealed bytes after it, and that number must exceed 16. A mismatch is refused even when the tag is good.</li>
+<li>A frame with no type byte is never sealed and never opened.</li>
+</ul>
+<h3 id="limits-per-direction" class="kb-h">Limits per direction<a class="kb-anchor" href="#limits-per-direction" aria-label="Link to this section">#</a></h3>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Limit</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frames</td>
+<td>2^32: the last frame has <code>seq</code> = 4 294 967 295.</td>
+</tr>
+<tr>
+<td>Bytes</td>
+<td>2^32 bytes of type and body, summed over the direction.</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>A frame that would pass either limit is refused and is not counted.</li>
+<li>A spent direction cannot seal even an <code>ABORT</code>. The session then closes without a frame.</li>
+<li>Nothing is counted until a frame seals or opens.</li>
+</ul>
+<h3 id="failure" class="kb-h">Failure<a class="kb-anchor" href="#failure" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Once a frame fails to open, or arrives past a limit, the receiver opens no later frame. Nothing after a forged, dropped or reordered frame is trusted.</li>
+<li>The client does not answer a frame that does not open. It ends the session without a frame.</li>
+</ul>
+<p>Implemented in: <code>userland/nsh_crypto/src/sealer.rs</code>, <code>userland/nsh_crypto/src/opener.rs</code>, <code>userland/nsh_crypto/src/count.rs</code>, <code>userland/nsh_client/src/client/send.rs</code>. Vectors: <code>userland/nsh_crypto_proofs/vectors/frames.txt</code> (key <code>00..1f</code>, <code>seq</code> 0, 1, 300 and 4 294 967 295).</p>
+<h2 id="host_proof" class="kb-h">HOST_PROOF<a class="kb-anchor" href="#host_proof" aria-label="Link to this section">#</a></h2>
+<p>The server's proof of the host. Sealed with <code>s2c_hs</code>.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>host key</td>
+<td><code>HybridPublic</code>, 1984</td>
+</tr>
+<tr>
+<td>enrolment certificate</td>
+<td><code>bytes16(1..4205)</code>, an <code>nsh-enrol/1</code> (<a href="/docs/kernel/nsh/nsh-v1-attest/">nsh-v1-attest.md</a>)</td>
+</tr>
+<tr>
+<td>attestation document</td>
+<td><code>bytes32(1..1 114 112)</code>, <code>NONOSATT</code> version 5 (<a href="/docs/kernel/nsh/nonosatt-v5/">nonosatt-v5.md</a>)</td>
+</tr>
+<tr>
+<td>registry entries</td>
+<td><code>bytes32(45..46 080)</code>, a whole number of 45-byte entries, 1 to 1024 of them</td>
+</tr>
+<tr>
+<td>signature</td>
+<td><code>HybridSig</code>, 3373</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>The certificate is parsed as <code>nsh-enrol/1</code> when <code>HOST_PROOF</code> is parsed.</li>
+<li>The document is parsed by the attestation checker.</li>
+<li>The entries are held to their 45-byte size here, and checked in step 7 (<a href="/docs/kernel/nsh/nsh-v1-attest/">nsh-v1-attest.md</a>). They are sent in the order the kernel folds them: ascending pid.</li>
+<li><code>MAX_ENROL</code> = 4205: the fixed fields, a 253-byte host name and eight boot applications.</li>
+<li><code>MAX_DOC</code> = 1 048 576 + 65 536 = 1 114 112.</li>
+</ul>
+<p>The host keys sign <code>SHA-512("nsh/1 host-sig\0" || TH(HOST_PROOF without its signatures))</code>. The signed bytes are every field before <code>signature</code>. The client verifies both halves before any other check of the host. A failure is answered <code>ABORT(POLICY)</code>.</p>
+<p>Implemented in: <code>userland/nsh_wire/src/host_proof.rs</code>, <code>userland/nsh_client/src/client/proof.rs</code>, <code>userland/nsh_attest/src/evidence_verify.rs</code>, <code>src/security/attest_registry/order.rs</code>.</p>
+<h2 id="user_auth" class="kb-h">USER_AUTH<a class="kb-anchor" href="#user_auth" aria-label="Link to this section">#</a></h2>
+<p>The client's proof of the user. Sealed with <code>c2s_hs</code>. It is sent only after the client has accepted the host.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>user key</td>
+<td><code>HybridPublic</code>, 1984</td>
+</tr>
+<tr>
+<td>grant</td>
+<td><code>bytes16(1..11 756)</code>, an <code>nsh-grant/1</code> base grant (<a href="/docs/kernel/nsh/nsh-v1-roles/">nsh-v1-roles.md</a>)</td>
+</tr>
+<tr>
+<td>signature</td>
+<td><code>HybridSig</code>, 3373</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>The grant must be a base grant. An escalation grant here is refused (<code>PROTOCOL</code>).</li>
+<li><code>MAX_GRANT</code> = 11 756: every list full and every name at its cap.</li>
+<li>The user key signs <code>SHA-512("nsh/1 user-sig\0" || TH(USER_AUTH without its signatures))</code>. The transcript at that point holds the accepted <code>HOST_PROOF</code>.</li>
+<li>Before it connects, the client checks that the grant parses, is a base grant, and names its own key as <code>subject</code>. Before it seals <code>USER_AUTH</code>, it reads the body back with the server's parser.</li>
+</ul>
+<p>Implemented in: <code>userland/nsh_wire/src/user_auth.rs</code>, <code>userland/nsh_client/src/client/user.rs</code>, <code>userland/nsh_client/src/client/grant.rs</code>.</p>
+<h2 id="auth_ok" class="kb-h">AUTH_OK<a class="kb-anchor" href="#auth_ok" aria-label="Link to this section">#</a></h2>
+<p>Sealed with <code>s2c_hs</code>. It closes the handshake.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Size</th>
+<th>Range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>session_id</code></td>
+<td>16</td>
+<td></td>
+</tr>
+<tr>
+<td><code>idle_s</code></td>
+<td><code>u32</code></td>
+<td>1 to 86 400</td>
+</tr>
+<tr>
+<td><code>caps</code></td>
+<td>capability list</td>
+<td>0 to 41 names</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><p><code>caps</code> names the capabilities the session capsule was given.</p></li>
+<li><p><code>AUTH_OK</code> is added to the transcript. The session keys are derived under <code>TH(AUTH_OK)</code>.</p></li>
+<li><p><code>idle_s</code> is the server's idle timeout. When no <code>INPUT</code>, <code>WINDOW</code> or <code>SIGNAL</code> has arrived for that long, the server stops the shell and the session ends with end reason 3.</p></li>
+</ul>
+<p>Implemented in: <code>userland/nsh_server/src/server/admit.rs</code>, <code>userland/nsh_server/src/server/tick.rs</code>.</p>
+<p>Implemented in: <code>userland/nsh_wire/src/auth_ok.rs</code>, <code>userland/nsh_client/src/client/auth.rs</code>.</p>
+<h2 id="auth_refused" class="kb-h">AUTH_REFUSED<a class="kb-anchor" href="#auth_refused" aria-label="Link to this section">#</a></h2>
+<p>Sealed with <code>s2c_hs</code>.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Size</th>
+<th>Range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>reason</td>
+<td><code>u16</code></td>
+<td>16 to 24</td>
+</tr>
+</tbody>
+</table></div>
+<p>Only login reasons may be carried (<a href="/docs/kernel/nsh/nsh-v1-wire-session/">nsh-v1-wire-session.md</a>, "Reason codes"). Both sides close after it.</p>
+<p>Implemented in: <code>userland/nsh_wire/src/session_codes.rs</code>, <code>userland/nsh_wire/src/reason_sets.rs</code>, <code>userland/nsh_client/src/client/auth.rs</code>.</p>
+<h2 id="abort" class="kb-h">ABORT<a class="kb-anchor" href="#abort" aria-label="Link to this section">#</a></h2>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>reason</td>
+<td><code>u16</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>When</th>
+<th>Protection</th>
+<th>Reasons allowed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Before keys: the server's answer to <code>CLIENT_HELLO</code></td>
+<td>plaintext</td>
+<td><code>VERSION</code> (2), <code>BUSY</code> (5), <code>UNATTESTED</code> (6), <code>UNENROLLED</code> (7)</td>
+</tr>
+<tr>
+<td>After <code>SERVER_HELLO</code></td>
+<td>sealed</td>
+<td>1 to 5: <code>PROTOCOL</code>, <code>VERSION</code>, <code>POLICY</code>, <code>LIMIT</code>, <code>BUSY</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><p>Before keys exist, only <code>VERSION</code>, <code>BUSY</code>, <code>UNATTESTED</code> and <code>UNENROLLED</code> can be told: nothing about the peer is known.</p></li>
+<li><p>The client sends <code>ABORT</code> only once keys exist. A refusal of <code>SERVER_HELLO</code> itself is not answered.</p></li>
+<li><p>A refused host is told <code>ABORT(POLICY)</code> and nothing more.</p></li>
+<li><p><code>ABORT</code> never carries <code>OK</code> (0).</p></li>
+<li><p>After <code>ABORT</code>, the sender closes.</p></li>
+<li><p><code>BUSY</code> (5) says the host cannot serve the connection now. It is sent in plaintext, before keys, by a host at its connection limit. Sealed, it is sent when the kernel cannot attest, when the host could not start an admitted session or escalation, and never for anything the client did.</p></li>
+<li><p><code>LIMIT</code> (4) from the server: the handshake ran past the host's deadline.</p></li>
+<li><p><code>UNATTESTED</code> (6) says the host has no TPM, so it has no host keys and no attestation, and serves no one. It is sent in plaintext only, before keys; nothing is faked in the attestation's place.</p></li>
+<li><p><code>UNENROLLED</code> (7) says the host's machine does not hold the records a connection needs, or holds ones that do not open: its enrolment certificate, its role table and anchor, its revocation list, or a table or list older than one it already served under. Plaintext only, before keys. A stale revocation list is not this: the host admits the connection and refuses the login <code>REVOCATION_STALE</code>.</p></li>
+</ul>
+<p>Implemented in: <code>userland/nsh_server/src/server/busy.rs</code>, <code>userland/nsh_server/src/why.rs</code>.</p>
+<p>Implemented in: <code>userland/nsh_wire/src/session_codes.rs</code>, <code>userland/nsh_wire/src/reason_sets.rs</code>, <code>userland/nsh_client/src/client/end.rs</code>, <code>userland/nsh_client/src/client/hello.rs</code>.</p>
+<h2 id="constants" class="kb-h">Constants<a class="kb-anchor" href="#constants" aria-label="Link to this section">#</a></h2>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LEN_BYTES</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>TAG_LEN</code></td>
+<td>16</td>
+</tr>
+<tr>
+<td><code>MAX_DATA</code></td>
+<td>16 384</td>
+</tr>
+<tr>
+<td><code>HELLO_CAP</code></td>
+<td>2048</td>
+</tr>
+<tr>
+<td><code>AUTH_CAP</code></td>
+<td>1 179 648</td>
+</tr>
+<tr>
+<td><code>SESSION_CAP</code></td>
+<td>16 385</td>
+</tr>
+<tr>
+<td><code>CLIENT_HELLO_LEN</code></td>
+<td>1258</td>
+</tr>
+<tr>
+<td><code>SERVER_HELLO_LEN</code></td>
+<td>1162</td>
+</tr>
+<tr>
+<td><code>MAX_ENROL</code></td>
+<td>4205</td>
+</tr>
+<tr>
+<td><code>MAX_DOC</code></td>
+<td>1 114 112</td>
+</tr>
+<tr>
+<td><code>ENTRY_LEN</code></td>
+<td>45</td>
+</tr>
+<tr>
+<td><code>MAX_ENTRIES</code></td>
+<td>1024</td>
+</tr>
+<tr>
+<td><code>MAX_GRANT</code></td>
+<td>11 756</td>
+</tr>
+<tr>
+<td><code>SESSION_ID_LEN</code></td>
+<td>16</td>
+</tr>
+<tr>
+<td><code>MAX_IDLE_S</code></td>
+<td>86 400</td>
+</tr>
+<tr>
+<td><code>MAX_CAPS</code></td>
+<td>41</td>
+</tr>
+<tr>
+<td><code>MAX_CAP_NAME</code></td>
+<td>32</td>
+</tr>
+<tr>
+<td><code>MAX_SEALED_FRAMES</code></td>
+<td>2^32</td>
+</tr>
+<tr>
+<td><code>MAX_SEALED_BYTES</code></td>
+<td>2^32</td>
+</tr>
+</tbody>
+</table></div>
+<p>Implemented in: <code>userland/nsh_wire/src/limits.rs</code>, <code>userland/nsh_wire/src/lib.rs</code>, <code>userland/nsh_crypto/src/count.rs</code>.</p>
+    </div>
+    <nav class="kb-pager" aria-label="Previous and next page"><a class="kb-pg prev" href="/docs/kernel/nsh/nsh-v1/" rel="prev"><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Previous</small><b>nsh/1</b></a><a class="kb-pg next" href="/docs/kernel/nsh/nsh-v1-wire-session/" rel="next"><small>Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small><b>nsh/1 session frames</b></a></nav>
+    <footer class="kb-foot">
+      <p>Documentation for NØNOS 0.9.3.5. Rendered from <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/nsh/nsh-v1-wire.md" target="_blank" rel="noopener">docs/nsh/nsh-v1-wire.md</a> in NON-OS/microkernel at commit
+      <code>637b04b</code>, 2026-11-08. Where a page and the code disagree, the code is what runs.</p>
+    </footer>
+  </article>
+  <aside class="kb-toc" aria-label="On this page"><div class="kb-toc-in"><p>On this page</p><ol><li class="l2"><a href="#encoding-rules">Encoding rules</a></li><li class="l2"><a href="#names">Names</a></li><li class="l2"><a href="#capability-lists">Capability lists</a></li><li class="l2"><a href="#frames">Frames</a></li><li class="l3"><a href="#frame-types">Frame types</a></li><li class="l3"><a href="#caps-per-stage">Caps per stage</a></li><li class="l2"><a href="#the-hellos">The hellos</a></li><li class="l2"><a href="#the-transcript">The transcript</a></li><li class="l2"><a href="#keys">Keys</a></li><li class="l2"><a href="#labels">Labels</a></li><li class="l2"><a href="#sealed-frames">Sealed frames</a></li><li class="l3"><a href="#limits-per-direction">Limits per direction</a></li><li class="l3"><a href="#failure">Failure</a></li><li class="l2"><a href="#host_proof">HOST_PROOF</a></li><li class="l2"><a href="#user_auth">USER_AUTH</a></li><li class="l2"><a href="#auth_ok">AUTH_OK</a></li><li class="l2"><a href="#auth_refused">AUTH_REFUSED</a></li><li class="l2"><a href="#abort">ABORT</a></li><li class="l2"><a href="#constants">Constants</a></li></ol><div class="kb-toc-acts"><a href="https://github.com/NON-OS/microkernel/edit/main/docs/nsh/nsh-v1-wire.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a><a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Back to top</a></div></div></aside>
+</main>
+</div>
+<div class="kb-search" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="kb-search-box">
+    <label class="kb-search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" placeholder="Search every page" autocomplete="off" spellcheck="false" aria-label="Search every page"><kbd>esc</kbd></label>
+    <div class="kb-results" role="listbox"></div>
+    <p class="kb-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></p>
+  </div>
+</div>
+<div class="kb-lightbox" hidden><button class="kb-icon kb-lb-close" type="button" aria-label="Close">×</button><div class="kb-lb-in"></div></div>
+</body>
+</html>

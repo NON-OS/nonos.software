@@ -1,0 +1,1 @@
+export function gpuName(t){let e="";try{e=t.getParameter(t.RENDERER)||""}catch{}if(!e||/webkit webgl|mozilla/i.test(e)){const r=t.getExtension("WEBGL_debug_renderer_info");r&&(e=t.getParameter(r.UNMASKED_RENDERER_WEBGL)||e)}return e}

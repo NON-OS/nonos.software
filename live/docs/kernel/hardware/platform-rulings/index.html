@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en" data-v="202610102033">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hardware matrix: ACPI, platform, Thunderbolt, fuzzing · NØNOS documentation</title>
+<meta name="description" content="The broker gives an isolation group to one capsule (66315c2a8d, src/hardware/broker/confine/join_group.rs).">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/img/favicon.svg?v=202610102033" type="image/svg+xml">
+<link rel="canonical" href="https://nonos.software/docs/kernel/hardware/platform-rulings/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NØNOS">
+<meta property="og:title" content="Hardware matrix: ACPI, platform, Thunderbolt, fuzzing">
+<meta property="og:description" content="The broker gives an isolation group to one capsule (66315c2a8d, src/hardware/broker/confine/join_group.rs).">
+<meta property="og:url" content="https://nonos.software/docs/kernel/hardware/platform-rulings/">
+<meta property="og:image" content="https://nonos.software/assets/art/nonos-racks-og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/GeistVariable.woff2?v=202610102033" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/kdocs.css?v=202610102033">
+<script type="module" src="/js/app/kdocs.js?v=202610102033"></script>
+</head>
+<body class="kb">
+<a class="kb-skip" href="#kb-content">Skip to the page</a>
+<div class="kb-progress" aria-hidden="true"><i></i></div>
+<header class="kb-top">
+  <button class="kb-icon kb-menu" type="button" aria-label="Open the contents" aria-controls="kb-nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="kb-brand" href="/" aria-label="NØNOS home"><svg class="kb-mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></a>
+  <span class="kb-slash" aria-hidden="true">/</span>
+  <a class="kb-set" href="/docs/">Documentation</a>
+  <nav class="kb-sets" aria-label="Documentation sets">
+    <a href="/docs/" class="on">Kernel</a>
+    <a href="/docs/zkolang/">zKølang</a>
+    <a href="/papers/">Papers</a>
+  </nav>
+  <button class="kb-find" type="button" aria-label="Search the documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Search the docs</span><kbd>⌘K</kbd></button>
+  <a class="kb-icon kb-gh" href="https://github.com/NON-OS/microkernel/tree/main/docs" target="_blank" rel="noopener" aria-label="The documentation on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+  <a class="kb-get" href="/download/">Get 0.9.3.5</a>
+</header>
+<div class="kb-shell">
+  <aside class="kb-nav" id="kb-nav" aria-label="Every page">
+    <div class="kb-nav-in">
+      <a class="kb-home" href="/docs/">Where to start</a>
+      <section class="kb-group"><h2>Start here</h2><ul><li><a href="/docs/kernel/readme-where-to-start/">Where to start</a></li><li><a href="/docs/kernel/readme-a-security-reviewer/">A security reviewer</a></li><li><a href="/docs/kernel/readme-what-nonos-is/">What NONOS is</a></li><li><a href="/docs/kernel/readme-using-nonos/">Using NONOS</a></li><li><a href="/docs/kernel/readme-kernel/">Kernel</a></li><li><a href="/docs/kernel/readme-drivers/">Drivers</a></li><li><a href="/docs/kernel/readme-userland/">Userland</a></li><li><a href="/docs/kernel/readme-architectures/">Architectures</a></li></ul></section>
+      <section class="kb-group"><h2>What NONOS is</h2><ul><li><a href="/docs/kernel/overview/">The NONOS overview</a></li><li><a href="/docs/kernel/overview/glossary/">Glossary</a></li><li><a href="/docs/kernel/overview/mission/">Mission</a></li><li><a href="/docs/kernel/overview/architecture/">Architecture</a></li><li><a href="/docs/kernel/overview/design-principles/">Design principles</a></li><li><a href="/docs/kernel/overview/threat-model/">Threat model</a></li><li><a href="/docs/kernel/overview/faq/">FAQ</a></li><li><a href="/docs/kernel/overview/proving-the-kernel/">Proving the NØNOS kernel core in Lean</a></li><li><a href="/docs/kernel/overview/decisions/">Design decisions</a></li><li><a href="/docs/kernel/overview/diagrams/">Diagrams</a></li></ul></section>
+      <section class="kb-group"><h2>Install</h2><ul><li><a href="/docs/kernel/install/">Installing NONOS</a></li><li><a href="/docs/kernel/install/requirements/">Requirements</a></li><li><a href="/docs/kernel/install/get-an-image/">Get an image</a></li><li><a href="/docs/kernel/install/usb-stick/">Write a USB stick</a></li><li><a href="/docs/kernel/install/boot-modes/">Boot modes</a></li><li><a href="/docs/kernel/install/first-boot/">First boot</a></li><li><a href="/docs/kernel/install/install-to-disk/">Install to disk</a></li><li><a href="/docs/kernel/install/troubleshooting/">Troubleshooting</a></li><li><a href="/docs/kernel/install/update/">Update</a></li><li><a href="/docs/kernel/install/recovery/">Recovery</a></li></ul></section>
+      <section class="kb-group"><h2>Using NONOS</h2><ul><li><a href="/docs/kernel/using/">Using NONOS</a></li><li><a href="/docs/kernel/using/privacy-network/">Privacy networks</a></li><li><a href="/docs/kernel/using/wifi-and-networking/">Wi-Fi and networking</a></li><li><a href="/docs/kernel/using/desktop/">The desktop</a></li><li><a href="/docs/kernel/using/files/">Files</a></li><li><a href="/docs/kernel/using/apps/">Everyday apps</a></li><li><a href="/docs/kernel/using/settings/">Settings</a></li><li><a href="/docs/kernel/using/browser/">The Browser</a></li><li><a href="/docs/kernel/using/terminal/">Terminal</a></li><li><a href="/docs/kernel/using/command-line-tools/">Command-line tools</a></li><li><a href="/docs/kernel/using/linux-programs/">Linux programs</a></li><li><a href="/docs/kernel/using/local-ai/">Local model</a></li><li><a href="/docs/kernel/using/wallet/">Wallet</a></li><li><a href="/docs/kernel/using/marketplace/">Marketplace</a></li><li><a href="/docs/kernel/using/audio/">Sound and media</a></li><li><a href="/docs/kernel/using/keyboard-layouts/">Keyboard layouts</a></li><li><a href="/docs/kernel/using/audit/">The exposure map</a></li><li><a href="/docs/kernel/using/linux-box/">Run a program in a box</a></li><li><a href="/docs/kernel/using/privacy-apps/">Privacy apps</a></li><li><a href="/docs/kernel/using/monero/">Monero wallet</a></li><li><a href="/docs/kernel/using/simplex/">SimpleX Chat</a></li><li><a href="/docs/kernel/using/darkfi/">DarkFi</a></li></ul></section>
+      <section class="kb-group"><h2>Hardware</h2><ul><li><a href="/docs/kernel/hardware/matrix/">Hardware support matrix</a><ul style="padding-left:12px"><li><a href="/docs/kernel/hardware/matrix-platform-display/">Platform; Display</a></li><li><a href="/docs/kernel/hardware/matrix-storage-usb-input/">Storage; USB; Input</a></li><li><a href="/docs/kernel/hardware/matrix-audio-wifi/">Audio; Wi-Fi</a></li><li><a href="/docs/kernel/hardware/matrix-ethernet/">Ethernet</a></li><li><a href="/docs/kernel/hardware/matrix-sources/">Sources</a></li><li><a href="/docs/kernel/hardware/matrix-kept-current/">How the matrix is kept current; See also</a></li><li><a href="/docs/kernel/hardware/platform-rulings/" aria-current="page">ACPI, platform, Thunderbolt, fuzzing</a></li></ul></li><li><a href="/docs/kernel/hardware/report/">Reporting a machine</a></li><li><a href="/docs/kernel/hardware/coverage/">Hardware coverage map</a></li><li><a href="/docs/kernel/hardware/real-hardware-kit/">The real-hardware kit</a></li><li><a href="/docs/kernel/hardware/mainstream/">Mainstream hardware</a></li><li><a href="/docs/kernel/hardware/real-hardware-checklist/">The real-hardware checklist</a></li><li><a href="/docs/kernel/hardware/gpu/">GPUs: what NONOS drives today, and what comes next</a></li><li><a href="/docs/kernel/hardware/coverage-storage/">Coverage: Storage</a></li><li><a href="/docs/kernel/hardware/coverage-net/">Coverage: Wired Ethernet</a></li><li><a href="/docs/kernel/hardware/coverage-gpu/">Coverage: Graphics</a></li><li><a href="/docs/kernel/hardware/coverage-platform/">Coverage: Platform and IOMMU</a></li><li><a href="/docs/kernel/hardware/bring-up/">Bring-up plans</a></li><li><a href="/docs/kernel/hardware/booted/">Hardware support by class, and the gaps in order (2026-10-24)</a></li><li><a href="/docs/kernel/hardware/coverage-wifi/">Coverage: Wi-Fi</a></li><li><a href="/docs/kernel/hardware/coverage-usb/">Coverage: USB</a></li><li><a href="/docs/kernel/hardware/coverage-audio/">Coverage: Audio</a></li><li><a href="/docs/kernel/hardware/coverage-input/">Coverage: Input, EC and battery</a></li><li><a href="/docs/kernel/hardware/platform-ids/">Platform controller ids</a></li><li><a href="/docs/kernel/hardware/procedure-gop/">Procedure: the firmware framebuffer (GOP) on a real machine</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel</h2><ul><li><a href="/docs/kernel/kernel/">The kernel</a></li><li><a href="/docs/kernel/kernel/boot-handoff/">Boot handoff</a></li><li><a href="/docs/kernel/kernel/memory-and-paging/">Memory and paging</a></li><li><a href="/docs/kernel/kernel/scheduler-and-smp/">Scheduler and SMP</a></li><li><a href="/docs/kernel/kernel/syscalls/">System calls</a></li><li><a href="/docs/kernel/kernel/capabilities/">Capabilities</a></li><li><a href="/docs/kernel/kernel/ipc/">IPC</a></li><li><a href="/docs/kernel/kernel/processes-and-spawn/">Processes and capsule spawn</a></li><li><a href="/docs/kernel/kernel/iommu/">IOMMU</a></li><li><a href="/docs/kernel/kernel/hardware-broker/">The hardware broker</a></li><li><a href="/docs/kernel/kernel/frame-allocator/">Frame allocator</a></li><li><a href="/docs/kernel/kernel/futex/">Futex</a></li><li><a href="/docs/kernel/kernel/timers/">Timers and clocks</a></li><li><a href="/docs/kernel/kernel/logging/">Kernel logging</a></li><li><a href="/docs/kernel/kernel/panic-and-boot-stop/">Panic and boot stop</a></li><li><a href="/docs/kernel/kernel/pci-and-acpi/">PCI and ACPI</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel internals</h2><ul><li><a href="/docs/kernel/internals/">Kernel internals: the source map</a></li><li><a href="/docs/kernel/internals/crypto/">crypto</a></li><li><a href="/docs/kernel/internals/security/">security</a></li><li><a href="/docs/kernel/internals/capabilities/">capabilities</a></li><li><a href="/docs/kernel/internals/fs/">fs</a></li><li><a href="/docs/kernel/internals/ipc/">ipc</a></li><li><a href="/docs/kernel/internals/arch/">arch</a></li><li><a href="/docs/kernel/internals/hardware/">hardware, bus and drivers</a></li><li><a href="/docs/kernel/internals/memory/">memory</a></li><li><a href="/docs/kernel/internals/boot/">boot and entry</a></li><li><a href="/docs/kernel/internals/kernel-core/">kernel_core</a></li><li><a href="/docs/kernel/internals/process/">process, sched, smp and context</a></li><li><a href="/docs/kernel/internals/interrupts/">interrupts</a></li><li><a href="/docs/kernel/internals/syscall/">syscall and usercopy</a></li><li><a href="/docs/kernel/internals/elf/">elf</a></li><li><a href="/docs/kernel/internals/services/">services</a></li><li><a href="/docs/kernel/internals/userspace/">userspace</a></li><li><a href="/docs/kernel/internals/support/">sys, time and log</a></li></ul></section>
+      <section class="kb-group"><h2>Security</h2><ul><li><a href="/docs/kernel/security/">Security</a></li><li><a href="/docs/kernel/security/protections-and-limits/">Protections and limits</a></li><li><a href="/docs/kernel/security/boot-chain-and-signatures/">Boot chain and signatures</a></li><li><a href="/docs/kernel/security/stark-attestation/">STARK attestation</a></li><li><a href="/docs/kernel/security/rollback-protection/">Rollback protection</a></li><li><a href="/docs/kernel/security/measured-boot-and-tpm/">Measured boot and the TPM</a></li><li><a href="/docs/kernel/security/capsule-isolation/">Capsule isolation</a></li><li><a href="/docs/kernel/security/device-secrets-and-keys/">Device secrets and keys</a></li><li><a href="/docs/kernel/security/randomness-and-cryptography/">Randomness and cryptography</a></li><li><a href="/docs/kernel/security/tls-and-certificates/">TLS and certificate trust</a></li><li><a href="/docs/kernel/security/anonymity-transports/">How the Nym and Anyone transports are built</a></li><li><a href="/docs/kernel/security/checking-the-claims/">Checking the security claims yourself</a></li><li><a href="/docs/kernel/security/reporting-a-vulnerability/">Reporting a vulnerability</a></li><li><a href="/docs/kernel/security/privacy-guarantees/">Privacy guarantees</a></li><li><a href="/docs/kernel/security/checking-the-claims-attestation-proofs/">Attestation proofs verify, and altered ones are refused</a></li><li><a href="/docs/kernel/security/privacy/">Privacy: every way off the machine</a></li><li><a href="/docs/kernel/security/service-names/">Service names</a></li><li><a href="/docs/kernel/security/audits/drivers/">Driver audit, 2026-10-11</a></li></ul></section>
+      <section class="kb-group"><h2>nsh: the attested shell</h2><ul><li><a href="/docs/kernel/nsh/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire/">nsh/1 wire format</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire-session/">nsh/1 session frames</a></li><li><a href="/docs/kernel/nsh/nsh-v1-attest/">nsh/1 host attestation</a></li><li><a href="/docs/kernel/nsh/nonosatt-v5/">NONOSATT version 5</a></li><li><a href="/docs/kernel/nsh/nsh-v1-roles/">nsh/1 roles and grants</a></li><li><a href="/docs/kernel/nsh/nsh-v1-record/">nsh/1 session record</a></li><li><a href="/docs/kernel/nsh/nsh-v1-refusals/">nsh/1 refusals</a></li><li><a href="/docs/kernel/nsh/nsh-server-runbook/">nsh in the server profile: the runbook</a></li><li><a href="/docs/kernel/nsh/nsh-front-devkit/">nsh.front / nsh.attest: the in-guest nsh/1 host</a></li><li><a href="/docs/kernel/nsh/nsh-vps-runbook/">nsh on a NØNOS guest: the runbook</a></li></ul></section>
+      <section class="kb-group"><h2>Drivers</h2><ul><li><a href="/docs/kernel/drivers/">Drivers</a></li><li><a href="/docs/kernel/drivers/storage/">Storage drivers</a></li><li><a href="/docs/kernel/drivers/broker-api/">Broker API</a></li><li><a href="/docs/kernel/drivers/writing-a-driver/">Writing a driver</a></li><li><a href="/docs/kernel/drivers/platform/">Platform</a></li><li><a href="/docs/kernel/drivers/display/">Display</a></li><li><a href="/docs/kernel/drivers/audio/">Audio: Intel HD Audio</a></li><li><a href="/docs/kernel/drivers/input/">Input drivers</a></li><li><a href="/docs/kernel/drivers/usb/">USB and the xHCI host controller</a></li><li><a href="/docs/kernel/drivers/wifi/">Wi-Fi drivers</a></li><li><a href="/docs/kernel/drivers/ethernet/">Ethernet drivers</a></li></ul></section>
+      <section class="kb-group"><h2>Userland</h2><ul><li><a href="/docs/kernel/userland/">Userland</a></li><li><a href="/docs/kernel/userland/manifests-and-capabilities/">Manifests and capabilities</a></li><li><a href="/docs/kernel/userland/libc/">libc and the Rust runtimes</a></li><li><a href="/docs/kernel/userland/writing-an-app/">Writing an app</a></li><li><a href="/docs/kernel/userland/shipping-an-app/">Shipping an app</a></li><li><a href="/docs/kernel/userland/signing-and-publisher-keys/">Signing and publisher keys</a></li><li><a href="/docs/kernel/userland/ipc-services/">IPC services</a></li><li><a href="/docs/kernel/userland/prove-job/">The prover job</a></li><li><a href="/docs/kernel/userland/linux-personality/">The Linux personality</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue/">The marketplace catalogue</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue-authentication/">Catalogue authentication</a></li></ul></section>
+      <section class="kb-group"><h2>ABI</h2><ul><li><a href="/docs/kernel/abi/">The ABI</a></li><li><a href="/docs/kernel/abi/capabilities/">Capabilities ABI</a></li><li><a href="/docs/kernel/abi/broker/">Broker</a></li><li><a href="/docs/kernel/abi/syscalls/">Syscalls</a></li><li><a href="/docs/kernel/abi/errors/">Errors</a></li><li><a href="/docs/kernel/abi/ipc/">IPC</a></li><li><a href="/docs/kernel/abi/driver_broker_abi/">Driver Broker ABI</a></li></ul></section>
+      <section class="kb-group"><h2>AgentProof</h2><ul><li><a href="/docs/kernel/agentproof/policy-format/">AgentProof box policies: the nonos-box 1 file</a></li><li><a href="/docs/kernel/agentproof/receipt/">AgentProof receipt v0: the format and the offline verifier</a></li><li><a href="/docs/kernel/agentproof/quickstart/">AgentProof quickstart: run an agent in a box and read what it tried</a></li><li><a href="/docs/kernel/agentproof/gauntlet/">The AgentProof Gauntlet: run an agent in a box on every change</a></li><li><a href="/docs/kernel/agentproof/receipt-verify/">The AgentProof receipt verifier</a></li></ul></section>
+      <section class="kb-group"><h2>Marketplace</h2><ul><li><a href="/docs/kernel/market/app-images/">App images: building and re-pinning one</a></li><li><a href="/docs/kernel/market/catalogue-boot-plan/">05: the boot plan for the 17 catalogue apps (0.9.3)</a></li></ul></section>
+      <section class="kb-group"><h2>Build</h2><ul><li><a href="/docs/kernel/build/">Build NONOS</a></li><li><a href="/docs/kernel/build/profiles/">Profiles</a></li><li><a href="/docs/kernel/build/reproducible-builds/">Reproducible builds</a></li><li><a href="/docs/kernel/build/sbom/">SBOM</a></li><li><a href="/docs/kernel/build/toolchain/">Toolchain</a></li><li><a href="/docs/kernel/build/host-tools/">Host tools</a></li><li><a href="/docs/kernel/build/ci/">CI</a></li><li><a href="/docs/kernel/build/nix-flake/">The Nix flake</a></li><li><a href="/docs/kernel/build/make-targets/">Make targets</a></li><li><a href="/docs/kernel/build/seal/">The seal</a></li><li><a href="/docs/kernel/build/reproduce-the-proofs/">Reproduce the proofs</a></li><li><a href="/docs/kernel/build/dev-mirror/">The development mirror</a></li><li><a href="/docs/kernel/build/feature-inventory/">Features: what the default image carries, and what it does not</a></li></ul></section>
+      <section class="kb-group"><h2>Release notes</h2><ul><li><a href="/docs/kernel/release/0.9.3/">NONOS 0.9.3 release notes</a></li><li><a href="/docs/kernel/release/0.9.2/">NONOS 0.9.2 release notes</a></li><li><a href="/docs/kernel/release/0.9.3.5/">NØNOS 0.9.3.5 (development state, BETA)</a></li><li><a href="/docs/kernel/release/nonos-harden/">nonos-harden: one GO or NO-GO before an image touches a machine</a></li></ul></section>
+      <section class="kb-group"><h2>Contributing</h2><ul><li><a href="/docs/kernel/contributing/">Contributing to NONOS</a></li><li><a href="/docs/kernel/contributing/tests-and-proofs/">Tests and proofs</a></li><li><a href="/docs/kernel/contributing/code-style/">Code style</a></li><li><a href="/docs/kernel/contributing/commits/">Commits</a></li><li><a href="/docs/kernel/contributing/review/">Review</a></li><li><a href="/docs/kernel/contributing/code-style-ui-copy/">Code style: UI copy</a></li></ul></section>
+      <section class="kb-group"><h2>Architectures</h2><ul><li><a href="/docs/kernel/architectures/">Architectures</a></li><li><a href="/docs/kernel/architectures/x86_64/">x86_64</a></li><li><a href="/docs/kernel/architectures/aarch64/">aarch64</a></li><li><a href="/docs/kernel/architectures/riscv64/">riscv64</a></li><li><a href="/docs/kernel/architectures/platform-state/">Platform state: CPU architectures, many cores, GPU</a></li></ul></section>
+    </div>
+  </aside>
+  <div class="kb-scrim" aria-hidden="true"></div>
+  <main class="kb-main" id="kb-content">
+  <article class="kb-article" id="top">
+    <nav class="kb-crumbs" aria-label="Where this page is"><a href="/docs/">Documentation</a><i>/</i><span>Hardware</span></nav>
+    <h1 class="kb-title">Hardware matrix: ACPI, platform, Thunderbolt, fuzzing</h1>
+    <p class="kb-lede">The broker gives an isolation group to one capsule (66315c2a8d, src/hardware/broker/confine/join_group.rs).</p>
+    <div class="kb-meta">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>7 min read</span>
+      <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/hardware/platform-rulings.md" target="_blank" rel="noopener" title="The page as committed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M2 12h6.5M15.5 12H22"/></svg>637b04b</a>
+      <a href="https://github.com/NON-OS/microkernel/edit/main/docs/hardware/platform-rulings.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a>
+    </div>
+    <details class="kb-toc-m"><summary>On this page</summary><ol><li class="l2"><a href="#acpi-and-platform">ACPI and platform</a></li><li class="l2"><a href="#isolation-groups-vt-d-on-the-audit">Isolation groups (VT-d on): the audit</a></li><li class="l2"><a href="#thunderbolt-and-usb4">Thunderbolt and USB4</a></li><li class="l2"><a href="#fuzzing-of-device-data-and-firmware-tables">Fuzzing of device data and firmware tables</a></li><li class="l2"><a href="#gaps-in-order">Gaps, in order</a></li></ol></details>
+    <div class="kb-prose">
+<p>Part of <a href="/docs/kernel/hardware/matrix/">the hardware matrix</a>; evidence words and commonality as defined there. Counts are <code>#[test]</code> items at 1536ccef3.</p>
+<h2 id="acpi-and-platform" class="kb-h">ACPI and platform<a class="kb-anchor" href="#acpi-and-platform" aria-label="Link to this section">#</a></h2>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Common</th>
+<th>Where</th>
+<th>State</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Static tables: RSDP, XSDT (RSDT fallback), FADT (v1 to 6, X_ fields), MADT incl. x2APIC, MCFG, HPET, SRAT, SLIT, HMAT, LPIT, WDAT, BGRT, SPCR, DBG2, PCCT, SDEV, DMAR, IVRS</td>
+<td>every PC</td>
+<td>kernel</td>
+<td>done: bad root/FADT checksums warned and used; bad DMAR/IVRS dropped (DMA then refused, P2)</td>
+<td>host kernel_proofs 992, seeded sweep of 3000 seeds over 13 tables; booted (q35, IOMMU cells)</td>
+</tr>
+<tr>
+<td>DMAR, IVRS in the seeded sweep</td>
+<td>every PC with an IOMMU</td>
+<td>kernel</td>
+<td>done: DMAR's walk and DRHD, RMRR, ANDD parsers, IVRS's walk, spans, aliases, specials and IVMD swept; it found an IVHD range END below its START kept as a span (ivhd_kind.rs, fixed)</td>
+<td>host kernel_proofs seeded_tables</td>
+</tr>
+<tr>
+<td>AML interpreter (nonos_aml in capsule_acpi)</td>
+<td>every PC</td>
+<td>capsule_acpi, <strong>out</strong> (no profile, no capsules.json entry)</td>
+<td>partial: written from ACPI 6.5; waits on the release seal and a decision on Admin or a Firmware capability</td>
+<td>host nonos_aml_proofs 439, capsule_acpi_proofs 49; never booted</td>
+</tr>
+<tr>
+<td>Battery <code>_BIX</code>/<code>_BIF</code>/<code>_BST</code>/<code>_PSR</code></td>
+<td>every laptop</td>
+<td>capsule_acpi</td>
+<td>partial: in the capsule only; images show "Battery status unavailable"</td>
+<td>host</td>
+</tr>
+<tr>
+<td>Thermal zones <code>_TMP</code>, <code>_CRT</code>, <code>_HOT</code>, <code>_PSV</code>, <code>_ACx</code></td>
+<td>every PC</td>
+<td>capsule_acpi</td>
+<td>partial: as battery</td>
+<td>host</td>
+</tr>
+<tr>
+<td>Fixed-feature power button</td>
+<td>most desktops, older laptops</td>
+<td>kernel</td>
+<td>partial: polled, reaches the desktop; desktop power-off needs capsule_acpi's power.off</td>
+<td><strong>hw</strong> (GLK)</td>
+</tr>
+<tr>
+<td>AML power button PNP0C0C, lid, hardware-reduced</td>
+<td>most laptops since 2015</td>
+<td>capsule_acpi</td>
+<td>partial: capsule only</td>
+<td>host</td>
+</tr>
+<tr>
+<td>Power-off <code>_S5</code>, reboot (reset register, 8042, CF9)</td>
+<td>every PC</td>
+<td>kernel</td>
+<td>partial: kernel sequence present; nothing asserts it in a boot</td>
+<td>host</td>
+</tr>
+<tr>
+<td>Suspend S3, s2idle</td>
+<td>every laptop</td>
+<td>capsule_acpi</td>
+<td>none: SUSPEND = false (Decision 6); kernel resume NotWired</td>
+<td>design</td>
+</tr>
+<tr>
+<td>ACPI hotplug, docks</td>
+<td>common</td>
+<td>capsule_acpi</td>
+<td>partial: native pciehp off (NATIVE_HOT_PLUG_ON = false)</td>
+<td>host</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="isolation-groups-vt-d-on-the-audit" class="kb-h">Isolation groups (VT-d on): the audit<a class="kb-anchor" href="#isolation-groups-vt-d-on-the-audit" aria-label="Link to this section">#</a></h2>
+<p>The broker gives an isolation group to one capsule (66315c2a8d, src/hardware/broker/confine/join_group.rs). A function of a multi-function device shares a group with its sibling functions unless the claimed function's own ACS redirects (acs_path.rs hop 0; an Intel root complex integrated endpoint on bus 0 counts as redirecting, acs_layout.rs). Since the two-way alias rule the relation holds both ways: a claim is also refused when a device another capsule holds has it in its own group (port_only.rs <code>blocked_by</code>), so no outcome depends on which side claims first. Booted in QEMU (TCG, throwaway key, not a sealed image), before and after the two-way alias rule on q35 with VT-d, alone and with an e1000, EHCI, a USB stick, or HDA beside an e1000: the same refused lines both ways (0, but for the HDA beside the e1000, refused for its group), and no group read as unreadable. Since the port-only rule a <strong>port-only</strong> claim (a capsule holding neither Dma nor Mmio, with Memory Space and Bus Master cleared at the claim and kept off) neither joins nor blocks a group, but across a bridge to a shared conventional bus (confine/port_only.rs). smbus is the one port-only driver claiming a PCH function. Claims follow the spawn order (spawn_plan/orchestrator.rs): disks (ahci, nvme), the USB hosts (xhci, ehci and companions), then the bus drivers (iwlwifi, rtl8821ce, gpio, i2c_pci, i2c_hid, smbus, spi), input, NICs (e1000, e1000e, igb, igc, ixgbe, realtek), the USB class drivers, then hda, sdhci, ufs. Capsules run concurrently, so spawn order is the usual claim order, not a guarantee: the second guard only.</p>
+<p>With no remapping unit (VT-d off, an AMD machine, a failed bring-up), or on a device no unit in service covers, a PCI claim is refused unless it is port-only. A port-only claim goes ahead with no domain and no DMA grant (confine/decide.rs <code>Verdict::NoDma</code>), and says <code>port-only with no remapping unit over it: Bus Master off, no DMA grant</code>. A capsule holding Dma or Mmio stays refused. So on a machine with VT-d off smbus can read SPD, and ahci, nvme, hda, xhci and the NICs cannot. smbus was in no image then; it joined Standard on 27 October 2026 and was sealed on 30 October. Booted in QEMU (q35, VT-d off, TCG, throwaway key, smbus added to the image in a scratch copy only): smbus reads SPD at 8 of 8 addresses beside that line, and the refused lines fall from 85 to 73, every one of them still <code>no remapping unit confines it</code>. A count of refused lines is not a fixed number: drivers retry their claims, so the same image gives a few lines more or fewer from boot to boot (71, 73 and 74 in three boots of one image). Read a count for which lines appear and which claims stop being refused, not for its exact value.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Chipset</th>
+<th>Group (functions, driver)</th>
+<th>Who claims, who is refused</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>QEMU q35 (ICH9)</td>
+<td>1f.0 LPC (none), 1f.2 SATA (ahci, DMA), 1f.3 SMBus (smbus, port-only)</td>
+<td>both: smbus is port-only; ahci also spawns first</td>
+<td>booted before the port-only rule: <code>[VT-D] refused: 00:1f.3 reaches it through 00:1f.2 without ACS; driver.smbus0 holds it</code>, then <code>driver.ahci0 status 6</code>. After the port-only rule, booted (QEMU TCG, VT-d, throwaway key, not a sealed image), in both orders (ahci first as shipped; smbus first in a scratch copy): 0 <code>[VT-D] refused</code> lines; smbus reads SPD at 8 of 8 addresses; ahci serves port 0 (1032192 sectors) after IDENTIFY, by DMA through the IOMMU. Those boots are amnesic: the store is the loader's copy, so no disk was mounted. Without VT-d every PCI claim but a port-only one is refused: smbus reads SPD there, ahci stays refused</td>
+</tr>
+<tr>
+<td>Intel 6- to 9-series PCH (2011-2015)</td>
+<td>1f.0 LPC, 1f.2 SATA (ahci, DMA), 1f.3 SMBus (smbus, port-only), 1f.6 thermal (none); HDA at 1b.0 and LAN at 19.0 alone</td>
+<td>both: as q35</td>
+<td>inferred from the rule and published lspci layouts</td>
+</tr>
+<tr>
+<td>Intel 100- to 700-series PCH (2015-2025)</td>
+<td>1f.0 LPC/eSPI, 1f.2 PMC (none), 1f.3 HDA (hda, DMA), 1f.4 SMBus (smbus, port-only), 1f.5 SPI flash (refused to every capsule, broker/firmware_flash.rs), 1f.6 I219 LAN (e1000e, DMA); SATA at 17.0 alone</td>
+<td>smbus always. <strong>hda and e1000e both DMA: a real conflict.</strong> e1000e spawns first (NICs before hda), so with e1000e in an image the machine has wired network and <strong>no audio</strong>; hda logs nothing, its claim refused with <code>[VT-D] refused: 00:1f.6 reaches it through 00:1f.3 without ACS; driver.e1000e0 holds it</code>. e1000e is in no image today, so no image shows it yet</td>
+<td>inferred. The rule: no split without a sourced statement that the PCH routes no peer requests between 1f.x functions; the network wins by default; whether a person may choose audio instead is not yet decided. A device cell with HDA and an Intel NIC as sibling functions is what moves this row to booted</td>
+</tr>
+<tr>
+<td>Intel CNVi laptops (Cannon Lake on: AX201/AX211 at 14.3)</td>
+<td>14.0 xHCI (xhci, DMA), 14.2 shared SRAM (none), 14.3 CNVi Wi-Fi (iwlwifi, DMA, an RCiEP)</td>
+<td>CNVi Wi-Fi shares an isolation group with xHCI (inferred); USB wins; Wi-Fi needs a USB adapter or a non-CNVi card. Since the two-way alias rule the group holds both ways, so the refusal no longer depends on the claim order (before, xHCI first then iwlwifi was admitted, with xHCI's requests to 14.3 unredirected), and the USB hosts spawn before the Wi-Fi: iwlwifi is refused with <code>[VT-D] refused: 00:14.0 reaches it through 00:14.0 without ACS; driver.xhci0 holds it</code></td>
+<td>inferred from the rule; <code>lspci -vv</code> of 14.0 and 14.3 and the iommu_groups listing from a CNVi laptop would confirm it (<a href="/docs/kernel/hardware/report/">Reporting a machine</a>)</td>
+</tr>
+<tr>
+<td>Intel Gemini Lake, Apollo Lake</td>
+<td>1f.0 LPC, 1f.1 SMBus (smbus, port-only); HDA at 0e.0, SATA at 12.0 alone</td>
+<td>both</td>
+<td>inferred</td>
+</tr>
+<tr>
+<td>AMD FCH</td>
+<td>14.0 SMBus (smbus, port-only), 14.3 LPC (none)</td>
+<td>smbus alone in practice</td>
+<td>inferred</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="thunderbolt-and-usb4" class="kb-h">Thunderbolt and USB4<a class="kb-anchor" href="#thunderbolt-and-usb4" aria-label="Link to this section">#</a></h2>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Common</th>
+<th>State</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thunderbolt 3/4, USB4 (NHI, connection manager)</td>
+<td>common on 2018-2025 laptops</td>
+<td>none: xhci only orders Intel TCSS xHCIs last; USB-C ports' USB works through the TCSS xHCI where firmware set the tunnels up</td>
+<td>design</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="fuzzing-of-device-data-and-firmware-tables" class="kb-h">Fuzzing of device data and firmware tables<a class="kb-anchor" href="#fuzzing-of-device-data-and-firmware-tables" aria-label="Link to this section">#</a></h2>
+<p>Seeded or hostile sweeps exist for: i2c_hid descriptors, usb_hid, xhci event ring, usb_msc, uas, ccid, ctaphid, uvc, rndis, cdc_ncm, usbnet, usb_hub, rtsx, emmc, ufs, nvme, ahci, igb, igc, ixgbe, virtio_net receive, Wi-Fi core, EDID, SMBIOS, AML, <code>_CRS</code>, 13 static ACPI tables with DMAR and IVRS, AMD IVHD, the i2c-hid <code>_DSM</code> matcher, the HDA codec walk, PS/2, ARM ACPI, FDT. No cargo-fuzz target covers device data.</p>
+<p>No sweep yet: SDHCI CSD/CID; spi_hid frames; smbus and i2c_pci probes; uhci, ohci and ehci TD retire.</p>
+<h2 id="gaps-in-order" class="kb-h">Gaps, in order<a class="kb-anchor" href="#gaps-in-order" aria-label="Link to this section">#</a></h2>
+<ol type="1">
+<li>Done: DMAR and IVRS in the seeded sweep, the <code>_DSM</code> sweep, and the HDA and PS/2 sweeps.</li>
+<li>capsule_acpi, suspend and Thunderbolt are not yet decided.</li>
+</ol>
+    </div>
+    <nav class="kb-pager" aria-label="Previous and next page"><a class="kb-pg prev" href="/docs/kernel/hardware/matrix-kept-current/" rel="prev"><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Previous</small><b>Hardware support matrix: How the matrix is kept current; See also</b></a><a class="kb-pg next" href="/docs/kernel/hardware/report/" rel="next"><small>Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small><b>Reporting a machine</b></a></nav>
+    <footer class="kb-foot">
+      <p>Documentation for NØNOS 0.9.3.5. Rendered from <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/hardware/platform-rulings.md" target="_blank" rel="noopener">docs/hardware/platform-rulings.md</a> in NON-OS/microkernel at commit
+      <code>637b04b</code>, 2026-11-08. Where a page and the code disagree, the code is what runs.</p>
+    </footer>
+  </article>
+  <aside class="kb-toc" aria-label="On this page"><div class="kb-toc-in"><p>On this page</p><ol><li class="l2"><a href="#acpi-and-platform">ACPI and platform</a></li><li class="l2"><a href="#isolation-groups-vt-d-on-the-audit">Isolation groups (VT-d on): the audit</a></li><li class="l2"><a href="#thunderbolt-and-usb4">Thunderbolt and USB4</a></li><li class="l2"><a href="#fuzzing-of-device-data-and-firmware-tables">Fuzzing of device data and firmware tables</a></li><li class="l2"><a href="#gaps-in-order">Gaps, in order</a></li></ol><div class="kb-toc-acts"><a href="https://github.com/NON-OS/microkernel/edit/main/docs/hardware/platform-rulings.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a><a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Back to top</a></div></div></aside>
+</main>
+</div>
+<div class="kb-search" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="kb-search-box">
+    <label class="kb-search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" placeholder="Search every page" autocomplete="off" spellcheck="false" aria-label="Search every page"><kbd>esc</kbd></label>
+    <div class="kb-results" role="listbox"></div>
+    <p class="kb-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></p>
+  </div>
+</div>
+<div class="kb-lightbox" hidden><button class="kb-icon kb-lb-close" type="button" aria-label="Close">×</button><div class="kb-lb-in"></div></div>
+</body>
+</html>

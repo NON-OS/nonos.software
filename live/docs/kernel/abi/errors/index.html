@@ -1,0 +1,1124 @@
+<!doctype html>
+<html lang="en" data-v="202610102033">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Errors · NØNOS documentation</title>
+<meta name="description" content="What a failed syscall returns, and every errno the kernel defines.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/img/favicon.svg?v=202610102033" type="image/svg+xml">
+<link rel="canonical" href="https://nonos.software/docs/kernel/abi/errors/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NØNOS">
+<meta property="og:title" content="Errors">
+<meta property="og:description" content="What a failed syscall returns, and every errno the kernel defines.">
+<meta property="og:url" content="https://nonos.software/docs/kernel/abi/errors/">
+<meta property="og:image" content="https://nonos.software/assets/art/nonos-racks-og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/GeistVariable.woff2?v=202610102033" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/kdocs.css?v=202610102033">
+<script type="module" src="/js/app/kdocs.js?v=202610102033"></script>
+</head>
+<body class="kb">
+<a class="kb-skip" href="#kb-content">Skip to the page</a>
+<div class="kb-progress" aria-hidden="true"><i></i></div>
+<header class="kb-top">
+  <button class="kb-icon kb-menu" type="button" aria-label="Open the contents" aria-controls="kb-nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="kb-brand" href="/" aria-label="NØNOS home"><svg class="kb-mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></a>
+  <span class="kb-slash" aria-hidden="true">/</span>
+  <a class="kb-set" href="/docs/">Documentation</a>
+  <nav class="kb-sets" aria-label="Documentation sets">
+    <a href="/docs/" class="on">Kernel</a>
+    <a href="/docs/zkolang/">zKølang</a>
+    <a href="/papers/">Papers</a>
+  </nav>
+  <button class="kb-find" type="button" aria-label="Search the documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Search the docs</span><kbd>⌘K</kbd></button>
+  <a class="kb-icon kb-gh" href="https://github.com/NON-OS/microkernel/tree/main/docs" target="_blank" rel="noopener" aria-label="The documentation on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+  <a class="kb-get" href="/download/">Get 0.9.3.5</a>
+</header>
+<div class="kb-shell">
+  <aside class="kb-nav" id="kb-nav" aria-label="Every page">
+    <div class="kb-nav-in">
+      <a class="kb-home" href="/docs/">Where to start</a>
+      <section class="kb-group"><h2>Start here</h2><ul><li><a href="/docs/kernel/readme-where-to-start/">Where to start</a></li><li><a href="/docs/kernel/readme-a-security-reviewer/">A security reviewer</a></li><li><a href="/docs/kernel/readme-what-nonos-is/">What NONOS is</a></li><li><a href="/docs/kernel/readme-using-nonos/">Using NONOS</a></li><li><a href="/docs/kernel/readme-kernel/">Kernel</a></li><li><a href="/docs/kernel/readme-drivers/">Drivers</a></li><li><a href="/docs/kernel/readme-userland/">Userland</a></li><li><a href="/docs/kernel/readme-architectures/">Architectures</a></li></ul></section>
+      <section class="kb-group"><h2>What NONOS is</h2><ul><li><a href="/docs/kernel/overview/">The NONOS overview</a></li><li><a href="/docs/kernel/overview/glossary/">Glossary</a></li><li><a href="/docs/kernel/overview/mission/">Mission</a></li><li><a href="/docs/kernel/overview/architecture/">Architecture</a></li><li><a href="/docs/kernel/overview/design-principles/">Design principles</a></li><li><a href="/docs/kernel/overview/threat-model/">Threat model</a></li><li><a href="/docs/kernel/overview/faq/">FAQ</a></li><li><a href="/docs/kernel/overview/proving-the-kernel/">Proving the NØNOS kernel core in Lean</a></li><li><a href="/docs/kernel/overview/decisions/">Design decisions</a></li><li><a href="/docs/kernel/overview/diagrams/">Diagrams</a></li></ul></section>
+      <section class="kb-group"><h2>Install</h2><ul><li><a href="/docs/kernel/install/">Installing NONOS</a></li><li><a href="/docs/kernel/install/requirements/">Requirements</a></li><li><a href="/docs/kernel/install/get-an-image/">Get an image</a></li><li><a href="/docs/kernel/install/usb-stick/">Write a USB stick</a></li><li><a href="/docs/kernel/install/boot-modes/">Boot modes</a></li><li><a href="/docs/kernel/install/first-boot/">First boot</a></li><li><a href="/docs/kernel/install/install-to-disk/">Install to disk</a></li><li><a href="/docs/kernel/install/troubleshooting/">Troubleshooting</a></li><li><a href="/docs/kernel/install/update/">Update</a></li><li><a href="/docs/kernel/install/recovery/">Recovery</a></li></ul></section>
+      <section class="kb-group"><h2>Using NONOS</h2><ul><li><a href="/docs/kernel/using/">Using NONOS</a></li><li><a href="/docs/kernel/using/privacy-network/">Privacy networks</a></li><li><a href="/docs/kernel/using/wifi-and-networking/">Wi-Fi and networking</a></li><li><a href="/docs/kernel/using/desktop/">The desktop</a></li><li><a href="/docs/kernel/using/files/">Files</a></li><li><a href="/docs/kernel/using/apps/">Everyday apps</a></li><li><a href="/docs/kernel/using/settings/">Settings</a></li><li><a href="/docs/kernel/using/browser/">The Browser</a></li><li><a href="/docs/kernel/using/terminal/">Terminal</a></li><li><a href="/docs/kernel/using/command-line-tools/">Command-line tools</a></li><li><a href="/docs/kernel/using/linux-programs/">Linux programs</a></li><li><a href="/docs/kernel/using/local-ai/">Local model</a></li><li><a href="/docs/kernel/using/wallet/">Wallet</a></li><li><a href="/docs/kernel/using/marketplace/">Marketplace</a></li><li><a href="/docs/kernel/using/audio/">Sound and media</a></li><li><a href="/docs/kernel/using/keyboard-layouts/">Keyboard layouts</a></li><li><a href="/docs/kernel/using/audit/">The exposure map</a></li><li><a href="/docs/kernel/using/linux-box/">Run a program in a box</a></li><li><a href="/docs/kernel/using/privacy-apps/">Privacy apps</a></li><li><a href="/docs/kernel/using/monero/">Monero wallet</a></li><li><a href="/docs/kernel/using/simplex/">SimpleX Chat</a></li><li><a href="/docs/kernel/using/darkfi/">DarkFi</a></li></ul></section>
+      <section class="kb-group"><h2>Hardware</h2><ul><li><a href="/docs/kernel/hardware/matrix/">Hardware support matrix</a></li><li><a href="/docs/kernel/hardware/report/">Reporting a machine</a></li><li><a href="/docs/kernel/hardware/coverage/">Hardware coverage map</a></li><li><a href="/docs/kernel/hardware/real-hardware-kit/">The real-hardware kit</a></li><li><a href="/docs/kernel/hardware/mainstream/">Mainstream hardware</a></li><li><a href="/docs/kernel/hardware/real-hardware-checklist/">The real-hardware checklist</a></li><li><a href="/docs/kernel/hardware/gpu/">GPUs: what NONOS drives today, and what comes next</a></li><li><a href="/docs/kernel/hardware/coverage-storage/">Coverage: Storage</a></li><li><a href="/docs/kernel/hardware/coverage-net/">Coverage: Wired Ethernet</a></li><li><a href="/docs/kernel/hardware/coverage-gpu/">Coverage: Graphics</a></li><li><a href="/docs/kernel/hardware/coverage-platform/">Coverage: Platform and IOMMU</a></li><li><a href="/docs/kernel/hardware/bring-up/">Bring-up plans</a></li><li><a href="/docs/kernel/hardware/booted/">Hardware support by class, and the gaps in order (2026-10-24)</a></li><li><a href="/docs/kernel/hardware/coverage-wifi/">Coverage: Wi-Fi</a></li><li><a href="/docs/kernel/hardware/coverage-usb/">Coverage: USB</a></li><li><a href="/docs/kernel/hardware/coverage-audio/">Coverage: Audio</a></li><li><a href="/docs/kernel/hardware/coverage-input/">Coverage: Input, EC and battery</a></li><li><a href="/docs/kernel/hardware/platform-ids/">Platform controller ids</a></li><li><a href="/docs/kernel/hardware/procedure-gop/">Procedure: the firmware framebuffer (GOP) on a real machine</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel</h2><ul><li><a href="/docs/kernel/kernel/">The kernel</a></li><li><a href="/docs/kernel/kernel/boot-handoff/">Boot handoff</a></li><li><a href="/docs/kernel/kernel/memory-and-paging/">Memory and paging</a></li><li><a href="/docs/kernel/kernel/scheduler-and-smp/">Scheduler and SMP</a></li><li><a href="/docs/kernel/kernel/syscalls/">System calls</a></li><li><a href="/docs/kernel/kernel/capabilities/">Capabilities</a></li><li><a href="/docs/kernel/kernel/ipc/">IPC</a></li><li><a href="/docs/kernel/kernel/processes-and-spawn/">Processes and capsule spawn</a></li><li><a href="/docs/kernel/kernel/iommu/">IOMMU</a></li><li><a href="/docs/kernel/kernel/hardware-broker/">The hardware broker</a></li><li><a href="/docs/kernel/kernel/frame-allocator/">Frame allocator</a></li><li><a href="/docs/kernel/kernel/futex/">Futex</a></li><li><a href="/docs/kernel/kernel/timers/">Timers and clocks</a></li><li><a href="/docs/kernel/kernel/logging/">Kernel logging</a></li><li><a href="/docs/kernel/kernel/panic-and-boot-stop/">Panic and boot stop</a></li><li><a href="/docs/kernel/kernel/pci-and-acpi/">PCI and ACPI</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel internals</h2><ul><li><a href="/docs/kernel/internals/">Kernel internals: the source map</a></li><li><a href="/docs/kernel/internals/crypto/">crypto</a></li><li><a href="/docs/kernel/internals/security/">security</a></li><li><a href="/docs/kernel/internals/capabilities/">capabilities</a></li><li><a href="/docs/kernel/internals/fs/">fs</a></li><li><a href="/docs/kernel/internals/ipc/">ipc</a></li><li><a href="/docs/kernel/internals/arch/">arch</a></li><li><a href="/docs/kernel/internals/hardware/">hardware, bus and drivers</a></li><li><a href="/docs/kernel/internals/memory/">memory</a></li><li><a href="/docs/kernel/internals/boot/">boot and entry</a></li><li><a href="/docs/kernel/internals/kernel-core/">kernel_core</a></li><li><a href="/docs/kernel/internals/process/">process, sched, smp and context</a></li><li><a href="/docs/kernel/internals/interrupts/">interrupts</a></li><li><a href="/docs/kernel/internals/syscall/">syscall and usercopy</a></li><li><a href="/docs/kernel/internals/elf/">elf</a></li><li><a href="/docs/kernel/internals/services/">services</a></li><li><a href="/docs/kernel/internals/userspace/">userspace</a></li><li><a href="/docs/kernel/internals/support/">sys, time and log</a></li></ul></section>
+      <section class="kb-group"><h2>Security</h2><ul><li><a href="/docs/kernel/security/">Security</a></li><li><a href="/docs/kernel/security/protections-and-limits/">Protections and limits</a></li><li><a href="/docs/kernel/security/boot-chain-and-signatures/">Boot chain and signatures</a></li><li><a href="/docs/kernel/security/stark-attestation/">STARK attestation</a></li><li><a href="/docs/kernel/security/rollback-protection/">Rollback protection</a></li><li><a href="/docs/kernel/security/measured-boot-and-tpm/">Measured boot and the TPM</a></li><li><a href="/docs/kernel/security/capsule-isolation/">Capsule isolation</a></li><li><a href="/docs/kernel/security/device-secrets-and-keys/">Device secrets and keys</a></li><li><a href="/docs/kernel/security/randomness-and-cryptography/">Randomness and cryptography</a></li><li><a href="/docs/kernel/security/tls-and-certificates/">TLS and certificate trust</a></li><li><a href="/docs/kernel/security/anonymity-transports/">How the Nym and Anyone transports are built</a></li><li><a href="/docs/kernel/security/checking-the-claims/">Checking the security claims yourself</a></li><li><a href="/docs/kernel/security/reporting-a-vulnerability/">Reporting a vulnerability</a></li><li><a href="/docs/kernel/security/privacy-guarantees/">Privacy guarantees</a></li><li><a href="/docs/kernel/security/checking-the-claims-attestation-proofs/">Attestation proofs verify, and altered ones are refused</a></li><li><a href="/docs/kernel/security/privacy/">Privacy: every way off the machine</a></li><li><a href="/docs/kernel/security/service-names/">Service names</a></li><li><a href="/docs/kernel/security/audits/drivers/">Driver audit, 2026-10-11</a></li></ul></section>
+      <section class="kb-group"><h2>nsh: the attested shell</h2><ul><li><a href="/docs/kernel/nsh/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire/">nsh/1 wire format</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire-session/">nsh/1 session frames</a></li><li><a href="/docs/kernel/nsh/nsh-v1-attest/">nsh/1 host attestation</a></li><li><a href="/docs/kernel/nsh/nonosatt-v5/">NONOSATT version 5</a></li><li><a href="/docs/kernel/nsh/nsh-v1-roles/">nsh/1 roles and grants</a></li><li><a href="/docs/kernel/nsh/nsh-v1-record/">nsh/1 session record</a></li><li><a href="/docs/kernel/nsh/nsh-v1-refusals/">nsh/1 refusals</a></li><li><a href="/docs/kernel/nsh/nsh-server-runbook/">nsh in the server profile: the runbook</a></li><li><a href="/docs/kernel/nsh/nsh-front-devkit/">nsh.front / nsh.attest: the in-guest nsh/1 host</a></li><li><a href="/docs/kernel/nsh/nsh-vps-runbook/">nsh on a NØNOS guest: the runbook</a></li></ul></section>
+      <section class="kb-group"><h2>Drivers</h2><ul><li><a href="/docs/kernel/drivers/">Drivers</a></li><li><a href="/docs/kernel/drivers/storage/">Storage drivers</a></li><li><a href="/docs/kernel/drivers/broker-api/">Broker API</a></li><li><a href="/docs/kernel/drivers/writing-a-driver/">Writing a driver</a></li><li><a href="/docs/kernel/drivers/platform/">Platform</a></li><li><a href="/docs/kernel/drivers/display/">Display</a></li><li><a href="/docs/kernel/drivers/audio/">Audio: Intel HD Audio</a></li><li><a href="/docs/kernel/drivers/input/">Input drivers</a></li><li><a href="/docs/kernel/drivers/usb/">USB and the xHCI host controller</a></li><li><a href="/docs/kernel/drivers/wifi/">Wi-Fi drivers</a></li><li><a href="/docs/kernel/drivers/ethernet/">Ethernet drivers</a></li></ul></section>
+      <section class="kb-group"><h2>Userland</h2><ul><li><a href="/docs/kernel/userland/">Userland</a></li><li><a href="/docs/kernel/userland/manifests-and-capabilities/">Manifests and capabilities</a></li><li><a href="/docs/kernel/userland/libc/">libc and the Rust runtimes</a></li><li><a href="/docs/kernel/userland/writing-an-app/">Writing an app</a></li><li><a href="/docs/kernel/userland/shipping-an-app/">Shipping an app</a></li><li><a href="/docs/kernel/userland/signing-and-publisher-keys/">Signing and publisher keys</a></li><li><a href="/docs/kernel/userland/ipc-services/">IPC services</a></li><li><a href="/docs/kernel/userland/prove-job/">The prover job</a></li><li><a href="/docs/kernel/userland/linux-personality/">The Linux personality</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue/">The marketplace catalogue</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue-authentication/">Catalogue authentication</a></li></ul></section>
+      <section class="kb-group"><h2>ABI</h2><ul><li><a href="/docs/kernel/abi/">The ABI</a></li><li><a href="/docs/kernel/abi/capabilities/">Capabilities ABI</a></li><li><a href="/docs/kernel/abi/broker/">Broker</a></li><li><a href="/docs/kernel/abi/syscalls/">Syscalls</a></li><li><a href="/docs/kernel/abi/errors/" aria-current="page">Errors</a></li><li><a href="/docs/kernel/abi/ipc/">IPC</a></li><li><a href="/docs/kernel/abi/driver_broker_abi/">Driver Broker ABI</a></li></ul></section>
+      <section class="kb-group"><h2>AgentProof</h2><ul><li><a href="/docs/kernel/agentproof/policy-format/">AgentProof box policies: the nonos-box 1 file</a></li><li><a href="/docs/kernel/agentproof/receipt/">AgentProof receipt v0: the format and the offline verifier</a></li><li><a href="/docs/kernel/agentproof/quickstart/">AgentProof quickstart: run an agent in a box and read what it tried</a></li><li><a href="/docs/kernel/agentproof/gauntlet/">The AgentProof Gauntlet: run an agent in a box on every change</a></li><li><a href="/docs/kernel/agentproof/receipt-verify/">The AgentProof receipt verifier</a></li></ul></section>
+      <section class="kb-group"><h2>Marketplace</h2><ul><li><a href="/docs/kernel/market/app-images/">App images: building and re-pinning one</a></li><li><a href="/docs/kernel/market/catalogue-boot-plan/">05: the boot plan for the 17 catalogue apps (0.9.3)</a></li></ul></section>
+      <section class="kb-group"><h2>Build</h2><ul><li><a href="/docs/kernel/build/">Build NONOS</a></li><li><a href="/docs/kernel/build/profiles/">Profiles</a></li><li><a href="/docs/kernel/build/reproducible-builds/">Reproducible builds</a></li><li><a href="/docs/kernel/build/sbom/">SBOM</a></li><li><a href="/docs/kernel/build/toolchain/">Toolchain</a></li><li><a href="/docs/kernel/build/host-tools/">Host tools</a></li><li><a href="/docs/kernel/build/ci/">CI</a></li><li><a href="/docs/kernel/build/nix-flake/">The Nix flake</a></li><li><a href="/docs/kernel/build/make-targets/">Make targets</a></li><li><a href="/docs/kernel/build/seal/">The seal</a></li><li><a href="/docs/kernel/build/reproduce-the-proofs/">Reproduce the proofs</a></li><li><a href="/docs/kernel/build/dev-mirror/">The development mirror</a></li><li><a href="/docs/kernel/build/feature-inventory/">Features: what the default image carries, and what it does not</a></li></ul></section>
+      <section class="kb-group"><h2>Release notes</h2><ul><li><a href="/docs/kernel/release/0.9.3/">NONOS 0.9.3 release notes</a></li><li><a href="/docs/kernel/release/0.9.2/">NONOS 0.9.2 release notes</a></li><li><a href="/docs/kernel/release/0.9.3.5/">NØNOS 0.9.3.5 (development state, BETA)</a></li><li><a href="/docs/kernel/release/nonos-harden/">nonos-harden: one GO or NO-GO before an image touches a machine</a></li></ul></section>
+      <section class="kb-group"><h2>Contributing</h2><ul><li><a href="/docs/kernel/contributing/">Contributing to NONOS</a></li><li><a href="/docs/kernel/contributing/tests-and-proofs/">Tests and proofs</a></li><li><a href="/docs/kernel/contributing/code-style/">Code style</a></li><li><a href="/docs/kernel/contributing/commits/">Commits</a></li><li><a href="/docs/kernel/contributing/review/">Review</a></li><li><a href="/docs/kernel/contributing/code-style-ui-copy/">Code style: UI copy</a></li></ul></section>
+      <section class="kb-group"><h2>Architectures</h2><ul><li><a href="/docs/kernel/architectures/">Architectures</a></li><li><a href="/docs/kernel/architectures/x86_64/">x86_64</a></li><li><a href="/docs/kernel/architectures/aarch64/">aarch64</a></li><li><a href="/docs/kernel/architectures/riscv64/">riscv64</a></li><li><a href="/docs/kernel/architectures/platform-state/">Platform state: CPU architectures, many cores, GPU</a></li></ul></section>
+    </div>
+  </aside>
+  <div class="kb-scrim" aria-hidden="true"></div>
+  <main class="kb-main" id="kb-content">
+  <article class="kb-article" id="top">
+    <nav class="kb-crumbs" aria-label="Where this page is"><a href="/docs/">Documentation</a><i>/</i><span>ABI</span></nav>
+    <h1 class="kb-title">Errors</h1>
+    <p class="kb-lede">What a failed syscall returns, and every errno the kernel defines.</p>
+    <div class="kb-meta">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>10 min read</span>
+      <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/abi/errors.md" target="_blank" rel="noopener" title="The page as committed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M2 12h6.5M15.5 12H22"/></svg>637b04b</a>
+      <a href="https://github.com/NON-OS/microkernel/edit/main/docs/abi/errors.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a>
+    </div>
+    <details class="kb-toc-m"><summary>On this page</summary><ol><li class="l2"><a href="#how-an-error-comes-back">How an error comes back</a></li><li class="l2"><a href="#the-codes-handlers-return">The codes handlers return</a></li><li class="l2"><a href="#every-errno-the-kernel-defines">Every errno the kernel defines</a></li><li class="l2"><a href="#limits">Limits</a></li><li class="l2"><a href="#see-also">See also</a></li></ol></details>
+    <div class="kb-prose">
+<p>What a failed NONOS syscall returns, the codes the handlers use, and every errno name the kernel defines.</p>
+<h2 id="how-an-error-comes-back" class="kb-h">How an error comes back<a class="kb-anchor" href="#how-an-error-comes-back" aria-label="Link to this section">#</a></h2>
+<p>A call returns a signed 64-bit value in the return register. Zero or more is success. A negative value is an errno with its sign flipped: <code>SyscallResult::error</code> stores <code>-errno</code> (<code>src/syscall/types/result.rs:35-37</code>). The microkernel handlers return negative <code>i64</code> constants directly, as the header of their errno file says (<code>src/syscall/microkernel/errnos.rs:17-20</code>). So <code>EINVAL</code> arrives as -22. <code>abi/syscalls.toml</code> publishes <code>errno_negative</code> and an <code>errno_range</code> of -4095 to -1 (<code>abi/syscalls.toml:15-19</code>).</p>
+<p>Two refusals come before any handler, and a third before most:</p>
+<ul>
+<li>An unknown number is <code>ENOSYS</code>, -38 (<code>src/arch/x86_64/syscall/manager/entry.rs:38-53</code>). On x86_64 a <a href="/docs/kernel/overview/glossary/#foreign-process">foreign process</a> is the exception: its unknown number goes to its supervisor, which chooses the answer.</li>
+<li>A call the caller's <a href="/docs/kernel/overview/glossary/#capability">capabilities</a> do not admit is <code>EPERM</code>, -1, from the contract <code>dispatch</code> (<code>src/syscall/contract/dispatch.rs:31-37</code>).</li>
+<li>A register too wide for the field it carries is <code>EINVAL</code>, -22, where the dispatch reads it with <code>u32_arg</code> or one of its siblings and refuses rather than truncates (<code>src/syscall/microkernel/narrow.rs:17-35</code>). The IPC calls are the exception: there <code>resolve_for_recv</code> and the send path treat an endpoint number too wide for a port as one that names no endpoint, and the call fails as for any unknown endpoint (<code>src/syscall/microkernel/ipc/inbox_name.rs:28-40</code>).</li>
+</ul>
+<p>The names and numbers are those of Linux on x86_64. <code>posix.rs</code> says it holds the standard POSIX errnos 1 to 40 and the aliases <code>EWOULDBLOCK</code> and <code>EDEADLOCK</code> (<code>src/syscall/types/errnos/posix.rs:17</code>). Every value in the kernel's three errno files was compared with the errno table of a Linux x86_64 host and matches it.</p>
+<h2 id="the-codes-handlers-return" class="kb-h">The codes handlers return<a class="kb-anchor" href="#the-codes-handlers-return" aria-label="Link to this section">#</a></h2>
+<p>The microkernel handlers return these 24 constants, <code>ERRNO_PERM</code> to <code>ERRNO_STALE</code> (<code>src/syscall/microkernel/errnos.rs:22-54</code>). Published says whether <code>abi/syscalls.toml</code> lists the code in its <code>[errors]</code> table, which runs from <code>EPERM</code> to <code>ENOTEMPTY</code>; 10 of its 25 entries are not in this set (<code>abi/syscalls.toml:21-46</code>). Where the source gives a reason beside a constant, the meaning here is that reason.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Constant</th>
+<th>Name</th>
+<th>Value</th>
+<th>Published</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ERRNO_PERM</code></td>
+<td><code>EPERM</code></td>
+<td>-1</td>
+<td>yes</td>
+<td>The caller lacks a capability, does not own the object, or is not its parent. A refusal by the capability check is the same value.</td>
+</tr>
+<tr>
+<td><code>ERRNO_NOENT</code></td>
+<td><code>ENOENT</code></td>
+<td>-2</td>
+<td>yes</td>
+<td>No such <a href="/docs/kernel/overview/glossary/#inbox">inbox</a>, service, file or record.</td>
+</tr>
+<tr>
+<td><code>ERRNO_IO</code></td>
+<td><code>EIO</code></td>
+<td>-5</td>
+<td>yes</td>
+<td>The volume or the disk under it could not do what was asked.</td>
+</tr>
+<tr>
+<td><code>ERRNO_CHILD</code></td>
+<td><code>ECHILD</code></td>
+<td>-10</td>
+<td>yes</td>
+<td><code>MkWait</code> named a process that is not the caller's child.</td>
+</tr>
+<tr>
+<td><code>ERRNO_AGAIN</code></td>
+<td><code>EAGAIN</code></td>
+<td>-11</td>
+<td>yes</td>
+<td>No disk is chosen yet, because the USB driver is still looking, or a supervisor already hosts as many guests as it may; ask again.</td>
+</tr>
+<tr>
+<td><code>ERRNO_NOMEM</code></td>
+<td><code>ENOMEM</code></td>
+<td>-12</td>
+<td>yes</td>
+<td>Out of memory, address space, slots or table room.</td>
+</tr>
+<tr>
+<td><code>ERRNO_ACCES</code></td>
+<td><code>EACCES</code></td>
+<td>-13</td>
+<td>yes</td>
+<td>Access refused, for example a receive on an <a href="/docs/kernel/overview/glossary/#endpoint">endpoint</a> another process owns.</td>
+</tr>
+<tr>
+<td><code>ERRNO_FAULT</code></td>
+<td><code>EFAULT</code></td>
+<td>-14</td>
+<td>yes</td>
+<td>A user pointer is not mapped, or not writable where the kernel must write; from the store calls, a device fault.</td>
+</tr>
+<tr>
+<td><code>ERRNO_BUSY</code></td>
+<td><code>EBUSY</code></td>
+<td>-16</td>
+<td>yes</td>
+<td>Already claimed or registered, or the target inbox is full.</td>
+</tr>
+<tr>
+<td><code>ERRNO_EXIST</code></td>
+<td><code>EEXIST</code></td>
+<td>-17</td>
+<td>yes</td>
+<td>The endpoint or volume to create already exists.</td>
+</tr>
+<tr>
+<td><code>ERRNO_NODEV</code></td>
+<td><code>ENODEV</code></td>
+<td>-19</td>
+<td>yes</td>
+<td>No such device, or the device or service behind the call is gone.</td>
+</tr>
+<tr>
+<td><code>ERRNO_INVAL</code></td>
+<td><code>EINVAL</code></td>
+<td>-22</td>
+<td>yes</td>
+<td>An argument is out of range, or wider than its field.</td>
+</tr>
+<tr>
+<td><code>ERRNO_NOTTY</code></td>
+<td><code>ENOTTY</code></td>
+<td>-25</td>
+<td>yes</td>
+<td><code>MkTtyQuery</code> asked about a stream that is not on a terminal.</td>
+</tr>
+<tr>
+<td><code>ERRNO_FBIG</code></td>
+<td><code>EFBIG</code></td>
+<td>-27</td>
+<td>no</td>
+<td>A stream fed more bytes than the length named at its start.</td>
+</tr>
+<tr>
+<td><code>ERRNO_NOSPC</code></td>
+<td><code>ENOSPC</code></td>
+<td>-28</td>
+<td>no</td>
+<td>The volume has no room for the bytes still to come.</td>
+</tr>
+<tr>
+<td><code>ERRNO_RANGE</code></td>
+<td><code>ERANGE</code></td>
+<td>-34</td>
+<td>yes</td>
+<td>A DMA map whose device address a 32-bit descriptor cannot carry.</td>
+</tr>
+<tr>
+<td><code>ERRNO_NOSYS</code></td>
+<td><code>ENOSYS</code></td>
+<td>-38</td>
+<td>yes</td>
+<td>Not available here: port I/O and the foreign-process calls on aarch64 and riscv64.</td>
+</tr>
+<tr>
+<td><code>ERRNO_BADMSG</code></td>
+<td><code>EBADMSG</code></td>
+<td>-74</td>
+<td>no</td>
+<td>The file to import is not the one its digest pins.</td>
+</tr>
+<tr>
+<td><code>ERRNO_NOTSUP</code></td>
+<td><code>EOPNOTSUPP</code></td>
+<td>-95</td>
+<td>no</td>
+<td>Unsupported flags or mode, or a battery charge the kernel cannot read.</td>
+</tr>
+<tr>
+<td><code>ERRNO_NETDOWN</code></td>
+<td><code>ENETDOWN</code></td>
+<td>-100</td>
+<td>no</td>
+<td>A network tool was asked for, and the <a href="/docs/kernel/overview/glossary/#boot-profile">boot profile</a> runs no network: Air-Gapped, Safe Mode or Recovery.</td>
+</tr>
+<tr>
+<td><code>ERRNO_TIMEDOUT</code></td>
+<td><code>ETIMEDOUT</code></td>
+<td>-110</td>
+<td>no</td>
+<td>A receive, call or wait ran out its timeout, or a block device did not answer.</td>
+</tr>
+<tr>
+<td><code>ERRNO_ALREADY</code></td>
+<td><code>EALREADY</code></td>
+<td>-114</td>
+<td>no</td>
+<td>The file was imported and verified before; nothing to feed.</td>
+</tr>
+<tr>
+<td><code>ERRNO_INPROGRESS</code></td>
+<td><code>EINPROGRESS</code></td>
+<td>-115</td>
+<td>no</td>
+<td>A stream finished before every byte came; what came is kept.</td>
+</tr>
+<tr>
+<td><code>ERRNO_STALE</code></td>
+<td><code>ESTALE</code></td>
+<td>-116</td>
+<td>no</td>
+<td>The <a href="/docs/kernel/overview/glossary/#claim-epoch">claim epoch</a> is not the current one: the device was released and claimed again.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Some calls map their own failures onto these codes:</p>
+<ul>
+<li><code>store_errno</code> gives <code>MSWR</code> and <code>MSRR</code> one table: no disk is <code>ENODEV</code>, a refused caller <code>EACCES</code>, a driver not ready <code>ETIMEDOUT</code>, a request outside the disk <code>EINVAL</code>, and the rest <code>EFAULT</code> (<code>src/syscall/microkernel/store_errno.rs:29-41</code>). <code>kernel_proofs</code> mounts <code>store_errno</code> on the host (<code>userland/kernel_proofs/src/store_errno/mod.rs:24</code>); its 388 host tests passed in the flake check run on this commit.</li>
+<li>The <a href="/docs/kernel/overview/glossary/#broker">broker</a> calls map a missing claim to <code>EPERM</code>, a stale claim epoch to <code>ESTALE</code>, an unknown device to <code>ENODEV</code>, and unsupported flags to <code>EOPNOTSUPP</code>; <code>errno_for</code> is the DMA map (<code>src/syscall/microkernel/dma.rs:99-112</code>). See <a href="/docs/kernel/abi/broker/">Broker</a>.</li>
+<li><code>map_capsule_error</code> turns a failure of the crypto <a href="/docs/kernel/overview/glossary/#capsule">capsule</a> into <code>EACCES</code>, <code>EINVAL</code>, <code>EBADMSG</code> for a failed authentication, <code>EIO</code>, <code>EMSGSIZE</code>, <code>EPROTO</code>, <code>ENODEV</code> or <code>ESTALE</code> (<code>src/syscall/dispatch/crypto/error.rs:26-43</code>).</li>
+<li><code>sys_time_rtc</code> and <code>sys_time_millis</code> return -61, <code>ENODATA</code>, written as a bare number, while the kernel has no wall-clock time yet (<code>src/syscall/microkernel/time.rs:33-36</code>, <code>src/syscall/microkernel/time.rs:55-58</code>).</li>
+<li>The surface and input calls keep their own copies of a few values, among them <code>ESRCH</code>, 3, when there is no calling process (<code>src/syscall/dispatch/router/surface_ops.rs:24-29</code>).</li>
+</ul>
+<h2 id="every-errno-the-kernel-defines" class="kb-h">Every errno the kernel defines<a class="kb-anchor" href="#every-errno-the-kernel-defines" aria-label="Link to this section">#</a></h2>
+<p><code>src/syscall/types/errnos/</code> names 131 values and two aliases, <code>EWOULDBLOCK</code> and <code>EDEADLOCK</code> (<code>src/syscall/types/errnos/posix.rs:58-59</code>). Most are never returned by a native handler. The kernel defines names and numbers only; the meaning column is the text a Linux C library prints for the number.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Value</th>
+<th>Published</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EPERM</code></td>
+<td>-1</td>
+<td>yes</td>
+<td>Operation not permitted.</td>
+</tr>
+<tr>
+<td><code>ENOENT</code></td>
+<td>-2</td>
+<td>yes</td>
+<td>No such file or directory.</td>
+</tr>
+<tr>
+<td><code>ESRCH</code></td>
+<td>-3</td>
+<td>yes</td>
+<td>No such process.</td>
+</tr>
+<tr>
+<td><code>EINTR</code></td>
+<td>-4</td>
+<td>yes</td>
+<td>Interrupted system call.</td>
+</tr>
+<tr>
+<td><code>EIO</code></td>
+<td>-5</td>
+<td>yes</td>
+<td>Input/output error.</td>
+</tr>
+<tr>
+<td><code>ENXIO</code></td>
+<td>-6</td>
+<td>yes</td>
+<td>No such device or address.</td>
+</tr>
+<tr>
+<td><code>E2BIG</code></td>
+<td>-7</td>
+<td>yes</td>
+<td>Argument list too long.</td>
+</tr>
+<tr>
+<td><code>ENOEXEC</code></td>
+<td>-8</td>
+<td>yes</td>
+<td>Exec format error.</td>
+</tr>
+<tr>
+<td><code>EBADF</code></td>
+<td>-9</td>
+<td>yes</td>
+<td>Bad file descriptor.</td>
+</tr>
+<tr>
+<td><code>ECHILD</code></td>
+<td>-10</td>
+<td>yes</td>
+<td>No child processes.</td>
+</tr>
+<tr>
+<td><code>EAGAIN</code></td>
+<td>-11</td>
+<td>yes</td>
+<td>Resource temporarily unavailable.</td>
+</tr>
+<tr>
+<td><code>ENOMEM</code></td>
+<td>-12</td>
+<td>yes</td>
+<td>Cannot allocate memory.</td>
+</tr>
+<tr>
+<td><code>EACCES</code></td>
+<td>-13</td>
+<td>yes</td>
+<td>Permission denied.</td>
+</tr>
+<tr>
+<td><code>EFAULT</code></td>
+<td>-14</td>
+<td>yes</td>
+<td>Bad address.</td>
+</tr>
+<tr>
+<td><code>ENOTBLK</code></td>
+<td>-15</td>
+<td>no</td>
+<td>Block device required.</td>
+</tr>
+<tr>
+<td><code>EBUSY</code></td>
+<td>-16</td>
+<td>yes</td>
+<td>Device or resource busy.</td>
+</tr>
+<tr>
+<td><code>EEXIST</code></td>
+<td>-17</td>
+<td>yes</td>
+<td>File exists.</td>
+</tr>
+<tr>
+<td><code>EXDEV</code></td>
+<td>-18</td>
+<td>no</td>
+<td>Invalid cross-device link.</td>
+</tr>
+<tr>
+<td><code>ENODEV</code></td>
+<td>-19</td>
+<td>yes</td>
+<td>No such device.</td>
+</tr>
+<tr>
+<td><code>ENOTDIR</code></td>
+<td>-20</td>
+<td>yes</td>
+<td>Not a directory.</td>
+</tr>
+<tr>
+<td><code>EISDIR</code></td>
+<td>-21</td>
+<td>yes</td>
+<td>Is a directory.</td>
+</tr>
+<tr>
+<td><code>EINVAL</code></td>
+<td>-22</td>
+<td>yes</td>
+<td>Invalid argument.</td>
+</tr>
+<tr>
+<td><code>ENFILE</code></td>
+<td>-23</td>
+<td>no</td>
+<td>Too many open files in system.</td>
+</tr>
+<tr>
+<td><code>EMFILE</code></td>
+<td>-24</td>
+<td>no</td>
+<td>Too many open files.</td>
+</tr>
+<tr>
+<td><code>ENOTTY</code></td>
+<td>-25</td>
+<td>yes</td>
+<td>Inappropriate ioctl for device.</td>
+</tr>
+<tr>
+<td><code>ETXTBSY</code></td>
+<td>-26</td>
+<td>yes</td>
+<td>Text file busy.</td>
+</tr>
+<tr>
+<td><code>EFBIG</code></td>
+<td>-27</td>
+<td>no</td>
+<td>File too large.</td>
+</tr>
+<tr>
+<td><code>ENOSPC</code></td>
+<td>-28</td>
+<td>no</td>
+<td>No space left on device.</td>
+</tr>
+<tr>
+<td><code>ESPIPE</code></td>
+<td>-29</td>
+<td>no</td>
+<td>Illegal seek.</td>
+</tr>
+<tr>
+<td><code>EROFS</code></td>
+<td>-30</td>
+<td>no</td>
+<td>Read-only file system.</td>
+</tr>
+<tr>
+<td><code>EMLINK</code></td>
+<td>-31</td>
+<td>no</td>
+<td>Too many links.</td>
+</tr>
+<tr>
+<td><code>EPIPE</code></td>
+<td>-32</td>
+<td>no</td>
+<td>Broken pipe.</td>
+</tr>
+<tr>
+<td><code>EDOM</code></td>
+<td>-33</td>
+<td>no</td>
+<td>Numerical argument out of domain.</td>
+</tr>
+<tr>
+<td><code>ERANGE</code></td>
+<td>-34</td>
+<td>yes</td>
+<td>Numerical result out of range.</td>
+</tr>
+<tr>
+<td><code>EDEADLK</code></td>
+<td>-35</td>
+<td>no</td>
+<td>Resource deadlock avoided.</td>
+</tr>
+<tr>
+<td><code>ENAMETOOLONG</code></td>
+<td>-36</td>
+<td>no</td>
+<td>File name too long.</td>
+</tr>
+<tr>
+<td><code>ENOLCK</code></td>
+<td>-37</td>
+<td>no</td>
+<td>No locks available.</td>
+</tr>
+<tr>
+<td><code>ENOSYS</code></td>
+<td>-38</td>
+<td>yes</td>
+<td>Function not implemented.</td>
+</tr>
+<tr>
+<td><code>ENOTEMPTY</code></td>
+<td>-39</td>
+<td>yes</td>
+<td>Directory not empty.</td>
+</tr>
+<tr>
+<td><code>ELOOP</code></td>
+<td>-40</td>
+<td>no</td>
+<td>Too many levels of symbolic links.</td>
+</tr>
+<tr>
+<td><code>EWOULDBLOCK</code></td>
+<td>-11</td>
+<td>no</td>
+<td>Alias of <code>EAGAIN</code>.</td>
+</tr>
+<tr>
+<td><code>EDEADLOCK</code></td>
+<td>-35</td>
+<td>no</td>
+<td>Alias of <code>EDEADLK</code>.</td>
+</tr>
+<tr>
+<td><code>ENOMSG</code></td>
+<td>-42</td>
+<td>no</td>
+<td>No message of desired type.</td>
+</tr>
+<tr>
+<td><code>EIDRM</code></td>
+<td>-43</td>
+<td>no</td>
+<td>Identifier removed.</td>
+</tr>
+<tr>
+<td><code>ECHRNG</code></td>
+<td>-44</td>
+<td>no</td>
+<td>Channel number out of range.</td>
+</tr>
+<tr>
+<td><code>EL2NSYNC</code></td>
+<td>-45</td>
+<td>no</td>
+<td>Level 2 not synchronized.</td>
+</tr>
+<tr>
+<td><code>EL3HLT</code></td>
+<td>-46</td>
+<td>no</td>
+<td>Level 3 halted.</td>
+</tr>
+<tr>
+<td><code>EL3RST</code></td>
+<td>-47</td>
+<td>no</td>
+<td>Level 3 reset.</td>
+</tr>
+<tr>
+<td><code>ELNRNG</code></td>
+<td>-48</td>
+<td>no</td>
+<td>Link number out of range.</td>
+</tr>
+<tr>
+<td><code>EUNATCH</code></td>
+<td>-49</td>
+<td>no</td>
+<td>Protocol driver not attached.</td>
+</tr>
+<tr>
+<td><code>ENOCSI</code></td>
+<td>-50</td>
+<td>no</td>
+<td>No CSI structure available.</td>
+</tr>
+<tr>
+<td><code>EL2HLT</code></td>
+<td>-51</td>
+<td>no</td>
+<td>Level 2 halted.</td>
+</tr>
+<tr>
+<td><code>EBADE</code></td>
+<td>-52</td>
+<td>no</td>
+<td>Invalid exchange.</td>
+</tr>
+<tr>
+<td><code>EBADR</code></td>
+<td>-53</td>
+<td>no</td>
+<td>Invalid request descriptor.</td>
+</tr>
+<tr>
+<td><code>EXFULL</code></td>
+<td>-54</td>
+<td>no</td>
+<td>Exchange full.</td>
+</tr>
+<tr>
+<td><code>ENOANO</code></td>
+<td>-55</td>
+<td>no</td>
+<td>No anode.</td>
+</tr>
+<tr>
+<td><code>EBADRQC</code></td>
+<td>-56</td>
+<td>no</td>
+<td>Invalid request code.</td>
+</tr>
+<tr>
+<td><code>EBADSLT</code></td>
+<td>-57</td>
+<td>no</td>
+<td>Invalid slot.</td>
+</tr>
+<tr>
+<td><code>EBFONT</code></td>
+<td>-59</td>
+<td>no</td>
+<td>Bad font file format.</td>
+</tr>
+<tr>
+<td><code>ENOSTR</code></td>
+<td>-60</td>
+<td>no</td>
+<td>Device not a stream.</td>
+</tr>
+<tr>
+<td><code>ENODATA</code></td>
+<td>-61</td>
+<td>no</td>
+<td>No data available.</td>
+</tr>
+<tr>
+<td><code>ETIME</code></td>
+<td>-62</td>
+<td>no</td>
+<td>Timer expired.</td>
+</tr>
+<tr>
+<td><code>ENOSR</code></td>
+<td>-63</td>
+<td>no</td>
+<td>Out of streams resources.</td>
+</tr>
+<tr>
+<td><code>ENONET</code></td>
+<td>-64</td>
+<td>no</td>
+<td>Machine is not on the network.</td>
+</tr>
+<tr>
+<td><code>ENOPKG</code></td>
+<td>-65</td>
+<td>no</td>
+<td>Package not installed.</td>
+</tr>
+<tr>
+<td><code>EREMOTE</code></td>
+<td>-66</td>
+<td>no</td>
+<td>Object is remote.</td>
+</tr>
+<tr>
+<td><code>ENOLINK</code></td>
+<td>-67</td>
+<td>no</td>
+<td>Link has been severed.</td>
+</tr>
+<tr>
+<td><code>EADV</code></td>
+<td>-68</td>
+<td>no</td>
+<td>Advertise error.</td>
+</tr>
+<tr>
+<td><code>ESRMNT</code></td>
+<td>-69</td>
+<td>no</td>
+<td>Srmount error.</td>
+</tr>
+<tr>
+<td><code>ECOMM</code></td>
+<td>-70</td>
+<td>no</td>
+<td>Communication error on send.</td>
+</tr>
+<tr>
+<td><code>EPROTO</code></td>
+<td>-71</td>
+<td>no</td>
+<td>Protocol error.</td>
+</tr>
+<tr>
+<td><code>EMULTIHOP</code></td>
+<td>-72</td>
+<td>no</td>
+<td>Multihop attempted.</td>
+</tr>
+<tr>
+<td><code>EDOTDOT</code></td>
+<td>-73</td>
+<td>no</td>
+<td>RFS specific error.</td>
+</tr>
+<tr>
+<td><code>EBADMSG</code></td>
+<td>-74</td>
+<td>no</td>
+<td>Bad message.</td>
+</tr>
+<tr>
+<td><code>EOVERFLOW</code></td>
+<td>-75</td>
+<td>no</td>
+<td>Value too large for defined data type.</td>
+</tr>
+<tr>
+<td><code>ENOTUNIQ</code></td>
+<td>-76</td>
+<td>no</td>
+<td>Name not unique on network.</td>
+</tr>
+<tr>
+<td><code>EBADFD</code></td>
+<td>-77</td>
+<td>no</td>
+<td>File descriptor in bad state.</td>
+</tr>
+<tr>
+<td><code>EREMCHG</code></td>
+<td>-78</td>
+<td>no</td>
+<td>Remote address changed.</td>
+</tr>
+<tr>
+<td><code>ELIBACC</code></td>
+<td>-79</td>
+<td>no</td>
+<td>Can not access a needed shared library.</td>
+</tr>
+<tr>
+<td><code>ELIBBAD</code></td>
+<td>-80</td>
+<td>no</td>
+<td>Accessing a corrupted shared library.</td>
+</tr>
+<tr>
+<td><code>ELIBSCN</code></td>
+<td>-81</td>
+<td>no</td>
+<td>.lib section in a.out corrupted.</td>
+</tr>
+<tr>
+<td><code>ELIBMAX</code></td>
+<td>-82</td>
+<td>no</td>
+<td>Attempting to link in too many shared libraries.</td>
+</tr>
+<tr>
+<td><code>ELIBEXEC</code></td>
+<td>-83</td>
+<td>no</td>
+<td>Cannot exec a shared library directly.</td>
+</tr>
+<tr>
+<td><code>EILSEQ</code></td>
+<td>-84</td>
+<td>no</td>
+<td>Invalid or incomplete multibyte or wide character.</td>
+</tr>
+<tr>
+<td><code>ERESTART</code></td>
+<td>-85</td>
+<td>no</td>
+<td>Interrupted system call should be restarted.</td>
+</tr>
+<tr>
+<td><code>ESTRPIPE</code></td>
+<td>-86</td>
+<td>no</td>
+<td>Streams pipe error.</td>
+</tr>
+<tr>
+<td><code>EUSERS</code></td>
+<td>-87</td>
+<td>no</td>
+<td>Too many users.</td>
+</tr>
+<tr>
+<td><code>ENOTSOCK</code></td>
+<td>-88</td>
+<td>no</td>
+<td>Socket operation on non-socket.</td>
+</tr>
+<tr>
+<td><code>EDESTADDRREQ</code></td>
+<td>-89</td>
+<td>no</td>
+<td>Destination address required.</td>
+</tr>
+<tr>
+<td><code>EMSGSIZE</code></td>
+<td>-90</td>
+<td>no</td>
+<td>Message too long.</td>
+</tr>
+<tr>
+<td><code>EPROTOTYPE</code></td>
+<td>-91</td>
+<td>no</td>
+<td>Protocol wrong type for socket.</td>
+</tr>
+<tr>
+<td><code>ENOPROTOOPT</code></td>
+<td>-92</td>
+<td>no</td>
+<td>Protocol not available.</td>
+</tr>
+<tr>
+<td><code>EPROTONOSUPPORT</code></td>
+<td>-93</td>
+<td>no</td>
+<td>Protocol not supported.</td>
+</tr>
+<tr>
+<td><code>ESOCKTNOSUPPORT</code></td>
+<td>-94</td>
+<td>no</td>
+<td>Socket type not supported.</td>
+</tr>
+<tr>
+<td><code>EOPNOTSUPP</code></td>
+<td>-95</td>
+<td>no</td>
+<td>Operation not supported.</td>
+</tr>
+<tr>
+<td><code>EPFNOSUPPORT</code></td>
+<td>-96</td>
+<td>no</td>
+<td>Protocol family not supported.</td>
+</tr>
+<tr>
+<td><code>EAFNOSUPPORT</code></td>
+<td>-97</td>
+<td>no</td>
+<td>Address family not supported by protocol.</td>
+</tr>
+<tr>
+<td><code>EADDRINUSE</code></td>
+<td>-98</td>
+<td>no</td>
+<td>Address already in use.</td>
+</tr>
+<tr>
+<td><code>EADDRNOTAVAIL</code></td>
+<td>-99</td>
+<td>no</td>
+<td>Cannot assign requested address.</td>
+</tr>
+<tr>
+<td><code>ENETDOWN</code></td>
+<td>-100</td>
+<td>no</td>
+<td>Network is down.</td>
+</tr>
+<tr>
+<td><code>ENETUNREACH</code></td>
+<td>-101</td>
+<td>no</td>
+<td>Network is unreachable.</td>
+</tr>
+<tr>
+<td><code>ENETRESET</code></td>
+<td>-102</td>
+<td>no</td>
+<td>Network dropped connection on reset.</td>
+</tr>
+<tr>
+<td><code>ECONNABORTED</code></td>
+<td>-103</td>
+<td>no</td>
+<td>Software caused connection abort.</td>
+</tr>
+<tr>
+<td><code>ECONNRESET</code></td>
+<td>-104</td>
+<td>no</td>
+<td>Connection reset by peer.</td>
+</tr>
+<tr>
+<td><code>ENOBUFS</code></td>
+<td>-105</td>
+<td>no</td>
+<td>No buffer space available.</td>
+</tr>
+<tr>
+<td><code>EISCONN</code></td>
+<td>-106</td>
+<td>no</td>
+<td>Transport endpoint is already connected.</td>
+</tr>
+<tr>
+<td><code>ENOTCONN</code></td>
+<td>-107</td>
+<td>no</td>
+<td>Transport endpoint is not connected.</td>
+</tr>
+<tr>
+<td><code>ESHUTDOWN</code></td>
+<td>-108</td>
+<td>no</td>
+<td>Cannot send after transport endpoint shutdown.</td>
+</tr>
+<tr>
+<td><code>ETOOMANYREFS</code></td>
+<td>-109</td>
+<td>no</td>
+<td>Too many references: cannot splice.</td>
+</tr>
+<tr>
+<td><code>ETIMEDOUT</code></td>
+<td>-110</td>
+<td>no</td>
+<td>Connection timed out.</td>
+</tr>
+<tr>
+<td><code>ECONNREFUSED</code></td>
+<td>-111</td>
+<td>no</td>
+<td>Connection refused.</td>
+</tr>
+<tr>
+<td><code>EHOSTDOWN</code></td>
+<td>-112</td>
+<td>no</td>
+<td>Host is down.</td>
+</tr>
+<tr>
+<td><code>EHOSTUNREACH</code></td>
+<td>-113</td>
+<td>no</td>
+<td>No route to host.</td>
+</tr>
+<tr>
+<td><code>EALREADY</code></td>
+<td>-114</td>
+<td>no</td>
+<td>Operation already in progress.</td>
+</tr>
+<tr>
+<td><code>EINPROGRESS</code></td>
+<td>-115</td>
+<td>no</td>
+<td>Operation now in progress.</td>
+</tr>
+<tr>
+<td><code>ESTALE</code></td>
+<td>-116</td>
+<td>no</td>
+<td>Stale file handle.</td>
+</tr>
+<tr>
+<td><code>EUCLEAN</code></td>
+<td>-117</td>
+<td>no</td>
+<td>Structure needs cleaning.</td>
+</tr>
+<tr>
+<td><code>ENOTNAM</code></td>
+<td>-118</td>
+<td>no</td>
+<td>Not a XENIX named type file.</td>
+</tr>
+<tr>
+<td><code>ENAVAIL</code></td>
+<td>-119</td>
+<td>no</td>
+<td>No XENIX semaphores available.</td>
+</tr>
+<tr>
+<td><code>EISNAM</code></td>
+<td>-120</td>
+<td>no</td>
+<td>Is a named type file.</td>
+</tr>
+<tr>
+<td><code>EREMOTEIO</code></td>
+<td>-121</td>
+<td>no</td>
+<td>Remote I/O error.</td>
+</tr>
+<tr>
+<td><code>EDQUOT</code></td>
+<td>-122</td>
+<td>no</td>
+<td>Disk quota exceeded.</td>
+</tr>
+<tr>
+<td><code>ENOMEDIUM</code></td>
+<td>-123</td>
+<td>no</td>
+<td>No medium found.</td>
+</tr>
+<tr>
+<td><code>EMEDIUMTYPE</code></td>
+<td>-124</td>
+<td>no</td>
+<td>Wrong medium type.</td>
+</tr>
+<tr>
+<td><code>ECANCELED</code></td>
+<td>-125</td>
+<td>no</td>
+<td>Operation canceled.</td>
+</tr>
+<tr>
+<td><code>ENOKEY</code></td>
+<td>-126</td>
+<td>no</td>
+<td>Required key not available.</td>
+</tr>
+<tr>
+<td><code>EKEYEXPIRED</code></td>
+<td>-127</td>
+<td>no</td>
+<td>Key has expired.</td>
+</tr>
+<tr>
+<td><code>EKEYREVOKED</code></td>
+<td>-128</td>
+<td>no</td>
+<td>Key has been revoked.</td>
+</tr>
+<tr>
+<td><code>EKEYREJECTED</code></td>
+<td>-129</td>
+<td>no</td>
+<td>Key was rejected by service.</td>
+</tr>
+<tr>
+<td><code>EOWNERDEAD</code></td>
+<td>-130</td>
+<td>no</td>
+<td>Owner died.</td>
+</tr>
+<tr>
+<td><code>ENOTRECOVERABLE</code></td>
+<td>-131</td>
+<td>no</td>
+<td>State not recoverable.</td>
+</tr>
+<tr>
+<td><code>ERFKILL</code></td>
+<td>-132</td>
+<td>no</td>
+<td>Operation not possible due to RF-kill.</td>
+</tr>
+<tr>
+<td><code>EHWPOISON</code></td>
+<td>-133</td>
+<td>no</td>
+<td>Memory page has hardware error.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="limits" class="kb-h">Limits<a class="kb-anchor" href="#limits" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><code>abi/syscalls.toml</code> publishes 25 codes and leaves out 9 of the 24 microkernel constants: <code>EFBIG</code>, <code>ENOSPC</code>, <code>EBADMSG</code>, <code>EOPNOTSUPP</code>, <code>ENETDOWN</code>, <code>ETIMEDOUT</code>, <code>EALREADY</code>, <code>EINPROGRESS</code> and <code>ESTALE</code>. It also leaves out <code>ENODATA</code>, <code>EPROTO</code> and <code>EMSGSIZE</code>, which the time and crypto calls return. A toolchain that reads only that file will not have names for them.</li>
+<li><code>abi/syscalls.toml</code> lists <code>errno_range</code> down to -4095, but no value the kernel defines is below -133.</li>
+<li>When no microkernel group handles a number, <code>route_tail</code> returns -1, which reads as <code>EPERM</code>; no published number reaches that path at this commit (<code>src/syscall/microkernel/dispatch/route.rs:52-68</code>).</li>
+</ul>
+<h2 id="see-also" class="kb-h">See also<a class="kb-anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="/docs/kernel/abi/">The NONOS ABI</a></li>
+<li><a href="/docs/kernel/abi/syscalls/">Syscalls</a></li>
+<li><a href="/docs/kernel/abi/broker/">Broker</a></li>
+<li><a href="/docs/kernel/abi/ipc/">IPC</a></li>
+<li><a href="https://github.com/NON-OS/microkernel/blob/main/abi/syscalls.toml" class="ext" target="_blank" rel="noopener">abi/syscalls.toml</a></li>
+</ul>
+    </div>
+    <nav class="kb-pager" aria-label="Previous and next page"><a class="kb-pg prev" href="/docs/kernel/abi/syscalls-graphics-and-input/" rel="prev"><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Previous</small><b>Syscalls: Graphics and input structures</b></a><a class="kb-pg next" href="/docs/kernel/abi/ipc/" rel="next"><small>Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small><b>IPC</b></a></nav>
+    <footer class="kb-foot">
+      <p>Documentation for NØNOS 0.9.3.5. Rendered from <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/abi/errors.md" target="_blank" rel="noopener">docs/abi/errors.md</a> in NON-OS/microkernel at commit
+      <code>637b04b</code>, 2026-11-08. Where a page and the code disagree, the code is what runs.</p>
+    </footer>
+  </article>
+  <aside class="kb-toc" aria-label="On this page"><div class="kb-toc-in"><p>On this page</p><ol><li class="l2"><a href="#how-an-error-comes-back">How an error comes back</a></li><li class="l2"><a href="#the-codes-handlers-return">The codes handlers return</a></li><li class="l2"><a href="#every-errno-the-kernel-defines">Every errno the kernel defines</a></li><li class="l2"><a href="#limits">Limits</a></li><li class="l2"><a href="#see-also">See also</a></li></ol><div class="kb-toc-acts"><a href="https://github.com/NON-OS/microkernel/edit/main/docs/abi/errors.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a><a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Back to top</a></div></div></aside>
+</main>
+</div>
+<div class="kb-search" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="kb-search-box">
+    <label class="kb-search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" placeholder="Search every page" autocomplete="off" spellcheck="false" aria-label="Search every page"><kbd>esc</kbd></label>
+    <div class="kb-results" role="listbox"></div>
+    <p class="kb-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></p>
+  </div>
+</div>
+<div class="kb-lightbox" hidden><button class="kb-icon kb-lb-close" type="button" aria-label="Close">×</button><div class="kb-lb-in"></div></div>
+</body>
+</html>

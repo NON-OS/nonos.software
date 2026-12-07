@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" class="js roadmap" data-v="202610102033">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How this code is documented. · NØNOS</title>
+<meta name="description" content="The standard every module in the tree is held to, so the API reference generated from the source is worth reading.">
+<link rel="icon" href="/assets/img/favicon.svg?v=202610102033" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/GeistVariable.woff2?v=202610102033" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v=202610102033">
+<link rel="stylesheet" href="/css/roadmap.css?v=202610102033">
+<link rel="stylesheet" href="/css/pages.css?v=202610102033">
+<link rel="stylesheet" href="/css/paper.css?v=202610102033">
+
+<link rel="canonical" href="https://nonos.software/docs/zkolang/documenting/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NØNOS">
+<meta property="og:title" content="How this code is documented.">
+<meta property="og:description" content="The standard every module in the tree is held to, so the API reference generated from the source is worth reading.">
+<meta property="og:url" content="https://nonos.software/docs/zkolang/documenting/">
+<meta property="og:image" content="https://nonos.software/assets/plates/gate-plate-2k.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How this code is documented.">
+<meta name="twitter:description" content="The standard every module in the tree is held to, so the API reference generated from the source is worth reading.">
+<meta name="twitter:image" content="https://nonos.software/assets/plates/gate-plate-2k.jpg">
+
+</head>
+<body class="rm doc">
+<div class="progress" aria-hidden="true"><i id="progress"></i></div>
+<header class="mast">
+  <a class="brand" href="/" aria-label="NØNOS home"><svg class="mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></a>
+  <nav class="mast-nav" aria-label="Primary">
+    <a class="pill light" href="/">Home <i class="dot"></i></a>
+    <a class="pill dark" href="/download/">Get 0.9.3.5 <i class="dot"></i></a>
+  </nav>
+</header>
+
+<main class="pg-doc pp dx">
+  <section class="pp-head">
+    <p class="n"><a href="/docs/">Documentation</a> · <a href="/docs/zkolang/">zKølang</a> · standard</p>
+    <h1 class="display pp-title">How this code is documented.</h1>
+    <p class="pp-sub">The standard every module in the tree is held to, so the API reference generated from the source is worth reading.</p>
+    <p class="pp-by">For Contributors · source: DOCUMENTING.md</p>
+    <svg class="stroke pp-stroke" viewBox="0 0 420 150" aria-hidden="true"><path pathLength="1" d="M8 96 C 118 18, 214 132, 412 44"/></svg>
+  </section>
+  <div class="pp-wrap">
+    <aside class="pp-toc" aria-label="Contents">
+      <p class="n">This document</p><nav><a class="pp-toc-a l2" href="#the-two-levels"><span></span>The two levels</a><a class="pp-toc-a l2" href="#what-a-doc-says-and-what-it-never-says"><span></span>What a doc says, and what it never says</a><a class="pp-toc-a l2" href="#voice"><span></span>Voice</a><a class="pp-toc-a l2" href="#inline-comments"><span></span>Inline comments</a><a class="pp-toc-a l2" href="#placement-and-mechanics"><span></span>Placement and mechanics</a><a class="pp-toc-a l2" href="#priority-order-for-closing-gaps"><span></span>Priority order for closing gaps</a><a class="pp-toc-a l2" href="#the-measure"><span></span>The measure</a></nav>
+      <p class="n dx-n">The set</p><nav class="dx-set"><a class="dx-jump" href="/docs/zkolang/overview/"><span>Overview</span>zKølang, in one read.</a><a class="dx-jump" href="/docs/zkolang/manifesto/"><span>Position</span>Why it exists.</a><a class="dx-jump" href="/docs/zkolang/tutorial/"><span>Guide</span>Writing your first program.</a><a class="dx-jump" href="/docs/zkolang/spec/"><span>Specification</span>The language, defined.</a><a class="dx-jump" href="/docs/zkolang/verification/"><span>Proof map</span>What is machine-checked.</a><a class="dx-jump" href="/docs/zkolang/lean/"><span>Proof development</span>The Lean development.</a><a class="dx-jump on" href="/docs/zkolang/documenting/"><span>Standard</span>How this code is documented.</a><a class="dx-jump" href="/docs/zkolang/wide-trace/"><span>Design note</span>Wide trace commitment.</a><a class="dx-jump" href="/docs/zkolang/compose-pipeline/"><span>Design note</span>The compose pipeline.</a><a class="dx-jump" href="/docs/zkolang/sbox-split/"><span>Design note</span>Splitting the S-box.</a></nav>
+    </aside>
+    <article class="pp-body">
+<p>The code carries its own explanation. This file states how, so every module reads as though one careful engineer wrote all of it. It is a house standard, not a style suggestion: a file that does not meet it is not finished.</p>
+<h3 id="the-two-levels" class="pp-h2">The two levels</h3>
+<p>Every source file opens with a module doc comment (<code>//!</code>), placed after the license header. Every public item (<code>pub fn</code>, <code>pub struct</code>, <code>pub enum</code>, <code>pub trait</code>, <code>pub const</code>, <code>pub type</code>) carries an item doc comment (<code>///</code>). These are not optional and they are not decoration; a reviewer reads the docs to decide whether to trust the code, so the docs must earn that.</p>
+<h3 id="what-a-doc-says-and-what-it-never-says" class="pp-h2">What a doc says, and what it never says</h3>
+<p>A doc states what the code cannot show on its own: the constraint it enforces, the invariant it depends on, the reason a decision was made, the soundness role a region plays, the boundary a value must not cross. It does not restate the signature, narrate the next line, announce that a change is correct, or record where the code came from. If a comment explains the commit rather than the code, it is noise the moment the change merges, and it does not belong.</p>
+<p>The test: remove the doc and ask what a competent reader still cannot recover from the code. Write that, and only that.</p>
+<h3 id="voice" class="pp-h2">Voice</h3>
+<p>A senior engineer talking to the next engineer. Calm, declarative, lowercase prose. No stacked capital-label blocks (<code>SECURITY:</code>, <code>IMPORTANT:</code>), no audit-bot narration, no emoji, no rule-of-three cadence, no em-dashes. Numbers as digits. First person plural only where it is natural. The voice of the module docs already in the tree, <code>wired_multi_gen</code>, <code>replay</code>, <code>value_balance</code>, is the reference; match it.</p>
+<h3 id="inline-comments" class="pp-h2">Inline comments</h3>
+<p>Doc comments (<code>//!</code>, <code>///</code>) explain the item. Inline comments explain a step inside a body, and they carry the subtlety the code cannot: why the algebra works, which case a branch covers, the invariant a line preserves. A single non-obvious line takes a <code>//</code> above it. A multi-line explanation, the witness trick behind a constraint, the case split behind a gadget, takes a block comment in this exact shape, opener and closer on their own rows, every content line led by an aligned asterisk:</p>
+<pre class="pp-code"><code>/*
+ * The prover witnesses aux, and this constraint forces a * aux = 1, so a zero input has no
+ * solution and the trace is unprovable rather than wrong.
+ */</code></pre>
+<p>The block form is for the places a reviewer would otherwise have to reverse-engineer the algebra. Do not spend it narrating obvious code; spend it where the reason is real and would be lost. Never mix the block form with <code>///</code>: doc comments stay <code>///</code>, inline stays <code>//</code> or the block above.</p>
+<h3 id="placement-and-mechanics" class="pp-h2">Placement and mechanics</h3>
+<ul><li>The module <code>//!</code> goes directly under the license block, before the first <code>use</code>.</li><li><code>mod.rs</code> files re-export and say what the module is for as a whole; they do not hold logic,</li></ul>
+<p>so their doc describes the shape of the module, not an algorithm.</p>
+<ul><li>An item doc sits immediately above the item, no blank line between.</li><li>Internal (<code>pub(super)</code>, <code>pub(crate)</code>) items on the trusted path deserve a doc too when the</li></ul>
+<p>reason is not obvious from the name; private helpers get a line only when they carry a constraint or a subtlety.</p>
+<h3 id="priority-order-for-closing-gaps" class="pp-h2">Priority order for closing gaps</h3>
+<p>Documentation is closed in the order the priority filter sets, highest value first:</p>
+<ol><li>The trusted and soundness path: the provers, the verifiers, the AIR regions, the recursion</li></ol>
+<p>assembly, the value-balance and nullifier and membership logic, the on-chain verifier.</p>
+<ol><li>The public API surface of each crate: anything a caller outside the module can reach.</li><li>The compiler front end and the standard library.</li><li>Everything else.</li></ol>
+<p>A file on the trusted path with a missing or thin doc is a higher-priority fix than a formatting nit anywhere.</p>
+<h3 id="the-measure" class="pp-h2">The measure</h3>
+<p>The baseline at the time of writing: 560 source files, 70 percent with a module doc, 68 percent of public items with an item doc. World-class is 100 percent of both, in the voice above, with <code>cargo doc</code> building clean. The gap is closed by priority, not by a blind sweep, because a module doc written without understanding the module is worse than none.</p>
+    </article>
+  </div>
+</main>
+<footer class="foot">
+  <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Gates, not dates</span><i></i><span>Signed</span><i></i><span>Measured</span><i></i><span>Proved</span><i></i><span>No telemetry</span><i></i><span>AGPL-3.0</span><i></i></div></div>
+  <div class="foot-grid">
+    <div class="foot-col foot-about">
+      <p class="foot-line">A Rust microkernel where the kernel and every program are signed, measured and proved before they run, and the proofs are published so anyone can check them.</p>
+      <p class="foot-meta"><span>v0.9.3.5</span><span>AGPL-3.0</span><span>No telemetry</span></p>
+    </div>
+    <div class="foot-col"><p class="foot-k">Read</p><a href="/">Home</a><a href="/docs/">Documentation</a>
+        <a href="/papers/">Research</a><a href="/docs/run/qemu/">Run it in QEMU</a><a href="/use-cases/">Use cases</a><a href="/security-policy/">Security policy</a><a href="/brand/">Brand</a></div>
+    <div class="foot-col"><p class="foot-k">Hold us to it</p><a href="https://verify.nonos.software">verify.nonos.software</a><a href="https://git.nonos.software/">git.nonos.software</a><a href="https://github.com/NON-OS">GitHub</a></div>
+    <div class="foot-col"><p class="foot-k">Write to us</p><a href="mailto:ek@nonos.systems">ek@nonos.systems</a><a href="mailto:andrea@nonos.systems">andrea@nonos.systems</a>
+        <a href="mailto:edoardo@nonos.systems">edoardo@nonos.systems</a></div>
+  </div>
+  <p class="foot-word" aria-hidden="true"><span class="fw">N</span><span class="fw b">Ø</span><span class="fw">N</span><span class="fw">O</span><span class="fw">S</span></p>
+  <div class="foot-row">
+    <span class="brand"><svg class="mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></span>
+    <nav class="foot-nav" aria-label="Footer"><a href="/">Home</a><a href="https://nonos.software/docs/">Documentation</a><a href="https://git.nonos.software/">Git</a><a href="https://github.com/NON-OS">GitHub</a><a href="https://verify.nonos.software">Verify</a></nav>
+    <span class="foot-legal">© 2026 NØNOS · AGPL-3.0</span>
+  </div>
+</footer>
+<script type="module" src="/js/app/pages.js?v=202610102033"></script>
+<script type="module" src="/js/app/paper.js?v=202610102033"></script>
+</body>
+</html>

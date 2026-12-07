@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en" data-v="202610102033">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Boot chain and signatures · NØNOS documentation</title>
+<meta name="description" content="STARK attestation, Rollback protection and Measured boot and the TPM.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/img/favicon.svg?v=202610102033" type="image/svg+xml">
+<link rel="canonical" href="https://nonos.software/docs/kernel/security/boot-chain-and-signatures/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NØNOS">
+<meta property="og:title" content="Boot chain and signatures">
+<meta property="og:description" content="STARK attestation, Rollback protection and Measured boot and the TPM.">
+<meta property="og:url" content="https://nonos.software/docs/kernel/security/boot-chain-and-signatures/">
+<meta property="og:image" content="https://nonos.software/assets/art/nonos-racks-og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/GeistVariable.woff2?v=202610102033" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/kdocs.css?v=202610102033">
+<script type="module" src="/js/app/kdocs.js?v=202610102033"></script>
+</head>
+<body class="kb">
+<a class="kb-skip" href="#kb-content">Skip to the page</a>
+<div class="kb-progress" aria-hidden="true"><i></i></div>
+<header class="kb-top">
+  <button class="kb-icon kb-menu" type="button" aria-label="Open the contents" aria-controls="kb-nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="kb-brand" href="/" aria-label="NØNOS home"><svg class="kb-mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></a>
+  <span class="kb-slash" aria-hidden="true">/</span>
+  <a class="kb-set" href="/docs/">Documentation</a>
+  <nav class="kb-sets" aria-label="Documentation sets">
+    <a href="/docs/" class="on">Kernel</a>
+    <a href="/docs/zkolang/">zKølang</a>
+    <a href="/papers/">Papers</a>
+  </nav>
+  <button class="kb-find" type="button" aria-label="Search the documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Search the docs</span><kbd>⌘K</kbd></button>
+  <a class="kb-icon kb-gh" href="https://github.com/NON-OS/microkernel/tree/main/docs" target="_blank" rel="noopener" aria-label="The documentation on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+  <a class="kb-get" href="/download/">Get 0.9.3.5</a>
+</header>
+<div class="kb-shell">
+  <aside class="kb-nav" id="kb-nav" aria-label="Every page">
+    <div class="kb-nav-in">
+      <a class="kb-home" href="/docs/">Where to start</a>
+      <section class="kb-group"><h2>Start here</h2><ul><li><a href="/docs/kernel/readme-where-to-start/">Where to start</a></li><li><a href="/docs/kernel/readme-a-security-reviewer/">A security reviewer</a></li><li><a href="/docs/kernel/readme-what-nonos-is/">What NONOS is</a></li><li><a href="/docs/kernel/readme-using-nonos/">Using NONOS</a></li><li><a href="/docs/kernel/readme-kernel/">Kernel</a></li><li><a href="/docs/kernel/readme-drivers/">Drivers</a></li><li><a href="/docs/kernel/readme-userland/">Userland</a></li><li><a href="/docs/kernel/readme-architectures/">Architectures</a></li></ul></section>
+      <section class="kb-group"><h2>What NONOS is</h2><ul><li><a href="/docs/kernel/overview/">The NONOS overview</a></li><li><a href="/docs/kernel/overview/glossary/">Glossary</a></li><li><a href="/docs/kernel/overview/mission/">Mission</a></li><li><a href="/docs/kernel/overview/architecture/">Architecture</a></li><li><a href="/docs/kernel/overview/design-principles/">Design principles</a></li><li><a href="/docs/kernel/overview/threat-model/">Threat model</a></li><li><a href="/docs/kernel/overview/faq/">FAQ</a></li><li><a href="/docs/kernel/overview/proving-the-kernel/">Proving the NØNOS kernel core in Lean</a></li><li><a href="/docs/kernel/overview/decisions/">Design decisions</a></li><li><a href="/docs/kernel/overview/diagrams/">Diagrams</a></li></ul></section>
+      <section class="kb-group"><h2>Install</h2><ul><li><a href="/docs/kernel/install/">Installing NONOS</a></li><li><a href="/docs/kernel/install/requirements/">Requirements</a></li><li><a href="/docs/kernel/install/get-an-image/">Get an image</a></li><li><a href="/docs/kernel/install/usb-stick/">Write a USB stick</a></li><li><a href="/docs/kernel/install/boot-modes/">Boot modes</a></li><li><a href="/docs/kernel/install/first-boot/">First boot</a></li><li><a href="/docs/kernel/install/install-to-disk/">Install to disk</a></li><li><a href="/docs/kernel/install/troubleshooting/">Troubleshooting</a></li><li><a href="/docs/kernel/install/update/">Update</a></li><li><a href="/docs/kernel/install/recovery/">Recovery</a></li></ul></section>
+      <section class="kb-group"><h2>Using NONOS</h2><ul><li><a href="/docs/kernel/using/">Using NONOS</a></li><li><a href="/docs/kernel/using/privacy-network/">Privacy networks</a></li><li><a href="/docs/kernel/using/wifi-and-networking/">Wi-Fi and networking</a></li><li><a href="/docs/kernel/using/desktop/">The desktop</a></li><li><a href="/docs/kernel/using/files/">Files</a></li><li><a href="/docs/kernel/using/apps/">Everyday apps</a></li><li><a href="/docs/kernel/using/settings/">Settings</a></li><li><a href="/docs/kernel/using/browser/">The Browser</a></li><li><a href="/docs/kernel/using/terminal/">Terminal</a></li><li><a href="/docs/kernel/using/command-line-tools/">Command-line tools</a></li><li><a href="/docs/kernel/using/linux-programs/">Linux programs</a></li><li><a href="/docs/kernel/using/local-ai/">Local model</a></li><li><a href="/docs/kernel/using/wallet/">Wallet</a></li><li><a href="/docs/kernel/using/marketplace/">Marketplace</a></li><li><a href="/docs/kernel/using/audio/">Sound and media</a></li><li><a href="/docs/kernel/using/keyboard-layouts/">Keyboard layouts</a></li><li><a href="/docs/kernel/using/audit/">The exposure map</a></li><li><a href="/docs/kernel/using/linux-box/">Run a program in a box</a></li><li><a href="/docs/kernel/using/privacy-apps/">Privacy apps</a></li><li><a href="/docs/kernel/using/monero/">Monero wallet</a></li><li><a href="/docs/kernel/using/simplex/">SimpleX Chat</a></li><li><a href="/docs/kernel/using/darkfi/">DarkFi</a></li></ul></section>
+      <section class="kb-group"><h2>Hardware</h2><ul><li><a href="/docs/kernel/hardware/matrix/">Hardware support matrix</a></li><li><a href="/docs/kernel/hardware/report/">Reporting a machine</a></li><li><a href="/docs/kernel/hardware/coverage/">Hardware coverage map</a></li><li><a href="/docs/kernel/hardware/real-hardware-kit/">The real-hardware kit</a></li><li><a href="/docs/kernel/hardware/mainstream/">Mainstream hardware</a></li><li><a href="/docs/kernel/hardware/real-hardware-checklist/">The real-hardware checklist</a></li><li><a href="/docs/kernel/hardware/gpu/">GPUs: what NONOS drives today, and what comes next</a></li><li><a href="/docs/kernel/hardware/coverage-storage/">Coverage: Storage</a></li><li><a href="/docs/kernel/hardware/coverage-net/">Coverage: Wired Ethernet</a></li><li><a href="/docs/kernel/hardware/coverage-gpu/">Coverage: Graphics</a></li><li><a href="/docs/kernel/hardware/coverage-platform/">Coverage: Platform and IOMMU</a></li><li><a href="/docs/kernel/hardware/bring-up/">Bring-up plans</a></li><li><a href="/docs/kernel/hardware/booted/">Hardware support by class, and the gaps in order (2026-10-24)</a></li><li><a href="/docs/kernel/hardware/coverage-wifi/">Coverage: Wi-Fi</a></li><li><a href="/docs/kernel/hardware/coverage-usb/">Coverage: USB</a></li><li><a href="/docs/kernel/hardware/coverage-audio/">Coverage: Audio</a></li><li><a href="/docs/kernel/hardware/coverage-input/">Coverage: Input, EC and battery</a></li><li><a href="/docs/kernel/hardware/platform-ids/">Platform controller ids</a></li><li><a href="/docs/kernel/hardware/procedure-gop/">Procedure: the firmware framebuffer (GOP) on a real machine</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel</h2><ul><li><a href="/docs/kernel/kernel/">The kernel</a></li><li><a href="/docs/kernel/kernel/boot-handoff/">Boot handoff</a></li><li><a href="/docs/kernel/kernel/memory-and-paging/">Memory and paging</a></li><li><a href="/docs/kernel/kernel/scheduler-and-smp/">Scheduler and SMP</a></li><li><a href="/docs/kernel/kernel/syscalls/">System calls</a></li><li><a href="/docs/kernel/kernel/capabilities/">Capabilities</a></li><li><a href="/docs/kernel/kernel/ipc/">IPC</a></li><li><a href="/docs/kernel/kernel/processes-and-spawn/">Processes and capsule spawn</a></li><li><a href="/docs/kernel/kernel/iommu/">IOMMU</a></li><li><a href="/docs/kernel/kernel/hardware-broker/">The hardware broker</a></li><li><a href="/docs/kernel/kernel/frame-allocator/">Frame allocator</a></li><li><a href="/docs/kernel/kernel/futex/">Futex</a></li><li><a href="/docs/kernel/kernel/timers/">Timers and clocks</a></li><li><a href="/docs/kernel/kernel/logging/">Kernel logging</a></li><li><a href="/docs/kernel/kernel/panic-and-boot-stop/">Panic and boot stop</a></li><li><a href="/docs/kernel/kernel/pci-and-acpi/">PCI and ACPI</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel internals</h2><ul><li><a href="/docs/kernel/internals/">Kernel internals: the source map</a></li><li><a href="/docs/kernel/internals/crypto/">crypto</a></li><li><a href="/docs/kernel/internals/security/">security</a></li><li><a href="/docs/kernel/internals/capabilities/">capabilities</a></li><li><a href="/docs/kernel/internals/fs/">fs</a></li><li><a href="/docs/kernel/internals/ipc/">ipc</a></li><li><a href="/docs/kernel/internals/arch/">arch</a></li><li><a href="/docs/kernel/internals/hardware/">hardware, bus and drivers</a></li><li><a href="/docs/kernel/internals/memory/">memory</a></li><li><a href="/docs/kernel/internals/boot/">boot and entry</a></li><li><a href="/docs/kernel/internals/kernel-core/">kernel_core</a></li><li><a href="/docs/kernel/internals/process/">process, sched, smp and context</a></li><li><a href="/docs/kernel/internals/interrupts/">interrupts</a></li><li><a href="/docs/kernel/internals/syscall/">syscall and usercopy</a></li><li><a href="/docs/kernel/internals/elf/">elf</a></li><li><a href="/docs/kernel/internals/services/">services</a></li><li><a href="/docs/kernel/internals/userspace/">userspace</a></li><li><a href="/docs/kernel/internals/support/">sys, time and log</a></li></ul></section>
+      <section class="kb-group"><h2>Security</h2><ul><li><a href="/docs/kernel/security/">Security</a></li><li><a href="/docs/kernel/security/protections-and-limits/">Protections and limits</a></li><li><a href="/docs/kernel/security/boot-chain-and-signatures/" aria-current="page">Boot chain and signatures</a></li><li><a href="/docs/kernel/security/stark-attestation/">STARK attestation</a></li><li><a href="/docs/kernel/security/rollback-protection/">Rollback protection</a></li><li><a href="/docs/kernel/security/measured-boot-and-tpm/">Measured boot and the TPM</a></li><li><a href="/docs/kernel/security/capsule-isolation/">Capsule isolation</a></li><li><a href="/docs/kernel/security/device-secrets-and-keys/">Device secrets and keys</a></li><li><a href="/docs/kernel/security/randomness-and-cryptography/">Randomness and cryptography</a></li><li><a href="/docs/kernel/security/tls-and-certificates/">TLS and certificate trust</a></li><li><a href="/docs/kernel/security/anonymity-transports/">How the Nym and Anyone transports are built</a></li><li><a href="/docs/kernel/security/checking-the-claims/">Checking the security claims yourself</a></li><li><a href="/docs/kernel/security/reporting-a-vulnerability/">Reporting a vulnerability</a></li><li><a href="/docs/kernel/security/privacy-guarantees/">Privacy guarantees</a></li><li><a href="/docs/kernel/security/checking-the-claims-attestation-proofs/">Attestation proofs verify, and altered ones are refused</a></li><li><a href="/docs/kernel/security/privacy/">Privacy: every way off the machine</a></li><li><a href="/docs/kernel/security/service-names/">Service names</a></li><li><a href="/docs/kernel/security/audits/drivers/">Driver audit, 2026-10-11</a></li></ul></section>
+      <section class="kb-group"><h2>nsh: the attested shell</h2><ul><li><a href="/docs/kernel/nsh/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire/">nsh/1 wire format</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire-session/">nsh/1 session frames</a></li><li><a href="/docs/kernel/nsh/nsh-v1-attest/">nsh/1 host attestation</a></li><li><a href="/docs/kernel/nsh/nonosatt-v5/">NONOSATT version 5</a></li><li><a href="/docs/kernel/nsh/nsh-v1-roles/">nsh/1 roles and grants</a></li><li><a href="/docs/kernel/nsh/nsh-v1-record/">nsh/1 session record</a></li><li><a href="/docs/kernel/nsh/nsh-v1-refusals/">nsh/1 refusals</a></li><li><a href="/docs/kernel/nsh/nsh-server-runbook/">nsh in the server profile: the runbook</a></li><li><a href="/docs/kernel/nsh/nsh-front-devkit/">nsh.front / nsh.attest: the in-guest nsh/1 host</a></li><li><a href="/docs/kernel/nsh/nsh-vps-runbook/">nsh on a NØNOS guest: the runbook</a></li></ul></section>
+      <section class="kb-group"><h2>Drivers</h2><ul><li><a href="/docs/kernel/drivers/">Drivers</a></li><li><a href="/docs/kernel/drivers/storage/">Storage drivers</a></li><li><a href="/docs/kernel/drivers/broker-api/">Broker API</a></li><li><a href="/docs/kernel/drivers/writing-a-driver/">Writing a driver</a></li><li><a href="/docs/kernel/drivers/platform/">Platform</a></li><li><a href="/docs/kernel/drivers/display/">Display</a></li><li><a href="/docs/kernel/drivers/audio/">Audio: Intel HD Audio</a></li><li><a href="/docs/kernel/drivers/input/">Input drivers</a></li><li><a href="/docs/kernel/drivers/usb/">USB and the xHCI host controller</a></li><li><a href="/docs/kernel/drivers/wifi/">Wi-Fi drivers</a></li><li><a href="/docs/kernel/drivers/ethernet/">Ethernet drivers</a></li></ul></section>
+      <section class="kb-group"><h2>Userland</h2><ul><li><a href="/docs/kernel/userland/">Userland</a></li><li><a href="/docs/kernel/userland/manifests-and-capabilities/">Manifests and capabilities</a></li><li><a href="/docs/kernel/userland/libc/">libc and the Rust runtimes</a></li><li><a href="/docs/kernel/userland/writing-an-app/">Writing an app</a></li><li><a href="/docs/kernel/userland/shipping-an-app/">Shipping an app</a></li><li><a href="/docs/kernel/userland/signing-and-publisher-keys/">Signing and publisher keys</a></li><li><a href="/docs/kernel/userland/ipc-services/">IPC services</a></li><li><a href="/docs/kernel/userland/prove-job/">The prover job</a></li><li><a href="/docs/kernel/userland/linux-personality/">The Linux personality</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue/">The marketplace catalogue</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue-authentication/">Catalogue authentication</a></li></ul></section>
+      <section class="kb-group"><h2>ABI</h2><ul><li><a href="/docs/kernel/abi/">The ABI</a></li><li><a href="/docs/kernel/abi/capabilities/">Capabilities ABI</a></li><li><a href="/docs/kernel/abi/broker/">Broker</a></li><li><a href="/docs/kernel/abi/syscalls/">Syscalls</a></li><li><a href="/docs/kernel/abi/errors/">Errors</a></li><li><a href="/docs/kernel/abi/ipc/">IPC</a></li><li><a href="/docs/kernel/abi/driver_broker_abi/">Driver Broker ABI</a></li></ul></section>
+      <section class="kb-group"><h2>AgentProof</h2><ul><li><a href="/docs/kernel/agentproof/policy-format/">AgentProof box policies: the nonos-box 1 file</a></li><li><a href="/docs/kernel/agentproof/receipt/">AgentProof receipt v0: the format and the offline verifier</a></li><li><a href="/docs/kernel/agentproof/quickstart/">AgentProof quickstart: run an agent in a box and read what it tried</a></li><li><a href="/docs/kernel/agentproof/gauntlet/">The AgentProof Gauntlet: run an agent in a box on every change</a></li><li><a href="/docs/kernel/agentproof/receipt-verify/">The AgentProof receipt verifier</a></li></ul></section>
+      <section class="kb-group"><h2>Marketplace</h2><ul><li><a href="/docs/kernel/market/app-images/">App images: building and re-pinning one</a></li><li><a href="/docs/kernel/market/catalogue-boot-plan/">05: the boot plan for the 17 catalogue apps (0.9.3)</a></li></ul></section>
+      <section class="kb-group"><h2>Build</h2><ul><li><a href="/docs/kernel/build/">Build NONOS</a></li><li><a href="/docs/kernel/build/profiles/">Profiles</a></li><li><a href="/docs/kernel/build/reproducible-builds/">Reproducible builds</a></li><li><a href="/docs/kernel/build/sbom/">SBOM</a></li><li><a href="/docs/kernel/build/toolchain/">Toolchain</a></li><li><a href="/docs/kernel/build/host-tools/">Host tools</a></li><li><a href="/docs/kernel/build/ci/">CI</a></li><li><a href="/docs/kernel/build/nix-flake/">The Nix flake</a></li><li><a href="/docs/kernel/build/make-targets/">Make targets</a></li><li><a href="/docs/kernel/build/seal/">The seal</a></li><li><a href="/docs/kernel/build/reproduce-the-proofs/">Reproduce the proofs</a></li><li><a href="/docs/kernel/build/dev-mirror/">The development mirror</a></li><li><a href="/docs/kernel/build/feature-inventory/">Features: what the default image carries, and what it does not</a></li></ul></section>
+      <section class="kb-group"><h2>Release notes</h2><ul><li><a href="/docs/kernel/release/0.9.3/">NONOS 0.9.3 release notes</a></li><li><a href="/docs/kernel/release/0.9.2/">NONOS 0.9.2 release notes</a></li><li><a href="/docs/kernel/release/0.9.3.5/">NØNOS 0.9.3.5 (development state, BETA)</a></li><li><a href="/docs/kernel/release/nonos-harden/">nonos-harden: one GO or NO-GO before an image touches a machine</a></li></ul></section>
+      <section class="kb-group"><h2>Contributing</h2><ul><li><a href="/docs/kernel/contributing/">Contributing to NONOS</a></li><li><a href="/docs/kernel/contributing/tests-and-proofs/">Tests and proofs</a></li><li><a href="/docs/kernel/contributing/code-style/">Code style</a></li><li><a href="/docs/kernel/contributing/commits/">Commits</a></li><li><a href="/docs/kernel/contributing/review/">Review</a></li><li><a href="/docs/kernel/contributing/code-style-ui-copy/">Code style: UI copy</a></li></ul></section>
+      <section class="kb-group"><h2>Architectures</h2><ul><li><a href="/docs/kernel/architectures/">Architectures</a></li><li><a href="/docs/kernel/architectures/x86_64/">x86_64</a></li><li><a href="/docs/kernel/architectures/aarch64/">aarch64</a></li><li><a href="/docs/kernel/architectures/riscv64/">riscv64</a></li><li><a href="/docs/kernel/architectures/platform-state/">Platform state: CPU architectures, many cores, GPU</a></li></ul></section>
+    </div>
+  </aside>
+  <div class="kb-scrim" aria-hidden="true"></div>
+  <main class="kb-main" id="kb-content">
+  <article class="kb-article" id="top">
+    <nav class="kb-crumbs" aria-label="Where this page is"><a href="/docs/">Documentation</a><i>/</i><span>Security</span></nav>
+    <h1 class="kb-title">Boot chain and signatures</h1>
+    <p class="kb-lede">STARK attestation, Rollback protection and Measured boot and the TPM.</p>
+    <div class="kb-meta">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>13 min read</span>
+      <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/security/boot-chain-and-signatures.md" target="_blank" rel="noopener" title="The page as committed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M2 12h6.5M15.5 12H22"/></svg>637b04b</a>
+      <a href="https://github.com/NON-OS/microkernel/edit/main/docs/security/boot-chain-and-signatures.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a>
+    </div>
+    <details class="kb-toc-m"><summary>On this page</summary><ol><li class="l2"><a href="#the-chain">The chain</a></li><li class="l2"><a href="#algorithms">Algorithms</a></li><li class="l2"><a href="#the-kernel-image">The kernel image</a></li><li class="l2"><a href="#keys-and-where-their-public-halves-live">Keys and where their public halves live</a></li><li class="l2"><a href="#what-the-loader-does-with-its-verdict">What the loader does with its verdict</a></li><li class="l2"><a href="#secure-boot">Secure Boot</a></li><li class="l2"><a href="#the-kernel-checks-its-loader">The kernel checks its loader</a></li><li class="l2"><a href="#capsules">Capsules</a></li><li class="l2"><a href="#what-a-refusal-looks-like">What a refusal looks like</a></li><li class="l2"><a href="#limits">Limits</a></li><li class="l2"><a href="#see-also">See also</a></li></ol></details>
+    <div class="kb-prose">
+<p>Each stage of a NONOS boot is checked: with <a href="/docs/kernel/overview/glossary/#secure-boot">Secure Boot</a> on, the firmware checks the loader; the loader checks the kernel before it jumps; the kernel checks the loader that started it before any program runs; and the kernel checks every <a href="/docs/kernel/overview/glossary/#capsule">capsule</a> before it spawns one.</p>
+<h2 id="the-chain" class="kb-h">The chain<a class="kb-anchor" href="#the-chain" aria-label="Link to this section">#</a></h2>
+<figure class="kb-mmd"><div class="kb-mmd-in"><svg style="--w:223.671875px" aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 223.671875 976" height="976" class="flowchart" xmlns="http://www.w3.org/2000/svg" id="m5be60043cb"><style>#m5be60043cb{font-family:Geist,system-ui,sans-serif;font-size:14px;fill:#0a0b0d;}#m5be60043cb .error-icon{fill:#fafbfc;}#m5be60043cb .error-text{fill:#050403;stroke:#050403;}#m5be60043cb .edge-thickness-normal{stroke-width:1px;}#m5be60043cb .edge-thickness-thick{stroke-width:3.5px;}#m5be60043cb .edge-pattern-solid{stroke-dasharray:0;}#m5be60043cb .edge-thickness-invisible{stroke-width:0;fill:none;}#m5be60043cb .edge-pattern-dashed{stroke-dasharray:3;}#m5be60043cb .edge-pattern-dotted{stroke-dasharray:2;}#m5be60043cb .marker{fill:#7a808a;stroke:#7a808a;}#m5be60043cb .marker.cross{stroke:#7a808a;}#m5be60043cb svg{font-family:Geist,system-ui,sans-serif;font-size:14px;}#m5be60043cb p{margin:0;}#m5be60043cb .label{font-family:Geist,system-ui,sans-serif;color:#0a0b0d;}#m5be60043cb .cluster-label text{fill:#050403;}#m5be60043cb .cluster-label span{color:#050403;}#m5be60043cb .cluster-label span p{background-color:transparent;}#m5be60043cb .label text,#m5be60043cb span{fill:#0a0b0d;color:#0a0b0d;}#m5be60043cb .node rect,#m5be60043cb .node circle,#m5be60043cb .node ellipse,#m5be60043cb .node polygon,#m5be60043cb .node path{fill:#f7f8fa;stroke:#a3a9b3;stroke-width:1px;}#m5be60043cb .rough-node .label text,#m5be60043cb .node .label text,#m5be60043cb .image-shape .label,#m5be60043cb .icon-shape .label{text-anchor:middle;}#m5be60043cb .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#m5be60043cb .rough-node .label,#m5be60043cb .node .label,#m5be60043cb .image-shape .label,#m5be60043cb .icon-shape .label{text-align:center;}#m5be60043cb .node.clickable{cursor:pointer;}#m5be60043cb .root .anchor path{fill:#7a808a!important;stroke-width:0;stroke:#7a808a;}#m5be60043cb .arrowheadPath{fill:#000000;}#m5be60043cb .edgePath .path{stroke:#7a808a;stroke-width:2.0px;}#m5be60043cb .flowchart-link{stroke:#7a808a;fill:none;}#m5be60043cb .edgeLabel{background-color:#ffffff;text-align:center;}#m5be60043cb .edgeLabel p{background-color:#ffffff;}#m5be60043cb .edgeLabel rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#m5be60043cb .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#m5be60043cb .cluster rect{fill:#fafbfc;stroke:#d4d8df;stroke-width:1px;}#m5be60043cb .cluster text{fill:#050403;}#m5be60043cb .cluster span{color:#050403;}#m5be60043cb div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Geist,system-ui,sans-serif;font-size:12px;background:#fafbfc;border:1px solid hsl(210, 0%, 88.431372549%);border-radius:2px;pointer-events:none;z-index:100;}#m5be60043cb .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#0a0b0d;}#m5be60043cb rect.text{fill:none;stroke-width:0;}#m5be60043cb .icon-shape,#m5be60043cb .image-shape{background-color:#ffffff;text-align:center;}#m5be60043cb .icon-shape p,#m5be60043cb .image-shape p{background-color:#ffffff;padding:2px;}#m5be60043cb .icon-shape rect,#m5be60043cb .image-shape rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#m5be60043cb :root{--mermaid-font-family:Geist,system-ui,sans-serif;}</style><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="m5be60043cb_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="m5be60043cb_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="m5be60043cb_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="m5be60043cb_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="m5be60043cb_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="m5be60043cb_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#m5be60043cb_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_A_B_0" d="M111.836,59L111.836,63.167C111.836,67.333,111.836,75.667,111.836,83.333C111.836,91,111.836,98,111.836,101.5L111.836,105"></path><path marker-end="url(#m5be60043cb_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_B_C_1" d="M111.836,160L111.836,164.167C111.836,168.333,111.836,176.667,111.836,184.333C111.836,192,111.836,199,111.836,202.5L111.836,206"></path><path marker-end="url(#m5be60043cb_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_C_D_2" d="M111.836,261L111.836,265.167C111.836,269.333,111.836,277.667,111.836,285.333C111.836,293,111.836,300,111.836,303.5L111.836,307"></path><path marker-end="url(#m5be60043cb_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_D_E_3" d="M111.836,362L111.836,366.167C111.836,370.333,111.836,378.667,111.836,386.333C111.836,394,111.836,401,111.836,404.5L111.836,408"></path><path marker-end="url(#m5be60043cb_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_E_F_4" d="M111.836,463L111.836,467.167C111.836,471.333,111.836,479.667,111.836,487.333C111.836,495,111.836,502,111.836,505.5L111.836,509"></path><path marker-end="url(#m5be60043cb_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_F_G_5" d="M111.836,564L111.836,568.167C111.836,572.333,111.836,580.667,111.836,588.333C111.836,596,111.836,603,111.836,606.5L111.836,610"></path><path marker-end="url(#m5be60043cb_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_G_H_6" d="M111.836,665L111.836,669.167C111.836,673.333,111.836,681.667,111.836,689.333C111.836,697,111.836,704,111.836,707.5L111.836,711"></path><path marker-end="url(#m5be60043cb_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_H_I_7" d="M111.836,766L111.836,770.167C111.836,774.333,111.836,782.667,111.836,790.333C111.836,798,111.836,805,111.836,808.5L111.836,812"></path><path marker-end="url(#m5be60043cb_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_I_J_8" d="M111.836,867L111.836,871.167C111.836,875.333,111.836,883.667,111.836,891.333C111.836,899,111.836,906,111.836,909.5L111.836,913"></path></g><g class="edgeLabels"><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(111.8359375, 33.5)" id="flowchart-A-1133" class="node default"><rect height="51" width="149.859375" y="-25.5" x="-74.9296875" style="" class="basic label-container"></rect><g transform="translate(-44.9296875, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="89.859375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>UEFI firmware</p></span></div></foreignObject></g></g><g transform="translate(111.8359375, 134.5)" id="flowchart-B-1134" class="node default"><rect height="51" width="145.484375" y="-25.5" x="-72.7421875" style="" class="basic label-container"></rect><g transform="translate(-42.7421875, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="85.484375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>BOOTX64.EFI</p></span></div></foreignObject></g></g><g transform="translate(111.8359375, 235.5)" id="flowchart-C-1136" class="node default"><rect height="51" width="207.671875" y="-25.5" x="-103.8359375" style="" class="basic label-container"></rect><g transform="translate(-73.8359375, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="147.671875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>run_crypto_verification</p></span></div></foreignObject></g></g><g transform="translate(111.8359375, 336.5)" id="flowchart-D-1138" class="node default"><rect height="51" width="143.875" y="-25.5" x="-71.9375" style="" class="basic label-container"></rect><g transform="translate(-41.9375, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="83.875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>attest_kernel</p></span></div></foreignObject></g></g><g transform="translate(111.8359375, 437.5)" id="flowchart-E-1140" class="node default"><rect height="51" width="167.4375" y="-25.5" x="-83.71875" style="" class="basic label-container"></rect><g transform="translate(-53.71875, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="107.4375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>commit_rollback</p></span></div></foreignObject></g></g><g transform="translate(111.8359375, 538.5)" id="flowchart-F-1142" class="node default"><rect height="51" width="176.484375" y="-25.5" x="-88.2421875" style="" class="basic label-container"></rect><g transform="translate(-58.2421875, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="116.484375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>check_bootloader</p></span></div></foreignObject></g></g><g transform="translate(111.8359375, 639.5)" id="flowchart-G-1144" class="node default"><rect height="51" width="147.5" y="-25.5" x="-73.75" style="" class="basic label-container"></rect><g transform="translate(-43.75, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="87.5"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>verify_id_cert</p></span></div></foreignObject></g></g><g transform="translate(111.8359375, 740.5)" id="flowchart-H-1146" class="node default"><rect height="51" width="197.484375" y="-25.5" x="-98.7421875" style="" class="basic label-container"></rect><g transform="translate(-68.7421875, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="137.484375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>verify_with_publisher</p></span></div></foreignObject></g></g><g transform="translate(111.8359375, 841.5)" id="flowchart-I-1148" class="node default"><rect height="51" width="132.8125" y="-25.5" x="-66.40625" style="" class="basic label-container"></rect><g transform="translate(-36.40625, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="72.8125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>attest_gate</p></span></div></foreignObject></g></g><g transform="translate(111.8359375, 942.5)" id="flowchart-J-1150" class="node default"><rect height="51" width="156.765625" y="-25.5" x="-78.3828125" style="" class="basic label-container"></rect><g transform="translate(-48.3828125, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="96.765625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>spawn_verified</p></span></div></foreignObject></g></g></g></g></g></svg></div><button class="kb-zoom" type="button" aria-label="Open the diagram full size"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></figure>
+<p>The UEFI firmware starts the loader, <code>BOOTX64.EFI</code>. With Secure Boot on, the firmware first checks the loader's signature against the keys enrolled in it. The loader's <code>run_verified_boot</code> reads the kernel, runs <code>run_crypto_verification</code> for the signature and the <a href="/docs/kernel/overview/glossary/#rollback-index">rollback index</a>, then <code>attest_kernel</code> for the kernel's STARK trailer, parses the ELF, runs <code>commit_rollback</code> to raise the <a href="/docs/kernel/overview/glossary/#tpm">TPM</a> floor, and only then prepares the <a href="/docs/kernel/overview/glossary/#handoff">handoff</a> (<code>nonos-bootloader/src/entry/pipeline.rs:30-50</code>).</p>
+<p>Early in <code>microkernel_main</code>, right after the installer check and before any userspace, the kernel runs <code>check_bootloader</code>, its own check of the loader that started it; no userspace starts when that check fails (<code>src/kernel_core/init/entry/microkernel_main.rs:22-27</code>). Every capsule then passes <code>preflight::run</code>, which calls <code>verify_id_cert</code>, <code>verify_with_publisher</code> and <code>attest_gate</code> in that order (<code>src/kernel_core/process_spawn/capsule_spawn/runner/preflight.rs:36-80</code>). <code>spawn_verified</code> asks <code>profile_gate::check</code> whether the boot mode lets the capsule start at all, and creates the process only after all three checks pass (<code>src/kernel_core/process_spawn/capsule_spawn/runner/verified.rs:27-63</code>).</p>
+<h2 id="algorithms" class="kb-h">Algorithms<a class="kb-anchor" href="#algorithms" aria-label="Link to this section">#</a></h2>
+<p>Key files, certificates, <a href="/docs/kernel/overview/glossary/#manifest">manifests</a> and the trust-anchor policy name the algorithm of each key and signature in one byte, <code>AlgId</code>: <code>0x01</code> Ed25519, <code>0x02</code> ML-DSA-44, <code>0x03</code> ML-DSA-65, <code>0x04</code> ML-DSA-87 (<code>nonos-sign/src/algs/alg_id.rs:19-26</code>). The kernel decodes the same four values, but its <code>verify</code> checks only Ed25519 and ML-DSA-65 and returns <code>Unsupported</code> for the other two (<code>src/crypto/asymmetric/alg_id/verify.rs:23-42</code>). The signer refuses them earlier: <code>parse_alg</code> knows only <code>ed25519</code> and <code>mldsa65</code> (<code>nonos-sign/src/algs/alg_id.rs:80-86</code>). A signed kernel image carries no such byte: its signature blob has the fixed layout shown below.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Public key</th>
+<th>Signature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ed25519</td>
+<td>32 bytes</td>
+<td>64 bytes</td>
+</tr>
+<tr>
+<td>ML-DSA-65</td>
+<td>1952 bytes</td>
+<td>3309 bytes</td>
+</tr>
+</tbody>
+</table></div>
+<p>The sizes are <code>ED25519_PUBKEY_BYTES</code> and its neighbours (<code>src/crypto/asymmetric/alg_id/lengths.rs:19-26</code>). ML-DSA-65 is one of the three parameter sets of <a href="https://csrc.nist.gov/pubs/fips/204/final" class="ext" target="_blank" rel="noopener">FIPS 204</a>. The kernel builds it from PQClean's portable <code>clean</code> code under <code>third_party/pqclean</code>, and <code>compile_pqclean_mldsa</code> picks ML-DSA-65 unless the <code>mldsa5</code> or <code>mldsa2</code> feature asks for another set (<code>build.rs:229-235</code>). For ML-DSA-65 the signer's secret-key file holds the whole 4032-byte secret key, because that code has no seeded key generation, as <code>seed_len</code> notes (<code>nonos-sign/src/algs/alg_id.rs:56-67</code>).</p>
+<p><code>capsule-sign keygen</code> writes key files that start with a magic: <code>NONOSSK1</code> for a secret key, <code>NONOSPK1</code> for a public key (<code>nonos-sign/src/keys/format.rs:17-18</code>). Certificates and manifests need one valid signature of each algorithm: <code>NONOS_PRODUCTION_POLICY</code> lists both as required (<code>src/security/nonos_id_cert/policy.rs:30-32</code>).</p>
+<h2 id="the-kernel-image" class="kb-h">The kernel image<a class="kb-anchor" href="#the-kernel-image" aria-label="Link to this section">#</a></h2>
+<p><code>sign-kernel</code> signs a 36-byte message: the BLAKE3 hash of the kernel ELF, then the rollback index as a little-endian <code>u32</code>, built by <code>signed_message</code> (<code>nonos-bootloader/tools/sign-kernel/src/message.rs:17-22</code>). <code>sign_ed25519</code> and <code>sign_mldsa65</code> both sign that one message (<code>nonos-bootloader/tools/sign-kernel/src/main.rs:39-44</code>). <code>release_signature_blob</code> packs the two signatures with a key id for each (<code>nonos-bootloader/tools/sign-kernel/src/release_signature_blob.rs:21-34</code>):</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Offset</th>
+<th>Size</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>8</td>
+<td>magic <code>NKRSIG2\0</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td>32</td>
+<td>Ed25519 key id</td>
+</tr>
+<tr>
+<td>40</td>
+<td>64</td>
+<td>Ed25519 signature</td>
+</tr>
+<tr>
+<td>104</td>
+<td>32</td>
+<td>ML-DSA-65 key id</td>
+</tr>
+<tr>
+<td>136</td>
+<td>3309</td>
+<td>ML-DSA-65 signature</td>
+</tr>
+</tbody>
+</table></div>
+<p>A key id is BLAKE3 in derive-key mode over the public key, under the context <code>NONOS:KEYID:ED25519:v1</code> in <code>ed25519_key_id</code> (<code>nonos-bootloader/tools/sign-kernel/src/key_id_ed25519.rs:17-21</code>) and <code>NONOS:KEYID:MLDSA65:v1</code> in <code>mldsa65_key_id</code> (<code>nonos-bootloader/tools/sign-kernel/src/key_id_mldsa65.rs:17-21</code>).</p>
+<p><code>write_signed_kernel</code> writes the ELF, the signature blob, then a 64-byte footer (<code>nonos-bootloader/tools/sign-kernel/src/write_signed_kernel.rs:25-46</code>). <code>embed-trailer</code> then puts the kernel's <a href="/docs/kernel/overview/glossary/#attestation-trailer">attestation trailer</a> between the blob and the footer and writes the footer again, in <code>assemble_attested_image</code> (<code>nonos-bootloader/tools/embed-trailer/src/embed/assemble.rs:27-50</code>). It refuses a trailer that does not start with <code>MAGIC_V4</code>, unless it was asked for a path-only <a href="/docs/kernel/overview/glossary/#development-image">development image</a> (<code>nonos-bootloader/tools/embed-trailer/src/run.rs:28-36</code>). The footer, little-endian:</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Offset</th>
+<th>Size</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>8</td>
+<td>magic <code>NONOSIMG</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td>2</td>
+<td>footer version, 1</td>
+</tr>
+<tr>
+<td>10</td>
+<td>2</td>
+<td>flags, 1 when a trailer is present</td>
+</tr>
+<tr>
+<td>12</td>
+<td>1</td>
+<td>hash algorithm, 1 for BLAKE3</td>
+</tr>
+<tr>
+<td>13</td>
+<td>1</td>
+<td>signature algorithm, 2 for Ed25519 with ML-DSA-65</td>
+</tr>
+<tr>
+<td>16</td>
+<td>8</td>
+<td>total image size</td>
+</tr>
+<tr>
+<td>24</td>
+<td>4 and 4</td>
+<td>kernel offset 0, kernel size</td>
+</tr>
+<tr>
+<td>32</td>
+<td>4 and 4</td>
+<td>signature offset, signature size</td>
+</tr>
+<tr>
+<td>40</td>
+<td>4 and 4</td>
+<td>trailer offset, trailer size</td>
+</tr>
+<tr>
+<td>48</td>
+<td>4</td>
+<td>image version, always 1</td>
+</tr>
+<tr>
+<td>56</td>
+<td>4</td>
+<td>rollback index</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>create_image_footer</code> writes these fields, with <code>FLAG_HAS_ZK_PROOF</code> as the flag (<code>nonos-bootloader/tools/embed-trailer/src/footer/create.rs:19-46</code>). The make rules build <code>kernel_signed.bin</code> with <code>sign-kernel</code> at <code>NONOS_ROLLBACK_INDEX</code>, then <code>kernel_attested.bin</code> with <code>embed-trailer</code> (<code>mk/20-build.mk:1248-1266</code>). The <a href="/docs/kernel/overview/glossary/#seal">seal</a> runs the same two tools in <code>sign_kernel</code> with the release keys (<code>tools/nonos_seal/chain.py:65-74</code>). The image goes onto the <a href="/docs/kernel/overview/glossary/#esp">ESP</a> as <code>EFI/nonos/kernel.bin</code>, beside <code>EFI/Boot/BOOTX64.EFI</code>, <code>EFI/nonos/bootloader.trailer</code> and <code>EFI/nonos/boot_root.approval</code> (<code>ESP_DIR</code>, <code>mk/20-build.mk:1297-1303</code>).</p>
+<h2 id="keys-and-where-their-public-halves-live" class="kb-h">Keys and where their public halves live<a class="kb-anchor" href="#keys-and-where-their-public-halves-live" aria-label="Link to this section">#</a></h2>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Algorithms</th>
+<th>Signs</th>
+<th>Public half</th>
+<th>Checked by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kernel signing</td>
+<td>Ed25519 and ML-DSA-65</td>
+<td>the kernel image</td>
+<td>compiled into the loader</td>
+<td>the loader</td>
+</tr>
+<tr>
+<td><a href="/docs/kernel/overview/glossary/#trust-anchor">Trust anchor</a></td>
+<td>Ed25519 and ML-DSA-65</td>
+<td>every <a href="/docs/kernel/overview/glossary/#nonos-id-certificate">NONOS ID certificate</a></td>
+<td>sealed into the trust-anchor policy, compiled into the kernel</td>
+<td>the kernel, at spawn</td>
+</tr>
+<tr>
+<td><a href="/docs/kernel/overview/glossary/#publisher">Publisher</a>, one per capsule</td>
+<td>Ed25519 and ML-DSA-65</td>
+<td>that capsule's manifest</td>
+<td>inside the capsule's certificate</td>
+<td>the kernel, at spawn</td>
+</tr>
+<tr>
+<td>Device policy</td>
+<td>ECDSA P-256</td>
+<td>the <a href="/docs/kernel/overview/glossary/#boot-root-record">boot-root record</a> and the kernel approval</td>
+<td>compiled into the kernel</td>
+<td>the kernel and the TPM</td>
+</tr>
+<tr>
+<td>Secure Boot db</td>
+<td>as enrolled in the firmware</td>
+<td><code>BOOTX64.EFI</code></td>
+<td>enrolled in the firmware</td>
+<td>the firmware</td>
+</tr>
+</tbody>
+</table></div>
+<p>The loader takes the two kernel signing keys at build time. <code>resolve_public_key</code> reads the Ed25519 key from the 32-byte file <code>NONOS_TRUST_ANCHOR_PUBKEY</code> names, or derives it from the seed at <code>NONOS_SIGNING_KEY</code> (<code>nonos-bootloader/build.rs:135-158</code>). <code>resolve_mldsa65_public_key</code> reads <code>NONOS_MLDSA65_PUBKEY</code>, a 1963-byte <code>NONOSPK1</code> file whose algorithm byte must be <code>0x03</code> and whose key is 1952 bytes (<code>nonos-bootloader/build.rs:160-184</code>). The loader keeps them as <code>NONOS_PUBLIC_KEY</code> and <code>NONOS_MLDSA65_PUBLIC_KEY</code>, with the Ed25519 key id in <code>NONOS_KEY_ID</code> (<code>nonos-bootloader/build.rs:84-125</code>). <code>compute_key_id</code> uses the same <code>NONOS:KEYID:ED25519:v1</code> context as the signer (<code>nonos-bootloader/build.rs:266-270</code>).</p>
+<p>A loader built with the <code>production</code>, <code>hardened-production</code> or <code>hardened</code> feature counts as production in <code>production_mode</code> (<code>nonos-bootloader/build.rs:49-51</code>). Such a build stops without <code>NONOS_MLDSA65_PUBKEY</code> and never generates a signing key. Any other build that is given neither <code>NONOS_TRUST_ANCHOR_PUBKEY</code> nor <code>NONOS_SIGNING_KEY</code> uses <code>keys/signing_key_v1.bin</code> if a seed is there, and otherwise stops with a message naming the variables to set; it never writes a key into the tree (<code>resolve_signing_key_path</code>, <code>nonos-bootloader/build.rs:186-216</code>). <code>nonos-ci/check-build-writes.py</code> holds the build script to writing only under its <code>OUT_DIR</code>, and its <code>--selftest</code> shows each mutant that writes elsewhere fails, as <code>run-static-checks.sh</code> runs it.</p>
+<p>The flake builds the loader from public files only: <code>kernel_signing_ed25519.pub</code> and <code>kernel_mldsa65.pub</code> under <code>nonos-data/trust/keys/</code>, and the kernel root, and it stops if one is missing (<code>kernelKeys</code>, <code>tools/nix/image.nix:130-159</code>). The seal writes those two files in <code>kernel_public_halves</code>, deriving the Ed25519 half from the kernel signing seed (<code>tools/nonos_seal/keys.py:72-86</code>).</p>
+<p>The trust anchor's public keys are <code>nonos_trust_anchor_ed25519.pub</code> and <code>nonos_trust_anchor_mldsa65.pub</code> in the same directory (<code>NONOS_TA_ED25519_PUB</code>, <code>mk/20-build.mk:209-213</code>). <code>capsule-sign mk-trust-policy</code> seals them into the trust-anchor policy at <code>NONOS_TRUST_ANCHOR_EPOCH</code> 1, valid from 2026-01-01 to 2030-01-01 (<code>mk/20-build.mk:215-220</code>, <code>mk/20-build.mk:444-452</code>). The kernel compiles that policy in as <code>BAKED_TRUST_ANCHOR_POLICY</code>, and a missing file breaks the build (<code>src/security/nonos_trust_anchor/baked.rs:17-23</code>). Each capsule's publisher keys are <code>&lt;capsule&gt;_publisher_ed25519.pub</code> and <code>&lt;capsule&gt;_publisher_mldsa65.pub</code> in the same directory (<code>_NONOS_CAPSULE_KEY_PUB_PREFIX</code>, <code>nonos-mk/capsule.mk:85</code>, <code>nonos-mk/capsule.mk:108-110</code>).</p>
+<p>The kernel's build script stages the device policy key's 64-byte public half, x then y, from <code>device_policy_p256.pub</code> under <code>nonos-data/trust/policy/</code>. With no file it writes 64 zero bytes, and the kernel then treats the key as absent; a file of any other length stops the build, in <code>stage_device_policy_key</code> (<code>build.rs:67-81</code>). Its uses are on <a href="/docs/kernel/security/measured-boot-and-tpm/">Measured boot and the TPM</a> and <a href="/docs/kernel/security/device-secrets-and-keys/">Device secrets and keys</a>.</p>
+<h2 id="what-the-loader-does-with-its-verdict" class="kb-h">What the loader does with its verdict<a class="kb-anchor" href="#what-the-loader-does-with-its-verdict" aria-label="Link to this section">#</a></h2>
+<p>The loader's verdict on a kernel arrives as three flags: a signature is present, the signature is valid, the kernel is attested. The code that computes them is the loader's verification module, which these pages do not describe. <code>verify_signature</code> acts on the flags in that order (<code>nonos-bootloader/src/boot/crypto/signature/verify.rs:25-40</code>):</p>
+<ul>
+<li>No signature: <code>handle_no_signature</code> stops the boot in every mode that <code>requires_signature</code>, and only warns in Development (<code>nonos-bootloader/src/boot/crypto/signature/error.rs:27-42</code>).</li>
+<li>An invalid signature: <code>handle_invalid_signature</code> follows the same rule (<code>nonos-bootloader/src/boot/crypto/signature/error.rs:44-59</code>).</li>
+<li>A signed kernel whose trailer does not verify: <code>handle_failed_attestation</code> stops the boot in every mode, Development included (<code>nonos-bootloader/src/boot/crypto/signature/error.rs:61-74</code>).</li>
+</ul>
+<p><code>attest_kernel</code> reads the attested flag again and calls <code>fatal_reset</code> for any kernel that is not enrolled, again in every mode, so Development still needs an enrolled kernel, signed or not, as the mode's own description says: <code>Unsigned kernel allowed; the kernel's STARK is still required</code> (<code>nonos-bootloader/src/boot/attestation/kernel_gate.rs:34-60</code>, <code>description</code>, <code>nonos-bootloader/src/menu/types/mode.rs:41-43</code>). <code>fatal_reset</code> prints <code>[FATAL]</code> and the reason, then <code>System will restart...</code>, then asks the firmware for a warm reset with <code>LOAD_ERROR</code> (<code>nonos-bootloader/src/boot/util/reset.rs:21-33</code>).</p>
+<p><code>requires_signature</code> is false only for Development (<code>nonos-bootloader/src/menu/types/mode.rs:53-55</code>). Development is not in the boot menu, whose <code>ENTRIES</code> start at Standard (<code>nonos-bootloader/src/bootmenu/entries.rs:28-38</code>). It is reached only by holding F12 on a loader built with the <code>dev-mode</code> feature, and <code>dev_override</code> refuses it while Secure Boot is on (<code>nonos-bootloader/src/entry/dev.rs:22-42</code>). The <code>dev-qemu</code> feature turns on <code>dev-mode</code> together with <code>dev-attest</code>; <code>standard</code>, <code>hardened</code>, <code>production</code> and <code>hardened-production</code> do not include it (<code>nonos-bootloader/Cargo.toml:66-75</code>). Standard, Safe Mode, Air-Gapped, Recovery and the install entry list what is checked before the kernel runs as <code>STD</code>, <code>ED25519 · ML-DSA-65 · STARK · ROLLBACK · RNG</code>, and Hardened lists <code>STANDARD + SECURE BOOT · PK · DB · TPM 2.0</code> (<code>nonos-bootloader/src/bootmenu/entries.rs:33-59</code>). The <a href="/docs/kernel/install/boot-modes/">boot modes</a> page covers the menu itself.</p>
+<h2 id="secure-boot" class="kb-h">Secure Boot<a class="kb-anchor" href="#secure-boot" aria-label="Link to this section">#</a></h2>
+<p>The make rules leave the loader unsigned for Secure Boot. The seal's <code>secure_boot</code> signs <code>BOOTX64.EFI</code> with the db key through <code>sbsign</code> and checks it with <code>sbverify</code>, or uses <code>osslsigncode</code> on macOS (<code>tools/nonos_seal/chain.py:97-118</code>). Without the db key the loader stays unsigned, and a <code>--release</code> seal of a <code>production</code> loader stops, as <code>secure_boot</code> is called with that requirement (<code>tools/nonos_seal/__main__.py:150</code>).</p>
+<p>The signature lands in the PE certificate table, which the Authenticode digest leaves out, so signing does not change the loader's enrolled measurement. At enrollment, <code>authenticode_of</code> refuses a loader whose digest would change when a signer pads it to eight bytes (<code>nonos-stark-enroll/src/measure.rs:25-46</code>).</p>
+<p>With Secure Boot on, the loader also checks its own Secure Boot chain, and <code>verify_chain</code> stops the boot on a failure unless the loader was built with the development policy (<code>nonos-bootloader/src/boot/security/policy.rs:48-56</code>). The Hardened entry says it refuses to boot without Secure Boot and a TPM, next to <code>Hardened</code> in the menu (<code>nonos-bootloader/src/bootmenu/entries.rs:40-45</code>). The TPM half is the <a href="/docs/kernel/overview/glossary/#rollback-floor">rollback floor</a>, described on <a href="/docs/kernel/security/rollback-protection/">Rollback protection</a>. The code that enforces the Secure Boot half is in the loader's verification module and is not covered here.</p>
+<p>Secure Boot decides which loader the firmware starts; it checks neither the kernel nor any capsule. The loader checks the kernel against the keys and the kernel root compiled into that same loader. The kernel checks the loader against the device policy key compiled into that kernel, and each capsule against the trust anchor and the policy root compiled into it. With Secure Boot off, an image sealed whole with other keys therefore passes every check on this page but Hardened's. What it cannot do is open this machine's <a href="/docs/kernel/overview/glossary/#data-volume">data volume</a> or anything else sealed under its <a href="/docs/kernel/overview/glossary/#machine-key">machine key</a>: its loader and kernel change PCR 4 and PCR 9, so the TPM gives it another one (<code>BOUND_PCRS</code>, <code>src/security/tpm/machine_key/pcrs.rs:21-24</code>). Booting with Secure Boot on is not tested in this release.</p>
+<h2 id="the-kernel-checks-its-loader" class="kb-h">The kernel checks its loader<a class="kb-anchor" href="#the-kernel-checks-its-loader" aria-label="Link to this section">#</a></h2>
+<p>The firmware measures every UEFI application it starts into <a href="/docs/kernel/overview/glossary/#pcr">PCR</a> 4 and logs it, as the header of <code>nonos-boot-measure/src/lib.rs</code> describes. The kernel replays that log, takes the loader's measurement from it, and holds it to the boot-root record, which the release signs with the device policy key. <code>signed</code> checks that ECDSA P-256 signature against the key compiled into the kernel, and an all-zero key verifies nothing (<code>src/security/boot/loader_check/key.rs:24-38</code>). The steps and verdicts are on <a href="/docs/kernel/security/measured-boot-and-tpm/">Measured boot and the TPM</a>, and the loader's STARK slot is on <a href="/docs/kernel/security/stark-attestation/">STARK attestation</a>.</p>
+<h2 id="capsules" class="kb-h">Capsules<a class="kb-anchor" href="#capsules" aria-label="Link to this section">#</a></h2>
+<p>A capsule ships three files beside its ELF: a NONOS ID certificate signed by the trust anchor, a <a href="/docs/kernel/overview/glossary/#capsule-manifest">capsule manifest</a> signed by its publisher, and its attestation trailer, each named after <code>CAPSULE_BIN_NAME</code> (<code>nonos-mk/capsule.mk:101-103</code>).</p>
+<p>The certificate's <code>verify</code> refuses a certificate whose trust-anchor epoch is below the policy's (<code>EpochStale</code>), whose serial or NONOS id is revoked, or which is outside its validity window when the caller passes a time (<code>src/security/nonos_id_cert/verify/checks.rs:22-45</code>). For each required algorithm the certificate must then carry a trust-anchor signature, or the result is <code>TrustAnchorPolicy</code>, and that signature must verify under a policy key of the same algorithm, or the result is <code>TrustAnchorBadSig</code>; a policy key outside its own validity window is skipped when the caller passes a time (<code>src/security/nonos_id_cert/verify/dispatch.rs:23-45</code>).</p>
+<p><code>verify_with_publisher</code> checks the manifest in this order (<code>src/security/capsule_manifest/verify/mod.rs:37-63</code>):</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Refusal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BLAKE3 of the certificate file equals the manifest's certificate id</td>
+<td><code>NonosIdCertIdMismatch</code></td>
+</tr>
+<tr>
+<td>the namespace matches one of the certificate's globs</td>
+<td><code>NamespaceOutsideCert</code></td>
+</tr>
+<tr>
+<td>required and optional capabilities sit inside the certificate's ceiling</td>
+<td><code>CapsExceedCeiling</code></td>
+</tr>
+<tr>
+<td>one valid publisher signature per required algorithm, from a key in the certificate, not revoked</td>
+<td><code>PublisherBadSig</code>, <code>PublisherKeyRevoked</code>, <code>PublisherPolicy</code></td>
+</tr>
+<tr>
+<td>BLAKE3 of the ELF equals the manifest's payload hash</td>
+<td><code>PayloadHashMismatch</code></td>
+</tr>
+<tr>
+<td>the target triple matches the spawn site's</td>
+<td><code>TargetTripleMismatch</code></td>
+</tr>
+<tr>
+<td>every endpoint the spawn site registers is declared</td>
+<td><code>EndpointDeclDrift</code></td>
+</tr>
+<tr>
+<td>the grant sits inside required and optional</td>
+<td><code>GrantOutsideManifest</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The STARK check that follows is on <a href="/docs/kernel/security/stark-attestation/">STARK attestation</a>. The wire formats of the certificate and the manifest are on <a href="/docs/kernel/userland/signing-and-publisher-keys/">Signing and publisher keys</a>.</p>
+<p>At build time <code>capsule-sign sign-id-cert</code> signs each certificate with the two trust-anchor seeds (<code>NONOS_TA_ED25519_SEED</code>, <code>nonos-mk/capsule.mk:252-271</code>). <code>capsule-sign sign-manifest</code> then signs the manifest with the publisher's two seeds, and <code>verify-manifest</code> checks it at once (<code>CAPSULE_SIGN_BIN</code>, <code>nonos-mk/capsule.mk:275-297</code>). With <code>NONOS_TRUST_REUSE</code> set to 1 nothing is signed: the committed certificate and manifest must exist, and <code>verify-manifest</code> checks them and the freshly built ELF against the enrolled payload hash, unless <code>NONOS_ENROLL_BUILD</code> is also 1, which only requires that they exist (<code>nonos-mk/capsule.mk:220-248</code>).</p>
+<h2 id="what-a-refusal-looks-like" class="kb-h">What a refusal looks like<a class="kb-anchor" href="#what-a-refusal-looks-like" aria-label="Link to this section">#</a></h2>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Where</th>
+<th>What failed</th>
+<th>What you see</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Loader</td>
+<td>no signature, in any mode but Development</td>
+<td><code>Kernel not signed</code> on screen, then <code>[FATAL] kernel not signed</code> and a warm reset</td>
+</tr>
+<tr>
+<td>Loader</td>
+<td>invalid signature</td>
+<td><code>Signature invalid</code>, then <code>[FATAL] kernel signature invalid</code></td>
+</tr>
+<tr>
+<td>Loader</td>
+<td>a signed kernel whose trailer does not verify, in any mode</td>
+<td><code>Kernel self-attestation invalid</code>, then <code>[FATAL] kernel self-attestation invalid</code></td>
+</tr>
+<tr>
+<td>Loader</td>
+<td>rollback index below the TPM floor</td>
+<td><code>Rollback: tpm floor N above image index M</code>, then <code>[FATAL] rollback index below TPM floor</code></td>
+</tr>
+<tr>
+<td>Loader</td>
+<td>Hardened or Air-Gapped, and no floor could be read</td>
+<td><code>Hardened needs a TPM: its rollback floor keeps an older signed kernel from booting</code> (or <code>Air-Gapped</code>), then <code>[FATAL] profile requires a TPM rollback floor</code></td>
+</tr>
+<tr>
+<td>Loader</td>
+<td>in Development, a kernel that is not enrolled</td>
+<td><code>kernel attestation required</code>, then <code>[FATAL] kernel self-attestation missing</code></td>
+</tr>
+<tr>
+<td>Kernel</td>
+<td>the loader failed the kernel's check</td>
+<td>the notice <code>The bootloader failed the kernel's check</code>; no program starts</td>
+</tr>
+<tr>
+<td>Kernel</td>
+<td>no boot-root record or no loader trailer</td>
+<td>the notice <code>The bootloader could not be checked</code>; no program starts</td>
+</tr>
+<tr>
+<td>Kernel</td>
+<td>a capsule's trailer is refused</td>
+<td><code>[ZK-ATTEST] FAIL</code> with the capsule's name and reason on the serial line; that spawn fails</td>
+</tr>
+</tbody>
+</table></div>
+<p>The loader's messages come from <code>handle_no_signature</code> and its neighbours (<code>nonos-bootloader/src/boot/crypto/signature/error.rs:27-74</code>) and from <code>enforce_floor</code> (<code>nonos-bootloader/src/boot/crypto/rollback/floor.rs:28-60</code>). The on-screen lines appear only when the loader has a graphics console; the <code>[FATAL]</code> line and the warm reset happen either way. <code>attest_kernel</code> gives the Development line (<code>nonos-bootloader/src/boot/attestation/kernel_gate.rs:34-59</code>). The kernel's come from <code>refuse_unchecked_loader</code> (<code>src/kernel_core/init/entry/loader_refusal.rs:27-48</code>) and <code>attest_gate</code> (<code>src/kernel_core/process_spawn/capsule_spawn/runner/attest_gate.rs:23-63</code>).</p>
+<h2 id="limits" class="kb-h">Limits<a class="kb-anchor" href="#limits" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>The loader's verification module (the signature checks, the key-id comparison, the footer validation, the Secure Boot chain check, and the TPM extend and NV code) is not described in these pages. The order of its checks and its internal refusal reasons are not stated here.</li>
+<li>In the make flow, a loader built with <code>NONOS_TRUST_ANCHOR_PUBKEY</code> compiles in the Ed25519 key that file holds, while <code>sign-kernel</code> signs with <code>SIGNING_KEY</code>; a kernel signature can only verify under the compiled-in key when the two are one key pair (<code>mk/20-build.mk:129-144</code>). The flake sets that variable to the kernel signing key's own public half (<code>NONOS_TRUST_ANCHOR_PUBKEY</code>, <code>tools/nix/image.nix:155-157</code>).</li>
+<li><code>mk-trust-policy</code> always writes empty revocation lists and zero flags, though the kernel reads all three lists, as <code>TrustAnchorPolicyInput</code> shows (<code>nonos-sign/src/cli/trust_policy/run.rs:47-54</code>).</li>
+<li>Capsules spawned from the kernel image at boot pass no time, so certificate validity windows are not checked for them, as in <code>spawn_verified</code> for the VFS capsule (<code>src/fs/vfs_capsule/spawn.rs:57</code>). A capsule loaded from the store passes the wall clock once it is set, through <code>validity_now_ms</code> (<code>src/kernel_core/process_spawn/capsule_spawn/from_vfs/load/spawn.rs:70-78</code>).</li>
+<li><code>verify_kernel_self_attestation</code> in the kernel has no caller; it is kept as a copy of the loader's check (<code>src/security/kernel_attest.rs:23-38</code>).</li>
+</ul>
+<h2 id="see-also" class="kb-h">See also<a class="kb-anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="/docs/kernel/security/rollback-protection/">Rollback protection</a></li>
+<li><a href="/docs/kernel/security/stark-attestation/">STARK attestation</a></li>
+<li><a href="/docs/kernel/security/measured-boot-and-tpm/">Measured boot and the TPM</a></li>
+<li><a href="/docs/kernel/security/device-secrets-and-keys/">Device secrets and keys</a></li>
+<li><a href="/docs/kernel/security/capsule-isolation/">Capsule isolation</a></li>
+<li><a href="/docs/kernel/userland/signing-and-publisher-keys/">Signing and publisher keys</a></li>
+<li><a href="/docs/kernel/kernel/processes-and-spawn/">Processes and capsule spawn</a></li>
+<li><a href="/docs/kernel/install/boot-modes/">Boot modes</a></li>
+<li><a href="/docs/kernel/build/seal/">The seal</a></li>
+<li><a href="/docs/kernel/security/checking-the-claims/">Checking the security claims yourself</a></li>
+</ul>
+    </div>
+    <nav class="kb-pager" aria-label="Previous and next page"><a class="kb-pg prev" href="/docs/kernel/security/protections-and-limits-checking-a-running/" rel="prev"><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Previous</small><b>Protections and limits: Checking a running machine</b></a><a class="kb-pg next" href="/docs/kernel/security/stark-attestation/" rel="next"><small>Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small><b>STARK attestation</b></a></nav>
+    <footer class="kb-foot">
+      <p>Documentation for NØNOS 0.9.3.5. Rendered from <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/security/boot-chain-and-signatures.md" target="_blank" rel="noopener">docs/security/boot-chain-and-signatures.md</a> in NON-OS/microkernel at commit
+      <code>637b04b</code>, 2026-11-08. Where a page and the code disagree, the code is what runs.</p>
+    </footer>
+  </article>
+  <aside class="kb-toc" aria-label="On this page"><div class="kb-toc-in"><p>On this page</p><ol><li class="l2"><a href="#the-chain">The chain</a></li><li class="l2"><a href="#algorithms">Algorithms</a></li><li class="l2"><a href="#the-kernel-image">The kernel image</a></li><li class="l2"><a href="#keys-and-where-their-public-halves-live">Keys and where their public halves live</a></li><li class="l2"><a href="#what-the-loader-does-with-its-verdict">What the loader does with its verdict</a></li><li class="l2"><a href="#secure-boot">Secure Boot</a></li><li class="l2"><a href="#the-kernel-checks-its-loader">The kernel checks its loader</a></li><li class="l2"><a href="#capsules">Capsules</a></li><li class="l2"><a href="#what-a-refusal-looks-like">What a refusal looks like</a></li><li class="l2"><a href="#limits">Limits</a></li><li class="l2"><a href="#see-also">See also</a></li></ol><div class="kb-toc-acts"><a href="https://github.com/NON-OS/microkernel/edit/main/docs/security/boot-chain-and-signatures.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a><a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Back to top</a></div></div></aside>
+</main>
+</div>
+<div class="kb-search" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="kb-search-box">
+    <label class="kb-search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" placeholder="Search every page" autocomplete="off" spellcheck="false" aria-label="Search every page"><kbd>esc</kbd></label>
+    <div class="kb-results" role="listbox"></div>
+    <p class="kb-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></p>
+  </div>
+</div>
+<div class="kb-lightbox" hidden><button class="kb-icon kb-lb-close" type="button" aria-label="Close">×</button><div class="kb-lb-in"></div></div>
+</body>
+</html>

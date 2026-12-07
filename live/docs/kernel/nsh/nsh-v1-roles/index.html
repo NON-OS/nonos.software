@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="en" data-v="202610102033">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>nsh/1 roles and grants · NØNOS documentation</title>
+<meta name="description" content="Grants, the role table, the server&#x27;s checks.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/img/favicon.svg?v=202610102033" type="image/svg+xml">
+<link rel="canonical" href="https://nonos.software/docs/kernel/nsh/nsh-v1-roles/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NØNOS">
+<meta property="og:title" content="nsh/1 roles and grants">
+<meta property="og:description" content="Grants, the role table, the server&#x27;s checks.">
+<meta property="og:url" content="https://nonos.software/docs/kernel/nsh/nsh-v1-roles/">
+<meta property="og:image" content="https://nonos.software/assets/art/nonos-racks-og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/GeistVariable.woff2?v=202610102033" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/kdocs.css?v=202610102033">
+<script type="module" src="/js/app/kdocs.js?v=202610102033"></script>
+</head>
+<body class="kb">
+<a class="kb-skip" href="#kb-content">Skip to the page</a>
+<div class="kb-progress" aria-hidden="true"><i></i></div>
+<header class="kb-top">
+  <button class="kb-icon kb-menu" type="button" aria-label="Open the contents" aria-controls="kb-nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="kb-brand" href="/" aria-label="NØNOS home"><svg class="kb-mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></a>
+  <span class="kb-slash" aria-hidden="true">/</span>
+  <a class="kb-set" href="/docs/">Documentation</a>
+  <nav class="kb-sets" aria-label="Documentation sets">
+    <a href="/docs/" class="on">Kernel</a>
+    <a href="/docs/zkolang/">zKølang</a>
+    <a href="/papers/">Papers</a>
+  </nav>
+  <button class="kb-find" type="button" aria-label="Search the documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Search the docs</span><kbd>⌘K</kbd></button>
+  <a class="kb-icon kb-gh" href="https://github.com/NON-OS/microkernel/tree/main/docs" target="_blank" rel="noopener" aria-label="The documentation on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+  <a class="kb-get" href="/download/">Get 0.9.3.5</a>
+</header>
+<div class="kb-shell">
+  <aside class="kb-nav" id="kb-nav" aria-label="Every page">
+    <div class="kb-nav-in">
+      <a class="kb-home" href="/docs/">Where to start</a>
+      <section class="kb-group"><h2>Start here</h2><ul><li><a href="/docs/kernel/readme-where-to-start/">Where to start</a></li><li><a href="/docs/kernel/readme-a-security-reviewer/">A security reviewer</a></li><li><a href="/docs/kernel/readme-what-nonos-is/">What NONOS is</a></li><li><a href="/docs/kernel/readme-using-nonos/">Using NONOS</a></li><li><a href="/docs/kernel/readme-kernel/">Kernel</a></li><li><a href="/docs/kernel/readme-drivers/">Drivers</a></li><li><a href="/docs/kernel/readme-userland/">Userland</a></li><li><a href="/docs/kernel/readme-architectures/">Architectures</a></li></ul></section>
+      <section class="kb-group"><h2>What NONOS is</h2><ul><li><a href="/docs/kernel/overview/">The NONOS overview</a></li><li><a href="/docs/kernel/overview/glossary/">Glossary</a></li><li><a href="/docs/kernel/overview/mission/">Mission</a></li><li><a href="/docs/kernel/overview/architecture/">Architecture</a></li><li><a href="/docs/kernel/overview/design-principles/">Design principles</a></li><li><a href="/docs/kernel/overview/threat-model/">Threat model</a></li><li><a href="/docs/kernel/overview/faq/">FAQ</a></li><li><a href="/docs/kernel/overview/proving-the-kernel/">Proving the NØNOS kernel core in Lean</a></li><li><a href="/docs/kernel/overview/decisions/">Design decisions</a></li><li><a href="/docs/kernel/overview/diagrams/">Diagrams</a></li></ul></section>
+      <section class="kb-group"><h2>Install</h2><ul><li><a href="/docs/kernel/install/">Installing NONOS</a></li><li><a href="/docs/kernel/install/requirements/">Requirements</a></li><li><a href="/docs/kernel/install/get-an-image/">Get an image</a></li><li><a href="/docs/kernel/install/usb-stick/">Write a USB stick</a></li><li><a href="/docs/kernel/install/boot-modes/">Boot modes</a></li><li><a href="/docs/kernel/install/first-boot/">First boot</a></li><li><a href="/docs/kernel/install/install-to-disk/">Install to disk</a></li><li><a href="/docs/kernel/install/troubleshooting/">Troubleshooting</a></li><li><a href="/docs/kernel/install/update/">Update</a></li><li><a href="/docs/kernel/install/recovery/">Recovery</a></li></ul></section>
+      <section class="kb-group"><h2>Using NONOS</h2><ul><li><a href="/docs/kernel/using/">Using NONOS</a></li><li><a href="/docs/kernel/using/privacy-network/">Privacy networks</a></li><li><a href="/docs/kernel/using/wifi-and-networking/">Wi-Fi and networking</a></li><li><a href="/docs/kernel/using/desktop/">The desktop</a></li><li><a href="/docs/kernel/using/files/">Files</a></li><li><a href="/docs/kernel/using/apps/">Everyday apps</a></li><li><a href="/docs/kernel/using/settings/">Settings</a></li><li><a href="/docs/kernel/using/browser/">The Browser</a></li><li><a href="/docs/kernel/using/terminal/">Terminal</a></li><li><a href="/docs/kernel/using/command-line-tools/">Command-line tools</a></li><li><a href="/docs/kernel/using/linux-programs/">Linux programs</a></li><li><a href="/docs/kernel/using/local-ai/">Local model</a></li><li><a href="/docs/kernel/using/wallet/">Wallet</a></li><li><a href="/docs/kernel/using/marketplace/">Marketplace</a></li><li><a href="/docs/kernel/using/audio/">Sound and media</a></li><li><a href="/docs/kernel/using/keyboard-layouts/">Keyboard layouts</a></li><li><a href="/docs/kernel/using/audit/">The exposure map</a></li><li><a href="/docs/kernel/using/linux-box/">Run a program in a box</a></li><li><a href="/docs/kernel/using/privacy-apps/">Privacy apps</a></li><li><a href="/docs/kernel/using/monero/">Monero wallet</a></li><li><a href="/docs/kernel/using/simplex/">SimpleX Chat</a></li><li><a href="/docs/kernel/using/darkfi/">DarkFi</a></li></ul></section>
+      <section class="kb-group"><h2>Hardware</h2><ul><li><a href="/docs/kernel/hardware/matrix/">Hardware support matrix</a></li><li><a href="/docs/kernel/hardware/report/">Reporting a machine</a></li><li><a href="/docs/kernel/hardware/coverage/">Hardware coverage map</a></li><li><a href="/docs/kernel/hardware/real-hardware-kit/">The real-hardware kit</a></li><li><a href="/docs/kernel/hardware/mainstream/">Mainstream hardware</a></li><li><a href="/docs/kernel/hardware/real-hardware-checklist/">The real-hardware checklist</a></li><li><a href="/docs/kernel/hardware/gpu/">GPUs: what NONOS drives today, and what comes next</a></li><li><a href="/docs/kernel/hardware/coverage-storage/">Coverage: Storage</a></li><li><a href="/docs/kernel/hardware/coverage-net/">Coverage: Wired Ethernet</a></li><li><a href="/docs/kernel/hardware/coverage-gpu/">Coverage: Graphics</a></li><li><a href="/docs/kernel/hardware/coverage-platform/">Coverage: Platform and IOMMU</a></li><li><a href="/docs/kernel/hardware/bring-up/">Bring-up plans</a></li><li><a href="/docs/kernel/hardware/booted/">Hardware support by class, and the gaps in order (2026-10-24)</a></li><li><a href="/docs/kernel/hardware/coverage-wifi/">Coverage: Wi-Fi</a></li><li><a href="/docs/kernel/hardware/coverage-usb/">Coverage: USB</a></li><li><a href="/docs/kernel/hardware/coverage-audio/">Coverage: Audio</a></li><li><a href="/docs/kernel/hardware/coverage-input/">Coverage: Input, EC and battery</a></li><li><a href="/docs/kernel/hardware/platform-ids/">Platform controller ids</a></li><li><a href="/docs/kernel/hardware/procedure-gop/">Procedure: the firmware framebuffer (GOP) on a real machine</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel</h2><ul><li><a href="/docs/kernel/kernel/">The kernel</a></li><li><a href="/docs/kernel/kernel/boot-handoff/">Boot handoff</a></li><li><a href="/docs/kernel/kernel/memory-and-paging/">Memory and paging</a></li><li><a href="/docs/kernel/kernel/scheduler-and-smp/">Scheduler and SMP</a></li><li><a href="/docs/kernel/kernel/syscalls/">System calls</a></li><li><a href="/docs/kernel/kernel/capabilities/">Capabilities</a></li><li><a href="/docs/kernel/kernel/ipc/">IPC</a></li><li><a href="/docs/kernel/kernel/processes-and-spawn/">Processes and capsule spawn</a></li><li><a href="/docs/kernel/kernel/iommu/">IOMMU</a></li><li><a href="/docs/kernel/kernel/hardware-broker/">The hardware broker</a></li><li><a href="/docs/kernel/kernel/frame-allocator/">Frame allocator</a></li><li><a href="/docs/kernel/kernel/futex/">Futex</a></li><li><a href="/docs/kernel/kernel/timers/">Timers and clocks</a></li><li><a href="/docs/kernel/kernel/logging/">Kernel logging</a></li><li><a href="/docs/kernel/kernel/panic-and-boot-stop/">Panic and boot stop</a></li><li><a href="/docs/kernel/kernel/pci-and-acpi/">PCI and ACPI</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel internals</h2><ul><li><a href="/docs/kernel/internals/">Kernel internals: the source map</a></li><li><a href="/docs/kernel/internals/crypto/">crypto</a></li><li><a href="/docs/kernel/internals/security/">security</a></li><li><a href="/docs/kernel/internals/capabilities/">capabilities</a></li><li><a href="/docs/kernel/internals/fs/">fs</a></li><li><a href="/docs/kernel/internals/ipc/">ipc</a></li><li><a href="/docs/kernel/internals/arch/">arch</a></li><li><a href="/docs/kernel/internals/hardware/">hardware, bus and drivers</a></li><li><a href="/docs/kernel/internals/memory/">memory</a></li><li><a href="/docs/kernel/internals/boot/">boot and entry</a></li><li><a href="/docs/kernel/internals/kernel-core/">kernel_core</a></li><li><a href="/docs/kernel/internals/process/">process, sched, smp and context</a></li><li><a href="/docs/kernel/internals/interrupts/">interrupts</a></li><li><a href="/docs/kernel/internals/syscall/">syscall and usercopy</a></li><li><a href="/docs/kernel/internals/elf/">elf</a></li><li><a href="/docs/kernel/internals/services/">services</a></li><li><a href="/docs/kernel/internals/userspace/">userspace</a></li><li><a href="/docs/kernel/internals/support/">sys, time and log</a></li></ul></section>
+      <section class="kb-group"><h2>Security</h2><ul><li><a href="/docs/kernel/security/">Security</a></li><li><a href="/docs/kernel/security/protections-and-limits/">Protections and limits</a></li><li><a href="/docs/kernel/security/boot-chain-and-signatures/">Boot chain and signatures</a></li><li><a href="/docs/kernel/security/stark-attestation/">STARK attestation</a></li><li><a href="/docs/kernel/security/rollback-protection/">Rollback protection</a></li><li><a href="/docs/kernel/security/measured-boot-and-tpm/">Measured boot and the TPM</a></li><li><a href="/docs/kernel/security/capsule-isolation/">Capsule isolation</a></li><li><a href="/docs/kernel/security/device-secrets-and-keys/">Device secrets and keys</a></li><li><a href="/docs/kernel/security/randomness-and-cryptography/">Randomness and cryptography</a></li><li><a href="/docs/kernel/security/tls-and-certificates/">TLS and certificate trust</a></li><li><a href="/docs/kernel/security/anonymity-transports/">How the Nym and Anyone transports are built</a></li><li><a href="/docs/kernel/security/checking-the-claims/">Checking the security claims yourself</a></li><li><a href="/docs/kernel/security/reporting-a-vulnerability/">Reporting a vulnerability</a></li><li><a href="/docs/kernel/security/privacy-guarantees/">Privacy guarantees</a></li><li><a href="/docs/kernel/security/checking-the-claims-attestation-proofs/">Attestation proofs verify, and altered ones are refused</a></li><li><a href="/docs/kernel/security/privacy/">Privacy: every way off the machine</a></li><li><a href="/docs/kernel/security/service-names/">Service names</a></li><li><a href="/docs/kernel/security/audits/drivers/">Driver audit, 2026-10-11</a></li></ul></section>
+      <section class="kb-group"><h2>nsh: the attested shell</h2><ul><li><a href="/docs/kernel/nsh/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire/">nsh/1 wire format</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire-session/">nsh/1 session frames</a></li><li><a href="/docs/kernel/nsh/nsh-v1-attest/">nsh/1 host attestation</a></li><li><a href="/docs/kernel/nsh/nonosatt-v5/">NONOSATT version 5</a></li><li><a href="/docs/kernel/nsh/nsh-v1-roles/" aria-current="page">nsh/1 roles and grants</a></li><li><a href="/docs/kernel/nsh/nsh-v1-record/">nsh/1 session record</a></li><li><a href="/docs/kernel/nsh/nsh-v1-refusals/">nsh/1 refusals</a></li><li><a href="/docs/kernel/nsh/nsh-server-runbook/">nsh in the server profile: the runbook</a></li><li><a href="/docs/kernel/nsh/nsh-front-devkit/">nsh.front / nsh.attest: the in-guest nsh/1 host</a></li><li><a href="/docs/kernel/nsh/nsh-vps-runbook/">nsh on a NØNOS guest: the runbook</a></li></ul></section>
+      <section class="kb-group"><h2>Drivers</h2><ul><li><a href="/docs/kernel/drivers/">Drivers</a></li><li><a href="/docs/kernel/drivers/storage/">Storage drivers</a></li><li><a href="/docs/kernel/drivers/broker-api/">Broker API</a></li><li><a href="/docs/kernel/drivers/writing-a-driver/">Writing a driver</a></li><li><a href="/docs/kernel/drivers/platform/">Platform</a></li><li><a href="/docs/kernel/drivers/display/">Display</a></li><li><a href="/docs/kernel/drivers/audio/">Audio: Intel HD Audio</a></li><li><a href="/docs/kernel/drivers/input/">Input drivers</a></li><li><a href="/docs/kernel/drivers/usb/">USB and the xHCI host controller</a></li><li><a href="/docs/kernel/drivers/wifi/">Wi-Fi drivers</a></li><li><a href="/docs/kernel/drivers/ethernet/">Ethernet drivers</a></li></ul></section>
+      <section class="kb-group"><h2>Userland</h2><ul><li><a href="/docs/kernel/userland/">Userland</a></li><li><a href="/docs/kernel/userland/manifests-and-capabilities/">Manifests and capabilities</a></li><li><a href="/docs/kernel/userland/libc/">libc and the Rust runtimes</a></li><li><a href="/docs/kernel/userland/writing-an-app/">Writing an app</a></li><li><a href="/docs/kernel/userland/shipping-an-app/">Shipping an app</a></li><li><a href="/docs/kernel/userland/signing-and-publisher-keys/">Signing and publisher keys</a></li><li><a href="/docs/kernel/userland/ipc-services/">IPC services</a></li><li><a href="/docs/kernel/userland/prove-job/">The prover job</a></li><li><a href="/docs/kernel/userland/linux-personality/">The Linux personality</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue/">The marketplace catalogue</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue-authentication/">Catalogue authentication</a></li></ul></section>
+      <section class="kb-group"><h2>ABI</h2><ul><li><a href="/docs/kernel/abi/">The ABI</a></li><li><a href="/docs/kernel/abi/capabilities/">Capabilities ABI</a></li><li><a href="/docs/kernel/abi/broker/">Broker</a></li><li><a href="/docs/kernel/abi/syscalls/">Syscalls</a></li><li><a href="/docs/kernel/abi/errors/">Errors</a></li><li><a href="/docs/kernel/abi/ipc/">IPC</a></li><li><a href="/docs/kernel/abi/driver_broker_abi/">Driver Broker ABI</a></li></ul></section>
+      <section class="kb-group"><h2>AgentProof</h2><ul><li><a href="/docs/kernel/agentproof/policy-format/">AgentProof box policies: the nonos-box 1 file</a></li><li><a href="/docs/kernel/agentproof/receipt/">AgentProof receipt v0: the format and the offline verifier</a></li><li><a href="/docs/kernel/agentproof/quickstart/">AgentProof quickstart: run an agent in a box and read what it tried</a></li><li><a href="/docs/kernel/agentproof/gauntlet/">The AgentProof Gauntlet: run an agent in a box on every change</a></li><li><a href="/docs/kernel/agentproof/receipt-verify/">The AgentProof receipt verifier</a></li></ul></section>
+      <section class="kb-group"><h2>Marketplace</h2><ul><li><a href="/docs/kernel/market/app-images/">App images: building and re-pinning one</a></li><li><a href="/docs/kernel/market/catalogue-boot-plan/">05: the boot plan for the 17 catalogue apps (0.9.3)</a></li></ul></section>
+      <section class="kb-group"><h2>Build</h2><ul><li><a href="/docs/kernel/build/">Build NONOS</a></li><li><a href="/docs/kernel/build/profiles/">Profiles</a></li><li><a href="/docs/kernel/build/reproducible-builds/">Reproducible builds</a></li><li><a href="/docs/kernel/build/sbom/">SBOM</a></li><li><a href="/docs/kernel/build/toolchain/">Toolchain</a></li><li><a href="/docs/kernel/build/host-tools/">Host tools</a></li><li><a href="/docs/kernel/build/ci/">CI</a></li><li><a href="/docs/kernel/build/nix-flake/">The Nix flake</a></li><li><a href="/docs/kernel/build/make-targets/">Make targets</a></li><li><a href="/docs/kernel/build/seal/">The seal</a></li><li><a href="/docs/kernel/build/reproduce-the-proofs/">Reproduce the proofs</a></li><li><a href="/docs/kernel/build/dev-mirror/">The development mirror</a></li><li><a href="/docs/kernel/build/feature-inventory/">Features: what the default image carries, and what it does not</a></li></ul></section>
+      <section class="kb-group"><h2>Release notes</h2><ul><li><a href="/docs/kernel/release/0.9.3/">NONOS 0.9.3 release notes</a></li><li><a href="/docs/kernel/release/0.9.2/">NONOS 0.9.2 release notes</a></li><li><a href="/docs/kernel/release/0.9.3.5/">NØNOS 0.9.3.5 (development state, BETA)</a></li><li><a href="/docs/kernel/release/nonos-harden/">nonos-harden: one GO or NO-GO before an image touches a machine</a></li></ul></section>
+      <section class="kb-group"><h2>Contributing</h2><ul><li><a href="/docs/kernel/contributing/">Contributing to NONOS</a></li><li><a href="/docs/kernel/contributing/tests-and-proofs/">Tests and proofs</a></li><li><a href="/docs/kernel/contributing/code-style/">Code style</a></li><li><a href="/docs/kernel/contributing/commits/">Commits</a></li><li><a href="/docs/kernel/contributing/review/">Review</a></li><li><a href="/docs/kernel/contributing/code-style-ui-copy/">Code style: UI copy</a></li></ul></section>
+      <section class="kb-group"><h2>Architectures</h2><ul><li><a href="/docs/kernel/architectures/">Architectures</a></li><li><a href="/docs/kernel/architectures/x86_64/">x86_64</a></li><li><a href="/docs/kernel/architectures/aarch64/">aarch64</a></li><li><a href="/docs/kernel/architectures/riscv64/">riscv64</a></li><li><a href="/docs/kernel/architectures/platform-state/">Platform state: CPU architectures, many cores, GPU</a></li></ul></section>
+    </div>
+  </aside>
+  <div class="kb-scrim" aria-hidden="true"></div>
+  <main class="kb-main" id="kb-content">
+  <article class="kb-article" id="top">
+    <nav class="kb-crumbs" aria-label="Where this page is"><a href="/docs/">Documentation</a><i>/</i><span>nsh: the attested shell</span></nav>
+    <h1 class="kb-title">nsh/1 roles and grants</h1>
+    <p class="kb-lede">Grants, the role table, the server&#x27;s checks.</p>
+    <div class="kb-meta">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>9 min read</span>
+      <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/nsh/nsh-v1-roles.md" target="_blank" rel="noopener" title="The page as committed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M2 12h6.5M15.5 12H22"/></svg>637b04b</a>
+      <a href="https://github.com/NON-OS/microkernel/edit/main/docs/nsh/nsh-v1-roles.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a>
+    </div>
+    <details class="kb-toc-m"><summary>On this page</summary><ol><li class="l2"><a href="#nsh-grant1">nsh-grant/1</a></li><li class="l2"><a href="#nsh-policy1">nsh-policy/1</a></li><li class="l2"><a href="#nsh-revoke1">nsh-revoke/1</a></li><li class="l2"><a href="#capabilities">Capabilities</a></li><li class="l3"><a href="#forbidden-capabilities">Forbidden capabilities</a></li><li class="l2"><a href="#shipped-roles">Shipped roles</a></li><li class="l2"><a href="#login">Login</a></li><li class="l2"><a href="#escalation">Escalation</a></li></ol></details>
+    <div class="kb-prose">
+<p>A user logs in with a role grant. The host checks it against a signed role table and a signed revocation list. Every time is a <code>u64</code> count of milliseconds that the host reads from its own clock and passes in. All integers are little-endian.</p>
+<p>Implemented in: <code>userland/nsh_roles/src/lib.rs</code>.</p>
+<h2 id="nsh-grant1" class="kb-h">nsh-grant/1<a class="kb-anchor" href="#nsh-grant1" aria-label="Link to this section">#</a></h2>
+<p>A grant names a user's role for a while. A base grant opens a session. An escalation grant names more capabilities, for at most one hour, under a base grant, and may carry approvals from others.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Size</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>magic</td>
+<td>4</td>
+<td><code>NSHG</code></td>
+</tr>
+<tr>
+<td>version</td>
+<td><code>u16</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td>kind</td>
+<td><code>u8</code></td>
+<td>1 base, 2 escalation</td>
+</tr>
+<tr>
+<td>reserved</td>
+<td><code>u8</code></td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>grant_id</code></td>
+<td>16</td>
+<td>not all zeros</td>
+</tr>
+<tr>
+<td><code>parent_id</code></td>
+<td>16</td>
+<td>base: all zeros; escalation: not all zeros and not <code>grant_id</code></td>
+</tr>
+<tr>
+<td><code>fleet_id</code></td>
+<td>16</td>
+<td>not all zeros</td>
+</tr>
+<tr>
+<td><code>subject</code></td>
+<td>64</td>
+<td>key digest of the user's <code>HybridPublic</code></td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td><code>bytes8(1..32)</code></td>
+<td>user name shape</td>
+</tr>
+<tr>
+<td><code>role</code></td>
+<td><code>bytes8(1..16)</code></td>
+<td>role name shape</td>
+</tr>
+<tr>
+<td><code>caps</code></td>
+<td>capability list</td>
+<td>1 to 41 names, ascending</td>
+</tr>
+<tr>
+<td><code>not_before_ms</code></td>
+<td><code>u64</code></td>
+<td>less than <code>not_after_ms</code></td>
+</tr>
+<tr>
+<td><code>not_after_ms</code></td>
+<td><code>u64</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>issuer</code></td>
+<td>32</td>
+<td>key id of a role authority</td>
+</tr>
+<tr>
+<td><code>sig</code></td>
+<td><code>HybridSig</code>, 3373</td>
+<td></td>
+</tr>
+<tr>
+<td>approval count</td>
+<td><code>u8</code></td>
+<td>0 to 2; 0 for a base grant</td>
+</tr>
+<tr>
+<td>approvals</td>
+<td>count × 3405</td>
+<td>each <code>approver: 32</code> (key id), <code>sig: HybridSig</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Signed bytes:</strong> every field from <code>magic</code> up to and including <code>issuer</code>.</li>
+<li><strong>Issuer signature:</strong> <code>SHA-512("nsh/1 grant\0" || signed bytes)</code>, both halves, by the role authority <code>issuer</code> names.</li>
+<li><strong>Approval signature:</strong> <code>SHA-512("nsh/1 approve\0" || SHA-512("nsh/1 grant\0" || signed bytes))</code>, both halves, by the approver.</li>
+<li><strong><code>H(grant)</code>:</strong> SHA-512 of the signed bytes and <code>sig</code>. Approvals are left out, since the issuer did not sign them.</li>
+<li>An approval comes from someone other than the issuer. Two approvals name two approvers in strictly ascending key id order, so one set of approvals has one encoding.</li>
+<li>The largest grant is 11 756 bytes.</li>
+</ul>
+<p>Implemented in: <code>userland/nsh_wire/src/grant/types.rs</code>, <code>userland/nsh_wire/src/grant/parse.rs</code>, <code>userland/nsh_wire/src/grant/rules.rs</code>, <code>userland/nsh_wire/src/grant/approval.rs</code>, <code>userland/nsh_roles/src/session.rs</code>.</p>
+<h2 id="nsh-policy1" class="kb-h">nsh-policy/1<a class="kb-anchor" href="#nsh-policy1" aria-label="Link to this section">#</a></h2>
+<p>The host's role table. It is trusted only once its signature verifies under the key id the host pins.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Size</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>magic</td>
+<td>4</td>
+<td><code>NSHP</code></td>
+</tr>
+<tr>
+<td>version</td>
+<td><code>u16</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td>reserved</td>
+<td>2</td>
+<td>zero</td>
+</tr>
+<tr>
+<td><code>fleet_id</code></td>
+<td>16</td>
+<td>not all zeros</td>
+</tr>
+<tr>
+<td><code>serial</code></td>
+<td><code>u64</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>issued_ms</code></td>
+<td><code>u64</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>revocation_max_age_ms</code></td>
+<td><code>u64</code></td>
+<td>1 to 86 400 000 (24 h)</td>
+</tr>
+<tr>
+<td>role authorities</td>
+<td><code>u8</code> count (1 to 8), then that many <code>HybridPublic</code></td>
+<td>strictly ascending by key id</td>
+</tr>
+<tr>
+<td>approvers</td>
+<td><code>u8</code> count (0 to 16), then that many <code>HybridPublic</code></td>
+<td>strictly ascending by key id</td>
+</tr>
+<tr>
+<td>roles</td>
+<td><code>u8</code> count (1 to 16), then each role</td>
+<td>strictly ascending by name</td>
+</tr>
+<tr>
+<td><code>signer</code></td>
+<td>32</td>
+<td>key id</td>
+</tr>
+<tr>
+<td><code>sig</code></td>
+<td><code>HybridSig</code>, 3373</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Each role:</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Size</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td><code>bytes8(1..16)</code></td>
+<td>role name shape</td>
+</tr>
+<tr>
+<td><code>flags</code></td>
+<td><code>u8</code></td>
+<td>bit 0: <code>record-commands: digest</code>; other bits zero</td>
+</tr>
+<tr>
+<td><code>approvals</code></td>
+<td><code>u8</code></td>
+<td>0 to 2: approvals an escalation needs</td>
+</tr>
+<tr>
+<td><code>max_session_ms</code></td>
+<td><code>u64</code></td>
+<td>1 to 604 800 000 (7 days)</td>
+</tr>
+<tr>
+<td><code>ceiling</code></td>
+<td>capability list</td>
+<td>at least one name; known names only; no forbidden name</td>
+</tr>
+<tr>
+<td><code>escalation</code></td>
+<td>capability list</td>
+<td>may be empty; known names only; no forbidden name</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>No key is both a role authority and an approver.</li>
+<li>A role with <code>record-commands: digest</code> keeps a SHA-256 of each command in the record instead of its text (<a href="/docs/kernel/nsh/nsh-v1-record/">nsh-v1-record.md</a>).</li>
+<li>The signed bytes are every field before <code>sig</code>. The signature is over <code>SHA-512("nsh/1 policy\0" || signed bytes)</code>, both halves.</li>
+</ul>
+<p>The host accepts a table only when:</p>
+<ol type="1">
+<li><code>signer</code> is the key id the host pins;</li>
+<li><code>signer</code> is one of the table's role authorities;</li>
+<li>the signature verifies under that authority;</li>
+<li><code>serial</code> is at least the highest serial the host has installed. A table with a lower serial is refused, so an older table, signed before a key was dropped, cannot be replayed. The same serial may be reloaded.</li>
+</ol>
+<p>A table is refused whole. A host never runs on part of a table.</p>
+<p>Implemented in: <code>userland/nsh_roles/src/policy/</code>, <code>userland/nsh_roles/src/error.rs</code>.</p>
+<h2 id="nsh-revoke1" class="kb-h">nsh-revoke/1<a class="kb-anchor" href="#nsh-revoke1" aria-label="Link to this section">#</a></h2>
+<p>The signed revocation list. It names revoked grants by <code>grant_id</code>, never by hash, so one grant cannot be given a second hash that escapes the list.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Size</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>magic</td>
+<td>4</td>
+<td><code>NSHV</code></td>
+</tr>
+<tr>
+<td>version</td>
+<td><code>u16</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td>reserved</td>
+<td>2</td>
+<td>zero</td>
+</tr>
+<tr>
+<td><code>fleet_id</code></td>
+<td>16</td>
+<td>not all zeros; the table's</td>
+</tr>
+<tr>
+<td><code>issued_ms</code></td>
+<td><code>u64</code></td>
+<td></td>
+</tr>
+<tr>
+<td>count</td>
+<td><code>u16</code></td>
+<td>0 to 4096</td>
+</tr>
+<tr>
+<td>grant ids</td>
+<td>count × 16</td>
+<td>strictly ascending, none all zeros</td>
+</tr>
+<tr>
+<td><code>signer</code></td>
+<td>32</td>
+<td>key id of a role authority in the table</td>
+</tr>
+<tr>
+<td><code>sig</code></td>
+<td><code>HybridSig</code>, 3373</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>The signed bytes are every field before <code>sig</code>. The signature is over <code>SHA-512("nsh/1 revoke\0" || signed bytes)</code>, both halves.</li>
+<li>The host accepts a list only when it is for the table's fleet, its signer is one of the table's role authorities, the signature verifies, and <code>issued_ms</code> is at least that of the newest list the host has accepted. The same list may be reloaded.</li>
+<li>The list is <strong>fresh</strong> when <code>issued_ms &lt;= now</code> and <code>now - issued_ms &lt;= revocation_max_age_ms</code>. A list issued after <code>now</code> means the host clock is wrong, and is not fresh. A list that is not fresh refuses every login and every escalation.</li>
+</ul>
+<p>Implemented in: <code>userland/nsh_roles/src/revoke/</code>, <code>userland/nsh_roles/src/check/host.rs</code>.</p>
+<h2 id="capabilities" class="kb-h">Capabilities<a class="kb-anchor" href="#capabilities" aria-label="Link to this section">#</a></h2>
+<p>There are 41 kernel capabilities. Each name stands for the bit at its index:</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Bit</th>
+<th>Name</th>
+<th>Bit</th>
+<th>Name</th>
+<th>Bit</th>
+<th>Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>CoreExec</code></td>
+<td>14</td>
+<td><code>GraphicsPresent</code></td>
+<td>28</td>
+<td><code>Keyring</code></td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>IO</code></td>
+<td>15</td>
+<td><code>DeviceEnum</code></td>
+<td>29</td>
+<td><code>Entropy</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>Network</code></td>
+<td>16</td>
+<td><code>Driver</code></td>
+<td>30</td>
+<td><code>AppInstall</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>IPC</code></td>
+<td>17</td>
+<td><code>Mmio</code></td>
+<td>31</td>
+<td><code>AttestRead</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>Memory</code></td>
+<td>18</td>
+<td><code>Irq</code></td>
+<td>32</td>
+<td><code>ForeignExec</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>Crypto</code></td>
+<td>19</td>
+<td><code>Dma</code></td>
+<td>33</td>
+<td><code>LocalSign</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>FileSystem</code></td>
+<td>20</td>
+<td><code>Pio</code></td>
+<td>34</td>
+<td><code>StreamImport</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>Hardware</code></td>
+<td>21</td>
+<td><code>InputSource</code></td>
+<td>35</td>
+<td><code>DeviceSecret</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>Debug</code></td>
+<td>22</td>
+<td><code>TimeSet</code></td>
+<td>36</td>
+<td><code>InputConsumer</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>Admin</code></td>
+<td>23</td>
+<td><code>SpawnBroker</code></td>
+<td>37</td>
+<td><code>CameraCapture</code></td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>RegisterService</code></td>
+<td>24</td>
+<td><code>SpawnWindow</code></td>
+<td>38</td>
+<td><code>MicrophoneCapture</code></td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>GraphicsDisplayQuery</code></td>
+<td>25</td>
+<td><code>ProcessControl</code></td>
+<td>39</td>
+<td><code>ScreenCapture</code></td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>GraphicsSurfaceCreate</code></td>
+<td>26</td>
+<td><code>StoreWrite</code></td>
+<td>40</td>
+<td><code>UserFiles</code></td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>GraphicsSurfaceMap</code></td>
+<td>27</td>
+<td><code>EnrolDevRoot</code></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>A name not on this list is unknown.</p>
+<h3 id="forbidden-capabilities" class="kb-h">Forbidden capabilities<a class="kb-anchor" href="#forbidden-capabilities" aria-label="Link to this section">#</a></h3>
+<p>No role ceiling and no escalation ceiling may name any of these fourteen:</p>
+<p><code>AcpiOwner</code>, <code>Admin</code>, <code>CameraCapture</code>, <code>Debug</code>, <code>DeviceSecret</code>, <code>EnrolDevRoot</code>, <code>Keyring</code>, <code>LocalSign</code>, <code>MicrophoneCapture</code>, <code>PolicyPush</code>, <code>PowerControl</code>, <code>ScreenCapture</code>, <code>SpawnWindow</code>, <code>UserFiles</code>.</p>
+<p><code>SpawnWindow</code> makes a process a launcher, which the kernel lets load capsules beyond its own capabilities; a session holding it could pass its role's ceiling. <code>AcpiOwner</code>, <code>PolicyPush</code> and <code>PowerControl</code> are Admin's three slices.</p>
+<p>A login must never be able to mint authority, reach the machine's own secrets, see or hear what is in front of the machine (its camera, microphone or screen), or reach the person's files on the volume past the broker. A table whose ceiling names one is refused. With ten forbidden, a ceiling names at most 31 capabilities.</p>
+<p>Implemented in: <code>userland/nsh_roles/src/caps.rs</code>, <code>userland/nsh_roles/src/cap_set.rs</code>.</p>
+<h2 id="shipped-roles" class="kb-h">Shipped roles<a class="kb-anchor" href="#shipped-roles" aria-label="Link to this section">#</a></h2>
+<p>nsh ships three roles. A fleet's role table writes them as they are here.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Ceiling</th>
+<th>Escalation ceiling</th>
+<th>Approvals</th>
+<th>Longest session</th>
+<th>Command record</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>auditor</code></td>
+<td>AttestRead, CoreExec, FileSystem, IPC, Memory</td>
+<td>(none)</td>
+<td>2</td>
+<td>8 h</td>
+<td>text</td>
+</tr>
+<tr>
+<td><code>deploy</code></td>
+<td>CoreExec, FileSystem, IPC, Memory, StoreWrite, StreamImport</td>
+<td>AppInstall, CoreExec, FileSystem, IPC, Memory, Network, ProcessControl, StoreWrite, StreamImport</td>
+<td>1</td>
+<td>1 h</td>
+<td>text</td>
+</tr>
+<tr>
+<td><code>operator</code></td>
+<td>AttestRead, CoreExec, FileSystem, IPC, Memory, ProcessControl</td>
+<td>AttestRead, CoreExec, FileSystem, IPC, Memory, Network, ProcessControl, StoreWrite</td>
+<td>1</td>
+<td>8 h</td>
+<td>text</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><code>auditor</code> never escalates: its escalation ceiling is empty, and a grant names at least one capability.</li>
+<li>No role reaches the network at login. <code>AppInstall</code> makes init fetch a marketplace listing the caller names, so it is an outbound request and comes only by escalation.</li>
+<li>No shipped ceiling names a forbidden capability, nor <code>TimeSet</code> (the grant checks trust the host clock), <code>InputConsumer</code> (every keystroke), <code>SpawnBroker</code>, <code>ForeignExec</code> or any driver capability.</li>
+<li><code>Crypto</code> (TPM-bound machine keys) and <code>RegisterService</code> (service names) are left out of every shipped ceiling. Admitting them needs session capsules with their own key namespace and scoped service names, which is a kernel change (K2 and later).</li>
+<li>A role's ceiling bounds the session capsule's capabilities, and through it every capsule the session loads: the kernel refuses a load whose capabilities pass its parent's and the ambient set, unless the parent is a launcher (<code>src/kernel_core/process_spawn/capsule_spawn/from_vfs/load/bound.rs</code>), and no ceiling may make it one.</li>
+</ul>
+<p>Implemented in: <code>userland/nsh_roles/src/shipped.rs</code>, <code>userland/nsh_roles/README.md</code>.</p>
+<h2 id="login" class="kb-h">Login<a class="kb-anchor" href="#login" aria-label="Link to this section">#</a></h2>
+<p>The server checks <code>USER_AUTH</code> in this order. The first failure refuses the login with <code>AUTH_REFUSED(&lt;reason&gt;)</code>.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Check</th>
+<th>Refusal</th>
+<th>Told</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>The grant is a base grant.</td>
+<td><code>Kind</code></td>
+<td><code>PROTOCOL</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>issuer</code> is a role authority in the table.</td>
+<td><code>Issuer</code></td>
+<td><code>USER_SIG</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Both issuer signatures verify.</td>
+<td><code>IssuerSig</code></td>
+<td><code>USER_SIG</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>subject</code> is the key digest of the user key in <code>USER_AUTH</code>.</td>
+<td><code>Subject</code></td>
+<td><code>USER_SIG</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Both user signatures verify over <code>SHA-512("nsh/1 user-sig\0" || TH(USER_AUTH without its signatures))</code>.</td>
+<td><code>UserSig</code></td>
+<td><code>USER_SIG</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>fleet_id</code> is the table's.</td>
+<td><code>Fleet</code></td>
+<td><code>GRANT_SCOPE</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>now &gt;= not_before_ms</code>.</td>
+<td><code>NotYet</code></td>
+<td><code>GRANT_TIME</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>now &lt; not_after_ms</code>.</td>
+<td><code>Expired</code></td>
+<td><code>GRANT_TIME</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td>The revocation list is fresh.</td>
+<td><code>RevocationStale</code></td>
+<td><code>REVOCATION_STALE</code></td>
+</tr>
+<tr>
+<td>10</td>
+<td>The list does not name <code>grant_id</code>.</td>
+<td><code>Revoked</code></td>
+<td><code>GRANT_REVOKED</code></td>
+</tr>
+<tr>
+<td>11</td>
+<td>The table has the role.</td>
+<td><code>RoleUnknown</code></td>
+<td><code>ROLE_UNKNOWN</code></td>
+</tr>
+<tr>
+<td>12</td>
+<td>Every capability name is known.</td>
+<td><code>CapUnknown</code></td>
+<td><code>CAP_UNKNOWN</code></td>
+</tr>
+<tr>
+<td>13</td>
+<td>The capabilities are within the role's ceiling.</td>
+<td><code>CapsCeiling</code></td>
+<td><code>CAPS_CEILING</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Checks 2 to 5 prove the key. Every failure among them is told the one code <code>USER_SIG</code>. Nothing about the grant, the role or the list is judged before they pass, so nobody learns of them without holding the user key.</li>
+<li>Check 1 is told <code>PROTOCOL</code>, which <code>AUTH_REFUSED</code> cannot carry. The wire parser refuses an escalation grant in <code>USER_AUTH</code> before these checks, and the server answers <code>ABORT(PROTOCOL)</code>.</li>
+</ul>
+<p>An admitted login gives the session capsule the grant's capabilities. The session ends at <code>min(not_after_ms, now + max_session_ms)</code>. The role's <code>record-commands: digest</code> flag and <code>H(grant)</code> go to the record.</p>
+<p>Implemented in: <code>userland/nsh_roles/src/check/login.rs</code>, <code>userland/nsh_roles/src/check/mod.rs</code>, <code>userland/nsh_roles/src/check/host.rs</code>, <code>userland/nsh_roles/src/reason.rs</code>.</p>
+<h2 id="escalation" class="kb-h">Escalation<a class="kb-anchor" href="#escalation" aria-label="Link to this section">#</a></h2>
+<p>The server checks <code>ESCALATE</code> in this order. The first failure is answered <code>ESCALATE_RESULT(&lt;reason&gt;, 0)</code>. The user's signature is the one this session already gave.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Check</th>
+<th>Refusal</th>
+<th>Told</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>No escalation already runs in this session.</td>
+<td><code>Active</code></td>
+<td><code>ESC_ACTIVE</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>The grant is an escalation grant.</td>
+<td><code>Kind</code></td>
+<td><code>PROTOCOL</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>issuer</code> is a role authority in the table.</td>
+<td><code>GrantSig</code></td>
+<td><code>GRANT_SIG</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Both issuer signatures verify.</td>
+<td><code>GrantSig</code></td>
+<td><code>GRANT_SIG</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>parent_id</code> is the base grant's <code>grant_id</code>, and <code>user</code>, <code>subject</code>, <code>role</code> and <code>fleet_id</code> are the base grant's.</td>
+<td><code>Parent</code></td>
+<td><code>ESC_PARENT</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>not_after_ms - not_before_ms &lt;= 3 600 000</code>.</td>
+<td><code>TooLong</code></td>
+<td><code>ESC_TOO_LONG</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>now &gt;= not_before_ms</code>.</td>
+<td><code>NotYet</code></td>
+<td><code>GRANT_TIME</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>now &lt; not_after_ms</code>.</td>
+<td><code>Expired</code></td>
+<td><code>GRANT_TIME</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>now</code> is before the base session's end.</td>
+<td><code>BaseEnded</code></td>
+<td><code>GRANT_TIME</code></td>
+</tr>
+<tr>
+<td>10</td>
+<td>The revocation list is fresh.</td>
+<td><code>RevocationStale</code></td>
+<td><code>REVOCATION_STALE</code></td>
+</tr>
+<tr>
+<td>11</td>
+<td>The list names neither <code>grant_id</code> nor <code>parent_id</code>.</td>
+<td><code>Revoked</code></td>
+<td><code>GRANT_REVOKED</code></td>
+</tr>
+<tr>
+<td>12</td>
+<td>The table has the base grant's role.</td>
+<td><code>RoleUnknown</code></td>
+<td><code>ROLE_UNKNOWN</code></td>
+</tr>
+<tr>
+<td>13</td>
+<td>Every capability name is known.</td>
+<td><code>CapUnknown</code></td>
+<td><code>CAP_UNKNOWN</code></td>
+</tr>
+<tr>
+<td>14</td>
+<td>The capabilities are within the role's escalation ceiling.</td>
+<td><code>CapsCeiling</code></td>
+<td><code>CAPS_CEILING</code></td>
+</tr>
+<tr>
+<td>15</td>
+<td>The approvals hold (below).</td>
+<td><code>Approval*</code></td>
+<td><code>ESC_APPROVAL</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Because the parent must be the base grant, an escalation never escalates an escalation.</li>
+<li>The whole window is at most one hour. With <code>not_before_ms &lt;= now</code> from check 7, <code>not_after_ms - now</code> is also at most one hour, and the grant cannot be presented again days later.</li>
+<li>Check 2 is told <code>PROTOCOL</code>, which <code>ESCALATE_RESULT</code> cannot carry. The wire parser refuses a base grant in <code>ESCALATE</code> before these checks, and the server answers <code>ABORT(PROTOCOL)</code>.</li>
+</ul>
+<p>Approvals are checked in order, each approval in turn:</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Refusal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The number of approvals equals the role's <code>approvals</code>.</td>
+<td><code>ApprovalCount</code></td>
+</tr>
+<tr>
+<td>The approver is not the one before it.</td>
+<td><code>ApprovalDuplicate</code></td>
+</tr>
+<tr>
+<td>The approver's key id is above the one before it.</td>
+<td><code>ApprovalOrder</code></td>
+</tr>
+<tr>
+<td>The approver is not the issuer.</td>
+<td><code>ApprovalIssuer</code></td>
+</tr>
+<tr>
+<td>The approver is a key the table lists as an approver.</td>
+<td><code>ApprovalUnknown</code></td>
+</tr>
+<tr>
+<td>The approver's key digest is not the grant's <code>subject</code>.</td>
+<td><code>ApprovalSubject</code></td>
+</tr>
+<tr>
+<td>Both halves of the approval signature verify.</td>
+<td><code>ApprovalSig</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Every approval refusal is told <code>ESC_APPROVAL</code>.</p>
+<p>An admitted escalation gives a second session capsule the grant's capabilities. It ends at <code>min(not_after_ms, base session end)</code>, the kernel's hard end. <code>ESCALATE_RESULT(OK, expires_ms)</code> names that end. <code>H(grant)</code> goes to the record.</p>
+<p>Implemented in: <code>userland/nsh_roles/src/check/escalate.rs</code>, <code>userland/nsh_roles/src/check/approvals.rs</code>, <code>userland/nsh_roles/src/reason.rs</code>, <code>userland/nsh_roles/src/session.rs</code>.</p>
+    </div>
+    <nav class="kb-pager" aria-label="Previous and next page"><a class="kb-pg prev" href="/docs/kernel/nsh/nonosatt-v5/" rel="prev"><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Previous</small><b>NONOSATT version 5</b></a><a class="kb-pg next" href="/docs/kernel/nsh/nsh-v1-record/" rel="next"><small>Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small><b>nsh/1 session record</b></a></nav>
+    <footer class="kb-foot">
+      <p>Documentation for NØNOS 0.9.3.5. Rendered from <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/nsh/nsh-v1-roles.md" target="_blank" rel="noopener">docs/nsh/nsh-v1-roles.md</a> in NON-OS/microkernel at commit
+      <code>637b04b</code>, 2026-11-08. Where a page and the code disagree, the code is what runs.</p>
+    </footer>
+  </article>
+  <aside class="kb-toc" aria-label="On this page"><div class="kb-toc-in"><p>On this page</p><ol><li class="l2"><a href="#nsh-grant1">nsh-grant/1</a></li><li class="l2"><a href="#nsh-policy1">nsh-policy/1</a></li><li class="l2"><a href="#nsh-revoke1">nsh-revoke/1</a></li><li class="l2"><a href="#capabilities">Capabilities</a></li><li class="l3"><a href="#forbidden-capabilities">Forbidden capabilities</a></li><li class="l2"><a href="#shipped-roles">Shipped roles</a></li><li class="l2"><a href="#login">Login</a></li><li class="l2"><a href="#escalation">Escalation</a></li></ol><div class="kb-toc-acts"><a href="https://github.com/NON-OS/microkernel/edit/main/docs/nsh/nsh-v1-roles.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a><a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Back to top</a></div></div></aside>
+</main>
+</div>
+<div class="kb-search" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="kb-search-box">
+    <label class="kb-search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" placeholder="Search every page" autocomplete="off" spellcheck="false" aria-label="Search every page"><kbd>esc</kbd></label>
+    <div class="kb-results" role="listbox"></div>
+    <p class="kb-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></p>
+  </div>
+</div>
+<div class="kb-lightbox" hidden><button class="kb-icon kb-lb-close" type="button" aria-label="Close">×</button><div class="kb-lb-in"></div></div>
+</body>
+</html>

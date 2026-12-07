@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" class="js roadmap" data-v="202610102033">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Splitting the S-box. · NØNOS</title>
+<meta name="description" content="Trading degree for width in the Poseidon round, and the measurement that decided it.">
+<link rel="icon" href="/assets/img/favicon.svg?v=202610102033" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/GeistVariable.woff2?v=202610102033" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v=202610102033">
+<link rel="stylesheet" href="/css/roadmap.css?v=202610102033">
+<link rel="stylesheet" href="/css/pages.css?v=202610102033">
+<link rel="stylesheet" href="/css/paper.css?v=202610102033">
+
+<link rel="canonical" href="https://nonos.software/docs/zkolang/sbox-split/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NØNOS">
+<meta property="og:title" content="Splitting the S-box.">
+<meta property="og:description" content="Trading degree for width in the Poseidon round, and the measurement that decided it.">
+<meta property="og:url" content="https://nonos.software/docs/zkolang/sbox-split/">
+<meta property="og:image" content="https://nonos.software/assets/plates/gate-plate-2k.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Splitting the S-box.">
+<meta name="twitter:description" content="Trading degree for width in the Poseidon round, and the measurement that decided it.">
+<meta name="twitter:image" content="https://nonos.software/assets/plates/gate-plate-2k.jpg">
+
+</head>
+<body class="rm doc">
+<div class="progress" aria-hidden="true"><i id="progress"></i></div>
+<header class="mast">
+  <a class="brand" href="/" aria-label="NØNOS home"><svg class="mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></a>
+  <nav class="mast-nav" aria-label="Primary">
+    <a class="pill light" href="/">Home <i class="dot"></i></a>
+    <a class="pill dark" href="/download/">Get 0.9.3.5 <i class="dot"></i></a>
+  </nav>
+</header>
+
+<main class="pg-doc pp dx">
+  <section class="pp-head">
+    <p class="n"><a href="/docs/">Documentation</a> · <a href="/docs/zkolang/">zKølang</a> · design note</p>
+    <h1 class="display pp-title">Splitting the S-box.</h1>
+    <p class="pp-sub">Trading degree for width in the Poseidon round, and the measurement that decided it.</p>
+    <p class="pp-by">For Cryptographers · source: docs/sbox-split.md</p>
+    <svg class="stroke pp-stroke" viewBox="0 0 420 150" aria-hidden="true"><path pathLength="1" d="M8 96 C 118 18, 214 132, 412 44"/></svg>
+  </section>
+  <div class="pp-wrap">
+    <aside class="pp-toc" aria-label="Contents">
+      <p class="n">This document</p><nav><a class="pp-toc-a l2" href="#the-change"><span></span>The change</a><a class="pp-toc-a l2" href="#the-blast-radius-contained-by-construction"><span></span>The blast radius, contained by construction</a><a class="pp-toc-a l2" href="#what-it-buys-and-costs"><span></span>What it buys and costs</a><a class="pp-toc-a l2" href="#order-of-work"><span></span>Order of work</a></nav>
+      <p class="n dx-n">The set</p><nav class="dx-set"><a class="dx-jump" href="/docs/zkolang/overview/"><span>Overview</span>zKølang, in one read.</a><a class="dx-jump" href="/docs/zkolang/manifesto/"><span>Position</span>Why it exists.</a><a class="dx-jump" href="/docs/zkolang/tutorial/"><span>Guide</span>Writing your first program.</a><a class="dx-jump" href="/docs/zkolang/spec/"><span>Specification</span>The language, defined.</a><a class="dx-jump" href="/docs/zkolang/verification/"><span>Proof map</span>What is machine-checked.</a><a class="dx-jump" href="/docs/zkolang/lean/"><span>Proof development</span>The Lean development.</a><a class="dx-jump" href="/docs/zkolang/documenting/"><span>Standard</span>How this code is documented.</a><a class="dx-jump" href="/docs/zkolang/wide-trace/"><span>Design note</span>Wide trace commitment.</a><a class="dx-jump" href="/docs/zkolang/compose-pipeline/"><span>Design note</span>The compose pipeline.</a><a class="dx-jump on" href="/docs/zkolang/sbox-split/"><span>Design note</span>Splitting the S-box.</a></nav>
+    </aside>
+    <article class="pp-body">
+<p>Correction, measured on the S emit: the outer's degree ceiling is NOT the transition round. The assembled engine takes its degree as <code>(max_region_degree + 2).max(max_group_width + 2)</code>, and the widest permutation group carries ten wired columns, so the grand product sets the ceiling at twelve regardless of any transition. The strip dropped compose's transition from thirteen to three and the transcript and membership rounds sit at seven and eight, all of them under the grand product's twelve.</p>
+<p>So this split lowers the round transition from eight to four, which is real and which the recursion needs, but it does not move the domain on its own. The domain lever is narrowing the ten-column permutation group; the S-box split only starts to bite once that group is narrowed below eight, at which point membership's round would otherwise become the binding constraint. Sequenced honestly: narrow the group first, then this split keeps the round from becoming the new ceiling.</p>
+<h3 id="the-change" class="pp-h2">The change</h3>
+<p>Witness the squares. Each round lane gains two cells, x2 and x4, with y = state + rc:</p>
+<p>x2 - y <em> y          degree 2 x4 - x2 </em> x2        degree 2 sbox = x4 <em> x2 </em> y  degree 3 in place of y^7</p>
+<p>The MDS layer is linear, so the round output falls from degree 7 to 3, and the selector multiplication lands the constraint at 4. The square constraints hold uniformly at every row, boundaries included, so they need no gating.</p>
+<h3 id="the-blast-radius-contained-by-construction" class="pp-h2">The blast radius, contained by construction</h3>
+<p>MultiMembership is not recursion-only: the deployed inner's membership instances are this gadget, and the shield batch rides it too. Changing its shape unconditionally would rewrite the inner, move the byte digest, and invalidate the contract side's inner KATs.</p>
+<p>So the split is opt-in. <code>new_witness_split</code> and its chain twin append the 2 * WIDTH square cells after the existing columns and swap the transition to the split round; every default constructor stays byte-identical. The inner, the shield batch, the digest, and every existing coordinate formula (siblings at WIDTH + 1, chunk lanes, opened cells) survive untouched because the new cells append. Only the recursion assembly's constructors flip: the auth batch, the trace and periodic chains, and both transcripts.</p>
+<h3 id="what-it-buys-and-costs" class="pp-h2">What it buys and costs</h3>
+<ul><li>Outer ceiling 8 to 4, domain 2^24 to 2^23: point count and per-point</li></ul>
+<p>cost halve once more. With the wide trace and the strip, the three campaigns together are the settlement prove the roadmap promised.</p>
+<ul><li>Width: split membership grows by 16 columns, split transcript</li></ul>
+<p>likewise; both stay far under the outer's width, which compose still sets.</p>
+<ul><li>Rows: unchanged. Constraints: 2 * WIDTH more per region, all degree 2.</li></ul>
+<h3 id="order-of-work" class="pp-h2">Order of work</h3>
+<ol><li>Open the round: the hasher exposes its rc-add and MDS pieces</li></ol>
+<p>generically, so the split transition composes them around the witnessed squares instead of calling the closed round.</p>
+<ol><li>MultiMembership grows the split form; a standalone gate proves the</li></ol>
+<p>split region satisfies over a real opening and reports degree 4, and the default form's trace stays bit-identical to before the change.</p>
+<ol><li>TranscriptCheck the same way.</li><li>The recursion assembly flips its constructors; the ladder walks:</li></ol>
+<p>satisfies, bind truth, diagnose, tamper matrix, and the byte digest, which must not move because no default moved.</p>
+<ol><li>The emitted structure reports constraint_degree 4, and the S prove</li></ol>
+<p>reruns at 2^23.</p>
+    </article>
+  </div>
+</main>
+<footer class="foot">
+  <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Gates, not dates</span><i></i><span>Signed</span><i></i><span>Measured</span><i></i><span>Proved</span><i></i><span>No telemetry</span><i></i><span>AGPL-3.0</span><i></i></div></div>
+  <div class="foot-grid">
+    <div class="foot-col foot-about">
+      <p class="foot-line">A Rust microkernel where the kernel and every program are signed, measured and proved before they run, and the proofs are published so anyone can check them.</p>
+      <p class="foot-meta"><span>v0.9.3.5</span><span>AGPL-3.0</span><span>No telemetry</span></p>
+    </div>
+    <div class="foot-col"><p class="foot-k">Read</p><a href="/">Home</a><a href="/docs/">Documentation</a>
+        <a href="/papers/">Research</a><a href="/docs/run/qemu/">Run it in QEMU</a><a href="/use-cases/">Use cases</a><a href="/security-policy/">Security policy</a><a href="/brand/">Brand</a></div>
+    <div class="foot-col"><p class="foot-k">Hold us to it</p><a href="https://verify.nonos.software">verify.nonos.software</a><a href="https://git.nonos.software/">git.nonos.software</a><a href="https://github.com/NON-OS">GitHub</a></div>
+    <div class="foot-col"><p class="foot-k">Write to us</p><a href="mailto:ek@nonos.systems">ek@nonos.systems</a><a href="mailto:andrea@nonos.systems">andrea@nonos.systems</a>
+        <a href="mailto:edoardo@nonos.systems">edoardo@nonos.systems</a></div>
+  </div>
+  <p class="foot-word" aria-hidden="true"><span class="fw">N</span><span class="fw b">Ø</span><span class="fw">N</span><span class="fw">O</span><span class="fw">S</span></p>
+  <div class="foot-row">
+    <span class="brand"><svg class="mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></span>
+    <nav class="foot-nav" aria-label="Footer"><a href="/">Home</a><a href="https://nonos.software/docs/">Documentation</a><a href="https://git.nonos.software/">Git</a><a href="https://github.com/NON-OS">GitHub</a><a href="https://verify.nonos.software">Verify</a></nav>
+    <span class="foot-legal">© 2026 NØNOS · AGPL-3.0</span>
+  </div>
+</footer>
+<script type="module" src="/js/app/pages.js?v=202610102033"></script>
+<script type="module" src="/js/app/paper.js?v=202610102033"></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en" class="js roadmap night" data-v="202610102033">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download · NØNOS</title>
+<meta name="description" content="NØNOS 0.9.3.5: the bootable ISO and the USB image, each with SHA-256 and BLAKE3, two signatures and a STARK proof you can check yourself.">
+<link rel="icon" href="/assets/img/favicon.svg?v=202610102033" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/GeistVariable.woff2?v=202610102033" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v=202610102033">
+<link rel="stylesheet" href="/css/roadmap.css?v=202610102033">
+<link rel="stylesheet" href="/css/pages.css?v=202610102033">
+<link rel="stylesheet" href="/css/art.css?v=20261022b">
+<link rel="stylesheet" href="/css/download.css?v=202610102033">
+
+<link rel="canonical" href="https://nonos.software/download/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NØNOS">
+<meta property="og:title" content="Download">
+<meta property="og:description" content="NØNOS 0.9.3.5: the bootable ISO and the USB image, each with SHA-256 and BLAKE3, two signatures and a STARK proof you can check yourself.">
+<meta property="og:url" content="https://nonos.software/download/">
+<meta property="og:image" content="https://nonos.software/assets/art/nonos-wall-og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Download">
+<meta name="twitter:description" content="NØNOS 0.9.3.5: the bootable ISO and the USB image, each with SHA-256 and BLAKE3, two signatures and a STARK proof you can check yourself.">
+<meta name="twitter:image" content="https://nonos.software/assets/art/nonos-wall-og-1200x630.jpg">
+
+</head>
+<body class="rm doc dl">
+<div class="progress" aria-hidden="true"><i id="progress"></i></div>
+<header class="mast">
+  <a class="brand" href="/" aria-label="NØNOS home"><svg class="mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></a>
+  <nav class="mast-nav" aria-label="Primary">
+    <a class="pill light" href="/">Home <i class="dot"></i></a>
+    <a class="pill dark" href="/download/">Get 0.9.3.5 <i class="dot"></i></a>
+  </nav>
+</header>
+
+<main class="dl-page">
+  <section class="dl-hero"><picture class="art-bg"><source type="image/webp" srcset="/assets/art/nonos-wall-1200.webp 1200w, /assets/art/nonos-wall-2400x1350.webp 2400w" sizes="100vw"><img src="/assets/art/nonos-wall-2400x1350.jpg" width="2400" height="1350" alt="A monumental wall of stone blocks whose lit bars spell out the SHA-256 of the NØNOS image." fetchpriority="high" decoding="async"></picture>
+    <div class="dl-hero-in">
+      <p class="n reveal">NØNOS 0.9.3.5 · 8 November 2026 · x86_64 UEFI</p>
+      <h1 class="display dl-title">Download it. <br>Then don't trust us.</h1>
+      <p class="lede">Every byte you download is signed twice, hashed twice and proved. Check all of it before it boots,
+      with the same verifier the kernel runs.</p>
+    </div>
+    <p class="dl-credit">Photo: Gnuckx, CC BY 2.0, recoloured by NØNOS</p>
+  </section>
+
+  <section class="dl-arts">
+      <article class="dl-art rec">
+        <p class="n">Start here</p>
+        <h3>Bootable ISO</h3>
+        <p class="dl-for">QEMU, VirtualBox and UTM, as a virtual DVD.</p>
+        <p class="dl-file"><code>nonos.iso</code><span>299 MB</span></p>
+        <div class="dl-hash"><span class="n">SHA-256</span><code>18e8963918bc4ee637a5499aab6b5bc82ec3bf4797a68f3816d125af7b3077e4</code><button class="dl-copy" type="button" data-copy="18e8963918bc4ee637a5499aab6b5bc82ec3bf4797a68f3816d125af7b3077e4">Copy</button></div><div class="dl-hash"><span class="n">BLAKE3</span><code>ad38352deffaa60de58afb72e9f694c6d36b98ba74a3f2482c8d472d81fea0e7</code><button class="dl-copy" type="button" data-copy="ad38352deffaa60de58afb72e9f694c6d36b98ba74a3f2482c8d472d81fea0e7">Copy</button></div>
+        <a class="pill dark magnetic" href="/releases/v0.9.3.5/nonos.iso" download><i class="dot on"></i> Download nonos.iso</a>
+      </article>
+      <article class="dl-art">
+        <p class="n">Real hardware</p>
+        <h3>USB disk image</h3>
+        <p class="dl-for">Write it to a USB stick and boot a real x86_64 UEFI machine.</p>
+        <p class="dl-file"><code>nonos.img</code><span>995 MB</span></p>
+        <div class="dl-hash"><span class="n">SHA-256</span><code>689208557db66b4ea36bff5ce155218fd71b3272b971c17c695b0a73f7f9a805</code><button class="dl-copy" type="button" data-copy="689208557db66b4ea36bff5ce155218fd71b3272b971c17c695b0a73f7f9a805">Copy</button></div><div class="dl-hash"><span class="n">BLAKE3</span><code>1be6dd0288a215c2ccec28df21b23282816df40d817f6419903e96cd19075fed</code><button class="dl-copy" type="button" data-copy="1be6dd0288a215c2ccec28df21b23282816df40d817f6419903e96cd19075fed">Copy</button></div>
+        <a class="pill light magnetic" href="/releases/v0.9.3.5/nonos.img" download><i class="dot on"></i> Download nonos.img</a>
+      </article>
+  </section>
+
+  <section class="dl-sec">
+    <p class="n">Verify before you boot</p>
+    <h2>Three checks. <br>The first takes ten seconds.</h2>
+    <ol class="dl-steps">
+      <li><h3>The hashes</h3><p>Both algorithms are published; either one is enough. Every line must say OK.
+        A mismatch means the file is not what we released. Do not boot it.</p>
+        <pre class="dl-code"><code>$ shasum -a 256 -c IMAGE-SHA256SUMS
+$ b3sum -c IMAGE-BLAKE3SUMS</code></pre>
+        <p class="dl-sumlinks"><a href="/releases/v0.9.3.5/IMAGE-SHA256SUMS" download><code>IMAGE-SHA256SUMS</code></a><a href="/releases/v0.9.3.5/IMAGE-BLAKE3SUMS" download><code>IMAGE-BLAKE3SUMS</code></a></p></li>
+      <li><h3>The signatures and the proof</h3><p>The kernel carries two signatures, Ed25519 and ML-DSA-65, and a STARK
+        proof of its own measurement under the enrolled root. Drop <code>kernel.zk_trailer.bin</code> into
+        <a href="https://verify.nonos.software">verify.nonos.software</a>: it runs the kernel's own verifier, compiled to
+        WebAssembly, in your browser.</p></li>
+      <li><h3>Build it yourself</h3><p>Check out the tag, run <code>make seal</code>, and compare. Its last step rebuilds
+        the kernel and the loader with nix and stops unless they are the bytes it sealed.
+        <a href="/docs/kernel/build/reproducible-builds/">Reproducible builds</a> says exactly what matches and what does not yet.</p></li>
+    </ol>
+  </section>
+
+  <section class="os-band dl-band" aria-label="The release, opened">
+    <div class="os-band-head"><div><p class="n">The release, opened</p><h2>Take it apart. <br>Everything is where we say.</h2><p class="dl-cap">Ten of the 45 shots in <a href="/releases/v0.9.3/TAKING-NONOS-0.9.3-APART.md" style="text-decoration:underline;text-decoration-thickness:1px">Taking NØNOS 0.9.3 apart</a>, each one ordinary tools run in the release folder. The walk-through gives every command and what its output shows.</p></div><div class="os-nav"><button class="pill icon os-prev" type="button" aria-label="Previous">&larr;</button><button class="pill icon os-next" type="button" aria-label="Next">&rarr;</button></div></div>
+    <div class="os-rail" tabindex="0">
+      <figure class="os-shot"><a class="os-frame" href="/assets/img/kernel093/13-1920.webp?v=202610311740" target="_blank" rel="noopener"><img src="/assets/img/kernel093/13-1280.webp?v=202610311740" srcset="/assets/img/kernel093/13-1280.webp?v=202610311740 1280w, /assets/img/kernel093/13-1920.webp?v=202610311740 1920w" sizes="(max-width: 760px) 84vw, 560px" width="1920" height="1205" alt="shasum over bin/kernel.bin and over the copies of kernel.bin and BOOTX64.EFI read out of nonos.img and nonos.iso: the same two hashes everywhere." loading="lazy" decoding="async" style="aspect-ratio:1920/1205"></a><figcaption><p class="n">13 · One kernel, four copies</p><p class="dl-cap">The kernel hashed from bin/, from the disk image&#x27;s ESP, from the FAT image inside the ISO and from the ISO&#x27;s own file system: four identical SHA-256 hashes. The loader&#x27;s three copies match too. One kernel and one loader, whichever medium boots.</p></figcaption></figure>
+      <figure class="os-shot"><a class="os-frame" href="/assets/img/kernel093/17-1920.webp?v=202610311740" target="_blank" rel="noopener"><img src="/assets/img/kernel093/17-1280.webp?v=202610311740" srcset="/assets/img/kernel093/17-1280.webp?v=202610311740 1280w, /assets/img/kernel093/17-1920.webp?v=202610311740 1920w" sizes="(max-width: 760px) 84vw, 560px" width="1920" height="1205" alt="radare2 disassembling _start in bin/kernel.elf: mov dx, 0x3f8, then N, X, 6, 4 and a newline sent with out dx, al." loading="lazy" decoding="async" style="aspect-ratio:1920/1205"></a><figcaption><p class="n">17 · _start: NX64 to the serial port</p><p class="dl-cap">The kernel&#x27;s first instructions, in radare2: cli and cld, then the bytes N, X, 6, 4 and a newline written to the first serial port, 0x3f8, before any Rust runs.</p></figcaption></figure>
+      <figure class="os-shot"><a class="os-frame" href="/assets/img/kernel093/22-1920.webp?v=202610311740" target="_blank" rel="noopener"><img src="/assets/img/kernel093/22-1280.webp?v=202610311740" srcset="/assets/img/kernel093/22-1280.webp?v=202610311740 1280w, /assets/img/kernel093/22-1920.webp?v=202610311740 1920w" sizes="(max-width: 760px) 84vw, 560px" width="1920" height="1205" alt="ls, cmp and hexyl over kernel.elf, kernel_signed.bin and kernel.bin: the NONOSIMG footer, and the proof region hashing to the published trailer." loading="lazy" decoding="async" style="aspect-ratio:1920/1205"></a><figcaption><p class="n">22 · What signing appends to the ELF</p><p class="dl-cap">kernel_signed.bin and kernel.bin both begin with all 128,390,640 bytes of kernel.elf, unchanged. The NONOSIMG footer locates the signatures and the proof, and the proof cut out of kernel.bin has the SHA-256 of attestation/kernel.zk_trailer.bin.</p></figcaption></figure>
+      <figure class="os-shot"><a class="os-frame" href="/assets/img/kernel093/26-1920.webp?v=202610311740" target="_blank" rel="noopener"><img src="/assets/img/kernel093/26-1280.webp?v=202610311740" srcset="/assets/img/kernel093/26-1280.webp?v=202610311740 1280w, /assets/img/kernel093/26-1920.webp?v=202610311740 1920w" sizes="(max-width: 760px) 84vw, 560px" width="1920" height="1205" alt="hexyl over the first 384 bytes of attestation/kernel.zk_trailer.bin: NATTV4, NZKPATH1 and NOXP." loading="lazy" decoding="async" style="aspect-ratio:1920/1205"></a><figcaption><p class="n">26 · The kernel&#x27;s STARK trailer</p><p class="dl-cap">NATTV4, kind 00 for the kernel, a depth-8 Merkle path that opens with NZKPATH1, then the 113,456-byte proof: NOXP, format 7, protocol 1. Nothing follows the proof.</p></figcaption></figure>
+      <figure class="os-shot"><a class="os-frame" href="/assets/img/kernel093/29-1920.webp?v=202610311740" target="_blank" rel="noopener"><img src="/assets/img/kernel093/29-1280.webp?v=202610311740" srcset="/assets/img/kernel093/29-1280.webp?v=202610311740 1280w, /assets/img/kernel093/29-1920.webp?v=202610311740 1920w" sizes="(max-width: 760px) 84vw, 560px" width="1920" height="1205" alt="hexyl over kernel_attest_root.bin, bootloader_attest_root.bin and zk_capsule_policy_root.bin, then jq printing the roots in build-receipt.json." loading="lazy" decoding="async" style="aspect-ratio:1920/1205"></a><figcaption><p class="n">29 · The trust roots</p><p class="dl-cap">Three 32-byte roots: the kernel attestation root, embedded in the loader; the capsule policy root, embedded in the kernel; the loader attestation root. The build receipt states the first two.</p></figcaption></figure>
+      <figure class="os-shot"><a class="os-frame" href="/assets/img/kernel093/34-1920.webp?v=202610311740" target="_blank" rel="noopener"><img src="/assets/img/kernel093/34-1280.webp?v=202610311740" srcset="/assets/img/kernel093/34-1280.webp?v=202610311740 1280w, /assets/img/kernel093/34-1920.webp?v=202610311740 1920w" sizes="(max-width: 760px) 84vw, 560px" width="1920" height="1205" alt="An ELF header inside kernel.elf, the bytes after it hashed with shasum and b3sum, matching nonos-release.json and slot 37 of the capsule policy transcript." loading="lazy" decoding="async" style="aspect-ratio:1920/1205"></a><figcaption><p class="n">34 · The Linux capsule, cut out of the kernel</p><p class="dl-cap">Cut out of kernel.elf with tail and head: its SHA-256 is the one nonos-release.json records, and its BLAKE3 is slot 37 of the capsule policy. The capsule the kernel starts for Linux programs is the one the policy root admits.</p></figcaption></figure>
+      <figure class="os-shot"><a class="os-frame" href="/assets/img/kernel093/38-1920.webp?v=202610311740" target="_blank" rel="noopener"><img src="/assets/img/kernel093/38-1280.webp?v=202610311740" srcset="/assets/img/kernel093/38-1280.webp?v=202610311740 1280w, /assets/img/kernel093/38-1920.webp?v=202610311740 1920w" sizes="(max-width: 760px) 84vw, 560px" width="1920" height="1205" alt="radare2 disassembling syscall_entry_asm in bin/kernel.elf: swapgs, the stack switch, then the call to syscall_handler." loading="lazy" decoding="async" style="aspect-ratio:1920/1205"></a><figcaption><p class="n">38 · The syscall gate</p><p class="dl-cap">syscall_entry_asm: swapgs, cld, the user stack pointer saved and the kernel stack loaded, so from the fourth instruction on nothing runs on a user-controlled stack. Then the arguments move into place and syscall_handler is called.</p></figcaption></figure>
+      <figure class="os-shot"><a class="os-frame" href="/assets/img/kernel093/40-1920.webp?v=202610311740" target="_blank" rel="noopener"><img src="/assets/img/kernel093/40-1280.webp?v=202610311740" srcset="/assets/img/kernel093/40-1280.webp?v=202610311740 1280w, /assets/img/kernel093/40-1920.webp?v=202610311740 1920w" sizes="(max-width: 760px) 84vw, 560px" width="1920" height="1205" alt="radare2 disassembling require_capability in bin/kernel.elf: a loop comparing each capability byte with 5." loading="lazy" decoding="async" style="aspect-ratio:1920/1205"></a><figcaption><p class="n">40 · require_capability, compiled</p><p class="dl-cap">One inlined instance: a loop looks for capability 5, Crypto, in the calling process&#x27;s token. Found, the token is copied out; not found, the call fails with -1, EPERM.</p></figcaption></figure>
+      <figure class="os-shot"><a class="os-frame" href="/assets/img/kernel093/41-1920.webp?v=202610311740" target="_blank" rel="noopener"><img src="/assets/img/kernel093/41-1280.webp?v=202610311740" srcset="/assets/img/kernel093/41-1280.webp?v=202610311740 1280w, /assets/img/kernel093/41-1920.webp?v=202610311740 1920w" sizes="(max-width: 760px) 84vw, 560px" width="1920" height="1205" alt="radare2 disassembling nox_verify::verify in bin/kernel.elf: Keccak update and finalize, memcmp against the pin, then the length check." loading="lazy" decoding="async" style="aspect-ratio:1920/1205"></a><figcaption><p class="n">41 · The STARK verifier&#x27;s first three refusals</p><p class="dl-cap">nox_verify::verify, compiled into the kernel: the Keccak-256 of the pinned circuit is compared first, then the proof&#x27;s length, then its NOXP header. Only then is the proof parsed and checked.</p></figcaption></figure>
+      <figure class="os-shot"><a class="os-frame" href="/assets/img/kernel093/45-1920.webp?v=202610311740" target="_blank" rel="noopener"><img src="/assets/img/kernel093/45-1280.webp?v=202610311740" srcset="/assets/img/kernel093/45-1280.webp?v=202610311740 1280w, /assets/img/kernel093/45-1920.webp?v=202610311740 1920w" sizes="(max-width: 760px) 84vw, 560px" width="1920" height="1205" alt="jq over nonos-release.json printing the reproducibility boundary and the artifact hashes, then shasum over bin/kernel.elf and bin/BOOTX64.EFI printing the same two." loading="lazy" decoding="async" style="aspect-ratio:1920/1205"></a><figcaption><p class="n">45 · What a rebuild has to match</p><p class="dl-cap">The seal states its own boundary: the build is reproducible, enrollment and signing are not. A rebuild must produce these two SHA-256 hashes, of kernel.elf and BOOTX64.EFI.</p></figcaption></figure>
+    </div>
+    <p class="acts" style="padding:28px var(--pad) 0"><a class="pill light" href="/releases/v0.9.3/TAKING-NONOS-0.9.3-APART.md"><i class="dot on"></i> The full walk-through, 45 shots</a> <a class="pill dark" href="/releases/v0.9.3.5/"><i class="dot"></i> The release folder</a></p>
+  </section>
+
+  <section class="dl-sec">
+    <p class="n">The verification bundle</p>
+    <h2>The parts, signed <br>and unsigned, side by side.</h2>
+    <ul class="dl-bundle"><li><a href="/releases/v0.9.3/READ-THE-KERNEL.md"><code>READ-THE-KERNEL.md</code></a><span>How to take the kernel apart yourself</span></li><li><a href="/releases/v0.9.3/TAKING-NONOS-0.9.3-APART.md"><code>TAKING-NONOS-0.9.3-APART.md</code></a><span>The release taken apart in 45 shots, every command and its output</span></li><li><a href="/releases/v0.9.3.5/bin/kernel.elf"><code>bin/kernel.elf</code></a><span>The kernel, as built</span></li><li><a href="/releases/v0.9.3.5/bin/kernel.bin"><code>bin/kernel.bin</code></a><span>The kernel as the image carries it</span></li><li><a href="/releases/v0.9.3.5/bin/kernel_signed.bin"><code>bin/kernel_signed.bin</code></a><span>The kernel, signed: Ed25519 and ML-DSA-65</span></li><li><a href="/releases/v0.9.3.5/bin/BOOTX64.EFI"><code>bin/BOOTX64.EFI</code></a><span>The bootloader, as built</span></li><li><a href="/releases/v0.9.3.5/bin/BOOTX64.EFI.signed"><code>bin/BOOTX64.EFI.signed</code></a><span>The bootloader, signed for Secure Boot</span></li><li><a href="/releases/v0.9.3.5/bin/SHA256SUMS"><code>bin/SHA256SUMS</code></a><span>SHA-256 of every file in bin/ (BLAKE3SUMS beside it)</span></li><li><a href="/releases/v0.9.3.5/attestation/kernel.zk_trailer.bin"><code>attestation/kernel.zk_trailer.bin</code></a><span>The kernel&#x27;s STARK trailer</span></li><li><a href="/releases/v0.9.3.5/attestation/bootloader.trailer"><code>attestation/bootloader.trailer</code></a><span>The bootloader&#x27;s STARK trailer</span></li><li><a href="/releases/v0.9.3.5/attestation/kernel.approval"><code>attestation/kernel.approval</code></a><span>The kernel root&#x27;s approval</span></li><li><a href="/releases/v0.9.3.5/attestation/nonos-release.json"><code>attestation/nonos-release.json</code></a><span>Every sealed file and its hash</span></li><li><a href="/releases/v0.9.3.5/attestation/build-receipt.json"><code>attestation/build-receipt.json</code></a><span>The build receipt</span></li><li><a href="/releases/v0.9.3.5/attestation/trust-policy/"><code>attestation/trust-policy/</code></a><span>Every root, its transcript and the public key</span></li><li><a href="/releases/v0.9.3.5/attestation/SHA256SUMS"><code>attestation/SHA256SUMS</code></a><span>SHA-256 of every attestation file</span></li></ul>
+  </section>
+
+  <section class="dl-sec dl-two">
+    <div>
+      <p class="n">Run it</p>
+      <h2>In a VM first.</h2>
+      <p>Boot <code>nonos.iso</code> in QEMU, VirtualBox or UTM with UEFI firmware, 4 GB of memory or more. Nothing is kept
+      unless you install: every live session forgets at power off.</p>
+      <p class="acts"><a class="pill light" href="/docs/run/qemu/"><i class="dot on"></i> Run it in QEMU</a>
+      <a class="pill dark" href="/docs/kernel/install/requirements/"><i class="dot"></i> Requirements</a></p>
+    </div>
+    <div>
+      <p class="n">Real hardware</p>
+      <h2>Then on a laptop.</h2>
+      <p>Write <code>nonos.img</code> to a USB stick, turn Secure Boot off unless you enrolled the NØNOS certificate,
+      and boot Standard. Check your chips against the hardware matrix before you start.</p>
+      <p class="acts"><a class="pill light" href="/docs/kernel/install/usb-stick/"><i class="dot on"></i> Write a USB stick</a>
+      <a class="pill dark" href="/docs/kernel/hardware/matrix/"><i class="dot"></i> Hardware matrix</a></p>
+    </div>
+  </section>
+
+  <section class="dl-sec dl-notes">
+    <p class="n">Before you install</p>
+    <h2>What 0.9.3 does not do yet.</h2>
+    <p>A Linux app's home lives in memory, up to 16 MiB, and is gone at power off. On a machine without a TPM, creating a
+    wallet does not work yet: the keyring restarts and the wallet asks you to try again. The Marketplace installs one
+    package at a time. Booted from a USB stick, NØNOS runs as a live session and keeps nothing unless you install it.
+    SimpleX comes as its terminal client; mpv and zathura are listed but no boot has shown their windows yet.</p>
+    <p class="acts"><a class="pill light" href="/docs/kernel/release/0.9.3.5/"><i class="dot on"></i> Full release notes</a>
+    <a class="pill dark" href="/docs/kernel/security/protections-and-limits/"><i class="dot"></i> Protections and limits</a></p>
+  </section>
+</main>
+<footer class="foot">
+  <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Gates, not dates</span><i></i><span>Signed</span><i></i><span>Measured</span><i></i><span>Proved</span><i></i><span>No telemetry</span><i></i><span>AGPL-3.0</span><i></i></div></div>
+  <div class="foot-grid">
+    <div class="foot-col foot-about">
+      <p class="foot-line">A Rust microkernel where the kernel and every program are signed, measured and proved before they run, and the proofs are published so anyone can check them.</p>
+      <p class="foot-meta"><span>v0.9.3.5</span><span>AGPL-3.0</span><span>No telemetry</span></p>
+    </div>
+    <div class="foot-col"><p class="foot-k">Read</p><a href="/">Home</a><a href="/docs/">Documentation</a>
+        <a href="/papers/">Research</a><a href="https://nonos.software/security-policy/">Security policy</a></div>
+    <div class="foot-col"><p class="foot-k">Hold us to it</p><a href="https://verify.nonos.software">verify.nonos.software</a><a href="https://git.nonos.software/">git.nonos.software</a><a href="https://github.com/NON-OS">GitHub</a></div>
+    <div class="foot-col"><p class="foot-k">Write to us</p><a href="mailto:ek@nonos.systems">ek@nonos.systems</a><a href="mailto:andrea@nonos.systems">andrea@nonos.systems</a>
+        <a href="mailto:edoardo@nonos.systems">edoardo@nonos.systems</a></div>
+  </div>
+  <p class="foot-word" aria-hidden="true"><span class="fw">N</span><span class="fw b">Ø</span><span class="fw">N</span><span class="fw">O</span><span class="fw">S</span></p>
+  <div class="foot-row">
+    <span class="brand"><svg class="mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></span>
+    <nav class="foot-nav" aria-label="Footer"><a href="/">Home</a><a href="https://nonos.software/docs/">Documentation</a><a href="https://git.nonos.software/">Git</a><a href="https://github.com/NON-OS">GitHub</a><a href="https://verify.nonos.software">Verify</a></nav>
+    <span class="foot-legal">© 2026 NØNOS · AGPL-3.0</span>
+  </div>
+</footer>
+<script type="module" src="/js/app/pages.js?v=202610102033"></script>
+<script type="module" src="/js/app/os-band.js?v=202610102033"></script>
+<script type="module" src="/js/app/download.js?v=202610102033"></script>
+</body>
+</html>

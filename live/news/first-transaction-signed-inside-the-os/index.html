@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" class="js roadmap" data-v="202610102033">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The first transaction signed inside the operating system · NØNOS</title>
+<meta name="description" content="NØNOS 0.9.1 settled a transfer on Ethereum mainnet, signed by a wallet capsule that holds no signing library and never releases the key. The transaction is on chain and you can check every claim about it yourself.">
+<link rel="icon" href="/assets/img/favicon.svg?v=202610102033" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/GeistVariable.woff2?v=202610102033" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v=202610102033">
+<link rel="stylesheet" href="/css/roadmap.css?v=202610102033">
+<link rel="stylesheet" href="/css/pages.css?v=202610102033">
+<link rel="stylesheet" href="/css/art.css?v=20261022b">
+
+
+<link rel="canonical" href="https://nonos.software/news/first-transaction-signed-inside-the-os/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NØNOS">
+<meta property="og:title" content="The first transaction signed inside the operating system">
+<meta property="og:description" content="NØNOS 0.9.1 settled a transfer on Ethereum mainnet, signed by a wallet capsule that holds no signing library and never releases the key. The transaction is on chain and you can check every claim about it yourself.">
+<meta property="og:url" content="https://nonos.software/news/first-transaction-signed-inside-the-os/">
+<meta property="og:image" content="https://nonos.software/assets/art/nonos-bridge-og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The first transaction signed inside the operating system">
+<meta name="twitter:description" content="NØNOS 0.9.1 settled a transfer on Ethereum mainnet, signed by a wallet capsule that holds no signing library and never releases the key. The transaction is on chain and you can check every claim about it yourself.">
+<meta name="twitter:image" content="https://nonos.software/assets/art/nonos-bridge-og-1200x630.jpg">
+
+</head>
+<body class="rm doc">
+<div class="progress" aria-hidden="true"><i id="progress"></i></div>
+<header class="mast">
+  <a class="brand" href="/" aria-label="NØNOS home"><svg class="mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></a>
+  <nav class="mast-nav" aria-label="Primary">
+    <a class="pill light" href="/">Home <i class="dot"></i></a>
+    <a class="pill dark" href="/download/">Get 0.9.3.5 <i class="dot"></i></a>
+  </nav>
+</header>
+
+<main class="pg-doc">
+  <section class="pg-plate"><picture class="art-bg"><source type="image/webp" srcset="/assets/art/nonos-bridge-1200.webp 1200w, /assets/art/nonos-bridge-2400x1350.webp 2400w" sizes="100vw"><img src="/assets/art/nonos-bridge-2400x1350.jpg" width="2400" height="1350" alt="A narrow lit bridge crosses a chasm toward a colossal glowing octahedron." fetchpriority="high" decoding="async"></picture>
+    <div class="pg-plate-in">
+      <p class="n"><a href="/news/">News</a> · 7 August 2026</p>
+      <h1 class="display pg-title">The first transaction signed inside the operating system</h1>
+    </div>
+  </section>
+  <section class="pg-lead">
+    <svg class="stroke pg-stroke" viewBox="0 0 380 120" aria-hidden="true"><path pathLength="1" d="M6 60 C 120 6, 200 120, 372 40"/></svg>
+    <p class="lede pg-lede">NØNOS 0.9.1 settled a transfer on Ethereum mainnet, signed by a wallet capsule that holds no signing library and never releases the key. The transaction is on chain and you can check every claim about it yourself.</p>
+  </section>
+  <article class="pg-body rm-body">
+<p>A transaction signed inside NØNOS settled on Ethereum mainnet:</p>
+<pre><code>0xf0b9795ac22a4c4a99d07a340c445dc0eafd1070b215b94c1eb99acd72344740</code></pre>
+<p>10,000 NOX, <code>transfer(address,uint256)</code>, EIP-1559 type 2, nonce 2, block 25703560, status success, 51,636 gas.</p>
+<p>What makes it worth writing about is not that a transfer happened. It is where the signing happened. The wallet holds no signing library. It builds the RLP, the typed envelope and the keccak preimage itself, and signs with secp256k1 inside an ownership gated capsule that never releases the key. The only thing that crossed the network was the finished raw transaction.</p>
+<p>You do not have to take our word for any of that. Pull the transaction from any Ethereum node and decode it. The calldata is 68 bytes, the selector is <code>0xa9059cbb</code>, and the amount is <code>0x21e19e0c9bab2400000</code>, which is ten thousand tokens at eighteen decimals. The receipt reports <code>0x1</code> and <code>0xc9b4</code> of gas. Every figure in the paragraph above is in those two objects.</p>
+<div class="pg-h2"><svg class="stroke pg-stroke" viewBox="0 0 380 120" aria-hidden="true"><path pathLength="1" d="M6 60 C 120 6, 200 120, 372 40"/></svg><h2>What this does not prove</h2></div>
+<p>Nothing on chain identifies NØNOS as the origin. The calldata is a standard ERC-20 transfer with no marker in it, so the transaction proves a correct signature was produced, not where it was produced.</p>
+<p>A signature bound to the capsule attestation root would prove origin, and it would cost no gas to include. It is not in this release. We would rather say that here than let the headline imply something it does not support.</p>
+<h2>The rest of 0.9.1</h2>
+<blockquote class="pull reveal">Wi-Fi works on real hardware</blockquote><p><strong>Wi-Fi works on real hardware.</strong> Two faults, both fixed. The station address is drawn rather than taken from the chip, so a machine does not announce one permanent identifier to every access point it passes. That draw needs the crypto capability, and neither the Wi-Fi nor the ethernet driver had been granted it, so it failed closed and the radio was never configured. Ethernet was broken the same way and is fixed with it. Separately, the efuse read could not tell a dead register window from a blank one, and the board description it returned selected a radio front-end the hardware does not have. An unreadable read is now refused rather than acted on.</p>
+<p><strong>Privacy routing through Nym.</strong> The browser routes through the mixnet with real Sphinx packets and real mix nodes, on physical hardware as well as under emulation. A boot log from this build shows gateway frames pushed, fragments acknowledged by the far end, and SOCKS5 answering through the exit. Browsing also works with it switched off, so the release does not depend on it.</p>
+<p><strong>Staking reads live chain state.</strong> A boot of this image showed APR 14.12 percent, rewards paid 8,224,428.52 and total staked 198,202,867.43, read through one batched <code>eth_call</code> over the in-kernel TLS 1.3 stack.</p>
+<p><strong>Unstaking no longer does the wrong thing.</strong> The Unstake tab used to sign a <em>stake</em>. The button painted one action and ran another. It now selects a position and calls <code>unstakePosition(uint256)</code>, which is what the contract actually offers.</p>
+<p><strong>Typing an amount is possible.</strong> The digits 1 to 7 were being swallowed as view shortcuts before any field saw them, so typing 3000 on the Send screen jumped to another view and entered 000 there. Only 0, 8 and 9 ever reached a field. The same shadowing broke address entry, because <code>b</code> and <code>d</code> are both hex digits and shortcuts.</p>
+<p><strong>It refuses before it signs.</strong> An amount above the balance, or a balance that has not loaded, is now refused with the reason. The wallet previously signed and paid gas for transactions that could only revert.</p>
+<p><strong>Responsive grids render.</strong> <code>repeat(auto-fill, minmax(...))</code>, the form every card grid is written in, collapsed to one full width column because the repetition count was parsed as a number and the keyword is not one.</p>
+<p><strong>Verification grew.</strong> Browser engine proofs went from 49 to 58 and now compile the real engine with real font metrics rather than a subset. Wallet proofs went from 15 to 32, including the constant product properties a trader is owed: the pool cannot be drained, the invariant never falls, a larger trade never gets a better rate, and a figure that cannot be computed is refused rather than shown as zero.</p>
+<div class="pg-h2"><svg class="stroke pg-stroke" viewBox="0 0 380 120" aria-hidden="true"><path pathLength="1" d="M4 90 C 60 20, 120 140, 180 70 S 300 30, 372 60"/></svg><h2>Known limits</h2></div>
+<ul><li>The staking screen has not been driven end to end by a human. It compiles,</li></ul>
+<p>attests, boots and reads live chain state, but nobody has typed an amount and signed a stake through the interface.</p>
+<ul><li>Transaction history holds one entry. The proof screen shows the most recent</li></ul>
+<p>transaction only.</p>
+<ul><li>ZeroState Pass images are not fetched. The count and the boost are shown.</li><li>The type scale and layout system reach the NOX and home screens. Send, Receive</li></ul>
+<p>and Proof still carry their own coordinates.</p>
+<h2>Artefact hashes</h2>
+<p>Built 2026-08-07 17:32. The kernel is signed Ed25519 and ML-DSA-65, and every capsule is signed and STARK attested. Any rebuild changes these.</p>
+<pre><code>EFI/nonos/kernel.bin        102,978,867 bytes
+  SHA-256  0c19df6ebed445c6447c94ac4b8a5cab19d92cd275e1f93e02b26cf9e632d0ff
+  BLAKE3   e2b088340d3b7fad5e33cbe9bdeb8041149b289ad81d7a8cc5fe1e79c40bb93f
+
+EFI/Boot/BOOTX64.EFI         14,220,288 bytes
+  SHA-256  4102a892dabdc5aa61ae341113c1861f616f98a9fc2e3f786fdc0415e07ef721
+  BLAKE3   df153f2a8766a29a380739cb34bc6b14088508844ee54c25d4f4998fdda069f9</code></pre>
+<p>This is a source build, not a packaged image. The downloadable beta on the <a href="/download/">download page</a> is still v0.9 with its own published checksums.</p>
+<div class="pg-h2"><svg class="stroke pg-stroke" viewBox="0 0 380 120" aria-hidden="true"><path pathLength="1" d="M8 30 C 80 120, 180 10, 372 88"/></svg><h2>Building it yourself</h2></div>
+<p>Verified on macOS. The toolchain is pinned, and a different nightly will not reproduce the hashes.</p>
+<pre><code>git clone https://github.com/NON-OS/nonos-micro-kernel
+cd nonos-micro-kernel
+git checkout browser-engine
+git submodule update --init --recursive
+
+make nonos-mk-zerostate
+make nonos-mk-esp</code></pre>
+<p>Roughly five minutes, most of it signing and STARK attesting the capsules. It ends with <code>ESP ready at target/esp</code>.</p>
+<p>Do not edit the tree while it runs. The manifest signs source as it was read, and an edit mid build produces <code>ManifestRejected</code> at boot.</p>
+<p>Check your build against the hashes above:</p>
+<pre><code>shasum -a 256 target/esp/EFI/nonos/kernel.bin target/esp/EFI/Boot/BOOTX64.EFI
+b3sum        target/esp/EFI/nonos/kernel.bin target/esp/EFI/Boot/BOOTX64.EFI</code></pre>
+<p>Booting it is covered in the run guides for <a href="/docs/run/qemu/">QEMU</a> and <a href="/docs/run/virtualbox/">VirtualBox</a>. This release boots 59 capsules with zero faults.</p>
+<p>The code is five commits on <code>browser-engine</code>, pull request 437.</p>
+  </article>
+  <nav class="pg-nav"><a class="pg-nav-a" href="/news/discord-community/"><small>Earlier</small><span>A place to build this together</span></a><a class="pg-nav-a right" href="/news/nonos-0-9-1/"><small>Later</small><span>NØNOS 0.9.1</span></a></nav>
+</main>
+<footer class="foot">
+  <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Gates, not dates</span><i></i><span>Signed</span><i></i><span>Measured</span><i></i><span>Proved</span><i></i><span>No telemetry</span><i></i><span>AGPL-3.0</span><i></i></div></div>
+  <div class="foot-grid">
+    <div class="foot-col foot-about">
+      <p class="foot-line">A Rust microkernel where the kernel and every program are signed, measured and proved before they run, and the proofs are published so anyone can check them.</p>
+      <p class="foot-meta"><span>v0.9.3.5</span><span>AGPL-3.0</span><span>No telemetry</span></p>
+    </div>
+    <div class="foot-col"><p class="foot-k">Read</p><a href="/">Home</a><a href="/docs/">Documentation</a>
+        <a href="/papers/">Research</a><a href="/docs/run/qemu/">Run it in QEMU</a><a href="/use-cases/">Use cases</a><a href="/security-policy/">Security policy</a><a href="/brand/">Brand</a></div>
+    <div class="foot-col"><p class="foot-k">Hold us to it</p><a href="https://verify.nonos.software">verify.nonos.software</a><a href="https://git.nonos.software/">git.nonos.software</a><a href="https://github.com/NON-OS">GitHub</a></div>
+    <div class="foot-col"><p class="foot-k">Write to us</p><a href="mailto:ek@nonos.systems">ek@nonos.systems</a><a href="mailto:andrea@nonos.systems">andrea@nonos.systems</a>
+        <a href="mailto:edoardo@nonos.systems">edoardo@nonos.systems</a></div>
+  </div>
+  <p class="foot-word" aria-hidden="true"><span class="fw">N</span><span class="fw b">Ø</span><span class="fw">N</span><span class="fw">O</span><span class="fw">S</span></p>
+  <div class="foot-row">
+    <span class="brand"><svg class="mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></span>
+    <nav class="foot-nav" aria-label="Footer"><a href="/">Home</a><a href="https://nonos.software/docs/">Documentation</a><a href="https://git.nonos.software/">Git</a><a href="https://github.com/NON-OS">GitHub</a><a href="https://verify.nonos.software">Verify</a></nav>
+    <span class="foot-legal">© 2026 NØNOS · AGPL-3.0</span>
+  </div>
+</footer>
+<script type="module" src="/js/app/pages.js?v=202610102033"></script>
+</body>
+</html>

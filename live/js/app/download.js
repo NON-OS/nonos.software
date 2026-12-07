@@ -1,0 +1,1 @@
+for(const t of document.querySelectorAll(".dl-copy"))t.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(t.dataset.copy),t.textContent="Copied",t.classList.add("done")}catch{t.textContent="Select it"}setTimeout(()=>{t.textContent="Copy",t.classList.remove("done")},1600)});

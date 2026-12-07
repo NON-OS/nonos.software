@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en" data-v="202610102033">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>nsh in the server profile: the runbook · NØNOS documentation</title>
+<meta name="description" content="This runbook covers a NØNOS image that serves nsh/1 for real.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/img/favicon.svg?v=202610102033" type="image/svg+xml">
+<link rel="canonical" href="https://nonos.software/docs/kernel/nsh/nsh-server-runbook/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NØNOS">
+<meta property="og:title" content="nsh in the server profile: the runbook">
+<meta property="og:description" content="This runbook covers a NØNOS image that serves nsh/1 for real.">
+<meta property="og:url" content="https://nonos.software/docs/kernel/nsh/nsh-server-runbook/">
+<meta property="og:image" content="https://nonos.software/assets/art/nonos-racks-og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/GeistVariable.woff2?v=202610102033" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/kdocs.css?v=202610102033">
+<script type="module" src="/js/app/kdocs.js?v=202610102033"></script>
+</head>
+<body class="kb">
+<a class="kb-skip" href="#kb-content">Skip to the page</a>
+<div class="kb-progress" aria-hidden="true"><i></i></div>
+<header class="kb-top">
+  <button class="kb-icon kb-menu" type="button" aria-label="Open the contents" aria-controls="kb-nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="kb-brand" href="/" aria-label="NØNOS home"><svg class="kb-mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></a>
+  <span class="kb-slash" aria-hidden="true">/</span>
+  <a class="kb-set" href="/docs/">Documentation</a>
+  <nav class="kb-sets" aria-label="Documentation sets">
+    <a href="/docs/" class="on">Kernel</a>
+    <a href="/docs/zkolang/">zKølang</a>
+    <a href="/papers/">Papers</a>
+  </nav>
+  <button class="kb-find" type="button" aria-label="Search the documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Search the docs</span><kbd>⌘K</kbd></button>
+  <a class="kb-icon kb-gh" href="https://github.com/NON-OS/microkernel/tree/main/docs" target="_blank" rel="noopener" aria-label="The documentation on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+  <a class="kb-get" href="/download/">Get 0.9.3.5</a>
+</header>
+<div class="kb-shell">
+  <aside class="kb-nav" id="kb-nav" aria-label="Every page">
+    <div class="kb-nav-in">
+      <a class="kb-home" href="/docs/">Where to start</a>
+      <section class="kb-group"><h2>Start here</h2><ul><li><a href="/docs/kernel/readme-where-to-start/">Where to start</a></li><li><a href="/docs/kernel/readme-a-security-reviewer/">A security reviewer</a></li><li><a href="/docs/kernel/readme-what-nonos-is/">What NONOS is</a></li><li><a href="/docs/kernel/readme-using-nonos/">Using NONOS</a></li><li><a href="/docs/kernel/readme-kernel/">Kernel</a></li><li><a href="/docs/kernel/readme-drivers/">Drivers</a></li><li><a href="/docs/kernel/readme-userland/">Userland</a></li><li><a href="/docs/kernel/readme-architectures/">Architectures</a></li></ul></section>
+      <section class="kb-group"><h2>What NONOS is</h2><ul><li><a href="/docs/kernel/overview/">The NONOS overview</a></li><li><a href="/docs/kernel/overview/glossary/">Glossary</a></li><li><a href="/docs/kernel/overview/mission/">Mission</a></li><li><a href="/docs/kernel/overview/architecture/">Architecture</a></li><li><a href="/docs/kernel/overview/design-principles/">Design principles</a></li><li><a href="/docs/kernel/overview/threat-model/">Threat model</a></li><li><a href="/docs/kernel/overview/faq/">FAQ</a></li><li><a href="/docs/kernel/overview/proving-the-kernel/">Proving the NØNOS kernel core in Lean</a></li><li><a href="/docs/kernel/overview/decisions/">Design decisions</a></li><li><a href="/docs/kernel/overview/diagrams/">Diagrams</a></li></ul></section>
+      <section class="kb-group"><h2>Install</h2><ul><li><a href="/docs/kernel/install/">Installing NONOS</a></li><li><a href="/docs/kernel/install/requirements/">Requirements</a></li><li><a href="/docs/kernel/install/get-an-image/">Get an image</a></li><li><a href="/docs/kernel/install/usb-stick/">Write a USB stick</a></li><li><a href="/docs/kernel/install/boot-modes/">Boot modes</a></li><li><a href="/docs/kernel/install/first-boot/">First boot</a></li><li><a href="/docs/kernel/install/install-to-disk/">Install to disk</a></li><li><a href="/docs/kernel/install/troubleshooting/">Troubleshooting</a></li><li><a href="/docs/kernel/install/update/">Update</a></li><li><a href="/docs/kernel/install/recovery/">Recovery</a></li></ul></section>
+      <section class="kb-group"><h2>Using NONOS</h2><ul><li><a href="/docs/kernel/using/">Using NONOS</a></li><li><a href="/docs/kernel/using/privacy-network/">Privacy networks</a></li><li><a href="/docs/kernel/using/wifi-and-networking/">Wi-Fi and networking</a></li><li><a href="/docs/kernel/using/desktop/">The desktop</a></li><li><a href="/docs/kernel/using/files/">Files</a></li><li><a href="/docs/kernel/using/apps/">Everyday apps</a></li><li><a href="/docs/kernel/using/settings/">Settings</a></li><li><a href="/docs/kernel/using/browser/">The Browser</a></li><li><a href="/docs/kernel/using/terminal/">Terminal</a></li><li><a href="/docs/kernel/using/command-line-tools/">Command-line tools</a></li><li><a href="/docs/kernel/using/linux-programs/">Linux programs</a></li><li><a href="/docs/kernel/using/local-ai/">Local model</a></li><li><a href="/docs/kernel/using/wallet/">Wallet</a></li><li><a href="/docs/kernel/using/marketplace/">Marketplace</a></li><li><a href="/docs/kernel/using/audio/">Sound and media</a></li><li><a href="/docs/kernel/using/keyboard-layouts/">Keyboard layouts</a></li><li><a href="/docs/kernel/using/audit/">The exposure map</a></li><li><a href="/docs/kernel/using/linux-box/">Run a program in a box</a></li><li><a href="/docs/kernel/using/privacy-apps/">Privacy apps</a></li><li><a href="/docs/kernel/using/monero/">Monero wallet</a></li><li><a href="/docs/kernel/using/simplex/">SimpleX Chat</a></li><li><a href="/docs/kernel/using/darkfi/">DarkFi</a></li></ul></section>
+      <section class="kb-group"><h2>Hardware</h2><ul><li><a href="/docs/kernel/hardware/matrix/">Hardware support matrix</a></li><li><a href="/docs/kernel/hardware/report/">Reporting a machine</a></li><li><a href="/docs/kernel/hardware/coverage/">Hardware coverage map</a></li><li><a href="/docs/kernel/hardware/real-hardware-kit/">The real-hardware kit</a></li><li><a href="/docs/kernel/hardware/mainstream/">Mainstream hardware</a></li><li><a href="/docs/kernel/hardware/real-hardware-checklist/">The real-hardware checklist</a></li><li><a href="/docs/kernel/hardware/gpu/">GPUs: what NONOS drives today, and what comes next</a></li><li><a href="/docs/kernel/hardware/coverage-storage/">Coverage: Storage</a></li><li><a href="/docs/kernel/hardware/coverage-net/">Coverage: Wired Ethernet</a></li><li><a href="/docs/kernel/hardware/coverage-gpu/">Coverage: Graphics</a></li><li><a href="/docs/kernel/hardware/coverage-platform/">Coverage: Platform and IOMMU</a></li><li><a href="/docs/kernel/hardware/bring-up/">Bring-up plans</a></li><li><a href="/docs/kernel/hardware/booted/">Hardware support by class, and the gaps in order (2026-10-24)</a></li><li><a href="/docs/kernel/hardware/coverage-wifi/">Coverage: Wi-Fi</a></li><li><a href="/docs/kernel/hardware/coverage-usb/">Coverage: USB</a></li><li><a href="/docs/kernel/hardware/coverage-audio/">Coverage: Audio</a></li><li><a href="/docs/kernel/hardware/coverage-input/">Coverage: Input, EC and battery</a></li><li><a href="/docs/kernel/hardware/platform-ids/">Platform controller ids</a></li><li><a href="/docs/kernel/hardware/procedure-gop/">Procedure: the firmware framebuffer (GOP) on a real machine</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel</h2><ul><li><a href="/docs/kernel/kernel/">The kernel</a></li><li><a href="/docs/kernel/kernel/boot-handoff/">Boot handoff</a></li><li><a href="/docs/kernel/kernel/memory-and-paging/">Memory and paging</a></li><li><a href="/docs/kernel/kernel/scheduler-and-smp/">Scheduler and SMP</a></li><li><a href="/docs/kernel/kernel/syscalls/">System calls</a></li><li><a href="/docs/kernel/kernel/capabilities/">Capabilities</a></li><li><a href="/docs/kernel/kernel/ipc/">IPC</a></li><li><a href="/docs/kernel/kernel/processes-and-spawn/">Processes and capsule spawn</a></li><li><a href="/docs/kernel/kernel/iommu/">IOMMU</a></li><li><a href="/docs/kernel/kernel/hardware-broker/">The hardware broker</a></li><li><a href="/docs/kernel/kernel/frame-allocator/">Frame allocator</a></li><li><a href="/docs/kernel/kernel/futex/">Futex</a></li><li><a href="/docs/kernel/kernel/timers/">Timers and clocks</a></li><li><a href="/docs/kernel/kernel/logging/">Kernel logging</a></li><li><a href="/docs/kernel/kernel/panic-and-boot-stop/">Panic and boot stop</a></li><li><a href="/docs/kernel/kernel/pci-and-acpi/">PCI and ACPI</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel internals</h2><ul><li><a href="/docs/kernel/internals/">Kernel internals: the source map</a></li><li><a href="/docs/kernel/internals/crypto/">crypto</a></li><li><a href="/docs/kernel/internals/security/">security</a></li><li><a href="/docs/kernel/internals/capabilities/">capabilities</a></li><li><a href="/docs/kernel/internals/fs/">fs</a></li><li><a href="/docs/kernel/internals/ipc/">ipc</a></li><li><a href="/docs/kernel/internals/arch/">arch</a></li><li><a href="/docs/kernel/internals/hardware/">hardware, bus and drivers</a></li><li><a href="/docs/kernel/internals/memory/">memory</a></li><li><a href="/docs/kernel/internals/boot/">boot and entry</a></li><li><a href="/docs/kernel/internals/kernel-core/">kernel_core</a></li><li><a href="/docs/kernel/internals/process/">process, sched, smp and context</a></li><li><a href="/docs/kernel/internals/interrupts/">interrupts</a></li><li><a href="/docs/kernel/internals/syscall/">syscall and usercopy</a></li><li><a href="/docs/kernel/internals/elf/">elf</a></li><li><a href="/docs/kernel/internals/services/">services</a></li><li><a href="/docs/kernel/internals/userspace/">userspace</a></li><li><a href="/docs/kernel/internals/support/">sys, time and log</a></li></ul></section>
+      <section class="kb-group"><h2>Security</h2><ul><li><a href="/docs/kernel/security/">Security</a></li><li><a href="/docs/kernel/security/protections-and-limits/">Protections and limits</a></li><li><a href="/docs/kernel/security/boot-chain-and-signatures/">Boot chain and signatures</a></li><li><a href="/docs/kernel/security/stark-attestation/">STARK attestation</a></li><li><a href="/docs/kernel/security/rollback-protection/">Rollback protection</a></li><li><a href="/docs/kernel/security/measured-boot-and-tpm/">Measured boot and the TPM</a></li><li><a href="/docs/kernel/security/capsule-isolation/">Capsule isolation</a></li><li><a href="/docs/kernel/security/device-secrets-and-keys/">Device secrets and keys</a></li><li><a href="/docs/kernel/security/randomness-and-cryptography/">Randomness and cryptography</a></li><li><a href="/docs/kernel/security/tls-and-certificates/">TLS and certificate trust</a></li><li><a href="/docs/kernel/security/anonymity-transports/">How the Nym and Anyone transports are built</a></li><li><a href="/docs/kernel/security/checking-the-claims/">Checking the security claims yourself</a></li><li><a href="/docs/kernel/security/reporting-a-vulnerability/">Reporting a vulnerability</a></li><li><a href="/docs/kernel/security/privacy-guarantees/">Privacy guarantees</a></li><li><a href="/docs/kernel/security/checking-the-claims-attestation-proofs/">Attestation proofs verify, and altered ones are refused</a></li><li><a href="/docs/kernel/security/privacy/">Privacy: every way off the machine</a></li><li><a href="/docs/kernel/security/service-names/">Service names</a></li><li><a href="/docs/kernel/security/audits/drivers/">Driver audit, 2026-10-11</a></li></ul></section>
+      <section class="kb-group"><h2>nsh: the attested shell</h2><ul><li><a href="/docs/kernel/nsh/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire/">nsh/1 wire format</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire-session/">nsh/1 session frames</a></li><li><a href="/docs/kernel/nsh/nsh-v1-attest/">nsh/1 host attestation</a></li><li><a href="/docs/kernel/nsh/nonosatt-v5/">NONOSATT version 5</a></li><li><a href="/docs/kernel/nsh/nsh-v1-roles/">nsh/1 roles and grants</a></li><li><a href="/docs/kernel/nsh/nsh-v1-record/">nsh/1 session record</a></li><li><a href="/docs/kernel/nsh/nsh-v1-refusals/">nsh/1 refusals</a></li><li><a href="/docs/kernel/nsh/nsh-server-runbook/" aria-current="page">nsh in the server profile: the runbook</a></li><li><a href="/docs/kernel/nsh/nsh-front-devkit/">nsh.front / nsh.attest: the in-guest nsh/1 host</a></li><li><a href="/docs/kernel/nsh/nsh-vps-runbook/">nsh on a NØNOS guest: the runbook</a></li></ul></section>
+      <section class="kb-group"><h2>Drivers</h2><ul><li><a href="/docs/kernel/drivers/">Drivers</a></li><li><a href="/docs/kernel/drivers/storage/">Storage drivers</a></li><li><a href="/docs/kernel/drivers/broker-api/">Broker API</a></li><li><a href="/docs/kernel/drivers/writing-a-driver/">Writing a driver</a></li><li><a href="/docs/kernel/drivers/platform/">Platform</a></li><li><a href="/docs/kernel/drivers/display/">Display</a></li><li><a href="/docs/kernel/drivers/audio/">Audio: Intel HD Audio</a></li><li><a href="/docs/kernel/drivers/input/">Input drivers</a></li><li><a href="/docs/kernel/drivers/usb/">USB and the xHCI host controller</a></li><li><a href="/docs/kernel/drivers/wifi/">Wi-Fi drivers</a></li><li><a href="/docs/kernel/drivers/ethernet/">Ethernet drivers</a></li></ul></section>
+      <section class="kb-group"><h2>Userland</h2><ul><li><a href="/docs/kernel/userland/">Userland</a></li><li><a href="/docs/kernel/userland/manifests-and-capabilities/">Manifests and capabilities</a></li><li><a href="/docs/kernel/userland/libc/">libc and the Rust runtimes</a></li><li><a href="/docs/kernel/userland/writing-an-app/">Writing an app</a></li><li><a href="/docs/kernel/userland/shipping-an-app/">Shipping an app</a></li><li><a href="/docs/kernel/userland/signing-and-publisher-keys/">Signing and publisher keys</a></li><li><a href="/docs/kernel/userland/ipc-services/">IPC services</a></li><li><a href="/docs/kernel/userland/prove-job/">The prover job</a></li><li><a href="/docs/kernel/userland/linux-personality/">The Linux personality</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue/">The marketplace catalogue</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue-authentication/">Catalogue authentication</a></li></ul></section>
+      <section class="kb-group"><h2>ABI</h2><ul><li><a href="/docs/kernel/abi/">The ABI</a></li><li><a href="/docs/kernel/abi/capabilities/">Capabilities ABI</a></li><li><a href="/docs/kernel/abi/broker/">Broker</a></li><li><a href="/docs/kernel/abi/syscalls/">Syscalls</a></li><li><a href="/docs/kernel/abi/errors/">Errors</a></li><li><a href="/docs/kernel/abi/ipc/">IPC</a></li><li><a href="/docs/kernel/abi/driver_broker_abi/">Driver Broker ABI</a></li></ul></section>
+      <section class="kb-group"><h2>AgentProof</h2><ul><li><a href="/docs/kernel/agentproof/policy-format/">AgentProof box policies: the nonos-box 1 file</a></li><li><a href="/docs/kernel/agentproof/receipt/">AgentProof receipt v0: the format and the offline verifier</a></li><li><a href="/docs/kernel/agentproof/quickstart/">AgentProof quickstart: run an agent in a box and read what it tried</a></li><li><a href="/docs/kernel/agentproof/gauntlet/">The AgentProof Gauntlet: run an agent in a box on every change</a></li><li><a href="/docs/kernel/agentproof/receipt-verify/">The AgentProof receipt verifier</a></li></ul></section>
+      <section class="kb-group"><h2>Marketplace</h2><ul><li><a href="/docs/kernel/market/app-images/">App images: building and re-pinning one</a></li><li><a href="/docs/kernel/market/catalogue-boot-plan/">05: the boot plan for the 17 catalogue apps (0.9.3)</a></li></ul></section>
+      <section class="kb-group"><h2>Build</h2><ul><li><a href="/docs/kernel/build/">Build NONOS</a></li><li><a href="/docs/kernel/build/profiles/">Profiles</a></li><li><a href="/docs/kernel/build/reproducible-builds/">Reproducible builds</a></li><li><a href="/docs/kernel/build/sbom/">SBOM</a></li><li><a href="/docs/kernel/build/toolchain/">Toolchain</a></li><li><a href="/docs/kernel/build/host-tools/">Host tools</a></li><li><a href="/docs/kernel/build/ci/">CI</a></li><li><a href="/docs/kernel/build/nix-flake/">The Nix flake</a></li><li><a href="/docs/kernel/build/make-targets/">Make targets</a></li><li><a href="/docs/kernel/build/seal/">The seal</a></li><li><a href="/docs/kernel/build/reproduce-the-proofs/">Reproduce the proofs</a></li><li><a href="/docs/kernel/build/dev-mirror/">The development mirror</a></li><li><a href="/docs/kernel/build/feature-inventory/">Features: what the default image carries, and what it does not</a></li></ul></section>
+      <section class="kb-group"><h2>Release notes</h2><ul><li><a href="/docs/kernel/release/0.9.3/">NONOS 0.9.3 release notes</a></li><li><a href="/docs/kernel/release/0.9.2/">NONOS 0.9.2 release notes</a></li><li><a href="/docs/kernel/release/0.9.3.5/">NØNOS 0.9.3.5 (development state, BETA)</a></li><li><a href="/docs/kernel/release/nonos-harden/">nonos-harden: one GO or NO-GO before an image touches a machine</a></li></ul></section>
+      <section class="kb-group"><h2>Contributing</h2><ul><li><a href="/docs/kernel/contributing/">Contributing to NONOS</a></li><li><a href="/docs/kernel/contributing/tests-and-proofs/">Tests and proofs</a></li><li><a href="/docs/kernel/contributing/code-style/">Code style</a></li><li><a href="/docs/kernel/contributing/commits/">Commits</a></li><li><a href="/docs/kernel/contributing/review/">Review</a></li><li><a href="/docs/kernel/contributing/code-style-ui-copy/">Code style: UI copy</a></li></ul></section>
+      <section class="kb-group"><h2>Architectures</h2><ul><li><a href="/docs/kernel/architectures/">Architectures</a></li><li><a href="/docs/kernel/architectures/x86_64/">x86_64</a></li><li><a href="/docs/kernel/architectures/aarch64/">aarch64</a></li><li><a href="/docs/kernel/architectures/riscv64/">riscv64</a></li><li><a href="/docs/kernel/architectures/platform-state/">Platform state: CPU architectures, many cores, GPU</a></li></ul></section>
+    </div>
+  </aside>
+  <div class="kb-scrim" aria-hidden="true"></div>
+  <main class="kb-main" id="kb-content">
+  <article class="kb-article" id="top">
+    <nav class="kb-crumbs" aria-label="Where this page is"><a href="/docs/">Documentation</a><i>/</i><span>nsh: the attested shell</span></nav>
+    <h1 class="kb-title">nsh in the server profile: the runbook</h1>
+    <p class="kb-lede">This runbook covers a NØNOS image that serves nsh/1 for real.</p>
+    <div class="kb-meta">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>10 min read</span>
+      <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/nsh/nsh-server-runbook.md" target="_blank" rel="noopener" title="The page as committed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M2 12h6.5M15.5 12H22"/></svg>637b04b</a>
+      <a href="https://github.com/NON-OS/microkernel/edit/main/docs/nsh/nsh-server-runbook.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a>
+    </div>
+    <details class="kb-toc-m"><summary>On this page</summary><ol><li class="l2"><a href="#1-what-ships-and-where-the-keys-live">1. What ships, and where the keys live</a></li><li class="l2"><a href="#2-the-seal">2. The seal</a></li><li class="l2"><a href="#3-first-boot-of-a-machine">3. First boot of a machine</a></li><li class="l3"><a href="#no-tpm">No TPM</a></li><li class="l3"><a href="#a-new-kernel-or-firmware">A new kernel or firmware</a></li><li class="l2"><a href="#4-enrol-the-machine-operator-off-the-machine">4. Enrol the machine (operator, off the machine)</a></li><li class="l2"><a href="#5-the-machines-records">5. The machine&#x27;s records</a></li><li class="l2"><a href="#6-the-development-twin-test-image">6. The development twin (test image)</a></li><li class="l2"><a href="#7-what-the-client-says">7. What the client says</a></li><li class="l2"><a href="#8-what-has-been-run">8. What has been run</a></li></ol></details>
+    <div class="kb-prose">
+<p>This runbook covers a NØNOS image that serves nsh/1 for real: the <code>standard</code> profile, which carries the nsh capsules, or the <code>server</code> profile, which is the same system, sealed with the release keys like every other release image, and the operator's steps to enrol each machine that boots it. The development twin of the same profile is the test image (section 6); it uses throwaway keys only.</p>
+<h2 id="1-what-ships-and-where-the-keys-live" class="kb-h">1. What ships, and where the keys live<a class="kb-anchor" href="#1-what-ships-and-where-the-keys-live" aria-label="Link to this section">#</a></h2>
+<p>The <code>server</code> profile (<code>tools/nix/config.nix</code>) is the <code>standard</code> system with <code>nonos-server</code>, which turns on both nsh capsules:</p>
+<ul>
+<li><strong>nsh.front</strong> holds CoreExec, Network, IPC and Memory, and nothing else. It listens on TCP 2222 while the chosen network is Direct, never through Nym or Anyone, and drives <code>nsh_server</code> for one connection at a time. It holds <strong>no host secret</strong> and compiles no identity in: there is no <code>include_bytes!</code> in it and no identity directory beside it.</li>
+<li><strong>nsh.attest</strong> holds CoreExec, IPC, Memory, Crypto, FileSystem and AttestRead, and <strong>not</strong> Network. It answers nsh.front alone (the pid the kernel bound the <code>nsh.front</code> name to). It quotes the TPM for each handshake, as before; it holds the host's hybrid keys and signs for nsh.front; and it reads the machine's own records for each connection.</li>
+</ul>
+<p>The keys sit in nsh.attest rather than in a third capsule. The split the kernel enforces is that no process holding Network is quoted to; the host keys need the same rule, since a process that reaches the network and holds the keys could carry them away. nsh.attest already holds no Network and already answers only nsh.front, so the keys join the one capsule whose answers are bound to the handshake anyway: the signature over the transcript and the quote over the same transcript come from the same place. A separate nsh.keys would add a capsule, a trust set and an IPC hop without narrowing anything: a process that took over either capsule could already answer as the host for as long as it ran, and neither can reach the network. nsh.front can ask nsh.attest to sign a 64-byte digest; it can never read the keys.</p>
+<p>The desktop profiles (<code>standard</code>, <code>hardened</code>, <code>airgapped</code>, <code>qemu</code>, <code>core</code>) refuse both capsules: <code>tools/nix/config.nix</code> refuses the features beside a release loader without <code>nonos-server</code>, and the kernel refuses them at compile time (<code>src/lib.rs</code>). <code>make check-nsh-release-refused</code> proves both directions: each nsh feature refused in a production and a release kernel without <code>nonos-server</code>, both allowed with it, both allowed in a development twin, and nsh.front refused without nsh.attest.</p>
+<h2 id="2-the-seal" class="kb-h">2. The seal<a class="kb-anchor" href="#2-the-seal" aria-label="Link to this section">#</a></h2>
+<p>The build has no input that is an uncommitted secret. The nsh capsules build from committed files alone, so the seal's build of every capsule runs with no identity file present.</p>
+<ol type="1">
+<li><code>tools/nix/capsules.json</code> lists 168 release capsules (<code>dev_only</code> false), nsh-attest and nsh-front among them; the two left <code>dev_only</code> are shield-vectors and attack, which the release filter keeps out.</li>
+<li>One run seals the profile: <code>make seal PROFILE=server</code>. It signs every release capsule with Ed25519 and ML-DSA-65 and STARK-enrols it, nsh.front and nsh.attest with the rest, and writes their trust sets under <code>nonos-data/trust/capsules/</code> (<code>nsh_front.*</code>, <code>nsh_attest.*</code>).</li>
+<li>Once those trust sets are committed, take <code>nsh-attest</code> and <code>nsh-front</code> out of <code>scripts/baselines/unsealed.txt</code> and out of the unsealed list in <code>docs/build/feature-inventory.md</code>: <code>scripts/check_release_trust.py</code> fails while a sealed slug is still listed.</li>
+<li><code>make build PROFILE=server</code> writes <code>receipts/server.json</code>.</li>
+</ol>
+<p>Nothing here touches a key the seal does not already hold. No host key, enrolment, role table or revocation list is an input of the build or a byte of the image.</p>
+<h2 id="3-first-boot-of-a-machine" class="kb-h">3. First boot of a machine<a class="kb-anchor" href="#3-first-boot-of-a-machine" aria-label="Link to this section">#</a></h2>
+<p>Boot the image on a machine with a TPM 2.0, firmware or discrete (a vTPM under QEMU: <code>--tpm</code>).</p>
+<ol type="1">
+<li><p>Walk first-boot setup. Choose <strong>Direct</strong> on the network step, and a mode that keeps state: the host keys are kept in the store only once setup has chosen to keep.</p></li>
+<li><p>nsh.attest makes the host keys on the machine: an Ed25519 seed and an ML-DSA-65 key pair from the kernel's generator. It seals them under the TPM's machine key, derived under a label bound to nsh.attest's own namespace (<code>capsule_nsh_attest/src/keys/label.rs</code>), so no other capsule can derive the key that opens them, and keeps the sealed file at <code>/nonos/nsh/host.keys</code>. Nothing is ever written in the clear. Until the store keeps what is written, the keys are held in memory and kept as soon as it does, so the keys the operator enrols are the ones kept.</p></li>
+<li><p>Once the keys are kept and the machine holds no enrolment, nsh.attest writes the <strong>enrolment request</strong> under <code>/nonos/nsh</code>:</p>
+<ul>
+<li><code>host.public</code>: the host keys, the Ed25519 key then the ML-DSA-65 key (1984 bytes), as <code>nsh-enrol --host-keys</code> reads them;</li>
+<li><code>enrol.nonce</code>: a nonce from the kernel's generator, in hex;</li>
+<li><code>enrol.doc</code>: the kernel's NONOSATT v5 document, quoted by the TPM over <code>SHA-256("nsh-enrol challenge\0" || nonce || H(host keys))</code>, the challenge <code>nsh-enrol challenge</code> computes.</li>
+</ul>
+<p>So one image enrols on any number of machines: each makes its own keys and its own request.</p></li>
+<li><p>Until it is enrolled, nsh.front turns every connection away before keys with <code>UNENROLLED</code>, and the client says so (section 7).</p></li>
+</ol>
+<p>On a development twin every step is said on the serial line, with the host key id (SHA-256 of <code>host.public</code>), for example:</p>
+<div class="kb-code"><div class="kb-code-bar"><span>text</span><button class="kb-copy" type="button">Copy</button></div><pre><code>[NSH-ATTEST] host keys made on this machine at first boot, sealed to the TPM and kept, key id 3f0c...
+[NSH-ATTEST] enrolment request written to /nonos/nsh: host.public, enrol.nonce, enrol.doc, key id 3f0c...
+[NSH-FRONT] turned away: not enrolled, /nonos/nsh holds no enrol roles roles.anchor revocations</code></pre></div>
+<p>A release image writes no capsule line to the serial console; the client is told the refusal instead.</p>
+<h3 id="no-tpm" class="kb-h">No TPM<a class="kb-anchor" href="#no-tpm" aria-label="Link to this section">#</a></h3>
+<p>With no TPM (QEMU with no vTPM, most development machines), nsh.attest makes no keys, claims no attestation and fakes nothing: the machine key call answers that there is no TPM, and nsh.attest says so once:</p>
+<div class="kb-code"><div class="kb-code-bar"><span>text</span><button class="kb-copy" type="button">Copy</button></div><pre><code>[NSH-ATTEST] no TPM: no host keys and no attestation; nsh serves no one</code></pre></div>
+<p>nsh.front turns every connection away with <code>UNATTESTED</code>.</p>
+<h3 id="a-new-kernel-or-firmware" class="kb-h">A new kernel or firmware<a class="kb-anchor" href="#a-new-kernel-or-firmware" aria-label="Link to this section">#</a></h3>
+<p>The machine key belongs to the boot state. After an update that changes it, the sealed keys no longer open: nsh.attest sets them aside as <code>/nonos/nsh/host.keys.prev</code>, makes new keys, and writes a new request. Enrol the machine again (section 4); the old certificate names the old keys and PCRs, and the client refuses it.</p>
+<h2 id="4-enrol-the-machine-operator-off-the-machine" class="kb-h">4. Enrol the machine (operator, off the machine)<a class="kb-anchor" href="#4-enrol-the-machine-operator-off-the-machine" aria-label="Link to this section">#</a></h2>
+<p>Copy the three request files off the machine (the Files app, or the Terminal, onto removable media). On the operator's own machine, with <code>tools/nsh-enrol</code>:</p>
+<div class="kb-code"><div class="kb-code-bar"><span>text</span><button class="kb-copy" type="button">Copy</button></div><pre><code>nsh-enrol inspect --doc enrol.doc
+nsh-enrol body --doc enrol.doc --nonce "$(cat enrol.nonce)" --ak AK_HEX \
+    --host-keys host.public --host NAME --fleet FLEET_HEX \
+    --loader LOADER_HEX [--boot-app HEX ...] --days N \
+    --authority authority.public --out body
+nsh-enrol sign --body body --expect BODY_SHA256 --key authority.secret --out enrol</code></pre></div>
+<p><code>inspect</code> prints the attestation key the TPM quoted with. Pass <code>body</code> only an AK the registrar activated against the machine's EK (<code>src/security/tpm/enroll</code>, <code>activate_credential</code>); <code>nsh-enrol</code> checks the quote, the binding to these host keys and the event log, not that the AK is the TPM's own. The nonce is the machine's: the document is as fresh as the machine's first boot, and it names exactly the keys in <code>host.public</code>.</p>
+<h2 id="5-the-machines-records" class="kb-h">5. The machine's records<a class="kb-anchor" href="#5-the-machines-records" aria-label="Link to this section">#</a></h2>
+<p>nsh.attest reads four files from <code>/nonos/nsh</code> for <strong>every</strong> connection and hands them to nsh.front, which checks them before it serves:</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>file</th>
+<th>what</th>
+<th>made by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>enrol</code></td>
+<td>the machine's <code>nsh-enrol/1</code> certificate</td>
+<td><code>nsh-enrol sign</code> (section 4)</td>
+</tr>
+<tr>
+<td><code>roles</code></td>
+<td>the signed role table (<code>nsh-policy/1</code>)</td>
+<td><code>nsh-roles table</code></td>
+</tr>
+<tr>
+<td><code>roles.anchor</code></td>
+<td>the key id the table is pinned under: the hex <code>nsh-roles table</code> prints, or the 32 bytes raw</td>
+<td><code>nsh-roles table</code></td>
+</tr>
+<tr>
+<td><code>revocations</code></td>
+<td>the signed revocation list (<code>nsh-revoke/1</code>)</td>
+<td><code>nsh-roles revoke</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Put them on the machine as the request came off it. Each is signed or pinned data: a file that does not open is refused, never trusted.</p>
+<p><strong>Freshness.</strong> The role table says how long a revocation list is trusted (<code>revocation_max_age_ms</code>, at most one day). The rule is applied to the list the machine holds, at each login, against the machine's clock: a stale list refuses every login <code>REVOCATION_STALE</code> until a fresh one is put in place. The image itself never ages, since it carries no list: refresh <code>/nonos/nsh/revocations</code> with <code>nsh-roles revoke</code> within the table's age, and the next login reads it, with no reboot.</p>
+<p><strong>Rollback.</strong> nsh.front keeps the newest table serial and list issue time it has served under this boot, and turns away a table or list older than either (<code>capsule_nsh_front/src/marks.rs</code>). Across a reboot the freshness rule keeps an old list out.</p>
+<h2 id="6-the-development-twin-test-image" class="kb-h">6. The development twin (test image)<a class="kb-anchor" href="#6-the-development-twin-test-image" aria-label="Link to this section">#</a></h2>
+<p>Build the profile's development twin with the scratch keys CI uses, in the copy under <code>target/dev/tree</code>; it is a test artifact, never committed, never signed with release keys, never sealed:</p>
+<div class="kb-code"><div class="kb-code-bar"><span>text</span><button class="kb-copy" type="button">Copy</button></div><pre><code>nix develop --command python3 tools/nonos-dev-image --profile server --offline</code></pre></div>
+<p>or any profile's twin with <code>--nsh</code>, which adds the two capsules. With <code>--nsh</code>, <code>nsh-devkit</code> writes a development machine's records to <code>target/dev/nsh-records</code> (<code>roles</code>, <code>roles.anchor</code>, <code>revocations</code>) and the client files to <code>target/dev/nsh-client</code>; given the machine's request (<code>--nsh-request DIR --nsh-loader HEX</code>), it also writes the <code>enrol</code> for that machine's own keys. Nothing goes into the image.</p>
+<p>Boot it with a vTPM and the 127.0.0.1-only forward; <code>tools/nonos-drive</code> attaches the software TPM itself and walks setup by its steps:</p>
+<div class="kb-code"><div class="kb-code-bar"><span>text</span><button class="kb-copy" type="button">Copy</button></div><pre><code>tools/nonos-drive --image target/dev/tree/target/release/server-dev/nonos.img \
+    --out target/dev/drive --qemu-arg=--forward --qemu-arg=2222:2222 --steps FILE</code></pre></div>
+<p>A development twin admits its capsules on their Merkle path alone, so the client refuses it at PCR 14 (<code>[Host(Attest(PathOnly))]</code>) before any credential is sent, as <code>nsh-vps-runbook.md</code> describes. A sealed server image's capsules are vendor-admitted, and the same client passes that check with no exception for path-only capsules.</p>
+<h2 id="7-what-the-client-says" class="kb-h">7. What the client says<a class="kb-anchor" href="#7-what-the-client-says" aria-label="Link to this section">#</a></h2>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>the host</th>
+<th><code>nsh</code> says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>has no TPM</td>
+<td><code>the host turned the connection away: it has no TPM to attest with, so it serves no one; boot it with a TPM (a vTPM under QEMU)</code></td>
+</tr>
+<tr>
+<td>holds no enrolment or role table, or ones that do not open</td>
+<td><code>the host turned the connection away: it holds no enrolment certificate or role table yet; enrol the machine with nsh-enrol and put its records under /nonos/nsh</code></td>
+</tr>
+<tr>
+<td>nsh.attest did not answer now</td>
+<td><code>it is serving all the sessions it takes; try again later</code></td>
+</tr>
+<tr>
+<td>holds a stale revocation list</td>
+<td><code>the host refused the login: its own revocation list is out of date; ...</code></td>
+</tr>
+<tr>
+<td>is a development twin</td>
+<td><code>refused the host before sending any credential: PCR 14 holds capsules admitted on their path alone ...</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Each ends with the refusal's name in brackets and exit status 255.</p>
+<p>Implemented in: <code>userland/capsule_nsh_attest/src/keys/</code>, <code>userland/capsule_nsh_attest/src/request.rs</code>, <code>userland/capsule_nsh_attest/src/records.rs</code>, <code>userland/capsule_nsh_front/src/host.rs</code>, <code>userland/capsule_nsh_front/src/session.rs</code>, <code>userland/capsule_nsh_front/src/unready.rs</code>, <code>userland/nsh_front_wire/src/records.rs</code>.</p>
+<h2 id="8-what-has-been-run" class="kb-h">8. What has been run<a class="kb-anchor" href="#8-what-has-been-run" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>The development twin on a guest (done, under TCG), 2026-11-06.</strong> The image <code>tools/nonos-dev-image --profile server --nsh --offline</code> from the release tree, every capsule built from committed files with no identity file present; booted by <code>tools/nonos-drive</code> with a software TPM, 4 CPUs, 8 GiB and <code>--forward 2222:2222</code> (QEMU ran <code>hostfwd=tcp:127.0.0.1:2222-:2222</code>); setup walked by keys, Amnesic, the route Direct (the review read <code>Network: direct</code>). The serial line read <code>[SPAWN] name=nsh.attest ... caps=0x0000000080000179</code> and <code>[SPAWN] name=nsh.front ... caps=0x000000000000011D</code>, both <code>[ZK-ATTEST] ok ... vendor</code>, then <code>[NSH-ATTEST] host keys made on this machine, sealed to the TPM; this boot keeps nothing yet, so they are kept once it does, key id 108d3b44...</code>. The store had not settled at the first ask, and nsh.attest said so and asked again. <code>nsh</code> against 127.0.0.1:2222 exited 255 with <code>the host turned the connection away: it holds no enrolment certificate or role table yet; enrol the machine with nsh-enrol and put its records under /nonos/nsh [Aborted(Unenrolled)]</code>, and the guest said <code>[NSH-FRONT] turned away: not enrolled, /nonos/nsh holds no enrol roles roles.anchor revocations</code>. Three connections back to back were each answered in about 20 ms, and <code>nsh-probe</code> was turned away the same way. An amnesic boot keeps nothing, so its keys stay in memory and no request is written; a machine that keeps state writes it once setup has chosen to keep.</li>
+<li><strong>Not run on a guest:</strong> a machine that keeps state, its request taken off and its records put back, and a login that runs commands. The second needs the sealed server image, whose capsules are vendor-admitted; a development twin is refused at PCR 14 by design. On the host the same path is proved: <code>nsh_server_proofs</code> <code>devkit_cli</code> logs the real client in over TCP with records and keys made as the machine makes them.</li>
+</ul>
+    </div>
+    <nav class="kb-pager" aria-label="Previous and next page"><a class="kb-pg prev" href="/docs/kernel/nsh/nsh-v1-refusals/" rel="prev"><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Previous</small><b>nsh/1 refusals</b></a><a class="kb-pg next" href="/docs/kernel/nsh/nsh-front-devkit/" rel="next"><small>Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small><b>nsh.front / nsh.attest: the in-guest nsh/1 host</b></a></nav>
+    <footer class="kb-foot">
+      <p>Documentation for NØNOS 0.9.3.5. Rendered from <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/nsh/nsh-server-runbook.md" target="_blank" rel="noopener">docs/nsh/nsh-server-runbook.md</a> in NON-OS/microkernel at commit
+      <code>637b04b</code>, 2026-11-08. Where a page and the code disagree, the code is what runs.</p>
+    </footer>
+  </article>
+  <aside class="kb-toc" aria-label="On this page"><div class="kb-toc-in"><p>On this page</p><ol><li class="l2"><a href="#1-what-ships-and-where-the-keys-live">1. What ships, and where the keys live</a></li><li class="l2"><a href="#2-the-seal">2. The seal</a></li><li class="l2"><a href="#3-first-boot-of-a-machine">3. First boot of a machine</a></li><li class="l3"><a href="#no-tpm">No TPM</a></li><li class="l3"><a href="#a-new-kernel-or-firmware">A new kernel or firmware</a></li><li class="l2"><a href="#4-enrol-the-machine-operator-off-the-machine">4. Enrol the machine (operator, off the machine)</a></li><li class="l2"><a href="#5-the-machines-records">5. The machine&#x27;s records</a></li><li class="l2"><a href="#6-the-development-twin-test-image">6. The development twin (test image)</a></li><li class="l2"><a href="#7-what-the-client-says">7. What the client says</a></li><li class="l2"><a href="#8-what-has-been-run">8. What has been run</a></li></ol><div class="kb-toc-acts"><a href="https://github.com/NON-OS/microkernel/edit/main/docs/nsh/nsh-server-runbook.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a><a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Back to top</a></div></div></aside>
+</main>
+</div>
+<div class="kb-search" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="kb-search-box">
+    <label class="kb-search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" placeholder="Search every page" autocomplete="off" spellcheck="false" aria-label="Search every page"><kbd>esc</kbd></label>
+    <div class="kb-results" role="listbox"></div>
+    <p class="kb-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></p>
+  </div>
+</div>
+<div class="kb-lightbox" hidden><button class="kb-icon kb-lb-close" type="button" aria-label="Close">×</button><div class="kb-lb-in"></div></div>
+</body>
+</html>

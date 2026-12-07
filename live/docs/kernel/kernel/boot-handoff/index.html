@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en" data-v="202610102033">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Boot handoff and kernel init · NØNOS documentation</title>
+<meta name="description" content="Then Boot handoff, Memory and paging, Scheduler and SMP and System calls.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/img/favicon.svg?v=202610102033" type="image/svg+xml">
+<link rel="canonical" href="https://nonos.software/docs/kernel/kernel/boot-handoff/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NØNOS">
+<meta property="og:title" content="Boot handoff and kernel init">
+<meta property="og:description" content="Then Boot handoff, Memory and paging, Scheduler and SMP and System calls.">
+<meta property="og:url" content="https://nonos.software/docs/kernel/kernel/boot-handoff/">
+<meta property="og:image" content="https://nonos.software/assets/art/nonos-racks-og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/GeistVariable.woff2?v=202610102033" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/kdocs.css?v=202610102033">
+<script type="module" src="/js/app/kdocs.js?v=202610102033"></script>
+</head>
+<body class="kb">
+<a class="kb-skip" href="#kb-content">Skip to the page</a>
+<div class="kb-progress" aria-hidden="true"><i></i></div>
+<header class="kb-top">
+  <button class="kb-icon kb-menu" type="button" aria-label="Open the contents" aria-controls="kb-nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="kb-brand" href="/" aria-label="NØNOS home"><svg class="kb-mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></a>
+  <span class="kb-slash" aria-hidden="true">/</span>
+  <a class="kb-set" href="/docs/">Documentation</a>
+  <nav class="kb-sets" aria-label="Documentation sets">
+    <a href="/docs/" class="on">Kernel</a>
+    <a href="/docs/zkolang/">zKølang</a>
+    <a href="/papers/">Papers</a>
+  </nav>
+  <button class="kb-find" type="button" aria-label="Search the documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Search the docs</span><kbd>⌘K</kbd></button>
+  <a class="kb-icon kb-gh" href="https://github.com/NON-OS/microkernel/tree/main/docs" target="_blank" rel="noopener" aria-label="The documentation on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+  <a class="kb-get" href="/download/">Get 0.9.3.5</a>
+</header>
+<div class="kb-shell">
+  <aside class="kb-nav" id="kb-nav" aria-label="Every page">
+    <div class="kb-nav-in">
+      <a class="kb-home" href="/docs/">Where to start</a>
+      <section class="kb-group"><h2>Start here</h2><ul><li><a href="/docs/kernel/readme-where-to-start/">Where to start</a></li><li><a href="/docs/kernel/readme-a-security-reviewer/">A security reviewer</a></li><li><a href="/docs/kernel/readme-what-nonos-is/">What NONOS is</a></li><li><a href="/docs/kernel/readme-using-nonos/">Using NONOS</a></li><li><a href="/docs/kernel/readme-kernel/">Kernel</a></li><li><a href="/docs/kernel/readme-drivers/">Drivers</a></li><li><a href="/docs/kernel/readme-userland/">Userland</a></li><li><a href="/docs/kernel/readme-architectures/">Architectures</a></li></ul></section>
+      <section class="kb-group"><h2>What NONOS is</h2><ul><li><a href="/docs/kernel/overview/">The NONOS overview</a></li><li><a href="/docs/kernel/overview/glossary/">Glossary</a></li><li><a href="/docs/kernel/overview/mission/">Mission</a></li><li><a href="/docs/kernel/overview/architecture/">Architecture</a></li><li><a href="/docs/kernel/overview/design-principles/">Design principles</a></li><li><a href="/docs/kernel/overview/threat-model/">Threat model</a></li><li><a href="/docs/kernel/overview/faq/">FAQ</a></li><li><a href="/docs/kernel/overview/proving-the-kernel/">Proving the NØNOS kernel core in Lean</a></li><li><a href="/docs/kernel/overview/decisions/">Design decisions</a></li><li><a href="/docs/kernel/overview/diagrams/">Diagrams</a></li></ul></section>
+      <section class="kb-group"><h2>Install</h2><ul><li><a href="/docs/kernel/install/">Installing NONOS</a></li><li><a href="/docs/kernel/install/requirements/">Requirements</a></li><li><a href="/docs/kernel/install/get-an-image/">Get an image</a></li><li><a href="/docs/kernel/install/usb-stick/">Write a USB stick</a></li><li><a href="/docs/kernel/install/boot-modes/">Boot modes</a></li><li><a href="/docs/kernel/install/first-boot/">First boot</a></li><li><a href="/docs/kernel/install/install-to-disk/">Install to disk</a></li><li><a href="/docs/kernel/install/troubleshooting/">Troubleshooting</a></li><li><a href="/docs/kernel/install/update/">Update</a></li><li><a href="/docs/kernel/install/recovery/">Recovery</a></li></ul></section>
+      <section class="kb-group"><h2>Using NONOS</h2><ul><li><a href="/docs/kernel/using/">Using NONOS</a></li><li><a href="/docs/kernel/using/privacy-network/">Privacy networks</a></li><li><a href="/docs/kernel/using/wifi-and-networking/">Wi-Fi and networking</a></li><li><a href="/docs/kernel/using/desktop/">The desktop</a></li><li><a href="/docs/kernel/using/files/">Files</a></li><li><a href="/docs/kernel/using/apps/">Everyday apps</a></li><li><a href="/docs/kernel/using/settings/">Settings</a></li><li><a href="/docs/kernel/using/browser/">The Browser</a></li><li><a href="/docs/kernel/using/terminal/">Terminal</a></li><li><a href="/docs/kernel/using/command-line-tools/">Command-line tools</a></li><li><a href="/docs/kernel/using/linux-programs/">Linux programs</a></li><li><a href="/docs/kernel/using/local-ai/">Local model</a></li><li><a href="/docs/kernel/using/wallet/">Wallet</a></li><li><a href="/docs/kernel/using/marketplace/">Marketplace</a></li><li><a href="/docs/kernel/using/audio/">Sound and media</a></li><li><a href="/docs/kernel/using/keyboard-layouts/">Keyboard layouts</a></li><li><a href="/docs/kernel/using/audit/">The exposure map</a></li><li><a href="/docs/kernel/using/linux-box/">Run a program in a box</a></li><li><a href="/docs/kernel/using/privacy-apps/">Privacy apps</a></li><li><a href="/docs/kernel/using/monero/">Monero wallet</a></li><li><a href="/docs/kernel/using/simplex/">SimpleX Chat</a></li><li><a href="/docs/kernel/using/darkfi/">DarkFi</a></li></ul></section>
+      <section class="kb-group"><h2>Hardware</h2><ul><li><a href="/docs/kernel/hardware/matrix/">Hardware support matrix</a></li><li><a href="/docs/kernel/hardware/report/">Reporting a machine</a></li><li><a href="/docs/kernel/hardware/coverage/">Hardware coverage map</a></li><li><a href="/docs/kernel/hardware/real-hardware-kit/">The real-hardware kit</a></li><li><a href="/docs/kernel/hardware/mainstream/">Mainstream hardware</a></li><li><a href="/docs/kernel/hardware/real-hardware-checklist/">The real-hardware checklist</a></li><li><a href="/docs/kernel/hardware/gpu/">GPUs: what NONOS drives today, and what comes next</a></li><li><a href="/docs/kernel/hardware/coverage-storage/">Coverage: Storage</a></li><li><a href="/docs/kernel/hardware/coverage-net/">Coverage: Wired Ethernet</a></li><li><a href="/docs/kernel/hardware/coverage-gpu/">Coverage: Graphics</a></li><li><a href="/docs/kernel/hardware/coverage-platform/">Coverage: Platform and IOMMU</a></li><li><a href="/docs/kernel/hardware/bring-up/">Bring-up plans</a></li><li><a href="/docs/kernel/hardware/booted/">Hardware support by class, and the gaps in order (2026-10-24)</a></li><li><a href="/docs/kernel/hardware/coverage-wifi/">Coverage: Wi-Fi</a></li><li><a href="/docs/kernel/hardware/coverage-usb/">Coverage: USB</a></li><li><a href="/docs/kernel/hardware/coverage-audio/">Coverage: Audio</a></li><li><a href="/docs/kernel/hardware/coverage-input/">Coverage: Input, EC and battery</a></li><li><a href="/docs/kernel/hardware/platform-ids/">Platform controller ids</a></li><li><a href="/docs/kernel/hardware/procedure-gop/">Procedure: the firmware framebuffer (GOP) on a real machine</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel</h2><ul><li><a href="/docs/kernel/kernel/">The kernel</a></li><li><a href="/docs/kernel/kernel/boot-handoff/" aria-current="page">Boot handoff</a></li><li><a href="/docs/kernel/kernel/memory-and-paging/">Memory and paging</a></li><li><a href="/docs/kernel/kernel/scheduler-and-smp/">Scheduler and SMP</a></li><li><a href="/docs/kernel/kernel/syscalls/">System calls</a></li><li><a href="/docs/kernel/kernel/capabilities/">Capabilities</a></li><li><a href="/docs/kernel/kernel/ipc/">IPC</a></li><li><a href="/docs/kernel/kernel/processes-and-spawn/">Processes and capsule spawn</a></li><li><a href="/docs/kernel/kernel/iommu/">IOMMU</a></li><li><a href="/docs/kernel/kernel/hardware-broker/">The hardware broker</a></li><li><a href="/docs/kernel/kernel/frame-allocator/">Frame allocator</a></li><li><a href="/docs/kernel/kernel/futex/">Futex</a></li><li><a href="/docs/kernel/kernel/timers/">Timers and clocks</a></li><li><a href="/docs/kernel/kernel/logging/">Kernel logging</a></li><li><a href="/docs/kernel/kernel/panic-and-boot-stop/">Panic and boot stop</a></li><li><a href="/docs/kernel/kernel/pci-and-acpi/">PCI and ACPI</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel internals</h2><ul><li><a href="/docs/kernel/internals/">Kernel internals: the source map</a></li><li><a href="/docs/kernel/internals/crypto/">crypto</a></li><li><a href="/docs/kernel/internals/security/">security</a></li><li><a href="/docs/kernel/internals/capabilities/">capabilities</a></li><li><a href="/docs/kernel/internals/fs/">fs</a></li><li><a href="/docs/kernel/internals/ipc/">ipc</a></li><li><a href="/docs/kernel/internals/arch/">arch</a></li><li><a href="/docs/kernel/internals/hardware/">hardware, bus and drivers</a></li><li><a href="/docs/kernel/internals/memory/">memory</a></li><li><a href="/docs/kernel/internals/boot/">boot and entry</a></li><li><a href="/docs/kernel/internals/kernel-core/">kernel_core</a></li><li><a href="/docs/kernel/internals/process/">process, sched, smp and context</a></li><li><a href="/docs/kernel/internals/interrupts/">interrupts</a></li><li><a href="/docs/kernel/internals/syscall/">syscall and usercopy</a></li><li><a href="/docs/kernel/internals/elf/">elf</a></li><li><a href="/docs/kernel/internals/services/">services</a></li><li><a href="/docs/kernel/internals/userspace/">userspace</a></li><li><a href="/docs/kernel/internals/support/">sys, time and log</a></li></ul></section>
+      <section class="kb-group"><h2>Security</h2><ul><li><a href="/docs/kernel/security/">Security</a></li><li><a href="/docs/kernel/security/protections-and-limits/">Protections and limits</a></li><li><a href="/docs/kernel/security/boot-chain-and-signatures/">Boot chain and signatures</a></li><li><a href="/docs/kernel/security/stark-attestation/">STARK attestation</a></li><li><a href="/docs/kernel/security/rollback-protection/">Rollback protection</a></li><li><a href="/docs/kernel/security/measured-boot-and-tpm/">Measured boot and the TPM</a></li><li><a href="/docs/kernel/security/capsule-isolation/">Capsule isolation</a></li><li><a href="/docs/kernel/security/device-secrets-and-keys/">Device secrets and keys</a></li><li><a href="/docs/kernel/security/randomness-and-cryptography/">Randomness and cryptography</a></li><li><a href="/docs/kernel/security/tls-and-certificates/">TLS and certificate trust</a></li><li><a href="/docs/kernel/security/anonymity-transports/">How the Nym and Anyone transports are built</a></li><li><a href="/docs/kernel/security/checking-the-claims/">Checking the security claims yourself</a></li><li><a href="/docs/kernel/security/reporting-a-vulnerability/">Reporting a vulnerability</a></li><li><a href="/docs/kernel/security/privacy-guarantees/">Privacy guarantees</a></li><li><a href="/docs/kernel/security/checking-the-claims-attestation-proofs/">Attestation proofs verify, and altered ones are refused</a></li><li><a href="/docs/kernel/security/privacy/">Privacy: every way off the machine</a></li><li><a href="/docs/kernel/security/service-names/">Service names</a></li><li><a href="/docs/kernel/security/audits/drivers/">Driver audit, 2026-10-11</a></li></ul></section>
+      <section class="kb-group"><h2>nsh: the attested shell</h2><ul><li><a href="/docs/kernel/nsh/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire/">nsh/1 wire format</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire-session/">nsh/1 session frames</a></li><li><a href="/docs/kernel/nsh/nsh-v1-attest/">nsh/1 host attestation</a></li><li><a href="/docs/kernel/nsh/nonosatt-v5/">NONOSATT version 5</a></li><li><a href="/docs/kernel/nsh/nsh-v1-roles/">nsh/1 roles and grants</a></li><li><a href="/docs/kernel/nsh/nsh-v1-record/">nsh/1 session record</a></li><li><a href="/docs/kernel/nsh/nsh-v1-refusals/">nsh/1 refusals</a></li><li><a href="/docs/kernel/nsh/nsh-server-runbook/">nsh in the server profile: the runbook</a></li><li><a href="/docs/kernel/nsh/nsh-front-devkit/">nsh.front / nsh.attest: the in-guest nsh/1 host</a></li><li><a href="/docs/kernel/nsh/nsh-vps-runbook/">nsh on a NØNOS guest: the runbook</a></li></ul></section>
+      <section class="kb-group"><h2>Drivers</h2><ul><li><a href="/docs/kernel/drivers/">Drivers</a></li><li><a href="/docs/kernel/drivers/storage/">Storage drivers</a></li><li><a href="/docs/kernel/drivers/broker-api/">Broker API</a></li><li><a href="/docs/kernel/drivers/writing-a-driver/">Writing a driver</a></li><li><a href="/docs/kernel/drivers/platform/">Platform</a></li><li><a href="/docs/kernel/drivers/display/">Display</a></li><li><a href="/docs/kernel/drivers/audio/">Audio: Intel HD Audio</a></li><li><a href="/docs/kernel/drivers/input/">Input drivers</a></li><li><a href="/docs/kernel/drivers/usb/">USB and the xHCI host controller</a></li><li><a href="/docs/kernel/drivers/wifi/">Wi-Fi drivers</a></li><li><a href="/docs/kernel/drivers/ethernet/">Ethernet drivers</a></li></ul></section>
+      <section class="kb-group"><h2>Userland</h2><ul><li><a href="/docs/kernel/userland/">Userland</a></li><li><a href="/docs/kernel/userland/manifests-and-capabilities/">Manifests and capabilities</a></li><li><a href="/docs/kernel/userland/libc/">libc and the Rust runtimes</a></li><li><a href="/docs/kernel/userland/writing-an-app/">Writing an app</a></li><li><a href="/docs/kernel/userland/shipping-an-app/">Shipping an app</a></li><li><a href="/docs/kernel/userland/signing-and-publisher-keys/">Signing and publisher keys</a></li><li><a href="/docs/kernel/userland/ipc-services/">IPC services</a></li><li><a href="/docs/kernel/userland/prove-job/">The prover job</a></li><li><a href="/docs/kernel/userland/linux-personality/">The Linux personality</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue/">The marketplace catalogue</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue-authentication/">Catalogue authentication</a></li></ul></section>
+      <section class="kb-group"><h2>ABI</h2><ul><li><a href="/docs/kernel/abi/">The ABI</a></li><li><a href="/docs/kernel/abi/capabilities/">Capabilities ABI</a></li><li><a href="/docs/kernel/abi/broker/">Broker</a></li><li><a href="/docs/kernel/abi/syscalls/">Syscalls</a></li><li><a href="/docs/kernel/abi/errors/">Errors</a></li><li><a href="/docs/kernel/abi/ipc/">IPC</a></li><li><a href="/docs/kernel/abi/driver_broker_abi/">Driver Broker ABI</a></li></ul></section>
+      <section class="kb-group"><h2>AgentProof</h2><ul><li><a href="/docs/kernel/agentproof/policy-format/">AgentProof box policies: the nonos-box 1 file</a></li><li><a href="/docs/kernel/agentproof/receipt/">AgentProof receipt v0: the format and the offline verifier</a></li><li><a href="/docs/kernel/agentproof/quickstart/">AgentProof quickstart: run an agent in a box and read what it tried</a></li><li><a href="/docs/kernel/agentproof/gauntlet/">The AgentProof Gauntlet: run an agent in a box on every change</a></li><li><a href="/docs/kernel/agentproof/receipt-verify/">The AgentProof receipt verifier</a></li></ul></section>
+      <section class="kb-group"><h2>Marketplace</h2><ul><li><a href="/docs/kernel/market/app-images/">App images: building and re-pinning one</a></li><li><a href="/docs/kernel/market/catalogue-boot-plan/">05: the boot plan for the 17 catalogue apps (0.9.3)</a></li></ul></section>
+      <section class="kb-group"><h2>Build</h2><ul><li><a href="/docs/kernel/build/">Build NONOS</a></li><li><a href="/docs/kernel/build/profiles/">Profiles</a></li><li><a href="/docs/kernel/build/reproducible-builds/">Reproducible builds</a></li><li><a href="/docs/kernel/build/sbom/">SBOM</a></li><li><a href="/docs/kernel/build/toolchain/">Toolchain</a></li><li><a href="/docs/kernel/build/host-tools/">Host tools</a></li><li><a href="/docs/kernel/build/ci/">CI</a></li><li><a href="/docs/kernel/build/nix-flake/">The Nix flake</a></li><li><a href="/docs/kernel/build/make-targets/">Make targets</a></li><li><a href="/docs/kernel/build/seal/">The seal</a></li><li><a href="/docs/kernel/build/reproduce-the-proofs/">Reproduce the proofs</a></li><li><a href="/docs/kernel/build/dev-mirror/">The development mirror</a></li><li><a href="/docs/kernel/build/feature-inventory/">Features: what the default image carries, and what it does not</a></li></ul></section>
+      <section class="kb-group"><h2>Release notes</h2><ul><li><a href="/docs/kernel/release/0.9.3/">NONOS 0.9.3 release notes</a></li><li><a href="/docs/kernel/release/0.9.2/">NONOS 0.9.2 release notes</a></li><li><a href="/docs/kernel/release/0.9.3.5/">NØNOS 0.9.3.5 (development state, BETA)</a></li><li><a href="/docs/kernel/release/nonos-harden/">nonos-harden: one GO or NO-GO before an image touches a machine</a></li></ul></section>
+      <section class="kb-group"><h2>Contributing</h2><ul><li><a href="/docs/kernel/contributing/">Contributing to NONOS</a></li><li><a href="/docs/kernel/contributing/tests-and-proofs/">Tests and proofs</a></li><li><a href="/docs/kernel/contributing/code-style/">Code style</a></li><li><a href="/docs/kernel/contributing/commits/">Commits</a></li><li><a href="/docs/kernel/contributing/review/">Review</a></li><li><a href="/docs/kernel/contributing/code-style-ui-copy/">Code style: UI copy</a></li></ul></section>
+      <section class="kb-group"><h2>Architectures</h2><ul><li><a href="/docs/kernel/architectures/">Architectures</a></li><li><a href="/docs/kernel/architectures/x86_64/">x86_64</a></li><li><a href="/docs/kernel/architectures/aarch64/">aarch64</a></li><li><a href="/docs/kernel/architectures/riscv64/">riscv64</a></li><li><a href="/docs/kernel/architectures/platform-state/">Platform state: CPU architectures, many cores, GPU</a></li></ul></section>
+    </div>
+  </aside>
+  <div class="kb-scrim" aria-hidden="true"></div>
+  <main class="kb-main" id="kb-content">
+  <article class="kb-article" id="top">
+    <nav class="kb-crumbs" aria-label="Where this page is"><a href="/docs/">Documentation</a><i>/</i><span>Kernel</span></nav>
+    <h1 class="kb-title">Boot handoff and kernel init</h1>
+    <p class="kb-lede">Then Boot handoff, Memory and paging, Scheduler and SMP and System calls.</p>
+    <div class="kb-meta">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>12 min read</span>
+      <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/kernel/boot-handoff.md" target="_blank" rel="noopener" title="The page as committed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M2 12h6.5M15.5 12H22"/></svg>637b04b</a>
+      <a href="https://github.com/NON-OS/microkernel/edit/main/docs/kernel/boot-handoff.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a>
+    </div>
+    <details class="kb-toc-m"><summary>On this page</summary><ol><li class="l2"><a href="#the-last-steps-of-the-bootloader">The last steps of the bootloader</a></li><li class="l2"><a href="#the-handoff-structure">The handoff structure</a></li><li class="l2"><a href="#what-the-kernel-checks">What the kernel checks</a></li><li class="l2"><a href="#kernel-entry">Kernel entry</a></li><li class="l2"><a href="#core-systems">Core systems</a></li><li class="l2"><a href="#microkernel-init">Microkernel init</a></li><li class="l2"><a href="#from-init-to-the-first-capsule">From init to the first capsule</a></li><li class="l2"><a href="#limits">Limits</a></li><li class="l2"><a href="#see-also">See also</a></li></ol></details>
+    <div class="kb-prose">
+<p>How control passes from the NONOS bootloader to the x86_64 kernel, what the kernel checks before it trusts what it was given, and the order it brings itself up in until the first <a href="/docs/kernel/overview/glossary/#capsule">capsule</a> runs.</p>
+<h2 id="the-last-steps-of-the-bootloader" class="kb-h">The last steps of the bootloader<a class="kb-anchor" href="#the-last-steps-of-the-bootloader" aria-label="Link to this section">#</a></h2>
+<p>The loader's <code>exit_and_jump</code> does the transfer. While UEFI boot services can still hand out page-table frames, it builds the kernel's page tables with <code>build_kernel_pml4</code> (<code>nonos-bootloader/src/handoff/exit/orchestrate.rs:72</code>). Those tables hold an identity map of low physical memory and of the framebuffer, a linear map of physical memory at <code>PML4[256]</code> (the <a href="/docs/kernel/overview/glossary/#directmap">directmap</a>), and the kernel image in the upper half, in the order <code>build_kernel_pml4</code> adds them (<code>nonos-bootloader/src/paging/build.rs:45-62</code>). The identity window is <code>IDENTITY_LOW_BYTES</code>, 64 GiB (<code>nonos-bootloader/src/paging/constants.rs:43</code>).</p>
+<p>The boot stack and the handoff structure are passed as directmap addresses, not physical ones, through <code>phys_to_directmap_virt</code> (<code>nonos-bootloader/src/handoff/exit/orchestrate.rs:86-93</code>). The kernel later removes the identity window, and a directmap address stays valid on both sides of that change.</p>
+<p>The loader sizes the memory map buffer from the firmware's own map before it exits boot services, with room for 256 more descriptors and never fewer than 1024 entries (<code>nonos-bootloader/src/handoff/jump/mmap_copy.rs</code>, <code>mmap_capacity</code>). It then calls <code>exit_boot_services</code>, copies the final UEFI memory map with <code>copy_memory_map</code> and records it in the handoff (<code>nonos-bootloader/src/handoff/exit/orchestrate.rs:104-113</code>). A map that does not fit is not cut short: the loader writes <code>MMAPX</code> to COM1 and halts with POST code <code>0xE4</code> (<code>nonos-bootloader/src/handoff/exit/validate.rs</code>, <code>halt_map_overflow</code>). It loads the new page tables with <code>switch_to_kernel_pml4</code> (<code>nonos-bootloader/src/handoff/exit/orchestrate.rs:121</code>). Before the jump, <code>validate_and_jump</code> checks the entry, stack and handoff addresses (<code>nonos-bootloader/src/handoff/exit/validate.rs:29-47</code>). <code>validate_handoff_address</code> refuses one that is zero, below 1 MiB, not 8-byte aligned or not canonical (<code>nonos-bootloader/src/handoff/jump/validate.rs:47-55</code>), and the loader then halts with code <code>0xE3</code> instead of jumping (<code>nonos-bootloader/src/handoff/exit/validate.rs:39-42</code>).</p>
+<p>The jump itself is <code>nonos_arch_handoff_jump</code> (<code>nonos-bootloader/src/arch/x86_64/asm/handoff_jump.S:33-53</code>). It masks interrupts, loads the stack pointer, moves the handoff address into <code>rdi</code> and the entry address into <code>rax</code>, clears every other general register and jumps through <code>rax</code>. There is no way back to the loader.</p>
+<h2 id="the-handoff-structure" class="kb-h">The handoff structure<a class="kb-anchor" href="#the-handoff-structure" aria-label="Link to this section">#</a></h2>
+<p>The <a href="/docs/kernel/overview/glossary/#boot-handoff">boot handoff</a> is one <code>#[repr(C)]</code> structure, <code>BootHandoffV1</code>, defined identically on both sides (<code>src/boot/handoff/types/handoff.rs:28-46</code>, <code>nonos-bootloader/src/handoff/types/handoff.rs:28-47</code>). Its first fields are <code>magic</code>, <code>version</code> and <code>size</code>. The constants file holds the magic value <code>0x4E4F4E4F</code>, the layout version 2 and <code>MAX_CMDLINE_LEN</code> (<code>src/boot/handoff/types/constants.rs:17-19</code>).</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it carries</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>magic</code>, <code>version</code>, <code>size</code></td>
+<td>the layout's identity; the kernel compares all three</td>
+</tr>
+<tr>
+<td><code>flags</code></td>
+<td>the bits in the next table</td>
+</tr>
+<tr>
+<td><code>entry_point</code></td>
+<td>the kernel entry address the loader jumped to</td>
+</tr>
+<tr>
+<td><code>fb</code></td>
+<td>the UEFI GOP framebuffer: base, size, width, height, stride in bytes, pixel format, panel size in millimetres</td>
+</tr>
+<tr>
+<td><code>mmap</code></td>
+<td>pointer, entry size and count of the UEFI memory map copy. The kernel reads it through the direct map and refuses a handoff whose map the direct map does not hold whole or whose count is over 65,536 (<code>src/boot/handoff/types/map_window.rs</code>, <code>map_window</code>)</td>
+</tr>
+<tr>
+<td><code>acpi</code>, <code>smbios</code></td>
+<td>the ACPI RSDP and the SMBIOS entry point</td>
+</tr>
+<tr>
+<td><code>modules</code></td>
+<td>pointer and count of loaded modules</td>
+</tr>
+<tr>
+<td><code>timing</code></td>
+<td>the loader's TSC rate estimate and the UEFI time in Unix milliseconds</td>
+</tr>
+<tr>
+<td><code>meas</code>, <code>zk</code>, <code>policy</code></td>
+<td>the boot measurements and verification results the loader recorded</td>
+</tr>
+<tr>
+<td><code>rng</code></td>
+<td>a 32-byte seed for the kernel random generator</td>
+</tr>
+<tr>
+<td><code>firmware</code></td>
+<td>device firmware blobs read from the boot medium</td>
+</tr>
+<tr>
+<td><code>cmdline_ptr</code></td>
+<td>an optional kernel command line</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <code>flags</code> word uses these bits, as listed in the <code>flags</code> module (<code>src/boot/handoff/types/constants.rs:33-57</code>):</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Bit</th>
+<th>Name</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0, 1</td>
+<td><code>WX</code>, <code>NXE</code></td>
+<td>always set by the loader</td>
+</tr>
+<tr>
+<td>2 to 4</td>
+<td><code>SMEP</code>, <code>SMAP</code>, <code>UMIP</code></td>
+<td>the CPU has this protection, as the loader detected it</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>IDMAP_PRESERVED</code></td>
+<td>always set: the low identity map is present at entry</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>FB_AVAILABLE</code></td>
+<td><code>fb</code> is valid</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>ACPI_AVAILABLE</code></td>
+<td><code>acpi</code> is valid</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>TPM_MEASURED</code></td>
+<td>the loader found <a href="/docs/kernel/overview/glossary/#tpm">TPM</a> measured boot active; a failed <a href="/docs/kernel/overview/glossary/#pcr">PCR</a> 9 extend does not clear it</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>SECURE_BOOT</code></td>
+<td>the loader reports UEFI <a href="/docs/kernel/overview/glossary/#secure-boot">Secure Boot</a> as on</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>ZK_ATTESTED</code></td>
+<td>the loader reports the <a href="/docs/kernel/overview/glossary/#attestation">attestation</a> proof as verified</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>INSTALL_REQUESTED</code></td>
+<td>the person chose the boot menu's install entry</td>
+</tr>
+<tr>
+<td>12 to 15</td>
+<td><code>PROFILE_HARDENED</code>, <code>PROFILE_SAFE</code>, <code>PROFILE_AIR_GAPPED</code>, <code>PROFILE_RECOVERY</code></td>
+<td>the <a href="/docs/kernel/overview/glossary/#boot-profile">boot profile</a>; Standard sets none</td>
+</tr>
+<tr>
+<td>16</td>
+<td><code>FB_REFUSED</code></td>
+<td>no framebuffer, and <code>fb.pixel_format</code> says why (below); never with <code>FB_AVAILABLE</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The loader's <code>build_handoff_flags</code> sets the framebuffer, ACPI, Secure Boot, attestation, TPM, SMEP, SMAP and UMIP bits from what it found, and sets <code>WX</code>, <code>NXE</code> and <code>IDMAP_PRESERVED</code> on every boot (<code>nonos-bootloader/src/handoff/prepare/flags.rs:20-57</code>). The install bit and the profile bits come from the boot menu: <code>handoff_flag</code> adds <code>INSTALL_REQUESTED</code> (<code>nonos-bootloader/src/handoff/types/install.rs:45-46</code>), and the chosen mode adds its <code>PROFILE_*</code> bit (<code>nonos-bootloader/src/menu/types/mode.rs:61-64</code>).</p>
+<p><code>FB_REFUSED</code> is additive in handoff version 2: the layout and <code>HANDOFF_VERSION</code> are unchanged, and a loader that predates it leaves it clear. The loader sets it whenever it hands over no framebuffer, and puts its reason in the otherwise empty <code>fb.pixel_format</code>: bits 0 to 7 a code (0 no Graphics Output Protocol, 1 PixelBltOnly only, 2 only PixelBitMask modes that are not 32-bit RGB or BGR, 3 a framebuffer that does not cover its mode), bits 8 to 15 the bits per pixel of the deepest refused PixelBitMask mode with code 2 and 0 otherwise, and the rest 0 (<code>nonos-bootloader/src/display/gop/refusal_word.rs</code>). The kernel decodes it in <code>src/boot/handoff/types/refusal.rs</code>: a handoff with <code>FB_AVAILABLE</code> and <code>FB_REFUSED</code> both is refused like any other contradiction in the framebuffer check; a code or a bit it does not know is <code>Unknown</code>, said and never trusted; with neither bit set the loader gave no reason. It says the reason once at boot (<code>[GOP] no framebuffer handed over: ...</code>) and hands it to userland through <code>nonos_display_refusal</code> (GDIM's fifth argument). Other loaders that build this handoff, the aarch64 ones among them, must leave bit 16 clear.</p>
+<p>A few sizes are fixed by the code:</p>
+<ul>
+<li>Each memory map entry is a <code>MemoryMapEntry</code>: type, padding, physical start, virtual start, page count and attributes, 40 bytes in all (<code>src/boot/handoff/types/memory.rs:42-49</code>). Only entries of type <code>CONVENTIONAL</code>, 7, count as usable RAM (<code>src/boot/handoff/types/memory.rs:25</code>).</li>
+<li>The <code>AttestPolicy</code> block is asserted at build time to be 176 bytes (<code>nonos-bootloader/src/handoff/types/security.rs:68</code>).</li>
+<li>The firmware table holds at most <code>MAX_FIRMWARE_ENTRIES</code>, 64 (<code>src/boot/handoff/types/firmware.rs:17</code>).</li>
+<li>The command line is read up to <code>MAX_CMDLINE_LEN</code>, 4096 bytes (<code>src/boot/handoff/types/constants.rs:19</code>). The <code>cmdline</code> reader returns nothing for a pointer above 48 bits or for a control byte other than tab, line feed or carriage return (<code>src/boot/handoff/types/handoff.rs:79-112</code>).</li>
+</ul>
+<h2 id="what-the-kernel-checks" class="kb-h">What the kernel checks<a class="kb-anchor" href="#what-the-kernel-checks" aria-label="Link to this section">#</a></h2>
+<p><code>init_handoff</code> accepts the handoff once and checks it in this order (<code>src/boot/handoff/api/init.rs:40-72</code>):</p>
+<ol type="1">
+<li>The pointer is non-zero, 8-byte aligned and canonical.</li>
+<li><code>magic</code>, <code>version</code> and <code>size</code> match this kernel's <code>BootHandoffV1</code> exactly.</li>
+<li>Three pointers fit in 48 bits, the <code>MAX_PHYS_PTR</code> limit (<code>src/boot/handoff/api/init.rs:28</code>): the framebuffer when <code>FB_AVAILABLE</code> is set, the memory map, and the RSDP when <code>ACPI_AVAILABLE</code> is set. Otherwise the result is <code>InvalidData</code> (<code>src/boot/handoff/api/init.rs:74-85</code>).</li>
+<li><code>validate_security</code> runs four checks (<code>src/boot/handoff/api/security/orchestrator.rs:21-27</code>). The random seed must not be all zero, or the result is <code>WeakEntropy</code> (<code>src/boot/handoff/api/security/entropy.rs:20-25</code>). When a memory map is present, its entry size must equal the kernel's own, or the result is <code>MemoryMapEntrySize</code> (<code>src/boot/handoff/api/security/memory_map.rs:26-28</code>). When <code>FB_AVAILABLE</code> is set, the framebuffer needs a non-zero width, height and stride, a stride of at least one row of pixels, and a frame that fits its size, or the result is <code>FramebufferGeometry</code> (<code>src/boot/handoff/api/security/framebuffer.rs:20-47</code>). The entry point must lie inside the 256 MiB <code>KERNEL_IMAGE_WINDOW</code> above <code>KERNEL_BASE</code>, or in the low half above 1 MiB (<code>src/boot/handoff/api/security/entry_point.rs:24-36</code>).</li>
+<li>A second call fails with <code>AlreadyInitialized</code>.</li>
+</ol>
+<p>Each failure is one <code>HandoffError</code> with a fixed text, such as <code>Invalid handoff magic value</code> or <code>Bootloader entropy seed is all zero</code> (<code>src/boot/handoff/api/error/handoff_error.rs:20-47</code>). A version or size mismatch is a refusal, so a loader and a kernel built for different handoff versions do not boot together.</p>
+<p>On failure <code>kernel_entry</code> prints <code>[NONOS] Handoff FAIL</code> and <code>[NONOS] Handoff ERR:</code> with the error text on the <a href="/docs/kernel/overview/glossary/#serial-console">serial console</a>, then calls <code>vga_fallback</code> (<code>src/nonos_main.rs:79-88</code>). <code>vga_fallback</code> writes <code>NONOS &lt;version&gt; &lt;channel&gt; - No framebuffer available</code> into the legacy VGA text buffer at <code>0xB8000</code> and halts (<code>src/entry/fallback.rs:14-43</code>). The panic handler's comment says the VGA text buffer is invisible on UEFI machines, which is why the handler also calls <code>panic_screen</code> (<code>src/boot/panic/handler.rs:54-57</code>). A refused handoff has no such step: its only mark on the framebuffer is the breadcrumb segment described below. What a given panel shows here was not tested on hardware in this release. See <a href="/docs/kernel/kernel/panic-and-boot-stop/">panic and boot stop</a>.</p>
+<h2 id="kernel-entry" class="kb-h">Kernel entry<a class="kb-anchor" href="#kernel-entry" aria-label="Link to this section">#</a></h2>
+<figure class="kb-mmd"><div class="kb-mmd-in"><svg style="--w:385.453125px" aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 385.453125 795" height="795" class="flowchart" xmlns="http://www.w3.org/2000/svg" id="m10e5ac1e95"><style>#m10e5ac1e95{font-family:Geist,system-ui,sans-serif;font-size:14px;fill:#0a0b0d;}#m10e5ac1e95 .error-icon{fill:#fafbfc;}#m10e5ac1e95 .error-text{fill:#050403;stroke:#050403;}#m10e5ac1e95 .edge-thickness-normal{stroke-width:1px;}#m10e5ac1e95 .edge-thickness-thick{stroke-width:3.5px;}#m10e5ac1e95 .edge-pattern-solid{stroke-dasharray:0;}#m10e5ac1e95 .edge-thickness-invisible{stroke-width:0;fill:none;}#m10e5ac1e95 .edge-pattern-dashed{stroke-dasharray:3;}#m10e5ac1e95 .edge-pattern-dotted{stroke-dasharray:2;}#m10e5ac1e95 .marker{fill:#7a808a;stroke:#7a808a;}#m10e5ac1e95 .marker.cross{stroke:#7a808a;}#m10e5ac1e95 svg{font-family:Geist,system-ui,sans-serif;font-size:14px;}#m10e5ac1e95 p{margin:0;}#m10e5ac1e95 .label{font-family:Geist,system-ui,sans-serif;color:#0a0b0d;}#m10e5ac1e95 .cluster-label text{fill:#050403;}#m10e5ac1e95 .cluster-label span{color:#050403;}#m10e5ac1e95 .cluster-label span p{background-color:transparent;}#m10e5ac1e95 .label text,#m10e5ac1e95 span{fill:#0a0b0d;color:#0a0b0d;}#m10e5ac1e95 .node rect,#m10e5ac1e95 .node circle,#m10e5ac1e95 .node ellipse,#m10e5ac1e95 .node polygon,#m10e5ac1e95 .node path{fill:#f7f8fa;stroke:#a3a9b3;stroke-width:1px;}#m10e5ac1e95 .rough-node .label text,#m10e5ac1e95 .node .label text,#m10e5ac1e95 .image-shape .label,#m10e5ac1e95 .icon-shape .label{text-anchor:middle;}#m10e5ac1e95 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#m10e5ac1e95 .rough-node .label,#m10e5ac1e95 .node .label,#m10e5ac1e95 .image-shape .label,#m10e5ac1e95 .icon-shape .label{text-align:center;}#m10e5ac1e95 .node.clickable{cursor:pointer;}#m10e5ac1e95 .root .anchor path{fill:#7a808a!important;stroke-width:0;stroke:#7a808a;}#m10e5ac1e95 .arrowheadPath{fill:#000000;}#m10e5ac1e95 .edgePath .path{stroke:#7a808a;stroke-width:2.0px;}#m10e5ac1e95 .flowchart-link{stroke:#7a808a;fill:none;}#m10e5ac1e95 .edgeLabel{background-color:#ffffff;text-align:center;}#m10e5ac1e95 .edgeLabel p{background-color:#ffffff;}#m10e5ac1e95 .edgeLabel rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#m10e5ac1e95 .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#m10e5ac1e95 .cluster rect{fill:#fafbfc;stroke:#d4d8df;stroke-width:1px;}#m10e5ac1e95 .cluster text{fill:#050403;}#m10e5ac1e95 .cluster span{color:#050403;}#m10e5ac1e95 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Geist,system-ui,sans-serif;font-size:12px;background:#fafbfc;border:1px solid hsl(210, 0%, 88.431372549%);border-radius:2px;pointer-events:none;z-index:100;}#m10e5ac1e95 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#0a0b0d;}#m10e5ac1e95 rect.text{fill:none;stroke-width:0;}#m10e5ac1e95 .icon-shape,#m10e5ac1e95 .image-shape{background-color:#ffffff;text-align:center;}#m10e5ac1e95 .icon-shape p,#m10e5ac1e95 .image-shape p{background-color:#ffffff;padding:2px;}#m10e5ac1e95 .icon-shape rect,#m10e5ac1e95 .image-shape rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#m10e5ac1e95 :root{--mermaid-font-family:Geist,system-ui,sans-serif;}</style><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="m10e5ac1e95_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="m10e5ac1e95_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="m10e5ac1e95_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="m10e5ac1e95_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="m10e5ac1e95_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="m10e5ac1e95_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#m10e5ac1e95_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_L_S_0" d="M184.191,59L184.191,63.167C184.191,67.333,184.191,75.667,184.191,83.333C184.191,91,184.191,98,184.191,101.5L184.191,105"></path><path marker-end="url(#m10e5ac1e95_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_S_E_1" d="M184.191,160L184.191,164.167C184.191,168.333,184.191,176.667,184.191,184.333C184.191,192,184.191,199,184.191,202.5L184.191,206"></path><path marker-end="url(#m10e5ac1e95_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_E_H_2" d="M184.191,261L184.191,265.167C184.191,269.333,184.191,277.667,184.191,285.333C184.191,293,184.191,300,184.191,303.5L184.191,307"></path><path marker-end="url(#m10e5ac1e95_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_H_V_3" d="M140.355,362L130.184,367.917C120.013,373.833,99.67,385.667,89.499,396.833C79.328,408,79.328,418.5,79.328,423.75L79.328,429"></path><path marker-end="url(#m10e5ac1e95_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_H_C_4" d="M228.028,362L238.199,367.917C248.37,373.833,268.712,385.667,278.884,396.833C289.055,408,289.055,418.5,289.055,423.75L289.055,429"></path><path marker-end="url(#m10e5ac1e95_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_C_I_5" d="M289.055,484L289.055,488.167C289.055,492.333,289.055,500.667,289.055,508.333C289.055,516,289.055,523,289.055,526.5L289.055,530"></path><path marker-end="url(#m10e5ac1e95_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_I_M_6" d="M289.055,585L289.055,589.167C289.055,593.333,289.055,601.667,289.055,609.333C289.055,617,289.055,624,289.055,627.5L289.055,631"></path><path marker-end="url(#m10e5ac1e95_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_M_R_7" d="M289.055,686L289.055,690.167C289.055,694.333,289.055,702.667,289.055,710.333C289.055,718,289.055,725,289.055,728.5L289.055,732"></path></g><g class="edgeLabels"><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g transform="translate(79.328125, 397.5)" class="edgeLabel"><g transform="translate(-24.40625, -10.5)" class="label"><foreignObject height="21" width="48.8125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>refused</p></span></div></foreignObject></g></g><g transform="translate(289.0546875, 397.5)" class="edgeLabel"><g transform="translate(-29.7890625, -10.5)" class="label"><foreignObject height="21" width="59.578125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>accepted</p></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(184.19140625, 33.5)" id="flowchart-L-923" class="node default"><rect height="51" width="154.28125" y="-25.5" x="-77.140625" style="" class="basic label-container"></rect><g transform="translate(-47.140625, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="94.28125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>exit_and_jump</p></span></div></foreignObject></g></g><g transform="translate(184.19140625, 134.5)" id="flowchart-S-924" class="node default"><rect height="51" width="97.765625" y="-25.5" x="-48.8828125" style="" class="basic label-container"></rect><g transform="translate(-18.8828125, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="37.765625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>_start</p></span></div></foreignObject></g></g><g transform="translate(184.19140625, 235.5)" id="flowchart-E-926" class="node default"><rect height="51" width="140.640625" y="-25.5" x="-70.3203125" style="" class="basic label-container"></rect><g transform="translate(-40.3203125, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="80.640625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>kernel_entry</p></span></div></foreignObject></g></g><g transform="translate(184.19140625, 336.5)" id="flowchart-H-928" class="node default"><rect height="51" width="136.671875" y="-25.5" x="-68.3359375" style="" class="basic label-container"></rect><g transform="translate(-38.3359375, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="76.671875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>init_handoff</p></span></div></foreignObject></g></g><g transform="translate(79.328125, 458.5)" id="flowchart-V-930" class="node default"><rect height="51" width="142.65625" y="-25.5" x="-71.328125" style="" class="basic label-container"></rect><g transform="translate(-41.328125, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="82.65625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>vga_fallback</p></span></div></foreignObject></g></g><g transform="translate(289.0546875, 458.5)" id="flowchart-C-932" class="node default"><rect height="51" width="176.796875" y="-25.5" x="-88.3984375" style="" class="basic label-container"></rect><g transform="translate(-58.3984375, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="116.796875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>init_core_systems</p></span></div></foreignObject></g></g><g transform="translate(289.0546875, 559.5)" id="flowchart-I-934" class="node default"><rect height="51" width="162.8125" y="-25.5" x="-81.40625" style="" class="basic label-container"></rect><g transform="translate(-51.40625, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="102.8125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>microkernel_init</p></span></div></foreignObject></g></g><g transform="translate(289.0546875, 660.5)" id="flowchart-M-936" class="node default"><rect height="51" width="174.296875" y="-25.5" x="-87.1484375" style="" class="basic label-container"></rect><g transform="translate(-57.1484375, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="114.296875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>microkernel_main</p></span></div></foreignObject></g></g><g transform="translate(289.0546875, 761.5)" id="flowchart-R-938" class="node default"><rect height="51" width="108.90625" y="-25.5" x="-54.453125" style="" class="basic label-container"></rect><g transform="translate(-24.453125, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="48.90625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>run_init</p></span></div></foreignObject></g></g></g></g></g></svg></div><button class="kb-zoom" type="button" aria-label="Open the diagram full size"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></figure>
+<p>The kernel image is entered at <code>_start</code> (<code>src/arch/x86_64/asm/start.S:10-45</code>). It masks interrupts, writes <code>NX64</code> to the COM1 port <code>0x3F8</code>, resets the x87 unit, sets CR0 and CR4 for SSE, aligns the stack and calls <code>kernel_entry</code>.</p>
+<p><code>kernel_entry</code> (<code>src/nonos_main.rs:52-95</code>) paints the first breadcrumb, writes <code>R</code> to COM1, starts the serial console, validates the handoff, runs <code>init_core_systems</code>, prints the security status and enters the microkernel.</p>
+<p>The breadcrumbs are a strip of segments along the top of the framebuffer, each 180 pixels wide and 10 pixels tall with 20 pixels between them, written by <code>paint</code> straight to the framebuffer through the loader's mapping (<code>src/boot/entry_marker.rs:25-35</code>). The module's header says what <code>paint</code> is for: a machine with no serial console, where the strip records how far the kernel got before any other output exists (<code>src/boot/entry_marker.rs:17-35</code>). <code>paint</code> checks every geometry field first, since it may be handed the raw, unchecked handoff (<code>src/boot/entry_marker.rs:37-47</code>).</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Segment</th>
+<th>Value written</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>0xFFFF8000</code></td>
+<td>first instruction path of <code>kernel_entry</code></td>
+</tr>
+<tr>
+<td>0</td>
+<td><code>0xFFFF0000</code></td>
+<td>the handoff was refused</td>
+</tr>
+<tr>
+<td>0</td>
+<td><code>0xFF00FFFF</code></td>
+<td>the handoff was accepted</td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>0xFFFFD000</code></td>
+<td><code>init_core_systems</code> returned and the security status was printed</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>paint</code> writes the value as it is, without converting it to the panel's pixel format, so the colour seen depends on that format. Read the segment's position, then its colour.</p>
+<p>Inside <code>init_core_systems</code>, just before <code>init_platform_baseline</code> draws the boot session nonce and the token signing key, <code>apply_boot_seed</code> feeds the 32-byte seed to the kernel random generator through <code>seed_from_bootloader</code>, then <code>wipe_boot_seed</code> overwrites the seed in the handoff page (<code>src/entry/security.rs:32-61</code>, <code>src/boot/handoff/api/cleanup.rs:31-45</code>). After <code>init_core_systems</code>, <code>log_security_status</code> prints whether the kernel signature was verified and whether Secure Boot is on. The seed itself is never printed. The measurements stay readable for the life of the system; only the seed is secret.</p>
+<h2 id="core-systems" class="kb-h">Core systems<a class="kb-anchor" href="#core-systems" aria-label="Link to this section">#</a></h2>
+<p><code>init_core_systems</code> runs on the boot CPU with interrupts masked until its fifth step (<code>src/boot/main/core_init/init_core_systems.rs:24-70</code>):</p>
+<ol type="1">
+<li>The serial console, the boot timestamp and the clock anchor. See <a href="/docs/kernel/kernel/timers/">timers</a>.</li>
+<li><code>init_cpu_tables</code>: the GDT, the SYSCALL registers, an early IDT, the 64 MiB bootstrap heap and the full IDT (<code>src/boot/main/core_init/cpu_tables.rs:26-48</code>).</li>
+<li><code>init_acpi_tables</code>: the RSDP from the handoff, the ACPI parse, the power button, and a TSC calibration against the ACPI PM timer when no rate is known yet (<code>src/boot/main/core_init/acpi_tables.rs:19-33</code>). The tables are on <a href="/docs/kernel/kernel/pci-and-acpi/">PCI and ACPI</a>.</li>
+<li>The local APIC, the idle-timer fix and the 100 Hz preemption timer. A failure in <code>install_on_bsp</code> stops the boot (<code>src/boot/main/core_init/init_core_systems.rs:42-44</code>).</li>
+<li><code>sti</code>, memory encryption detection, the PCI scan, <code>apply_boot_seed</code>, and <code>init_platform_baseline</code>: BAR assignment, the device broker, the entropy source, the boot session nonce and the <a href="/docs/kernel/overview/glossary/#capability-token">capability token</a> signing key (<code>src/kernel_core/init/platform/baseline.rs:35-61</code>).</li>
+</ol>
+<h2 id="microkernel-init" class="kb-h">Microkernel init<a class="kb-anchor" href="#microkernel-init" aria-label="Link to this section">#</a></h2>
+<p><code>microkernel_init</code> is an ordered list of stages, each in its own file with the reason for its place (<code>src/kernel_core/init/entry/microkernel_init.rs:33-89</code>):</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>init_boot_entropy</code> (<code>src/kernel_core/init/entry/microkernel_init.rs:38</code>)</td>
+<td>draws the per-boot nonce; <a href="/docs/kernel/kernel/memory-and-paging/">memory and paging</a> says what reads it</td>
+</tr>
+<tr>
+<td><code>init_arch_memory_and_framebuffer</code> (<code>src/kernel_core/init/entry/microkernel_init.rs:39</code>)</td>
+<td>builds the physical allocator from the memory map; see <a href="/docs/kernel/kernel/frame-allocator/">frame allocator</a></td>
+</tr>
+<tr>
+<td><code>init_arch_firmware</code> (<code>src/kernel_core/init/entry/microkernel_init.rs:44</code>)</td>
+<td>takes the firmware blob table from the handoff</td>
+</tr>
+<tr>
+<td><code>init_core_services</code> (<code>src/kernel_core/init/entry/microkernel_init.rs:45</code>)</td>
+<td>speculation mitigations, the random generator, the <a href="/docs/kernel/kernel/ipc/">IPC</a> secret, the boot CPU's SMP record, the scheduler and the clocks</td>
+</tr>
+<tr>
+<td><code>init_vm_and_protection</code> (<code>src/kernel_core/init/entry/microkernel_init.rs:46</code>)</td>
+<td>the paging manager, removal of the low identity map, SMEP, SMAP, UMIP, NX, write protect and stack guards; see <a href="/docs/kernel/kernel/memory-and-paging/">memory and paging</a></td>
+</tr>
+<tr>
+<td><code>init_extended_state</code> (<code>src/kernel_core/init/entry/microkernel_init.rs:47</code>)</td>
+<td>CPUID, and the SSE and AVX state the kernel owns from here on</td>
+</tr>
+<tr>
+<td><code>init_dma_protection</code> (<code>src/kernel_core/init/entry/microkernel_init.rs:52</code>)</td>
+<td>the IOMMU, in kernels built with <code>nonos-arch-iommu</code>; see <a href="/docs/kernel/kernel/iommu/">IOMMU</a></td>
+</tr>
+<tr>
+<td><code>run_selftest</code> (<code>src/kernel_core/init/entry/microkernel_init.rs:58</code>)</td>
+<td>checks SHA3-256, BLAKE3, ChaCha20-Poly1305 and Ed25519 against known answers</td>
+</tr>
+<tr>
+<td><code>init_platform_baseline</code> (<code>src/kernel_core/init/entry/microkernel_init.rs:64</code>)</td>
+<td>already done on x86_64, so it returns at once</td>
+</tr>
+<tr>
+<td><code>init_arch_framebuffer</code> (<code>src/kernel_core/init/entry/microkernel_init.rs:74</code>)</td>
+<td>maps the framebuffer now that the paging manager exists</td>
+</tr>
+<tr>
+<td><code>init_device_routing</code>, <code>init_process_runtime</code> (<code>src/kernel_core/init/entry/microkernel_init.rs:76-77</code>)</td>
+<td>device interrupt routing, then the process tables and the ELF loader</td>
+</tr>
+<tr>
+<td><code>start_secondary_cpus</code> (<code>src/kernel_core/init/entry/microkernel_init.rs:85</code>)</td>
+<td>starts every other CPU; see <a href="/docs/kernel/kernel/scheduler-and-smp/">scheduler and SMP</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Not every stage stops the boot. <code>init_core_services</code>, <code>init_vm_and_protection</code> and <code>init_extended_state</code> stop it on failure through <code>fatal</code>, which calls <code>boot::stop</code> for a <a href="/docs/kernel/overview/glossary/#boot-stop">boot stop</a> (<code>src/kernel_core/init/entry/fatal.rs:19-22</code>). A missing boot nonce, an unarmed stack guard and a failed device routing step each print a warning and the boot goes on. A failed self test prints <code>[CRYPTO-POST] FAIL</code> with the primitive's name and the boot also goes on: <code>run_selftest</code> returns whether all four passed (<code>src/crypto/application/certification/selftest.rs:43-62</code>), and <code>microkernel_init</code> discards that answer (<code>src/kernel_core/init/entry/microkernel_init.rs:58</code>). The full list of steps that stop the boot is on <a href="/docs/kernel/kernel/panic-and-boot-stop/">panic and boot stop</a>.</p>
+<h2 id="from-init-to-the-first-capsule" class="kb-h">From init to the first capsule<a class="kb-anchor" href="#from-init-to-the-first-capsule" aria-label="Link to this section">#</a></h2>
+<p><code>microkernel_main</code> runs two refusals first (<code>src/kernel_core/init/entry/microkernel_main.rs:22-61</code>). If the person asked to install and the image has no installer, the boot stops with a notice. If the kernel's check of the bootloader refused it or had nothing to check, the boot stops with a notice. Both are on <a href="/docs/kernel/kernel/panic-and-boot-stop/">panic and boot stop</a>.</p>
+<p>It then waits 2500 ms by <code>uptime_ms</code> so the boot log can be read (<code>src/kernel_core/init/entry/microkernel_main.rs:34</code>), creates the <code>init</code> process at <code>High</code> priority, gives it an address space and a kernel stack, and calls <code>run_init</code>.</p>
+<p><code>run_init</code> applies the boot profile and spawns the capsules in a fixed order: the RAM file system, the core services that need it, the display core, the drivers, the virtual file system, the network, the desktop, the marketplace and the apps (<code>src/userspace/init/entry.rs:20-48</code>). Afterwards <code>init</code> lowers itself to <code>Low</code> priority and stays as the supervisor. Spawning is described on <a href="/docs/kernel/kernel/processes-and-spawn/">processes and spawn</a>.</p>
+<p>The boot profile changes what starts. <code>network</code> is true only for Standard and Hardened, <code>minimal</code> only for Safe Mode, which then starts no audio driver and no optional app, and <code>skips_setup</code> only for Recovery (<code>src/boot/handoff/api/profile.rs:44-57</code>). The profiles themselves are on <a href="/docs/kernel/install/boot-modes/">boot modes</a>.</p>
+<h2 id="limits" class="kb-h">Limits<a class="kb-anchor" href="#limits" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>The handoff is x86_64 and UEFI only. The aarch64 <code>kernel_entry</code> takes a device tree pointer instead (<code>src/arch/aarch64/boot/entry.rs:31-32</code>); see <a href="/docs/kernel/architectures/aarch64/">aarch64</a>.</li>
+<li>The CPU count in the kernel's own summary of the handoff is fixed at one by <code>cpus</code> (<code>src/boot/handoff/kernel_handoff/x86_64/builders.rs:43-45</code>). The real count comes from the ACPI MADT during SMP bring-up.</li>
+<li>The checks above are about structure. Whether the kernel image was signed and attested is decided by the loader, which also measures it into PCR 9 when it finds a TPM measuring; the kernel's later check covers the loader, not the kernel. See <a href="/docs/kernel/security/boot-chain-and-signatures/">boot chain and signatures</a>.</li>
+</ul>
+<h2 id="see-also" class="kb-h">See also<a class="kb-anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="/docs/kernel/kernel/memory-and-paging/">Memory and paging</a></li>
+<li><a href="/docs/kernel/kernel/frame-allocator/">Frame allocator</a></li>
+<li><a href="/docs/kernel/kernel/scheduler-and-smp/">Scheduler and SMP</a></li>
+<li><a href="/docs/kernel/kernel/timers/">Timers</a></li>
+<li><a href="/docs/kernel/kernel/logging/">Logging</a></li>
+<li><a href="/docs/kernel/kernel/panic-and-boot-stop/">Panic and boot stop</a></li>
+<li><a href="/docs/kernel/kernel/pci-and-acpi/">PCI and ACPI</a></li>
+<li><a href="/docs/kernel/install/boot-modes/">Boot modes</a></li>
+<li><a href="/docs/kernel/security/boot-chain-and-signatures/">Boot chain and signatures</a></li>
+<li><a href="/docs/kernel/architectures/x86_64/">x86_64</a></li>
+</ul>
+    </div>
+    <nav class="kb-pager" aria-label="Previous and next page"><a class="kb-pg prev" href="/docs/kernel/kernel/" rel="prev"><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Previous</small><b>The kernel</b></a><a class="kb-pg next" href="/docs/kernel/kernel/memory-and-paging/" rel="next"><small>Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small><b>Memory and paging</b></a></nav>
+    <footer class="kb-foot">
+      <p>Documentation for NØNOS 0.9.3.5. Rendered from <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/kernel/boot-handoff.md" target="_blank" rel="noopener">docs/kernel/boot-handoff.md</a> in NON-OS/microkernel at commit
+      <code>637b04b</code>, 2026-11-08. Where a page and the code disagree, the code is what runs.</p>
+    </footer>
+  </article>
+  <aside class="kb-toc" aria-label="On this page"><div class="kb-toc-in"><p>On this page</p><ol><li class="l2"><a href="#the-last-steps-of-the-bootloader">The last steps of the bootloader</a></li><li class="l2"><a href="#the-handoff-structure">The handoff structure</a></li><li class="l2"><a href="#what-the-kernel-checks">What the kernel checks</a></li><li class="l2"><a href="#kernel-entry">Kernel entry</a></li><li class="l2"><a href="#core-systems">Core systems</a></li><li class="l2"><a href="#microkernel-init">Microkernel init</a></li><li class="l2"><a href="#from-init-to-the-first-capsule">From init to the first capsule</a></li><li class="l2"><a href="#limits">Limits</a></li><li class="l2"><a href="#see-also">See also</a></li></ol><div class="kb-toc-acts"><a href="https://github.com/NON-OS/microkernel/edit/main/docs/kernel/boot-handoff.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a><a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Back to top</a></div></div></aside>
+</main>
+</div>
+<div class="kb-search" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="kb-search-box">
+    <label class="kb-search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" placeholder="Search every page" autocomplete="off" spellcheck="false" aria-label="Search every page"><kbd>esc</kbd></label>
+    <div class="kb-results" role="listbox"></div>
+    <p class="kb-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></p>
+  </div>
+</div>
+<div class="kb-lightbox" hidden><button class="kb-icon kb-lb-close" type="button" aria-label="Close">×</button><div class="kb-lb-in"></div></div>
+</body>
+</html>

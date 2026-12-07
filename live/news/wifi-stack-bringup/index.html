@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" class="js roadmap" data-v="202610102033">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From radio silence to a real IP: bringing up WiFi on NØNOS · NØNOS</title>
+<meta name="description" content="A sovereign operating system brought its own 802.11 stack up on a consumer laptop, from a ring-3 driver capsule to a DHCP lease, and every layer is ours and capability-gated. Here is exactly how, including the hardware quirk that nearly stopped it.">
+<link rel="icon" href="/assets/img/favicon.svg?v=202610102033" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/GeistVariable.woff2?v=202610102033" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v=202610102033">
+<link rel="stylesheet" href="/css/roadmap.css?v=202610102033">
+<link rel="stylesheet" href="/css/pages.css?v=202610102033">
+<link rel="stylesheet" href="/css/art.css?v=20261022b">
+
+
+<link rel="canonical" href="https://nonos.software/news/wifi-stack-bringup/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NØNOS">
+<meta property="og:title" content="From radio silence to a real IP: bringing up WiFi on NØNOS">
+<meta property="og:description" content="A sovereign operating system brought its own 802.11 stack up on a consumer laptop, from a ring-3 driver capsule to a DHCP lease, and every layer is ours and capability-gated. Here is exactly how, including the hardware quirk that nearly stopped it.">
+<meta property="og:url" content="https://nonos.software/news/wifi-stack-bringup/">
+<meta property="og:image" content="https://nonos.software/assets/art/nonos-racks-og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="From radio silence to a real IP: bringing up WiFi on NØNOS">
+<meta name="twitter:description" content="A sovereign operating system brought its own 802.11 stack up on a consumer laptop, from a ring-3 driver capsule to a DHCP lease, and every layer is ours and capability-gated. Here is exactly how, including the hardware quirk that nearly stopped it.">
+<meta name="twitter:image" content="https://nonos.software/assets/art/nonos-racks-og-1200x630.jpg">
+
+</head>
+<body class="rm doc">
+<div class="progress" aria-hidden="true"><i id="progress"></i></div>
+<header class="mast">
+  <a class="brand" href="/" aria-label="NØNOS home"><svg class="mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></a>
+  <nav class="mast-nav" aria-label="Primary">
+    <a class="pill light" href="/">Home <i class="dot"></i></a>
+    <a class="pill dark" href="/download/">Get 0.9.3.5 <i class="dot"></i></a>
+  </nav>
+</header>
+
+<main class="pg-doc">
+  <section class="pg-plate"><picture class="art-bg"><source type="image/webp" srcset="/assets/art/nonos-racks-1200.webp 1200w, /assets/art/nonos-racks-2400x1350.webp 2400w" sizes="100vw"><img src="/assets/art/nonos-racks-2400x1350.jpg" width="2400" height="1350" alt="A cloaked figure stands in a narrow aisle between two dark walls of server racks lit by thin cyan lines." fetchpriority="high" decoding="async"></picture>
+    <div class="pg-plate-in">
+      <p class="n"><a href="/news/">News</a> · 17 July 2026</p>
+      <h1 class="display pg-title">From radio silence to a real IP: bringing up WiFi on NØNOS</h1>
+    </div>
+  </section>
+  <section class="pg-lead">
+    <svg class="stroke pg-stroke" viewBox="0 0 380 120" aria-hidden="true"><path pathLength="1" d="M6 60 C 120 6, 200 120, 372 40"/></svg>
+    <p class="lede pg-lede">A sovereign operating system brought its own 802.11 stack up on a consumer laptop, from a ring-3 driver capsule to a DHCP lease, and every layer is ours and capability-gated. Here is exactly how, including the hardware quirk that nearly stopped it.</p>
+  </section>
+  <article class="pg-body rm-body">
+<div class="pg-h2"><svg class="stroke pg-stroke" viewBox="0 0 380 120" aria-hidden="true"><path pathLength="1" d="M6 60 C 120 6, 200 120, 372 40"/></svg><h2>The claim, stated plainly</h2></div>
+<p>NØNOS now associates with a WPA2 network, completes the four-way handshake on real silicon, decrypts and encrypts CCMP frames, obtains a DHCP lease, and loads real websites over WiFi on a stock consumer laptop. No Linux underneath. No vendor blob doing the hard parts behind our back. The 802.11 driver, the supplicant, the crypto, the TCP/IP stack, the DHCP client, and the browser are all NØNOS code, and each one runs as an isolated capability-gated capsule.</p>
+<p>This is the story of getting there. It is mostly a story about being wrong in specific, instructive ways, which is what driver bring-up actually is.</p>
+<h2>The shape of the stack</h2>
+<p>On NØNOS a network card is not owned by the kernel. The RTL8821CE driver runs in ring 3 as a signed capsule. It reaches the hardware only through a broker that mediates PCI configuration and MMIO, and it talks to the rest of the system only through capability-checked IPC. The transport stack, net_core, is a separate capsule with its own DHCP client. The WiFi supplicant logic lives in a chip-independent core so the WPA2 state machine is not tangled up with one vendor's registers.</p>
+<p>That separation is the whole point of the system, but it also means a packet crosses several trust boundaries between the antenna and the browser, and every one of them is a place a bring-up can quietly fail. Several of them did.</p>
+<div class="pg-h2"><svg class="stroke pg-stroke" viewBox="0 0 380 120" aria-hidden="true"><path pathLength="1" d="M4 90 C 60 20, 120 140, 180 70 S 300 30, 372 60"/></svg><h2>Getting the radio to admit who it is</h2></div>
+<p>The first sign of life was association failing for a reason that made no sense until we sniffed it: the station's own MAC address was all zeros. The driver had never read the address out of the chip. The RTL8821CE keeps its MAC in efuse at offset 0xD0, and it has to be read and programmed into REG_MACID before the MAC engine will behave. We found it the honest way, by putting a second laptop next to it running a packet sniffer and watching frames go out from 00:00:00:00:00:00.</p>
+<p>With a real MAC, association proceeded and the four-way handshake began, and then message three of the handshake kept failing its MIC check. The MIC was being computed over four bytes too many. The verification was hashing the frame check sequence along with the EAPOL payload. Bounding the MIC computation to the EAPOL length fixed it, and the handshake completed on real hardware for the first time.</p>
+<p>There was a related trap on this particular laptop: the timestamp counter reads dead, so any code that assumed a working TSC for timing had to fall back to poll counts. Consumer hardware is full of small betrayals like this, and a sovereign stack has to survive all of them without a vendor driver to hide behind.</p>
+<h2>The quirk that nearly stopped everything</h2>
+<p>The handshake succeeded, the link showed connected, and no data moved. This was the hard one.</p>
+<p>The RTL8821CE has a hardware security engine that is supposed to encrypt and decrypt CCMP frames for you. Ours decrypted incoming frames correctly. It refused to produce usable encrypted frames on transmit. After a long time in the register maps and cross-checking against how the mainline rtw88 driver drives the same silicon, the cause became clear: the chip's hardware transmit encryption resolves keys by a default-key search keyed on MACID, and that search only works once the firmware has been told the station's MACID and media-connection status. Our driver was not doing that firmware handshake, so every hardware-encrypted transmit produced garbage the access point dropped.</p>
+<p>We had two choices: reverse-engineer and reproduce the exact firmware MACID and media-status sequence, or stop asking the hardware to do the part it was doing wrong. We chose the second, because it is both faster and more honest about what actually works.</p>
+<p>The result is a hybrid CCMP mode we call software-transmit, hardware-receive. On transmit the frame takes the plaintext path through the hardware, with security type set to zero, and NØNOS encrypts the CCMP payload itself in software before handing it down, and sets the 802.11 Protected bit on the outgoing frame so the access point treats it as encrypted. On receive we keep the hardware engine, but strictly in receive-only mode: receive decrypt enabled, unicast and broadcast default-key use enabled, and every transmit-side security bit left off so the broken transmit path can never touch a frame we already encrypted.</p>
+<p>This is the kind of decision that only a stack you fully own lets you make. We could reach into the exact layer that misbehaves, route around it, and keep the layer that works. A monolithic vendor driver gives you the whole engine or nothing.</p>
+<div class="pg-h2"><svg class="stroke pg-stroke" viewBox="0 0 380 120" aria-hidden="true"><path pathLength="1" d="M8 30 C 80 120, 180 10, 372 88"/></svg><h2>Earning an address</h2></div>
+<p>With CCMP flowing, the link carried data, and the last mile was DHCP. net_core had to be serving from the moment it booted, because the link comes up opportunistically and there is no cable event to wait for. It binds its interface from the serve loop and runs its own DHCP client against smoltcp's state machine, setting the lease into shared state the moment the interface is configured.</p>
+<p>The subtle bug here was in how the driver and net_core talk. NØNOS IPC delivers a request to a service by name, and the server has to reply to the specific caller. Using a first-in-first-out endpoint cross-routed replies to the wrong waiter under load. The fix was to receive with the sender's identity captured and reply to that exact identity, so a lease request and its answer stay correlated even while beacon frames are streaming in. We also bounded the receive drain so a flood of beacons could not starve the request path, and tightened the per-device call timeouts so a slow radio degrades instead of hanging.</p>
+<p>Then it bound. The sniffer showed the machine sending unicast frames to the gateway, over a hundred of them in the first exchange, and the DHCP client came up with a real lease. The browser, itself a capsule, opened a socket over net_core and rendered live websites over WiFi.</p>
+<h2>The last betrayal was one of our own making</h2>
+<p>There was a final twist that is worth telling because it shows the system working as designed. After everything above was proven, the WiFi settings panel still reported that the network stack was not running, even while the browser was happily loading pages over that same stack.</p>
+<p>The panel was not lying, and the stack was not down. The panel asks net_core for the DHCP lease over IPC, and that call was being rejected before it ever reached net_core. NØNOS gates network services behind a capability: to call the DHCP service a capsule must hold both the IPC and the Network capability. The settings capsule had been granted IPC but not Network. The kernel's router did exactly what a capability system is supposed to do, it refused the call and dropped it, and the panel correctly reported no answer.</p>
+<p>The fix was to grant the settings capsule the Network capability it legitimately needs, one bit in its manifest, after which the panel reads the lease and shows the address. The lesson is the reassuring one: the boundary held. Nothing crossed it that had not been authorized, and the failure was visible and precise once we made the panel report which layer said no.</p>
+<div class="pg-h2"><svg class="stroke pg-stroke" viewBox="0 0 380 120" aria-hidden="true"><path pathLength="1" d="M6 60 C 120 6, 200 120, 372 40"/></svg><h2>What Rust actually bought us</h2></div>
+<p>We get asked whether Rust is doing real work in a driver or is just fashionable, so it is worth being concrete, because the parts of this bring-up that hurt least are the parts the language made hard to get wrong.</p>
+<p>The chip-specific and chip-independent halves meet at two traits. <code>LinkPort</code> carries frames, and <code>KeyStore</code> installs keys. The 802.11 and WPA2 brains, the supplicant, the MLME, the CCMP default, and the frame encode and decode, live once in a shared crate. The Realtek and Intel drivers implement the two traits over their own rings and never fork the shared logic. That sounds like ordinary interface design until you meet the hardware, because key installation is exactly where chips stop agreeing with each other:</p>
+<pre><code>pub trait KeyStore {
+    /// Install the pairwise temporal key for `peer`. `key_id` is the 802.11 key
+    /// index; the implementation picks the hardware slot.
+    fn install_ptk(&amp;mut self, key: &amp;[u8; 16], key_id: u8, peer: &amp;[u8; 6]) -&gt; bool;
+    fn install_gtk(&amp;mut self, key: &amp;[u8; 16], key_id: u8) -&gt; bool;
+    fn remove_key(&amp;mut self, key_id: u8, peer: Option&lt;&amp;[u8; 6]&gt;);
+}</code></pre>
+<p>Some chips want the key stashed so software encrypts each frame. Others want a slot programmed in a hardware security CAM so the radio encrypts. The supplicant derives a key and hands it over, and it never names a hardware slot, because it does not get to know there is one. The implementation chooses.</p>
+<p>That seam is what let us survive the RTL8821CE. Its hardware decrypts received frames correctly, but its transmit encryption does not work without a firmware MACID binding, and worse, leaving the engine's transmit crypto enabled corrupts a frame software has already encrypted, so the access point silently drops it. This chip therefore runs half in hardware and half in software: receive through the engine, transmit encrypted by us. The shared supplicant has no idea, and none of that asymmetry leaked upward into code the Intel driver has to read.</p>
+<p>The signatures above are doing quiet work too. A temporal key is <code>&amp;[u8; 16]</code> and a station address is <code>&amp;[u8; 6]</code>, not a pointer and a length you are trusted to get right. In C both are <code>uint8_t *</code> with a comment, and a wrong length is a runtime corruption you find with a sniffer at two in the morning. Here it is a compile error. The <code>Option&lt;&amp;[u8; 6]&gt;</code> on <code>remove_key</code> is the same idea applied to protocol semantics: a pairwise key names its peer, a group key cannot, and the type says so instead of the documentation saying so.</p>
+<p>The crate is <code>#![cfg_attr(not(test), no_std)]</code>, a small line with a large payoff. In the capsule it is bare metal with no standard library. Under <code>cargo test</code> on a development machine it is ordinary Rust, so the WPA2 four-way state machine, the EAPOL parsing, and the frame encode and decode are all unit-tested on a laptop against captured bytes with no radio involved. When the handshake failed on real silicon we already knew the state machine was not the liar, which is how we ended up looking at the MAC address instead.</p>
+<p>One last thing that is easy to miss: this driver runs in ring 3. Rust removes a class of bugs at compile time, and the capability broker removes the consequences of the ones that survive. A pointer mistake in a kernel driver takes the machine down. Here the worst case is a dead capsule holding no authority it was never granted, and the rest of the system keeps running while you read the log.</p>
+<h2>What is actually true today</h2>
+<p>The RTL8821CE path is real and proven end to end on a specific consumer laptop: association, WPA2, CCMP, DHCP, and a browser loading real sites over WiFi. We are honest that this is one chip on one class of hardware, and that other radios are at earlier stages. The value is not that WiFi works in the abstract. It is that when it works, every layer between the antenna and the pixel is NØNOS code, running with least privilege, auditable, and replaceable, and when it breaks, it breaks at a named boundary you can see.</p>
+<p>That is the difference a sovereign stack makes. Not that bring-up is easy, it is not, but that when the hardware lies to you, and it will, you own every layer you need to route around the lie.</p>
+  </article>
+  <nav class="pg-nav"><a class="pg-nav-a" href="/news/nonos-1-0-launch/"><small>Earlier</small><span>NØNOS 1.0 launches July 22</span></a><a class="pg-nav-a right" href="/news/stark-attestation-kernel/"><small>Later</small><span>Attestation reaches the kernel</span></a></nav>
+</main>
+<footer class="foot">
+  <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Gates, not dates</span><i></i><span>Signed</span><i></i><span>Measured</span><i></i><span>Proved</span><i></i><span>No telemetry</span><i></i><span>AGPL-3.0</span><i></i></div></div>
+  <div class="foot-grid">
+    <div class="foot-col foot-about">
+      <p class="foot-line">A Rust microkernel where the kernel and every program are signed, measured and proved before they run, and the proofs are published so anyone can check them.</p>
+      <p class="foot-meta"><span>v0.9.3.5</span><span>AGPL-3.0</span><span>No telemetry</span></p>
+    </div>
+    <div class="foot-col"><p class="foot-k">Read</p><a href="/">Home</a><a href="/docs/">Documentation</a>
+        <a href="/papers/">Research</a><a href="/docs/run/qemu/">Run it in QEMU</a><a href="/use-cases/">Use cases</a><a href="/security-policy/">Security policy</a><a href="/brand/">Brand</a></div>
+    <div class="foot-col"><p class="foot-k">Hold us to it</p><a href="https://verify.nonos.software">verify.nonos.software</a><a href="https://git.nonos.software/">git.nonos.software</a><a href="https://github.com/NON-OS">GitHub</a></div>
+    <div class="foot-col"><p class="foot-k">Write to us</p><a href="mailto:ek@nonos.systems">ek@nonos.systems</a><a href="mailto:andrea@nonos.systems">andrea@nonos.systems</a>
+        <a href="mailto:edoardo@nonos.systems">edoardo@nonos.systems</a></div>
+  </div>
+  <p class="foot-word" aria-hidden="true"><span class="fw">N</span><span class="fw b">Ø</span><span class="fw">N</span><span class="fw">O</span><span class="fw">S</span></p>
+  <div class="foot-row">
+    <span class="brand"><svg class="mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></span>
+    <nav class="foot-nav" aria-label="Footer"><a href="/">Home</a><a href="https://nonos.software/docs/">Documentation</a><a href="https://git.nonos.software/">Git</a><a href="https://github.com/NON-OS">GitHub</a><a href="https://verify.nonos.software">Verify</a></nav>
+    <span class="foot-legal">© 2026 NØNOS · AGPL-3.0</span>
+  </div>
+</footer>
+<script type="module" src="/js/app/pages.js?v=202610102033"></script>
+</body>
+</html>

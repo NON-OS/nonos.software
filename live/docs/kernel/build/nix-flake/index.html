@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en" data-v="202610102033">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Nix flake · NØNOS documentation</title>
+<meta name="description" content="The flake&#x27;s inputs, packages, apps, shell and checks.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/img/favicon.svg?v=202610102033" type="image/svg+xml">
+<link rel="canonical" href="https://nonos.software/docs/kernel/build/nix-flake/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NØNOS">
+<meta property="og:title" content="The Nix flake">
+<meta property="og:description" content="The flake&#x27;s inputs, packages, apps, shell and checks.">
+<meta property="og:url" content="https://nonos.software/docs/kernel/build/nix-flake/">
+<meta property="og:image" content="https://nonos.software/assets/art/nonos-racks-og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/GeistVariable.woff2?v=202610102033" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/kdocs.css?v=202610102033">
+<script type="module" src="/js/app/kdocs.js?v=202610102033"></script>
+</head>
+<body class="kb">
+<a class="kb-skip" href="#kb-content">Skip to the page</a>
+<div class="kb-progress" aria-hidden="true"><i></i></div>
+<header class="kb-top">
+  <button class="kb-icon kb-menu" type="button" aria-label="Open the contents" aria-controls="kb-nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="kb-brand" href="/" aria-label="NØNOS home"><svg class="kb-mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></a>
+  <span class="kb-slash" aria-hidden="true">/</span>
+  <a class="kb-set" href="/docs/">Documentation</a>
+  <nav class="kb-sets" aria-label="Documentation sets">
+    <a href="/docs/" class="on">Kernel</a>
+    <a href="/docs/zkolang/">zKølang</a>
+    <a href="/papers/">Papers</a>
+  </nav>
+  <button class="kb-find" type="button" aria-label="Search the documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Search the docs</span><kbd>⌘K</kbd></button>
+  <a class="kb-icon kb-gh" href="https://github.com/NON-OS/microkernel/tree/main/docs" target="_blank" rel="noopener" aria-label="The documentation on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+  <a class="kb-get" href="/download/">Get 0.9.3.5</a>
+</header>
+<div class="kb-shell">
+  <aside class="kb-nav" id="kb-nav" aria-label="Every page">
+    <div class="kb-nav-in">
+      <a class="kb-home" href="/docs/">Where to start</a>
+      <section class="kb-group"><h2>Start here</h2><ul><li><a href="/docs/kernel/readme-where-to-start/">Where to start</a></li><li><a href="/docs/kernel/readme-a-security-reviewer/">A security reviewer</a></li><li><a href="/docs/kernel/readme-what-nonos-is/">What NONOS is</a></li><li><a href="/docs/kernel/readme-using-nonos/">Using NONOS</a></li><li><a href="/docs/kernel/readme-kernel/">Kernel</a></li><li><a href="/docs/kernel/readme-drivers/">Drivers</a></li><li><a href="/docs/kernel/readme-userland/">Userland</a></li><li><a href="/docs/kernel/readme-architectures/">Architectures</a></li></ul></section>
+      <section class="kb-group"><h2>What NONOS is</h2><ul><li><a href="/docs/kernel/overview/">The NONOS overview</a></li><li><a href="/docs/kernel/overview/glossary/">Glossary</a></li><li><a href="/docs/kernel/overview/mission/">Mission</a></li><li><a href="/docs/kernel/overview/architecture/">Architecture</a></li><li><a href="/docs/kernel/overview/design-principles/">Design principles</a></li><li><a href="/docs/kernel/overview/threat-model/">Threat model</a></li><li><a href="/docs/kernel/overview/faq/">FAQ</a></li><li><a href="/docs/kernel/overview/proving-the-kernel/">Proving the NØNOS kernel core in Lean</a></li><li><a href="/docs/kernel/overview/decisions/">Design decisions</a></li><li><a href="/docs/kernel/overview/diagrams/">Diagrams</a></li></ul></section>
+      <section class="kb-group"><h2>Install</h2><ul><li><a href="/docs/kernel/install/">Installing NONOS</a></li><li><a href="/docs/kernel/install/requirements/">Requirements</a></li><li><a href="/docs/kernel/install/get-an-image/">Get an image</a></li><li><a href="/docs/kernel/install/usb-stick/">Write a USB stick</a></li><li><a href="/docs/kernel/install/boot-modes/">Boot modes</a></li><li><a href="/docs/kernel/install/first-boot/">First boot</a></li><li><a href="/docs/kernel/install/install-to-disk/">Install to disk</a></li><li><a href="/docs/kernel/install/troubleshooting/">Troubleshooting</a></li><li><a href="/docs/kernel/install/update/">Update</a></li><li><a href="/docs/kernel/install/recovery/">Recovery</a></li></ul></section>
+      <section class="kb-group"><h2>Using NONOS</h2><ul><li><a href="/docs/kernel/using/">Using NONOS</a></li><li><a href="/docs/kernel/using/privacy-network/">Privacy networks</a></li><li><a href="/docs/kernel/using/wifi-and-networking/">Wi-Fi and networking</a></li><li><a href="/docs/kernel/using/desktop/">The desktop</a></li><li><a href="/docs/kernel/using/files/">Files</a></li><li><a href="/docs/kernel/using/apps/">Everyday apps</a></li><li><a href="/docs/kernel/using/settings/">Settings</a></li><li><a href="/docs/kernel/using/browser/">The Browser</a></li><li><a href="/docs/kernel/using/terminal/">Terminal</a></li><li><a href="/docs/kernel/using/command-line-tools/">Command-line tools</a></li><li><a href="/docs/kernel/using/linux-programs/">Linux programs</a></li><li><a href="/docs/kernel/using/local-ai/">Local model</a></li><li><a href="/docs/kernel/using/wallet/">Wallet</a></li><li><a href="/docs/kernel/using/marketplace/">Marketplace</a></li><li><a href="/docs/kernel/using/audio/">Sound and media</a></li><li><a href="/docs/kernel/using/keyboard-layouts/">Keyboard layouts</a></li><li><a href="/docs/kernel/using/audit/">The exposure map</a></li><li><a href="/docs/kernel/using/linux-box/">Run a program in a box</a></li><li><a href="/docs/kernel/using/privacy-apps/">Privacy apps</a></li><li><a href="/docs/kernel/using/monero/">Monero wallet</a></li><li><a href="/docs/kernel/using/simplex/">SimpleX Chat</a></li><li><a href="/docs/kernel/using/darkfi/">DarkFi</a></li></ul></section>
+      <section class="kb-group"><h2>Hardware</h2><ul><li><a href="/docs/kernel/hardware/matrix/">Hardware support matrix</a></li><li><a href="/docs/kernel/hardware/report/">Reporting a machine</a></li><li><a href="/docs/kernel/hardware/coverage/">Hardware coverage map</a></li><li><a href="/docs/kernel/hardware/real-hardware-kit/">The real-hardware kit</a></li><li><a href="/docs/kernel/hardware/mainstream/">Mainstream hardware</a></li><li><a href="/docs/kernel/hardware/real-hardware-checklist/">The real-hardware checklist</a></li><li><a href="/docs/kernel/hardware/gpu/">GPUs: what NONOS drives today, and what comes next</a></li><li><a href="/docs/kernel/hardware/coverage-storage/">Coverage: Storage</a></li><li><a href="/docs/kernel/hardware/coverage-net/">Coverage: Wired Ethernet</a></li><li><a href="/docs/kernel/hardware/coverage-gpu/">Coverage: Graphics</a></li><li><a href="/docs/kernel/hardware/coverage-platform/">Coverage: Platform and IOMMU</a></li><li><a href="/docs/kernel/hardware/bring-up/">Bring-up plans</a></li><li><a href="/docs/kernel/hardware/booted/">Hardware support by class, and the gaps in order (2026-10-24)</a></li><li><a href="/docs/kernel/hardware/coverage-wifi/">Coverage: Wi-Fi</a></li><li><a href="/docs/kernel/hardware/coverage-usb/">Coverage: USB</a></li><li><a href="/docs/kernel/hardware/coverage-audio/">Coverage: Audio</a></li><li><a href="/docs/kernel/hardware/coverage-input/">Coverage: Input, EC and battery</a></li><li><a href="/docs/kernel/hardware/platform-ids/">Platform controller ids</a></li><li><a href="/docs/kernel/hardware/procedure-gop/">Procedure: the firmware framebuffer (GOP) on a real machine</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel</h2><ul><li><a href="/docs/kernel/kernel/">The kernel</a></li><li><a href="/docs/kernel/kernel/boot-handoff/">Boot handoff</a></li><li><a href="/docs/kernel/kernel/memory-and-paging/">Memory and paging</a></li><li><a href="/docs/kernel/kernel/scheduler-and-smp/">Scheduler and SMP</a></li><li><a href="/docs/kernel/kernel/syscalls/">System calls</a></li><li><a href="/docs/kernel/kernel/capabilities/">Capabilities</a></li><li><a href="/docs/kernel/kernel/ipc/">IPC</a></li><li><a href="/docs/kernel/kernel/processes-and-spawn/">Processes and capsule spawn</a></li><li><a href="/docs/kernel/kernel/iommu/">IOMMU</a></li><li><a href="/docs/kernel/kernel/hardware-broker/">The hardware broker</a></li><li><a href="/docs/kernel/kernel/frame-allocator/">Frame allocator</a></li><li><a href="/docs/kernel/kernel/futex/">Futex</a></li><li><a href="/docs/kernel/kernel/timers/">Timers and clocks</a></li><li><a href="/docs/kernel/kernel/logging/">Kernel logging</a></li><li><a href="/docs/kernel/kernel/panic-and-boot-stop/">Panic and boot stop</a></li><li><a href="/docs/kernel/kernel/pci-and-acpi/">PCI and ACPI</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel internals</h2><ul><li><a href="/docs/kernel/internals/">Kernel internals: the source map</a></li><li><a href="/docs/kernel/internals/crypto/">crypto</a></li><li><a href="/docs/kernel/internals/security/">security</a></li><li><a href="/docs/kernel/internals/capabilities/">capabilities</a></li><li><a href="/docs/kernel/internals/fs/">fs</a></li><li><a href="/docs/kernel/internals/ipc/">ipc</a></li><li><a href="/docs/kernel/internals/arch/">arch</a></li><li><a href="/docs/kernel/internals/hardware/">hardware, bus and drivers</a></li><li><a href="/docs/kernel/internals/memory/">memory</a></li><li><a href="/docs/kernel/internals/boot/">boot and entry</a></li><li><a href="/docs/kernel/internals/kernel-core/">kernel_core</a></li><li><a href="/docs/kernel/internals/process/">process, sched, smp and context</a></li><li><a href="/docs/kernel/internals/interrupts/">interrupts</a></li><li><a href="/docs/kernel/internals/syscall/">syscall and usercopy</a></li><li><a href="/docs/kernel/internals/elf/">elf</a></li><li><a href="/docs/kernel/internals/services/">services</a></li><li><a href="/docs/kernel/internals/userspace/">userspace</a></li><li><a href="/docs/kernel/internals/support/">sys, time and log</a></li></ul></section>
+      <section class="kb-group"><h2>Security</h2><ul><li><a href="/docs/kernel/security/">Security</a></li><li><a href="/docs/kernel/security/protections-and-limits/">Protections and limits</a></li><li><a href="/docs/kernel/security/boot-chain-and-signatures/">Boot chain and signatures</a></li><li><a href="/docs/kernel/security/stark-attestation/">STARK attestation</a></li><li><a href="/docs/kernel/security/rollback-protection/">Rollback protection</a></li><li><a href="/docs/kernel/security/measured-boot-and-tpm/">Measured boot and the TPM</a></li><li><a href="/docs/kernel/security/capsule-isolation/">Capsule isolation</a></li><li><a href="/docs/kernel/security/device-secrets-and-keys/">Device secrets and keys</a></li><li><a href="/docs/kernel/security/randomness-and-cryptography/">Randomness and cryptography</a></li><li><a href="/docs/kernel/security/tls-and-certificates/">TLS and certificate trust</a></li><li><a href="/docs/kernel/security/anonymity-transports/">How the Nym and Anyone transports are built</a></li><li><a href="/docs/kernel/security/checking-the-claims/">Checking the security claims yourself</a></li><li><a href="/docs/kernel/security/reporting-a-vulnerability/">Reporting a vulnerability</a></li><li><a href="/docs/kernel/security/privacy-guarantees/">Privacy guarantees</a></li><li><a href="/docs/kernel/security/checking-the-claims-attestation-proofs/">Attestation proofs verify, and altered ones are refused</a></li><li><a href="/docs/kernel/security/privacy/">Privacy: every way off the machine</a></li><li><a href="/docs/kernel/security/service-names/">Service names</a></li><li><a href="/docs/kernel/security/audits/drivers/">Driver audit, 2026-10-11</a></li></ul></section>
+      <section class="kb-group"><h2>nsh: the attested shell</h2><ul><li><a href="/docs/kernel/nsh/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire/">nsh/1 wire format</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire-session/">nsh/1 session frames</a></li><li><a href="/docs/kernel/nsh/nsh-v1-attest/">nsh/1 host attestation</a></li><li><a href="/docs/kernel/nsh/nonosatt-v5/">NONOSATT version 5</a></li><li><a href="/docs/kernel/nsh/nsh-v1-roles/">nsh/1 roles and grants</a></li><li><a href="/docs/kernel/nsh/nsh-v1-record/">nsh/1 session record</a></li><li><a href="/docs/kernel/nsh/nsh-v1-refusals/">nsh/1 refusals</a></li><li><a href="/docs/kernel/nsh/nsh-server-runbook/">nsh in the server profile: the runbook</a></li><li><a href="/docs/kernel/nsh/nsh-front-devkit/">nsh.front / nsh.attest: the in-guest nsh/1 host</a></li><li><a href="/docs/kernel/nsh/nsh-vps-runbook/">nsh on a NØNOS guest: the runbook</a></li></ul></section>
+      <section class="kb-group"><h2>Drivers</h2><ul><li><a href="/docs/kernel/drivers/">Drivers</a></li><li><a href="/docs/kernel/drivers/storage/">Storage drivers</a></li><li><a href="/docs/kernel/drivers/broker-api/">Broker API</a></li><li><a href="/docs/kernel/drivers/writing-a-driver/">Writing a driver</a></li><li><a href="/docs/kernel/drivers/platform/">Platform</a></li><li><a href="/docs/kernel/drivers/display/">Display</a></li><li><a href="/docs/kernel/drivers/audio/">Audio: Intel HD Audio</a></li><li><a href="/docs/kernel/drivers/input/">Input drivers</a></li><li><a href="/docs/kernel/drivers/usb/">USB and the xHCI host controller</a></li><li><a href="/docs/kernel/drivers/wifi/">Wi-Fi drivers</a></li><li><a href="/docs/kernel/drivers/ethernet/">Ethernet drivers</a></li></ul></section>
+      <section class="kb-group"><h2>Userland</h2><ul><li><a href="/docs/kernel/userland/">Userland</a></li><li><a href="/docs/kernel/userland/manifests-and-capabilities/">Manifests and capabilities</a></li><li><a href="/docs/kernel/userland/libc/">libc and the Rust runtimes</a></li><li><a href="/docs/kernel/userland/writing-an-app/">Writing an app</a></li><li><a href="/docs/kernel/userland/shipping-an-app/">Shipping an app</a></li><li><a href="/docs/kernel/userland/signing-and-publisher-keys/">Signing and publisher keys</a></li><li><a href="/docs/kernel/userland/ipc-services/">IPC services</a></li><li><a href="/docs/kernel/userland/prove-job/">The prover job</a></li><li><a href="/docs/kernel/userland/linux-personality/">The Linux personality</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue/">The marketplace catalogue</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue-authentication/">Catalogue authentication</a></li></ul></section>
+      <section class="kb-group"><h2>ABI</h2><ul><li><a href="/docs/kernel/abi/">The ABI</a></li><li><a href="/docs/kernel/abi/capabilities/">Capabilities ABI</a></li><li><a href="/docs/kernel/abi/broker/">Broker</a></li><li><a href="/docs/kernel/abi/syscalls/">Syscalls</a></li><li><a href="/docs/kernel/abi/errors/">Errors</a></li><li><a href="/docs/kernel/abi/ipc/">IPC</a></li><li><a href="/docs/kernel/abi/driver_broker_abi/">Driver Broker ABI</a></li></ul></section>
+      <section class="kb-group"><h2>AgentProof</h2><ul><li><a href="/docs/kernel/agentproof/policy-format/">AgentProof box policies: the nonos-box 1 file</a></li><li><a href="/docs/kernel/agentproof/receipt/">AgentProof receipt v0: the format and the offline verifier</a></li><li><a href="/docs/kernel/agentproof/quickstart/">AgentProof quickstart: run an agent in a box and read what it tried</a></li><li><a href="/docs/kernel/agentproof/gauntlet/">The AgentProof Gauntlet: run an agent in a box on every change</a></li><li><a href="/docs/kernel/agentproof/receipt-verify/">The AgentProof receipt verifier</a></li></ul></section>
+      <section class="kb-group"><h2>Marketplace</h2><ul><li><a href="/docs/kernel/market/app-images/">App images: building and re-pinning one</a></li><li><a href="/docs/kernel/market/catalogue-boot-plan/">05: the boot plan for the 17 catalogue apps (0.9.3)</a></li></ul></section>
+      <section class="kb-group"><h2>Build</h2><ul><li><a href="/docs/kernel/build/">Build NONOS</a></li><li><a href="/docs/kernel/build/profiles/">Profiles</a></li><li><a href="/docs/kernel/build/reproducible-builds/">Reproducible builds</a></li><li><a href="/docs/kernel/build/sbom/">SBOM</a></li><li><a href="/docs/kernel/build/toolchain/">Toolchain</a></li><li><a href="/docs/kernel/build/host-tools/">Host tools</a></li><li><a href="/docs/kernel/build/ci/">CI</a></li><li><a href="/docs/kernel/build/nix-flake/" aria-current="page">The Nix flake</a></li><li><a href="/docs/kernel/build/make-targets/">Make targets</a></li><li><a href="/docs/kernel/build/seal/">The seal</a></li><li><a href="/docs/kernel/build/reproduce-the-proofs/">Reproduce the proofs</a></li><li><a href="/docs/kernel/build/dev-mirror/">The development mirror</a></li><li><a href="/docs/kernel/build/feature-inventory/">Features: what the default image carries, and what it does not</a></li></ul></section>
+      <section class="kb-group"><h2>Release notes</h2><ul><li><a href="/docs/kernel/release/0.9.3/">NONOS 0.9.3 release notes</a></li><li><a href="/docs/kernel/release/0.9.2/">NONOS 0.9.2 release notes</a></li><li><a href="/docs/kernel/release/0.9.3.5/">NØNOS 0.9.3.5 (development state, BETA)</a></li><li><a href="/docs/kernel/release/nonos-harden/">nonos-harden: one GO or NO-GO before an image touches a machine</a></li></ul></section>
+      <section class="kb-group"><h2>Contributing</h2><ul><li><a href="/docs/kernel/contributing/">Contributing to NONOS</a></li><li><a href="/docs/kernel/contributing/tests-and-proofs/">Tests and proofs</a></li><li><a href="/docs/kernel/contributing/code-style/">Code style</a></li><li><a href="/docs/kernel/contributing/commits/">Commits</a></li><li><a href="/docs/kernel/contributing/review/">Review</a></li><li><a href="/docs/kernel/contributing/code-style-ui-copy/">Code style: UI copy</a></li></ul></section>
+      <section class="kb-group"><h2>Architectures</h2><ul><li><a href="/docs/kernel/architectures/">Architectures</a></li><li><a href="/docs/kernel/architectures/x86_64/">x86_64</a></li><li><a href="/docs/kernel/architectures/aarch64/">aarch64</a></li><li><a href="/docs/kernel/architectures/riscv64/">riscv64</a></li><li><a href="/docs/kernel/architectures/platform-state/">Platform state: CPU architectures, many cores, GPU</a></li></ul></section>
+    </div>
+  </aside>
+  <div class="kb-scrim" aria-hidden="true"></div>
+  <main class="kb-main" id="kb-content">
+  <article class="kb-article" id="top">
+    <nav class="kb-crumbs" aria-label="Where this page is"><a href="/docs/">Documentation</a><i>/</i><span>Build</span></nav>
+    <h1 class="kb-title">The Nix flake</h1>
+    <p class="kb-lede">The flake&#x27;s inputs, packages, apps, shell and checks.</p>
+    <div class="kb-meta">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>6 min read</span>
+      <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/build/nix-flake.md" target="_blank" rel="noopener" title="The page as committed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M2 12h6.5M15.5 12H22"/></svg>637b04b</a>
+      <a href="https://github.com/NON-OS/microkernel/edit/main/docs/build/nix-flake.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a>
+    </div>
+    <details class="kb-toc-m"><summary>On this page</summary><ol><li class="l2"><a href="#inputs">Inputs</a></li><li class="l2"><a href="#outputs">Outputs</a></li><li class="l3"><a href="#packages">Packages</a></li><li class="l3"><a href="#apps">Apps</a></li><li class="l3"><a href="#development-shell-and-formatter">Development shell and formatter</a></li><li class="l2"><a href="#checks">Checks</a></li><li class="l3"><a href="#run-them">Run them</a></li><li class="l3"><a href="#what-stays-outside-the-flake">What stays outside the flake</a></li><li class="l2"><a href="#what-each-build-sees">What each build sees</a></li><li class="l2"><a href="#the-binary-cache">The binary cache</a></li><li class="l2"><a href="#see-also">See also</a></li></ol></details>
+    <div class="kb-prose">
+<p>Use the flake directly: what it takes in, the packages and apps it gives out, and how to run its checks one at a time or all together.</p>
+<h2 id="inputs" class="kb-h">Inputs<a class="kb-anchor" href="#inputs" aria-label="Link to this section">#</a></h2>
+<p><a href="https://github.com/NON-OS/microkernel/blob/main/flake.nix" class="ext" target="_blank" rel="noopener">flake.nix</a> has three inputs, and <a href="https://github.com/NON-OS/microkernel/blob/main/flake.lock" class="ext" target="_blank" rel="noopener">flake.lock</a> pins each to one commit and one NAR hash (<code>inputs</code>, <code>flake.nix:18-33</code>):</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>input</th>
+<th>follows</th>
+<th>locked commit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nixpkgs</code></td>
+<td><code>github:NixOS/nixpkgs/nixos-unstable</code></td>
+<td><code>c59305bab2065cfecc4944690d9eedbb56f3a9fa</code> at <code>flake.lock:9</code></td>
+</tr>
+<tr>
+<td><code>rust-overlay</code></td>
+<td><code>github:oxalica/rust-overlay</code>, with its own nixpkgs replaced by ours</td>
+<td><code>dcee1adabb61484343af863501d2e3d91ef51f72</code> at <code>flake.lock:37</code></td>
+</tr>
+<tr>
+<td><code>starks</code></td>
+<td><code>github:NON-OS/STARKs/main</code>, read as source and not as a flake</td>
+<td><code>a41bb8bb0dacfea614acc6fb500d0b96abd78d2b</code> at <code>flake.lock:53</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>starks</code> is the STARK prover and verifier the kernel, the loader and the enroll tool are built with, and the flake is the only place it is pinned (<code>starks</code>, <code>flake.nix:24-32</code>). Every <code>Cargo.lock</code> that uses it must name the same commit, and the <code>starks-pin</code> check fails when one does not (<code>starks-pin</code>, <code>tools/nix/checks.nix:274-276</code>). The <code>starks-bump</code> workflow moves the input when STARKs main moves and opens a pull request; it never merges (<code>cron</code>, <code>.github/workflows/starks-bump.yml:3-14</code>).</p>
+<h2 id="outputs" class="kb-h">Outputs<a class="kb-anchor" href="#outputs" aria-label="Link to this section">#</a></h2>
+<p>The flake gives <code>packages</code>, <code>checks</code>, <code>apps</code>, <code>devShells</code> and <code>formatter</code> for each host in <code>systems</code> (<code>flake.nix:38-50</code>). <a href="https://github.com/NON-OS/microkernel/blob/main/tools/nix/default.nix" class="ext" target="_blank" rel="noopener">tools/nix/default.nix</a> wires one file per job together for each host.</p>
+<h3 id="packages" class="kb-h">Packages<a class="kb-anchor" href="#packages" aria-label="Link to this section">#</a></h3>
+<p>List them:</p>
+<div class="kb-code"><div class="kb-code-bar"><span>text</span><button class="kb-copy" type="button">Copy</button></div><pre><code>nix eval --json .#packages.x86_64-linux --apply builtins.attrNames</code></pre></div>
+<p>On x86_64-linux this lists 175 packages:</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>package</th>
+<th>what it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>default</code></td>
+<td>the build <code>nonos.toml</code> describes: every artifact and <code>nonos-build.json</code> (<code>default</code>, <code>tools/nix/default.nix:57-59</code>)</td>
+</tr>
+<tr>
+<td><code>standard</code>, <code>hardened</code>, <code>airgapped</code>, <code>qemu</code>, <code>dev</code>, <code>core</code></td>
+<td>the same for each <a href="/docs/kernel/overview/glossary/#build-profile">build profile</a>, the rest of <code>nonos.toml</code> unchanged (<code>profiles</code>, <code>tools/nix/default.nix:60</code>)</td>
+</tr>
+<tr>
+<td><code>standard-dev</code>, <code>hardened-dev</code>, <code>airgapped-dev</code>, <code>qemu-dev</code>, <code>core-dev</code></td>
+<td>each profile's development twin, with path-only <a href="/docs/kernel/overview/glossary/#attestation">attestation</a> (<code>nameValuePair</code>, <code>tools/nix/default.nix:61-63</code>)</td>
+</tr>
+<tr>
+<td><code>kernel</code>, <code>bootloader</code></td>
+<td>the kernel and the loader of the configured build alone (<code>kernel</code>, <code>tools/nix/default.nix:66-67</code>)</td>
+</tr>
+<tr>
+<td><code>capsules</code> and <code>capsule-&lt;slug&gt;</code></td>
+<td>every entry of the build catalogue <code>tools/nix/capsules.json</code> together, and each alone: 116 of them, the 97 <a href="/docs/kernel/overview/glossary/#capsule">capsules</a> the build includes and the 19 signed Linux userland programs (<code>capsules</code>, <code>tools/nix/default.nix:68</code>)</td>
+</tr>
+<tr>
+<td><code>linux-userland</code> and <code>linux-&lt;program&gt;</code></td>
+<td>the Linux userland together, and its 17 programs alone; <code>qwenchat</code> builds three of the 19 signed binaries, one per x86-64 level (<code>userland</code>, <code>tools/nix/default.nix:69</code>)</td>
+</tr>
+<tr>
+<td><code>busybox</code></td>
+<td>BusyBox built from source (<code>busybox</code>, <code>tools/nix/default.nix:70</code>)</td>
+</tr>
+<tr>
+<td><code>upstream-&lt;tool&gt;</code></td>
+<td>the 10 crates.io tools packaged as capsules (<code>upstream</code>, <code>tools/nix/default.nix:100</code>)</td>
+</tr>
+<tr>
+<td><code>host-tools</code> and <code>host-&lt;tool&gt;</code></td>
+<td>the 7 host programs the <a href="/docs/kernel/overview/glossary/#seal">seal</a> and the checks run, such as <code>capsule-sign</code> and <code>nonos-stark-enroll</code> (<code>hostTools</code>, <code>tools/nix/default.nix:91</code>)</td>
+</tr>
+<tr>
+<td><code>sbom</code></td>
+<td>the CycloneDX bill of materials (<code>sbom</code>, <code>tools/nix/default.nix:92</code>)</td>
+</tr>
+<tr>
+<td><code>profiles</code></td>
+<td>the text <code>make profiles</code> prints (<code>profiles</code>, <code>tools/nix/default.nix:90</code>)</td>
+</tr>
+<tr>
+<td><code>toolchain</code>, <code>rust-nonos-std</code>, <code>nonos-rt</code></td>
+<td>the pinned Rust, the standard library with the NONOS layer, and the startup object of <code>std</code> capsules (<code>toolchain</code>, <code>tools/nix/default.nix:94-96</code>)</td>
+</tr>
+<tr>
+<td><code>verifier-wasm</code></td>
+<td>the STARK verifier from the <code>starks</code> input, built for the web (<code>verifier</code>, <code>tools/nix/default.nix:71-86</code>)</td>
+</tr>
+<tr>
+<td><code>periodic-cache</code></td>
+<td>the periodic cache <code>nonos.shield</code> embeds (<code>periodic</code>, <code>tools/nix/default.nix:87-89</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="apps" class="kb-h">Apps<a class="kb-anchor" href="#apps" aria-label="Link to this section">#</a></h3>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>app</th>
+<th>runs</th>
+<th>used by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>seal</code></td>
+<td><code>tools/nonos-seal</code> with the flake's tools on <code>PATH</code> (<code>seal</code>, <code>tools/nix/apps.nix:40</code>)</td>
+<td><code>make seal</code></td>
+</tr>
+<tr>
+<td><code>qemu</code></td>
+<td><code>tools/nonos-qemu</code>, with QEMU, swtpm and the firmware (<code>qemu</code>, <code>tools/nix/apps.nix:43-53</code>)</td>
+<td><code>make boot</code></td>
+</tr>
+<tr>
+<td><code>receipt</code></td>
+<td><code>tools/nonos-receipt</code> (<code>receipt</code>, <code>tools/nix/apps.nix:56</code>)</td>
+<td><code>make build</code></td>
+</tr>
+<tr>
+<td><code>check-report</code></td>
+<td><code>tools/nonos-check-report</code> (<code>report</code>, <code>tools/nix/apps.nix:57</code>)</td>
+<td><code>make check</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Every app first moves to the root of the git checkout it was started in, and refuses to run outside one (<code>root</code>, <code>tools/nix/apps.nix:15-16</code>). <a href="/docs/kernel/build/seal/">seal.md</a> and <a href="/docs/kernel/build/make-targets/">make-targets.md</a> describe the seal and the QEMU runner, and <a href="/docs/kernel/build/host-tools/">host-tools.md</a> the other programs under <code>tools/</code> that the apps, the checks and the make targets run.</p>
+<h3 id="development-shell-and-formatter" class="kb-h">Development shell and formatter<a class="kb-anchor" href="#development-shell-and-formatter" aria-label="Link to this section">#</a></h3>
+<p><code>devShells.default</code> is the shell <a href="/docs/kernel/build/toolchain/">toolchain.md</a> describes, and <code>formatter</code> is <code>nixfmt</code> (<code>formatter</code>, <code>tools/nix/default.nix:104-105</code>).</p>
+<h2 id="checks" class="kb-h">Checks<a class="kb-anchor" href="#checks" aria-label="Link to this section">#</a></h2>
+<p><code>nix flake check</code> builds every check for the host. Each check is its own derivation, cached until its inputs change, so a failure names itself (<code>checks.nix</code>, <code>tools/nix/checks.nix:1-3</code>). The set is the union of five groups (<code>proofChecks</code>, <code>tools/nix/checks.nix:303</code>):</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>group</th>
+<th>names</th>
+<th>what each one does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>proof crates</td>
+<td><code>proofs-&lt;crate&gt;</code></td>
+<td><code>cargo test</code> of one <a href="/docs/kernel/overview/glossary/#proof-crate">proof crate</a> with overflow checks on and one test thread, then clippy with warnings as errors (<code>script</code>, <code>tools/nix/checks.nix:85-95</code>)</td>
+</tr>
+<tr>
+<td>cargo checks</td>
+<td><code>nonos-verify</code>, <code>attest-poc</code>, <code>attest-battery</code>, <code>qjs-prelude</code>, and six <code>kernel-features-&lt;set&gt;</code></td>
+<td>the verification engine's lint and hygiene scan, the attestation tests and attacks, the browser prelude tests, and a kernel <code>cargo check</code> per optional feature set (<code>cargoChecks</code>, <code>tools/nix/checks.nix:119-167</code>)</td>
+</tr>
+<tr>
+<td>profile checks</td>
+<td><code>kernel-profile-&lt;profile&gt;</code></td>
+<td>a kernel <code>cargo check</code> with exactly the features each profile resolves to (<code>profileChecks</code>, <code>tools/nix/checks.nix:174-193</code>)</td>
+</tr>
+<tr>
+<td>static checks</td>
+<td><code>static-hygiene</code>, <code>static-abi</code>, <code>static-tree</code>, <code>static-evidence</code></td>
+<td>the Python and shell checks over the whole tree (<code>staticChecks</code>, <code>tools/nix/checks.nix:211-247</code>)</td>
+</tr>
+<tr>
+<td>drift checks</td>
+<td><code>catalogues</code>, <code>inputs</code>, <code>git-pins</code>, <code>wallpaper-pins</code>, <code>starks-pin</code>, <code>shield-vectors-pin</code>, <code>busybox-source</code>, <code>rust-src-lock</code>, <code>config</code></td>
+<td>the flake's own inputs held to the tree they mirror (<code>driftChecks</code>, <code>tools/nix/checks.nix:250-301</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The proof crates are every <code>userland/*_proofs</code> directory with a <code>Cargo.lock</code>, and seven more named by hand (<code>proofDirs</code>, <code>tools/nix/checks.nix:20-30</code>). The two live <a href="/docs/kernel/overview/glossary/#tpm">TPM</a> suites run on Linux only and fail when a live test was skipped (<code>needsTpm</code>, <code>tools/nix/checks.nix:32-34</code>). A few crates are not yet clippy clean in their tests, or at all, and are listed by name; the comment beside the lists says they only shrink (<code>lintLib</code>, <code>tools/nix/checks.nix:44-54</code>).</p>
+<p>Count the checks for a host:</p>
+<div class="kb-code"><div class="kb-code-bar"><span>text</span><button class="kb-copy" type="button">Copy</button></div><pre><code>nix eval --json .#checks.x86_64-linux --apply builtins.attrNames</code></pre></div>
+<p>At this commit that gives 143 checks on x86_64-linux and on aarch64-linux, and 141 on aarch64-darwin, where the two TPM suites are left out. On x86_64-linux the 143 are 114 proof crates, 6 kernel feature sets, 6 kernel profiles, 4 static checks, 4 other cargo checks and 9 drift checks. <a href="/docs/kernel/build/ci/">ci.md</a> says how they stood at this commit.</p>
+<h3 id="run-them" class="kb-h">Run them<a class="kb-anchor" href="#run-them" aria-label="Link to this section">#</a></h3>
+<div class="kb-code"><div class="kb-code-bar"><span>text</span><button class="kb-copy" type="button">Copy</button></div><pre><code>make check</code></pre></div>
+<p>Not tested in this release.</p>
+<p><code>make check</code> runs <code>nix run .#check-report</code> (<code>check</code>, <code>Makefile:60-61</code>). It builds every check for this host in one <code>nix build --keep-going</code>, then prints <code>PASS</code> or <code>FAIL</code> for each, the number of tests each proof crate ran, and the size of the bill of materials, writes the same record as a JSON file in the checkout, and exits non-zero when any check failed (<code>main</code>, <code>tools/nonos-check-report:58-69</code>). It asks Nix for every check's derivation in one evaluation, so a single check that does not evaluate stops the whole report. CI runs <code>nix flake check -L --keep-going</code> instead, on Linux and on macOS, one <code>matrix</code> entry each (<code>.github/workflows/verify.yml:39-60</code>).</p>
+<p>One check by name, with its log streamed:</p>
+<div class="kb-code"><div class="kb-code-bar"><span>text</span><button class="kb-copy" type="button">Copy</button></div><pre><code>nix build .#checks.x86_64-linux.proofs-prove_proofs -L</code></pre></div>
+<p>Not tested in this release.</p>
+<h3 id="what-stays-outside-the-flake" class="kb-h">What stays outside the flake<a class="kb-anchor" href="#what-stays-outside-the-flake" aria-label="Link to this section">#</a></h3>
+<p>Kani, Verus, the Charon and Aeneas extraction, <code>cargo-fuzz</code> runs and the <code>cargo-audit</code> advisory feed need a network or a toolchain no lock pins yet, so they keep their own workflows (<code>checks.nix</code>, <code>tools/nix/checks.nix:1-8</code>). <a href="/docs/kernel/build/ci/">ci.md</a> lists them.</p>
+<h2 id="what-each-build-sees" class="kb-h">What each build sees<a class="kb-anchor" href="#what-each-build-sees" aria-label="Link to this section">#</a></h2>
+<p>A derivation sees only the files it reads. <a href="https://github.com/NON-OS/microkernel/blob/main/tools/nix/src.nix" class="ext" target="_blank" rel="noopener">tools/nix/src.nix</a> builds each source from the entry for its crate in <code>tools/nix/inputs.json</code>, and leaves every <code>*.md</code> file out unless the Rust names it (<code>crate</code>, <code>tools/nix/src.nix:17-34</code>). An edit to the documentation rebuilds no artifact; an edit to one capsule rebuilds that capsule, the proofs that mount its files, and the kernel that embeds it. The static and drift checks are the exception: they read the whole tree, documentation included, so any edit runs them again (<code>root</code>, <code>tools/nix/checks.nix:10-12</code>).</p>
+<p>A crate with no entry stops the flake from evaluating that build, with a message that names the crate (<code>crate</code>, <code>tools/nix/src.nix:25</code>). After you add a path dependency, a <code>#[path]</code>, an <code>include_bytes!</code> or a new crate root, regenerate the table and commit it:</p>
+<div class="kb-code"><div class="kb-code-bar"><span>text</span><button class="kb-copy" type="button">Copy</button></div><pre><code>python3 tools/nix/inputs.py
+python3 tools/nix/inputs.py --check</code></pre></div>
+<p>Not tested in this release.</p>
+<p>The first line rewrites <code>tools/nix/inputs.json</code>; it does so whatever other argument it is given. Only <code>--check</code> compares without writing, and the <code>inputs</code> check runs exactly that (<code>main</code>, <code>tools/nix/inputs.py:390-402</code>).</p>
+<h2 id="the-binary-cache" class="kb-h">The binary cache<a class="kb-anchor" href="#the-binary-cache" aria-label="Link to this section">#</a></h2>
+<p>CI reads and fills a Cachix cache that the repository variable <code>NONOS_CACHIX</code> names. Only a push to the repository passes the <code>CACHIX_AUTH_TOKEN</code> that writes it, never a pull request, so no pull request can put a store path into the cache others read (<code>cachix-token</code>, <code>.github/workflows/verify.yml:53-58</code>). The reproducibility workflow builds with the cache turned off; the setup action's <code>use-cache</code> input defaults to <code>true</code> and that workflow passes <code>false</code> (<code>.github/actions/nix-setup/action.yml:19-22</code>).</p>
+<h2 id="see-also" class="kb-h">See also<a class="kb-anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="/docs/kernel/build/toolchain/">Toolchain</a></li>
+<li><a href="/docs/kernel/build/make-targets/">Make targets</a></li>
+<li><a href="/docs/kernel/build/reproducible-builds/">Reproducible builds</a></li>
+<li><a href="/docs/kernel/build/ci/">CI</a></li>
+<li><a href="/docs/kernel/build/host-tools/">Host tools</a></li>
+<li><a href="/docs/kernel/contributing/tests-and-proofs/">Tests and proofs</a></li>
+</ul>
+    </div>
+    <nav class="kb-pager" aria-label="Previous and next page"><a class="kb-pg prev" href="/docs/kernel/build/ci/" rel="prev"><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Previous</small><b>CI</b></a><a class="kb-pg next" href="/docs/kernel/build/make-targets/" rel="next"><small>Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small><b>Make targets</b></a></nav>
+    <footer class="kb-foot">
+      <p>Documentation for NØNOS 0.9.3.5. Rendered from <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/build/nix-flake.md" target="_blank" rel="noopener">docs/build/nix-flake.md</a> in NON-OS/microkernel at commit
+      <code>637b04b</code>, 2026-11-08. Where a page and the code disagree, the code is what runs.</p>
+    </footer>
+  </article>
+  <aside class="kb-toc" aria-label="On this page"><div class="kb-toc-in"><p>On this page</p><ol><li class="l2"><a href="#inputs">Inputs</a></li><li class="l2"><a href="#outputs">Outputs</a></li><li class="l3"><a href="#packages">Packages</a></li><li class="l3"><a href="#apps">Apps</a></li><li class="l3"><a href="#development-shell-and-formatter">Development shell and formatter</a></li><li class="l2"><a href="#checks">Checks</a></li><li class="l3"><a href="#run-them">Run them</a></li><li class="l3"><a href="#what-stays-outside-the-flake">What stays outside the flake</a></li><li class="l2"><a href="#what-each-build-sees">What each build sees</a></li><li class="l2"><a href="#the-binary-cache">The binary cache</a></li><li class="l2"><a href="#see-also">See also</a></li></ol><div class="kb-toc-acts"><a href="https://github.com/NON-OS/microkernel/edit/main/docs/build/nix-flake.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a><a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Back to top</a></div></div></aside>
+</main>
+</div>
+<div class="kb-search" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="kb-search-box">
+    <label class="kb-search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" placeholder="Search every page" autocomplete="off" spellcheck="false" aria-label="Search every page"><kbd>esc</kbd></label>
+    <div class="kb-results" role="listbox"></div>
+    <p class="kb-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></p>
+  </div>
+</div>
+<div class="kb-lightbox" hidden><button class="kb-icon kb-lb-close" type="button" aria-label="Close">×</button><div class="kb-lb-in"></div></div>
+</body>
+</html>

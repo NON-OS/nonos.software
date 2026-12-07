@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en" data-v="202610102033">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The desktop · NØNOS documentation</title>
+<meta name="description" content="Then Files, Everyday apps and Settings.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/img/favicon.svg?v=202610102033" type="image/svg+xml">
+<link rel="canonical" href="https://nonos.software/docs/kernel/using/desktop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NØNOS">
+<meta property="og:title" content="The desktop">
+<meta property="og:description" content="Then Files, Everyday apps and Settings.">
+<meta property="og:url" content="https://nonos.software/docs/kernel/using/desktop/">
+<meta property="og:image" content="https://nonos.software/assets/art/nonos-racks-og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/GeistVariable.woff2?v=202610102033" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/kdocs.css?v=202610102033">
+<script type="module" src="/js/app/kdocs.js?v=202610102033"></script>
+</head>
+<body class="kb">
+<a class="kb-skip" href="#kb-content">Skip to the page</a>
+<div class="kb-progress" aria-hidden="true"><i></i></div>
+<header class="kb-top">
+  <button class="kb-icon kb-menu" type="button" aria-label="Open the contents" aria-controls="kb-nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="kb-brand" href="/" aria-label="NØNOS home"><svg class="kb-mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></a>
+  <span class="kb-slash" aria-hidden="true">/</span>
+  <a class="kb-set" href="/docs/">Documentation</a>
+  <nav class="kb-sets" aria-label="Documentation sets">
+    <a href="/docs/" class="on">Kernel</a>
+    <a href="/docs/zkolang/">zKølang</a>
+    <a href="/papers/">Papers</a>
+  </nav>
+  <button class="kb-find" type="button" aria-label="Search the documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Search the docs</span><kbd>⌘K</kbd></button>
+  <a class="kb-icon kb-gh" href="https://github.com/NON-OS/microkernel/tree/main/docs" target="_blank" rel="noopener" aria-label="The documentation on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+  <a class="kb-get" href="/download/">Get 0.9.3.5</a>
+</header>
+<div class="kb-shell">
+  <aside class="kb-nav" id="kb-nav" aria-label="Every page">
+    <div class="kb-nav-in">
+      <a class="kb-home" href="/docs/">Where to start</a>
+      <section class="kb-group"><h2>Start here</h2><ul><li><a href="/docs/kernel/readme-where-to-start/">Where to start</a></li><li><a href="/docs/kernel/readme-a-security-reviewer/">A security reviewer</a></li><li><a href="/docs/kernel/readme-what-nonos-is/">What NONOS is</a></li><li><a href="/docs/kernel/readme-using-nonos/">Using NONOS</a></li><li><a href="/docs/kernel/readme-kernel/">Kernel</a></li><li><a href="/docs/kernel/readme-drivers/">Drivers</a></li><li><a href="/docs/kernel/readme-userland/">Userland</a></li><li><a href="/docs/kernel/readme-architectures/">Architectures</a></li></ul></section>
+      <section class="kb-group"><h2>What NONOS is</h2><ul><li><a href="/docs/kernel/overview/">The NONOS overview</a></li><li><a href="/docs/kernel/overview/glossary/">Glossary</a></li><li><a href="/docs/kernel/overview/mission/">Mission</a></li><li><a href="/docs/kernel/overview/architecture/">Architecture</a></li><li><a href="/docs/kernel/overview/design-principles/">Design principles</a></li><li><a href="/docs/kernel/overview/threat-model/">Threat model</a></li><li><a href="/docs/kernel/overview/faq/">FAQ</a></li><li><a href="/docs/kernel/overview/proving-the-kernel/">Proving the NØNOS kernel core in Lean</a></li><li><a href="/docs/kernel/overview/decisions/">Design decisions</a></li><li><a href="/docs/kernel/overview/diagrams/">Diagrams</a></li></ul></section>
+      <section class="kb-group"><h2>Install</h2><ul><li><a href="/docs/kernel/install/">Installing NONOS</a></li><li><a href="/docs/kernel/install/requirements/">Requirements</a></li><li><a href="/docs/kernel/install/get-an-image/">Get an image</a></li><li><a href="/docs/kernel/install/usb-stick/">Write a USB stick</a></li><li><a href="/docs/kernel/install/boot-modes/">Boot modes</a></li><li><a href="/docs/kernel/install/first-boot/">First boot</a></li><li><a href="/docs/kernel/install/install-to-disk/">Install to disk</a></li><li><a href="/docs/kernel/install/troubleshooting/">Troubleshooting</a></li><li><a href="/docs/kernel/install/update/">Update</a></li><li><a href="/docs/kernel/install/recovery/">Recovery</a></li></ul></section>
+      <section class="kb-group"><h2>Using NONOS</h2><ul><li><a href="/docs/kernel/using/">Using NONOS</a></li><li><a href="/docs/kernel/using/privacy-network/">Privacy networks</a></li><li><a href="/docs/kernel/using/wifi-and-networking/">Wi-Fi and networking</a></li><li><a href="/docs/kernel/using/desktop/" aria-current="page">The desktop</a></li><li><a href="/docs/kernel/using/files/">Files</a></li><li><a href="/docs/kernel/using/apps/">Everyday apps</a></li><li><a href="/docs/kernel/using/settings/">Settings</a></li><li><a href="/docs/kernel/using/browser/">The Browser</a></li><li><a href="/docs/kernel/using/terminal/">Terminal</a></li><li><a href="/docs/kernel/using/command-line-tools/">Command-line tools</a></li><li><a href="/docs/kernel/using/linux-programs/">Linux programs</a></li><li><a href="/docs/kernel/using/local-ai/">Local model</a></li><li><a href="/docs/kernel/using/wallet/">Wallet</a></li><li><a href="/docs/kernel/using/marketplace/">Marketplace</a></li><li><a href="/docs/kernel/using/audio/">Sound and media</a></li><li><a href="/docs/kernel/using/keyboard-layouts/">Keyboard layouts</a></li><li><a href="/docs/kernel/using/audit/">The exposure map</a></li><li><a href="/docs/kernel/using/linux-box/">Run a program in a box</a></li><li><a href="/docs/kernel/using/privacy-apps/">Privacy apps</a></li><li><a href="/docs/kernel/using/monero/">Monero wallet</a></li><li><a href="/docs/kernel/using/simplex/">SimpleX Chat</a></li><li><a href="/docs/kernel/using/darkfi/">DarkFi</a></li></ul></section>
+      <section class="kb-group"><h2>Hardware</h2><ul><li><a href="/docs/kernel/hardware/matrix/">Hardware support matrix</a></li><li><a href="/docs/kernel/hardware/report/">Reporting a machine</a></li><li><a href="/docs/kernel/hardware/coverage/">Hardware coverage map</a></li><li><a href="/docs/kernel/hardware/real-hardware-kit/">The real-hardware kit</a></li><li><a href="/docs/kernel/hardware/mainstream/">Mainstream hardware</a></li><li><a href="/docs/kernel/hardware/real-hardware-checklist/">The real-hardware checklist</a></li><li><a href="/docs/kernel/hardware/gpu/">GPUs: what NONOS drives today, and what comes next</a></li><li><a href="/docs/kernel/hardware/coverage-storage/">Coverage: Storage</a></li><li><a href="/docs/kernel/hardware/coverage-net/">Coverage: Wired Ethernet</a></li><li><a href="/docs/kernel/hardware/coverage-gpu/">Coverage: Graphics</a></li><li><a href="/docs/kernel/hardware/coverage-platform/">Coverage: Platform and IOMMU</a></li><li><a href="/docs/kernel/hardware/bring-up/">Bring-up plans</a></li><li><a href="/docs/kernel/hardware/booted/">Hardware support by class, and the gaps in order (2026-10-24)</a></li><li><a href="/docs/kernel/hardware/coverage-wifi/">Coverage: Wi-Fi</a></li><li><a href="/docs/kernel/hardware/coverage-usb/">Coverage: USB</a></li><li><a href="/docs/kernel/hardware/coverage-audio/">Coverage: Audio</a></li><li><a href="/docs/kernel/hardware/coverage-input/">Coverage: Input, EC and battery</a></li><li><a href="/docs/kernel/hardware/platform-ids/">Platform controller ids</a></li><li><a href="/docs/kernel/hardware/procedure-gop/">Procedure: the firmware framebuffer (GOP) on a real machine</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel</h2><ul><li><a href="/docs/kernel/kernel/">The kernel</a></li><li><a href="/docs/kernel/kernel/boot-handoff/">Boot handoff</a></li><li><a href="/docs/kernel/kernel/memory-and-paging/">Memory and paging</a></li><li><a href="/docs/kernel/kernel/scheduler-and-smp/">Scheduler and SMP</a></li><li><a href="/docs/kernel/kernel/syscalls/">System calls</a></li><li><a href="/docs/kernel/kernel/capabilities/">Capabilities</a></li><li><a href="/docs/kernel/kernel/ipc/">IPC</a></li><li><a href="/docs/kernel/kernel/processes-and-spawn/">Processes and capsule spawn</a></li><li><a href="/docs/kernel/kernel/iommu/">IOMMU</a></li><li><a href="/docs/kernel/kernel/hardware-broker/">The hardware broker</a></li><li><a href="/docs/kernel/kernel/frame-allocator/">Frame allocator</a></li><li><a href="/docs/kernel/kernel/futex/">Futex</a></li><li><a href="/docs/kernel/kernel/timers/">Timers and clocks</a></li><li><a href="/docs/kernel/kernel/logging/">Kernel logging</a></li><li><a href="/docs/kernel/kernel/panic-and-boot-stop/">Panic and boot stop</a></li><li><a href="/docs/kernel/kernel/pci-and-acpi/">PCI and ACPI</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel internals</h2><ul><li><a href="/docs/kernel/internals/">Kernel internals: the source map</a></li><li><a href="/docs/kernel/internals/crypto/">crypto</a></li><li><a href="/docs/kernel/internals/security/">security</a></li><li><a href="/docs/kernel/internals/capabilities/">capabilities</a></li><li><a href="/docs/kernel/internals/fs/">fs</a></li><li><a href="/docs/kernel/internals/ipc/">ipc</a></li><li><a href="/docs/kernel/internals/arch/">arch</a></li><li><a href="/docs/kernel/internals/hardware/">hardware, bus and drivers</a></li><li><a href="/docs/kernel/internals/memory/">memory</a></li><li><a href="/docs/kernel/internals/boot/">boot and entry</a></li><li><a href="/docs/kernel/internals/kernel-core/">kernel_core</a></li><li><a href="/docs/kernel/internals/process/">process, sched, smp and context</a></li><li><a href="/docs/kernel/internals/interrupts/">interrupts</a></li><li><a href="/docs/kernel/internals/syscall/">syscall and usercopy</a></li><li><a href="/docs/kernel/internals/elf/">elf</a></li><li><a href="/docs/kernel/internals/services/">services</a></li><li><a href="/docs/kernel/internals/userspace/">userspace</a></li><li><a href="/docs/kernel/internals/support/">sys, time and log</a></li></ul></section>
+      <section class="kb-group"><h2>Security</h2><ul><li><a href="/docs/kernel/security/">Security</a></li><li><a href="/docs/kernel/security/protections-and-limits/">Protections and limits</a></li><li><a href="/docs/kernel/security/boot-chain-and-signatures/">Boot chain and signatures</a></li><li><a href="/docs/kernel/security/stark-attestation/">STARK attestation</a></li><li><a href="/docs/kernel/security/rollback-protection/">Rollback protection</a></li><li><a href="/docs/kernel/security/measured-boot-and-tpm/">Measured boot and the TPM</a></li><li><a href="/docs/kernel/security/capsule-isolation/">Capsule isolation</a></li><li><a href="/docs/kernel/security/device-secrets-and-keys/">Device secrets and keys</a></li><li><a href="/docs/kernel/security/randomness-and-cryptography/">Randomness and cryptography</a></li><li><a href="/docs/kernel/security/tls-and-certificates/">TLS and certificate trust</a></li><li><a href="/docs/kernel/security/anonymity-transports/">How the Nym and Anyone transports are built</a></li><li><a href="/docs/kernel/security/checking-the-claims/">Checking the security claims yourself</a></li><li><a href="/docs/kernel/security/reporting-a-vulnerability/">Reporting a vulnerability</a></li><li><a href="/docs/kernel/security/privacy-guarantees/">Privacy guarantees</a></li><li><a href="/docs/kernel/security/checking-the-claims-attestation-proofs/">Attestation proofs verify, and altered ones are refused</a></li><li><a href="/docs/kernel/security/privacy/">Privacy: every way off the machine</a></li><li><a href="/docs/kernel/security/service-names/">Service names</a></li><li><a href="/docs/kernel/security/audits/drivers/">Driver audit, 2026-10-11</a></li></ul></section>
+      <section class="kb-group"><h2>nsh: the attested shell</h2><ul><li><a href="/docs/kernel/nsh/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire/">nsh/1 wire format</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire-session/">nsh/1 session frames</a></li><li><a href="/docs/kernel/nsh/nsh-v1-attest/">nsh/1 host attestation</a></li><li><a href="/docs/kernel/nsh/nonosatt-v5/">NONOSATT version 5</a></li><li><a href="/docs/kernel/nsh/nsh-v1-roles/">nsh/1 roles and grants</a></li><li><a href="/docs/kernel/nsh/nsh-v1-record/">nsh/1 session record</a></li><li><a href="/docs/kernel/nsh/nsh-v1-refusals/">nsh/1 refusals</a></li><li><a href="/docs/kernel/nsh/nsh-server-runbook/">nsh in the server profile: the runbook</a></li><li><a href="/docs/kernel/nsh/nsh-front-devkit/">nsh.front / nsh.attest: the in-guest nsh/1 host</a></li><li><a href="/docs/kernel/nsh/nsh-vps-runbook/">nsh on a NØNOS guest: the runbook</a></li></ul></section>
+      <section class="kb-group"><h2>Drivers</h2><ul><li><a href="/docs/kernel/drivers/">Drivers</a></li><li><a href="/docs/kernel/drivers/storage/">Storage drivers</a></li><li><a href="/docs/kernel/drivers/broker-api/">Broker API</a></li><li><a href="/docs/kernel/drivers/writing-a-driver/">Writing a driver</a></li><li><a href="/docs/kernel/drivers/platform/">Platform</a></li><li><a href="/docs/kernel/drivers/display/">Display</a></li><li><a href="/docs/kernel/drivers/audio/">Audio: Intel HD Audio</a></li><li><a href="/docs/kernel/drivers/input/">Input drivers</a></li><li><a href="/docs/kernel/drivers/usb/">USB and the xHCI host controller</a></li><li><a href="/docs/kernel/drivers/wifi/">Wi-Fi drivers</a></li><li><a href="/docs/kernel/drivers/ethernet/">Ethernet drivers</a></li></ul></section>
+      <section class="kb-group"><h2>Userland</h2><ul><li><a href="/docs/kernel/userland/">Userland</a></li><li><a href="/docs/kernel/userland/manifests-and-capabilities/">Manifests and capabilities</a></li><li><a href="/docs/kernel/userland/libc/">libc and the Rust runtimes</a></li><li><a href="/docs/kernel/userland/writing-an-app/">Writing an app</a></li><li><a href="/docs/kernel/userland/shipping-an-app/">Shipping an app</a></li><li><a href="/docs/kernel/userland/signing-and-publisher-keys/">Signing and publisher keys</a></li><li><a href="/docs/kernel/userland/ipc-services/">IPC services</a></li><li><a href="/docs/kernel/userland/prove-job/">The prover job</a></li><li><a href="/docs/kernel/userland/linux-personality/">The Linux personality</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue/">The marketplace catalogue</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue-authentication/">Catalogue authentication</a></li></ul></section>
+      <section class="kb-group"><h2>ABI</h2><ul><li><a href="/docs/kernel/abi/">The ABI</a></li><li><a href="/docs/kernel/abi/capabilities/">Capabilities ABI</a></li><li><a href="/docs/kernel/abi/broker/">Broker</a></li><li><a href="/docs/kernel/abi/syscalls/">Syscalls</a></li><li><a href="/docs/kernel/abi/errors/">Errors</a></li><li><a href="/docs/kernel/abi/ipc/">IPC</a></li><li><a href="/docs/kernel/abi/driver_broker_abi/">Driver Broker ABI</a></li></ul></section>
+      <section class="kb-group"><h2>AgentProof</h2><ul><li><a href="/docs/kernel/agentproof/policy-format/">AgentProof box policies: the nonos-box 1 file</a></li><li><a href="/docs/kernel/agentproof/receipt/">AgentProof receipt v0: the format and the offline verifier</a></li><li><a href="/docs/kernel/agentproof/quickstart/">AgentProof quickstart: run an agent in a box and read what it tried</a></li><li><a href="/docs/kernel/agentproof/gauntlet/">The AgentProof Gauntlet: run an agent in a box on every change</a></li><li><a href="/docs/kernel/agentproof/receipt-verify/">The AgentProof receipt verifier</a></li></ul></section>
+      <section class="kb-group"><h2>Marketplace</h2><ul><li><a href="/docs/kernel/market/app-images/">App images: building and re-pinning one</a></li><li><a href="/docs/kernel/market/catalogue-boot-plan/">05: the boot plan for the 17 catalogue apps (0.9.3)</a></li></ul></section>
+      <section class="kb-group"><h2>Build</h2><ul><li><a href="/docs/kernel/build/">Build NONOS</a></li><li><a href="/docs/kernel/build/profiles/">Profiles</a></li><li><a href="/docs/kernel/build/reproducible-builds/">Reproducible builds</a></li><li><a href="/docs/kernel/build/sbom/">SBOM</a></li><li><a href="/docs/kernel/build/toolchain/">Toolchain</a></li><li><a href="/docs/kernel/build/host-tools/">Host tools</a></li><li><a href="/docs/kernel/build/ci/">CI</a></li><li><a href="/docs/kernel/build/nix-flake/">The Nix flake</a></li><li><a href="/docs/kernel/build/make-targets/">Make targets</a></li><li><a href="/docs/kernel/build/seal/">The seal</a></li><li><a href="/docs/kernel/build/reproduce-the-proofs/">Reproduce the proofs</a></li><li><a href="/docs/kernel/build/dev-mirror/">The development mirror</a></li><li><a href="/docs/kernel/build/feature-inventory/">Features: what the default image carries, and what it does not</a></li></ul></section>
+      <section class="kb-group"><h2>Release notes</h2><ul><li><a href="/docs/kernel/release/0.9.3/">NONOS 0.9.3 release notes</a></li><li><a href="/docs/kernel/release/0.9.2/">NONOS 0.9.2 release notes</a></li><li><a href="/docs/kernel/release/0.9.3.5/">NØNOS 0.9.3.5 (development state, BETA)</a></li><li><a href="/docs/kernel/release/nonos-harden/">nonos-harden: one GO or NO-GO before an image touches a machine</a></li></ul></section>
+      <section class="kb-group"><h2>Contributing</h2><ul><li><a href="/docs/kernel/contributing/">Contributing to NONOS</a></li><li><a href="/docs/kernel/contributing/tests-and-proofs/">Tests and proofs</a></li><li><a href="/docs/kernel/contributing/code-style/">Code style</a></li><li><a href="/docs/kernel/contributing/commits/">Commits</a></li><li><a href="/docs/kernel/contributing/review/">Review</a></li><li><a href="/docs/kernel/contributing/code-style-ui-copy/">Code style: UI copy</a></li></ul></section>
+      <section class="kb-group"><h2>Architectures</h2><ul><li><a href="/docs/kernel/architectures/">Architectures</a></li><li><a href="/docs/kernel/architectures/x86_64/">x86_64</a></li><li><a href="/docs/kernel/architectures/aarch64/">aarch64</a></li><li><a href="/docs/kernel/architectures/riscv64/">riscv64</a></li><li><a href="/docs/kernel/architectures/platform-state/">Platform state: CPU architectures, many cores, GPU</a></li></ul></section>
+    </div>
+  </aside>
+  <div class="kb-scrim" aria-hidden="true"></div>
+  <main class="kb-main" id="kb-content">
+  <article class="kb-article" id="top">
+    <nav class="kb-crumbs" aria-label="Where this page is"><a href="/docs/">Documentation</a><i>/</i><span>Using NONOS</span></nav>
+    <h1 class="kb-title">The desktop</h1>
+    <p class="kb-lede">Then Files, Everyday apps and Settings.</p>
+    <div class="kb-meta">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>18 min read</span>
+      <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/using/desktop.md" target="_blank" rel="noopener" title="The page as committed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M2 12h6.5M15.5 12H22"/></svg>637b04b</a>
+      <a href="https://github.com/NON-OS/microkernel/edit/main/docs/using/desktop.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a>
+    </div>
+    <details class="kb-toc-m"><summary>On this page</summary><ol><li class="l2"><a href="#the-menu-bar">The menu bar</a></li><li class="l2"><a href="#the-dock">The dock</a></li><li class="l2"><a href="#the-launchpad">The Launchpad</a></li><li class="l2"><a href="#desktop-icons">Desktop icons</a></li><li class="l2"><a href="#windows">Windows</a></li><li class="l2"><a href="#apps-that-ship">Apps that ship</a></li><li class="l2"><a href="#keys-the-desktop-answers">Keys the desktop answers</a></li><li class="l2"><a href="#copy-and-paste">Copy and paste</a></li><li class="l2"><a href="#about-and-its-proofs-screen">About and its Proofs screen</a></li><li class="l2"><a href="#type">Type</a></li><li class="l2"><a href="#what-draws-the-screen">What draws the screen</a></li><li class="l2"><a href="#where-this-comes-from">Where this comes from</a></li><li class="l2"><a href="#see-also">See also</a></li></ol></details>
+    <div class="kb-prose">
+<p>How to work the NONOS desktop: the menu bar, the dock, the Launchpad, windows, the apps that ship, the few keys the desktop itself answers, and copy and paste between apps.</p>
+<figure class="kb-shot"><img src="/docs/kernel/_media/desktop.png" alt="The NONOS desktop: the menu bar at the top, desktop icons on the left, the dock at the bottom with the Launchpad button last" loading="lazy" decoding="async"><figcaption>The NONOS desktop: the menu bar at the top, desktop icons on the left, the dock at the bottom with the Launchpad button last</figcaption></figure>
+<p>The screenshot does not show this commit. The places of the menu bar, the desktop icons and the dock are as described here, but it has no menu titles and no magnifier, its icons are the entries of <code>/</code> rather than of the home folder, its dock has other tiles, and it shows a battery percentage, which this commit cannot show, since its kernel gives no charge.</p>
+<h2 id="the-menu-bar" class="kb-h">The menu bar<a class="kb-anchor" href="#the-menu-bar" aria-label="Link to this section">#</a></h2>
+<p>The bar runs across the top of the screen and stays there, even over a full-screen window.</p>
+<ul>
+<li>The brand at the left end brings the dock back for a moment when a full-screen window hides it.</li>
+<li>Five menu titles follow it. The first is named after the app whose window has focus, or reads <code>Desktop</code> when none has. Each menu has these fixed rows:</li>
+</ul>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Menu</th>
+<th>Rows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>App name, or <code>Desktop</code></td>
+<td><code>Focus Window</code> (or <code>Refresh Desktop</code>), <code>Show all apps</code>, <code>About this system</code></td>
+</tr>
+<tr>
+<td><code>File</code></td>
+<td><code>New Folder</code>, <code>New File</code>, <code>Open Files</code></td>
+</tr>
+<tr>
+<td><code>View</code></td>
+<td><code>Show Launchpad</code>, <code>Show Dock</code>, <code>Refresh Desktop</code></td>
+</tr>
+<tr>
+<td><code>Go</code></td>
+<td><code>Terminal</code>, <code>Browser</code>, <code>Settings</code></td>
+</tr>
+<tr>
+<td><code>Help</code></td>
+<td><code>About this system</code>, <code>Processes</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>A menu row that opens an app brings that app's window forward if it has one, and opens a window only when it has none.</li>
+<li>The status area at the right end holds, in order, the battery label, a network mark that dims while there is no DHCP lease, the magnifier, and the date and time.</li>
+<li>Apps may put short text labels in the tray, just left of the status area. Labels that do not fit are counted as <code>+N</code>.</li>
+<li>The magnifier opens the Launchpad with its search field, and closes it when it is open.</li>
+<li>The clock follows the time zone and the 24-hour switch in <a href="/docs/kernel/using/settings/">Settings</a>.</li>
+</ul>
+<p>The battery label never shows a charge. It reads <code>No battery</code> when the firmware declares none, and <code>Battery status unavailable</code> otherwise. The kernel never reports a percentage, because reading a battery needs an ACPI AML interpreter and the kernel does not have one.</p>
+<h2 id="the-dock" class="kb-h">The dock<a class="kb-anchor" href="#the-dock" aria-label="Link to this section">#</a></h2>
+<p>The dock sits at the bottom of the screen. It holds fifteen app tiles and, last, the Launchpad button.</p>
+<ul>
+<li>A click on a tile raises the app's window, restoring it if it was minimised. If the app has no window, a new one opens and a notice says <code>opening a new window</code>.</li>
+<li>If nothing opens, a notice names the app and the reason, for example <code>did not open: no window in 30 s</code>, or <code>turned off at setup</code> for an app turned off during first-boot setup.</li>
+<li>While a full-screen window is up, the dock is hidden. Touch the bottom edge of the screen with the pointer to bring it back over the window. It hides again when the pointer leaves it. A click on the brand shows it for 1.8 seconds.</li>
+</ul>
+<h2 id="the-launchpad" class="kb-h">The Launchpad<a class="kb-anchor" href="#the-launchpad" aria-label="Link to this section">#</a></h2>
+<p>The Launchpad is a full-screen grid of everything you can start. Open it with the Launchpad button at the end of the dock, with <code>View</code> then <code>Show Launchpad</code>, or with the magnifier on the menu bar.</p>
+<ul>
+<li>Type to filter the tiles. <code>Enter</code> starts the first tile left. <code>Backspace</code> erases. <code>Ctrl+V</code> pastes the first line of the clipboard into the search.</li>
+<li><code>Esc</code> clears the search, and a second <code>Esc</code> closes the Launchpad. A click on empty space closes it too.</li>
+<li>The mouse wheel, or the dots, turn the pages.</li>
+</ul>
+<p>There are four kinds of tile:</p>
+<ul>
+<li>An app opens its window.</li>
+<li>A tool opens the <a href="/docs/kernel/using/terminal/">Terminal</a> with the tool's command line. <code>pastel</code> runs at once; every other tool is typed at the prompt with the cursor after it, ready for its arguments.</li>
+<li>An installed program asks <code>Launch third-party app?</code> each time, and starts only on <code>Approve</code>.</li>
+<li>A <code>.nonos</code> package file waiting in <code>/pkgs</code> shows what it holds and asks you to confirm its install. See <a href="/docs/kernel/using/marketplace/#install-a-package-file">Install a package file</a>.</li>
+</ul>
+<figure class="kb-shot"><img src="/docs/kernel/_media/launchpad.png" alt="The Launchpad: a grid of app tiles and command-line tool tiles" loading="lazy" decoding="async"><figcaption>The Launchpad: a grid of app tiles and command-line tool tiles</figcaption></figure>
+<p>This screenshot does not show this commit either. It has no search field, it shows <code>Clock</code> and <code>choose</code> tiles that this commit does not have and other names for two media apps, and it has no Marketplace, Qwen, Video or Install tile. The tables on this page are the ones in the code.</p>
+<p>Search matches the names of all four kinds of tile, in any case. It does not search files: use the search in <a href="/docs/kernel/using/files/">Files</a> for that.</p>
+<h2 id="desktop-icons" class="kb-h">Desktop icons<a class="kb-anchor" href="#desktop-icons" aria-label="Link to this section">#</a></h2>
+<p>The icons on the desk are the entries of the home folder, <code>/home/nonos</code>.</p>
+<ul>
+<li>A click opens an icon in the app that suits it: a folder in Files, anything else but a picture in Editor. A picture (<code>.png</code>, <code>.jpg</code>, <code>.jpeg</code>, <code>.bmp</code>, <code>.gif</code>) is handed to Image Viewer, which no image in this release carries, so a notice says <code>Image Viewer is not running; it has one window</code> instead. See <a href="/docs/kernel/using/apps/#image-viewer-and-clock">Image Viewer and Clock</a>.</li>
+<li>Drag an icon onto a folder icon to move it into that folder.</li>
+<li>Right-click empty desk space for <code>New Folder</code> and <code>New File</code>. Right-click an icon for <code>Open</code>, <code>Rename</code> and <code>Delete</code>.</li>
+<li><code>Delete</code> on a folder removes the folder and everything in it. There is no trash.</li>
+</ul>
+<h2 id="windows" class="kb-h">Windows<a class="kb-anchor" href="#windows" aria-label="Link to this section">#</a></h2>
+<p>Every app window has a title bar with its name at the left and three controls at its right end: minimise (a line), full screen (a square) and close (a cross).</p>
+<ul>
+<li>The controls have no colour until the pointer is over one. Then it is shaded, and close turns red, because closing is the one that can lose work.</li>
+<li>A name too long for the bar ends in <code>…</code> before the controls.</li>
+<li>Drag the title bar to move the window. A window cannot be dragged under the menu bar.</li>
+<li>Drag any edge or corner to resize: the pointer becomes a two-headed arrow over each, and the edge you hold follows it while the opposite one stays. The top edge is the thin band above the controls. The new size and place are applied together when you let go, never as a move and then a resize. A window cannot be made smaller than its app allows, or dragged above the menu bar.</li>
+<li>Full screen makes the window the whole width, from the foot of the menu bar to the bottom edge, over the dock's band. Press it again to get the old size back.</li>
+<li>A click in a window raises it and gives it the keyboard in one step. <code>Alt+Tab</code> does the same from the keyboard (see <a href="#keys-the-desktop-answers">Keys the desktop answers</a>).</li>
+<li>The first new window opens in the middle of the work area, between the menu bar and the dock. Each later one, in runs of five, steps down and to the right so its title bar stays reachable.</li>
+</ul>
+<p>A window that hangs, or takes every key, can always be ended: press <code>Ctrl+Alt+Esc</code> to bring Processes forward and end it there.</p>
+<h2 id="apps-that-ship" class="kb-h">Apps that ship<a class="kb-anchor" href="#apps-that-ship" aria-label="Link to this section">#</a></h2>
+<p>These are the apps the dock and the Launchpad know, in dock order:</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Label</th>
+<th>Service</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Terminal</td>
+<td><code>app.terminal</code></td>
+<td>The shell, with tabs and jobs. See <a href="/docs/kernel/using/terminal/">Terminal</a>.</td>
+</tr>
+<tr>
+<td>Files</td>
+<td><code>app.file_manager</code></td>
+<td>The file browser. See <a href="/docs/kernel/using/files/">Files</a>.</td>
+</tr>
+<tr>
+<td>Editor</td>
+<td><code>app.text_editor</code></td>
+<td>A text and code editor. See <a href="/docs/kernel/using/apps/#editor">Everyday apps</a>.</td>
+</tr>
+<tr>
+<td>Settings</td>
+<td><code>app.settings</code></td>
+<td>The settings window. See <a href="/docs/kernel/using/settings/">Settings</a>.</td>
+</tr>
+<tr>
+<td>Processes</td>
+<td><code>app.process_manager</code></td>
+<td>Every process with its CPU, memory, capabilities and state; it can end one. See <a href="/docs/kernel/using/apps/#processes">Everyday apps</a>.</td>
+</tr>
+<tr>
+<td>About</td>
+<td><code>app.about</code></td>
+<td>The machine's account of itself. See <a href="#about-and-its-proofs-screen">About and its Proofs screen</a>.</td>
+</tr>
+<tr>
+<td>Marketplace</td>
+<td><code>app.store</code></td>
+<td>Browse and install signed apps. See <a href="/docs/kernel/using/marketplace/">Marketplace</a>.</td>
+</tr>
+<tr>
+<td>Calculator</td>
+<td><code>app.calculator</code></td>
+<td>Arithmetic, scientific and programmer modes, and unit conversion. See <a href="/docs/kernel/using/apps/#calculator">Everyday apps</a>.</td>
+</tr>
+<tr>
+<td>Wallet</td>
+<td><code>app.nonos_wallet</code></td>
+<td>Keys and payments. See <a href="/docs/kernel/using/wallet/">Wallet</a>.</td>
+</tr>
+<tr>
+<td>Browser</td>
+<td><code>app.browser</code></td>
+<td>Web pages over the network you chose. See <a href="/docs/kernel/using/browser/">The Browser</a>.</td>
+</tr>
+<tr>
+<td>Qwen</td>
+<td><code>tool.qwen</code></td>
+<td>A chat with the local Qwen model. It is not a <a href="/docs/kernel/overview/glossary/#capsule">capsule</a>: the <a href="/docs/kernel/overview/glossary/#linux-personality">Linux personality</a> runs it in a window of its own. See <a href="/docs/kernel/using/local-ai/">Local model</a>.</td>
+</tr>
+<tr>
+<td>Music</td>
+<td><code>app.audio_player</code></td>
+<td>The music player, titled <code>Resonare</code>. See <a href="/docs/kernel/using/audio/">Sound and media</a>.</td>
+</tr>
+<tr>
+<td>Video</td>
+<td><code>app.video_player</code></td>
+<td>The video player. See <a href="/docs/kernel/using/audio/">Sound and media</a>.</td>
+</tr>
+<tr>
+<td>Snake</td>
+<td><code>app.snake</code></td>
+<td>A game. See <a href="/docs/kernel/using/apps/#snake">Everyday apps</a>.</td>
+</tr>
+<tr>
+<td>Install</td>
+<td><code>app.install</code></td>
+<td>Writes NONOS onto a disk you choose. See <a href="/docs/kernel/install/install-to-disk/">Install to disk</a>.</td>
+</tr>
+<tr>
+<td>Image Viewer</td>
+<td><code>app.image_viewer</code></td>
+<td>A picture viewer that no image in this release carries. It has a Launchpad tile and no dock tile, and both the tile and an opened picture end in a notice. See <a href="/docs/kernel/using/apps/#image-viewer-and-clock">Image Viewer and Clock</a>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>First-boot setup can turn off eight optional groups: Browser, Wallet, the app store (Marketplace), Files, the text editor, Calculator, the media apps (Music, Video, Image Viewer), and Linux with Qwen. Setup shows the desktop, Terminal, Settings and Processes as always on, and About, Snake and Install have no switch either. Settings has no switch to turn an optional app back on in this release: the <code>Apps turned off at setup</code> field is not among the fields it lists.</p>
+<p>The seven command-line tools also have Launchpad tiles: <code>grex</code>, <code>dotenv-linter</code>, <code>pastel</code>, <code>jsonxf</code>, <code>tokei</code>, <code>huniq</code> and <code>csview</code>. They run in the Terminal; see <a href="/docs/kernel/using/command-line-tools/">Command-line tools</a>.</p>
+<h2 id="keys-the-desktop-answers" class="kb-h">Keys the desktop answers<a class="kb-anchor" href="#keys-the-desktop-answers" aria-label="Link to this section">#</a></h2>
+<p>These keys go to the desktop shell whatever window has focus:</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ctrl+Alt+Esc</code></td>
+<td>Closes the Launchpad and menus, and brings Processes forward, opening it if needed. No window ever sees this chord.</td>
+</tr>
+<tr>
+<td><code>Ctrl+Alt+T</code></td>
+<td>Brings the Terminal forward, opening it if it is not running. The focused window never sees it; a window that grabs the keyboard keeps it, and while a prompt is up the shell ignores it.</td>
+</tr>
+<tr>
+<td><code>Alt+Tab</code></td>
+<td>Raises the window you used before this one and gives it the keyboard, and shows a strip of the open windows with that one ringed. Each press while the strip is up goes on to the next window, in the order they last had focus; <code>Shift+Alt+Tab</code> goes back. The strip leaves 1.2 seconds after the last press. The focused window never sees the chord, and <code>Tab</code> and <code>Ctrl+Tab</code> stay the window's; a window that grabs the keyboard keeps it, and while a prompt is up the shell ignores it.</td>
+</tr>
+<tr>
+<td>Volume Up, Volume Down</td>
+<td>Steps the master volume by 5 out of 100 and shows a notice such as <code>Volume 45%</code>. See <a href="/docs/kernel/using/audio/">Sound and media</a>.</td>
+</tr>
+<tr>
+<td>Mute</td>
+<td>Mutes or unmutes, and shows <code>Muted</code> or the level.</td>
+</tr>
+<tr>
+<td>Power</td>
+<td>Asks <code>Power off and wipe memory?</code>; Power Off wipes memory and turns the machine off.</td>
+</tr>
+</tbody>
+</table></div>
+<p>One more chord never reaches a window: <code>Ctrl+Alt+Space</code> cycles the keyboard layout inside the keyboard driver. See <a href="/docs/kernel/using/keyboard-layouts/">Keyboard layouts</a>.</p>
+<p>The power key asks before it powers anything off, whether it comes from a keyboard or from the machine's ACPI power button, which the kernel turns into the same key; so does Power Off in the desktop's menu. Confirmed, the power service runs the shutdown that wipes memory first.</p>
+<p>The power button and the volume keys: Works on an x86_64 laptop (Intel Gemini Lake, 8 GB), maintainer hardware report, 6 October 2026; the image commit was not recorded.</p>
+<h2 id="copy-and-paste" class="kb-h">Copy and paste<a class="kb-anchor" href="#copy-and-paste" aria-label="Link to this section">#</a></h2>
+<p>All apps share one clipboard, the <code>clipboard</code> service. It holds text only, and every desktop image carries it. The keys differ from app to app:</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>App</th>
+<th>Copy</th>
+<th>Paste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Terminal</td>
+<td><code>Ctrl+Shift+C</code>: the selection, or the line you are typing when nothing is selected</td>
+<td><code>Ctrl+V</code>, <code>Ctrl+Shift+V</code> or <code>Shift+Insert</code> at the prompt, first line only. While a program runs it owns <code>Ctrl+V</code>, and <code>Ctrl+Shift+V</code> pastes up to 16 KiB to it.</td>
+</tr>
+<tr>
+<td>Editor</td>
+<td><code>Ctrl+C</code> copies the selection, or the whole document when nothing is selected. <code>Ctrl+X</code> cuts.</td>
+<td><code>Ctrl+V</code>, at most the first 512 bytes</td>
+</tr>
+<tr>
+<td>Browser</td>
+<td><code>Ctrl+C</code>, <code>Ctrl+X</code> in the address bar</td>
+<td><code>Ctrl+V</code> in the address bar</td>
+</tr>
+<tr>
+<td>Wallet</td>
+<td><code>Copy address</code>, <code>Copy the private address</code>, <code>Copy faucet address</code></td>
+<td><code>Ctrl+V</code> into the recipient of a payment or a shield payment</td>
+</tr>
+<tr>
+<td>Launchpad</td>
+<td></td>
+<td><code>Ctrl+V</code> into the search</td>
+</tr>
+<tr>
+<td>Settings, Calculator</td>
+<td></td>
+<td><code>Ctrl+V</code> or <code>Shift+Insert</code> into the field being edited; Calculator takes a number or a sum</td>
+</tr>
+<tr>
+<td>Files, Processes, Music</td>
+<td></td>
+<td><code>Ctrl+V</code> or <code>Shift+Insert</code> into the search or filter field</td>
+</tr>
+</tbody>
+</table></div>
+<p>In the Terminal, <code>help keys</code> names the Shift keys. A one-line field takes the first line of the clipboard, with the spaces around it trimmed. Text on a web page cannot be copied: the address bar is the only part of the Browser that uses the clipboard. Files' own <code>c</code>, <code>x</code> and <code>p</code> keys copy and move files, with a list kept inside Files, not text through the clipboard.</p>
+<p>The wallet copies addresses only, never a key or the recovery words, and its recipient field takes a paste only when it is one whole address, <code>0x</code> and 40 hex digits; anything else leaves the field unchanged. See <a href="/docs/kernel/using/wallet/">Wallet</a>.</p>
+<p>What the clipboard holds, and for how long:</p>
+<ul>
+<li>The last 16 copies, at most 64 KiB each and 256 KiB together. A new copy that would pass 16 copies or 256 KiB pushes out the oldest. One copy over 64 KiB is refused, and the app says so: <code>clipboard unavailable</code> in Editor, <code>copy: clipboard unavailable</code> in the Terminal, <code>the clipboard did not take it</code> in the Wallet.</li>
+<li>A paste always takes the newest copy. The older ones stay in the service, but no app in this release lets you pick one.</li>
+<li>Ten minutes after the last copy or paste, the clipboard empties itself. The service can be told another time, but no program in the image does that, so ten minutes always applies.</li>
+<li>Memory only. The service holds IPC and Memory and nothing else, no FileSystem and no Debug, so it writes nothing to a disk or to the log. What you copied is gone at power off.</li>
+<li>It does not ask who is reading. Any program that can send it a message can paste what you copied, so copy nothing secret you would not show every running program.</li>
+</ul>
+<h2 id="about-and-its-proofs-screen" class="kb-h">About and its Proofs screen<a class="kb-anchor" href="#about-and-its-proofs-screen" aria-label="Link to this section">#</a></h2>
+<p>About is the machine's account of itself. Its sidebar has seven sections: Overview, Proofs, System, Trust, Verify, Display and Licenses.</p>
+<ul>
+<li>Overview shows the version and this window's admission badge. The badge reads <code>Verified</code> only when the kernel admitted the window under a proof. <code>Signed, no proof</code>, <code>Not admitted</code> and <code>Unknown</code> are never drawn as a pass.</li>
+<li>Proofs answers two questions in one headline: is this boot <a href="/docs/kernel/overview/glossary/#attestation">attested</a>, and is its traffic anonymous. It reads the boot verdicts and the process table from the kernel, the chosen network from the policy store, and the latest route proof from the <code>attest</code> service.</li>
+<li>System shows the build, memory and uptime. Trust decodes the <a href="/docs/kernel/overview/glossary/#capability-word">capability word</a> the kernel recorded for this window. Verify runs the checks the machine can do on itself. Display names the framebuffer size and whether the compositor presents through virtio-gpu or the firmware framebuffer. Licenses holds the text of the AGPL-3.0-or-later licence the image is under, and the third-party licences.</li>
+</ul>
+<p>The Proofs headline is one of six sentences:</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Headline</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Attested, and anonymous over the Nym mixnet</code></td>
+<td>Every check holds and the route proof says Nym carries the traffic.</td>
+</tr>
+<tr>
+<td><code>Attested, and anonymous over the Anyone network</code></td>
+<td>The same, over Anyone.</td>
+</tr>
+<tr>
+<td><code>Attested, not anonymous: the direct route shows this machine</code></td>
+<td>Every check holds, and Direct is the chosen network.</td>
+</tr>
+<tr>
+<td><code>Attested; the anonymity route is not up, so nothing leaves</code></td>
+<td>Every check holds, and the chosen network is not carrying traffic yet.</td>
+</tr>
+<tr>
+<td><code>Not attested: a check below failed</code></td>
+<td>A check is broken.</td>
+</tr>
+<tr>
+<td><code>Not established: something below could not be read</code></td>
+<td>A check, or the route proof, could not be read.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A part that could not be read is shown as unknown, never as a pass. About writes nothing and asks no network anything.</p>
+<h2 id="type" class="kb-h">Type<a class="kb-anchor" href="#type" aria-label="Link to this section">#</a></h2>
+<p>The desktop sets text in the brand's two faces, from nonos.software/brand. Both are under the SIL Open Font License 1.1.</p>
+<ul>
+<li>Geist for everything people read, and Geist Medium for titles and the focused app's name.</li>
+<li>JetBrains Mono for data: hashes, addresses, versions, sizes and paths.</li>
+<li>A character Geist lacks, such as the wider Latin or Greek, is drawn from Noto Sans. A sign or arrow neither of those has comes from JetBrains Mono, not as a box.</li>
+<li>Nothing is drawn smaller than 14 px, except mono labels, which may go down to 12. Text asked for at a smaller size is drawn at that floor. The text-size setting scales every size together, the floor included. Settings has no row for it yet.</li>
+<li>The Terminal draws through the same faces and floor.</li>
+</ul>
+<h2 id="what-draws-the-screen" class="kb-h">What draws the screen<a class="kb-anchor" href="#what-draws-the-screen" aria-label="Link to this section">#</a></h2>
+<p>Three capsules make the desktop, and every pixel reaches the display through the compositor.</p>
+<ul>
+<li>The compositor draws every pixel a window shows. It presents through the virtio-gpu driver when one answers, otherwise through the kernel's copy to the UEFI framebuffer.</li>
+<li>The window manager keeps each window's place, size, stacking order and focus. It never sees pixels.</li>
+<li>The desktop shell owns two full-screen layers: the desk under every window, with the desktop icons, and the chrome over every window, with the menu bar, the dock, the Launchpad, menus and notices.</li>
+</ul>
+<p>The compositor keeps a band at the top right of the screen, inside the menu bar and in its colour, that no window can cover or imitate. It holds four small glyphs: a camera (green while the camera is on), a microphone (amber), a screen (blue just after a screenshot) and a lock (white while a system prompt or the lock screen holds the trusted band). Each is dim grey while off, so the band is always there to look at. When the machine runs without an IOMMU, so device DMA is not confined by hardware, the band's bottom edge is red for the whole session, and the boot splash says <code>device DMA not confined by hardware</code> in red under its attestation panel. Both read the kernel's <code>BOOT_DMA_UNCONFINED</code> flag (<code>userland/compositor/src/frame_pacer/indicator_band.rs</code>, <code>userland/capsule_boot_splash/src/warning.rs</code>).</p>
+<p>The keyboard and pointer drivers send their events to the input router. A window gets the keys while it has focus. A small set of reserved keys never reaches a window and always goes to the desktop shell: they are listed under <a href="#keys-the-desktop-answers">Keys the desktop answers</a>. The app tells the window manager its geometry, and the window manager keeps the stacking the compositor draws.</p>
+<figure class="kb-mmd"><div class="kb-mmd-in"><svg style="--w:1340.453125px" aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 1340.453125 209" height="209" class="flowchart" xmlns="http://www.w3.org/2000/svg" id="m962da2e655"><style>#m962da2e655{font-family:Geist,system-ui,sans-serif;font-size:14px;fill:#0a0b0d;}#m962da2e655 .error-icon{fill:#fafbfc;}#m962da2e655 .error-text{fill:#050403;stroke:#050403;}#m962da2e655 .edge-thickness-normal{stroke-width:1px;}#m962da2e655 .edge-thickness-thick{stroke-width:3.5px;}#m962da2e655 .edge-pattern-solid{stroke-dasharray:0;}#m962da2e655 .edge-thickness-invisible{stroke-width:0;fill:none;}#m962da2e655 .edge-pattern-dashed{stroke-dasharray:3;}#m962da2e655 .edge-pattern-dotted{stroke-dasharray:2;}#m962da2e655 .marker{fill:#7a808a;stroke:#7a808a;}#m962da2e655 .marker.cross{stroke:#7a808a;}#m962da2e655 svg{font-family:Geist,system-ui,sans-serif;font-size:14px;}#m962da2e655 p{margin:0;}#m962da2e655 .label{font-family:Geist,system-ui,sans-serif;color:#0a0b0d;}#m962da2e655 .cluster-label text{fill:#050403;}#m962da2e655 .cluster-label span{color:#050403;}#m962da2e655 .cluster-label span p{background-color:transparent;}#m962da2e655 .label text,#m962da2e655 span{fill:#0a0b0d;color:#0a0b0d;}#m962da2e655 .node rect,#m962da2e655 .node circle,#m962da2e655 .node ellipse,#m962da2e655 .node polygon,#m962da2e655 .node path{fill:#f7f8fa;stroke:#a3a9b3;stroke-width:1px;}#m962da2e655 .rough-node .label text,#m962da2e655 .node .label text,#m962da2e655 .image-shape .label,#m962da2e655 .icon-shape .label{text-anchor:middle;}#m962da2e655 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#m962da2e655 .rough-node .label,#m962da2e655 .node .label,#m962da2e655 .image-shape .label,#m962da2e655 .icon-shape .label{text-align:center;}#m962da2e655 .node.clickable{cursor:pointer;}#m962da2e655 .root .anchor path{fill:#7a808a!important;stroke-width:0;stroke:#7a808a;}#m962da2e655 .arrowheadPath{fill:#000000;}#m962da2e655 .edgePath .path{stroke:#7a808a;stroke-width:2.0px;}#m962da2e655 .flowchart-link{stroke:#7a808a;fill:none;}#m962da2e655 .edgeLabel{background-color:#ffffff;text-align:center;}#m962da2e655 .edgeLabel p{background-color:#ffffff;}#m962da2e655 .edgeLabel rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#m962da2e655 .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#m962da2e655 .cluster rect{fill:#fafbfc;stroke:#d4d8df;stroke-width:1px;}#m962da2e655 .cluster text{fill:#050403;}#m962da2e655 .cluster span{color:#050403;}#m962da2e655 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Geist,system-ui,sans-serif;font-size:12px;background:#fafbfc;border:1px solid hsl(210, 0%, 88.431372549%);border-radius:2px;pointer-events:none;z-index:100;}#m962da2e655 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#0a0b0d;}#m962da2e655 rect.text{fill:none;stroke-width:0;}#m962da2e655 .icon-shape,#m962da2e655 .image-shape{background-color:#ffffff;text-align:center;}#m962da2e655 .icon-shape p,#m962da2e655 .image-shape p{background-color:#ffffff;padding:2px;}#m962da2e655 .icon-shape rect,#m962da2e655 .image-shape rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#m962da2e655 :root{--mermaid-font-family:Geist,system-ui,sans-serif;}</style><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="m962da2e655_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="m962da2e655_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="m962da2e655_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="m962da2e655_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="m962da2e655_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="m962da2e655_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#m962da2e655_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_drivers_router_0" d="M250.797,104.5L254.964,104.5C259.13,104.5,267.464,104.5,275.13,104.5C282.797,104.5,289.797,104.5,293.297,104.5L296.797,104.5"></path><path marker-end="url(#m962da2e655_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_router_shell_1" d="M407.734,130L419.497,137.583C431.26,145.167,454.786,160.333,485.159,167.917C515.531,175.5,552.75,175.5,592.124,175.5C631.497,175.5,673.026,175.5,704.444,175.5C735.862,175.5,757.169,175.5,767.823,175.5L778.477,175.5"></path><path marker-end="url(#m962da2e655_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_router_app_2" d="M435.563,82.78L442.688,80.483C449.813,78.187,464.063,73.593,477.646,71.297C491.229,69,504.146,69,510.604,69L517.063,69"></path><path marker-end="url(#m962da2e655_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_app_wm_3" d="M658.875,49.366L668.155,46.721C677.435,44.077,695.995,38.789,713.888,36.144C731.781,33.5,749.008,33.5,757.621,33.5L766.234,33.5"></path><path marker-end="url(#m962da2e655_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_wm_compositor_4" d="M940.484,33.5L949.208,33.5C957.932,33.5,975.38,33.5,996.168,40.74C1016.955,47.981,1041.082,62.461,1053.145,69.701L1065.208,76.942"></path><path marker-end="url(#m962da2e655_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_app_compositor_5" d="M658.875,88.634L668.155,91.279C677.435,93.923,695.995,99.211,728.742,101.856C761.49,104.5,808.424,104.5,854.803,104.5C901.182,104.5,947.005,104.5,977.974,104.5C1008.943,104.5,1025.057,104.5,1033.115,104.5L1041.172,104.5"></path><path marker-end="url(#m962da2e655_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_shell_compositor_6" d="M928.242,175.5L939.007,175.5C949.771,175.5,971.299,175.5,994.127,168.26C1016.955,161.019,1041.082,146.539,1053.145,139.299L1065.208,132.058"></path><path marker-end="url(#m962da2e655_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_compositor_display_7" d="M1177.078,104.5L1181.245,104.5C1185.411,104.5,1193.745,104.5,1201.411,104.5C1209.078,104.5,1216.078,104.5,1219.578,104.5L1223.078,104.5"></path></g><g class="edgeLabels"><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g transform="translate(589.96875, 175.5)" class="edgeLabel"><g transform="translate(-44.2265625, -10.5)" class="label"><foreignObject height="21" width="88.453125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>reserved keys</p></span></div></foreignObject></g></g><g transform="translate(478.3125, 69)" class="edgeLabel"><g transform="translate(-17.75, -10.5)" class="label"><foreignObject height="21" width="35.5"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>focus</p></span></div></foreignObject></g></g><g transform="translate(714.5546875, 33.5)" class="edgeLabel"><g transform="translate(-30.6796875, -10.5)" class="label"><foreignObject height="21" width="61.359375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>geometry</p></span></div></foreignObject></g></g><g transform="translate(992.828125, 33.5)" class="edgeLabel"><g transform="translate(-27.34375, -10.5)" class="label"><foreignObject height="21" width="54.6875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>stacking</p></span></div></foreignObject></g></g><g transform="translate(855.359375, 104.5)" class="edgeLabel"><g transform="translate(-18.5625, -10.5)" class="label"><foreignObject height="21" width="37.125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>pixels</p></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(129.3984375, 104.5)" id="flowchart-drivers-1373" class="node default"><rect height="51" width="242.796875" y="-25.5" x="-121.3984375" style="" class="basic label-container"></rect><g transform="translate(-91.3984375, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="182.796875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>keyboard and pointer drivers</p></span></div></foreignObject></g></g><g transform="translate(368.1796875, 104.5)" id="flowchart-router-1374" class="node default"><rect height="51" width="134.765625" y="-25.5" x="-67.3828125" style="" class="basic label-container"></rect><g transform="translate(-37.3828125, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="74.765625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>input router</p></span></div></foreignObject></g></g><g transform="translate(855.359375, 175.5)" id="flowchart-shell-1376" class="node default"><rect height="51" width="145.765625" y="-25.5" x="-72.8828125" style="" class="basic label-container"></rect><g transform="translate(-42.8828125, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="85.765625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>desktop shell</p></span></div></foreignObject></g></g><g transform="translate(589.96875, 69)" id="flowchart-app-1378" class="node default"><rect height="51" width="137.8125" y="-25.5" x="-68.90625" style="" class="basic label-container"></rect><g transform="translate(-38.90625, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="77.8125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>app window</p></span></div></foreignObject></g></g><g transform="translate(855.359375, 33.5)" id="flowchart-wm-1380" class="node default"><rect height="51" width="170.25" y="-25.5" x="-85.125" style="" class="basic label-container"></rect><g transform="translate(-55.125, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="110.25"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>window manager</p></span></div></foreignObject></g></g><g transform="translate(1111.125, 104.5)" id="flowchart-compositor-1382" class="node default"><rect height="51" width="131.90625" y="-25.5" x="-65.953125" style="" class="basic label-container"></rect><g transform="translate(-35.953125, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="71.90625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>compositor</p></span></div></foreignObject></g></g><g transform="translate(1279.765625, 104.5)" id="flowchart-display-1388" class="node default"><rect height="51" width="105.375" y="-25.5" x="-52.6875" style="" class="basic label-container"></rect><g transform="translate(-22.6875, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="45.375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>display</p></span></div></foreignObject></g></g></g></g></g></svg></div><button class="kb-zoom" type="button" aria-label="Open the diagram full size"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></figure>
+<h2 id="where-this-comes-from" class="kb-h">Where this comes from<a class="kb-anchor" href="#where-this-comes-from" aria-label="Link to this section">#</a></h2>
+<p>The code behind each section, at the commit in the footer.</p>
+<ul>
+<li>The menu bar
+<ul>
+<li>The five titles and their fixed rows: <code>APP_ITEMS</code> to <code>HELP_ITEMS</code> in <code>userland/capsule_desktop_shell/src/render/menubar_menu/items.rs:28-33</code>.</li>
+<li>A menu row raises an open window before it opens one: <code>launch</code> in <code>userland/capsule_desktop_shell/src/server/handlers/menubar_action.rs:44-55</code>.</li>
+<li>The status area, in order: <code>status</code> in <code>userland/capsule_desktop_shell/src/render/topbar/status.rs:35-70</code>.</li>
+<li>The two battery labels: <code>NO_BATTERY</code> and <code>UNAVAILABLE</code> in <code>userland/capsule_desktop_shell/src/state/indicators/battery_text.rs:26-27</code>.</li>
+<li>No percentage without an AML interpreter: <code>sys_battery_status</code> in <code>src/syscall/microkernel/battery.rs:35-44</code>.</li>
+</ul></li>
+<li>The dock
+<ul>
+<li>Fifteen dock tiles, Image Viewer left off: <code>DOCK_APPS</code> in <code>userland/capsule_desktop_shell/src/state/apps.rs:136-142</code>.</li>
+<li>The notices when nothing opens: <code>NO_WINDOW</code> and <code>OFF_AT_SETUP</code> in <code>userland/capsule_desktop_shell/src/state/says.rs:34-36</code>.</li>
+<li>The brand shows the dock for 1800 ms: <code>BRAND_REVEAL_MS</code> in <code>userland/capsule_desktop_shell/src/state/taskbar/dock_rule.rs:41</code>.</li>
+</ul></li>
+<li>The Launchpad
+<ul>
+<li>The four kinds of tile: <code>launch</code> in <code>userland/capsule_desktop_shell/src/server/handlers/launchpad.rs:75-102</code>.</li>
+<li>The package file prompt: <code>begin</code> in <code>userland/capsule_desktop_shell/src/server/handlers/pkg_install.rs:18-24</code>.</li>
+<li>Search over every tile's name, in any case: <code>rebuild</code> in <code>userland/capsule_desktop_shell/src/render/launchpad/view.rs:20-43</code>.</li>
+</ul></li>
+<li>Desktop icons
+<ul>
+<li>The desk lists the home folder: <code>HOME</code> in <code>userland/capsule_desktop_shell/src/server/desktop/home.rs:28</code>.</li>
+<li>A folder goes with everything in it: <code>RECURSIVE</code> in <code>userland/capsule_desktop_shell/src/vfs_client/remove.rs:29-31</code>.</li>
+</ul></li>
+<li>Type
+<ul>
+<li>The faces: <code>BODY</code>, <code>BOLD</code>, <code>MONO</code> and <code>WIDE</code> in <code>userland/toolkit/src/font/ttf/face.rs</code>.</li>
+<li>The order a missing character is looked for in: <code>face_for</code> in <code>userland/toolkit/src/font/ttf/fallback.rs</code>.</li>
+<li>The floors: <code>MIN_UI_PX</code> and <code>MIN_MONO_PX</code> in <code>userland/toolkit/src/font/ttf/readable.rs</code>.</li>
+</ul></li>
+<li>Windows
+<ul>
+<li>The three title bar buttons: <code>DecorationHit</code> in <code>userland/toolkit/src/decorations/hit_test.rs:22-31</code>.</li>
+<li>A resize applied on release: <code>ResizeTo</code> in <code>userland/app_skeleton/src/runner/drag.rs:133-140</code>.</li>
+<li>The full-screen control's frame: <code>full_screen</code> in <code>userland/app_skeleton/src/runner/chrome.rs:110-121</code>.</li>
+<li>New windows centred, then stepped in runs of five: <code>cascade</code> and <code>CASCADE_WRAP</code> in <code>userland/capsule_wm/src/server/handlers/window_open/cascade.rs:21-29</code>.</li>
+</ul></li>
+<li>Apps that ship
+<ul>
+<li>Labels, services and dock order: <code>LAUNCHER_APPS</code> in <code>userland/capsule_desktop_shell/src/state/apps.rs:47-132</code>.</li>
+<li>The eight setup switches, and what setup shows as always on: <code>OPTIONAL</code> and <code>REQUIRED</code> in <code>userland/policy_proto/src/apps/table.rs:29-47</code>.</li>
+<li>No Settings field for apps turned off: <code>ALL_FIELDS</code> in <code>userland/capsule_settings/src/settings/schema/all_fields.rs:24-41</code>.</li>
+<li>The seven tools, <code>grex</code> first: <code>userland/apps.list:4-10</code>.</li>
+</ul></li>
+<li>Keys the desktop answers
+<ul>
+<li><code>Ctrl+Alt+T</code> to the shell over focus: <code>is_terminal_chord</code> in <code>userland/capsule_input_router/src/route/chord.rs</code>; never over a prompt: <code>opens_terminal</code> in <code>userland/capsule_desktop_shell/src/state/trusted_rule.rs</code>.</li>
+<li><code>Ctrl+Alt+Esc</code> held back from every window: <code>is_reserved_chord</code> in <code>userland/capsule_input_router/src/route/chord.rs:48-50</code>.</li>
+<li>Mute, volume and power keys sent to the shell: <code>is_shell_key</code> in <code>userland/capsule_input_router/src/route/shell_keys.rs:26-34</code>.</li>
+<li>The ACPI power button posted as the Power key: <code>KEYCODE_POWER</code> in <code>src/arch/x86_64/acpi/power_button/deliver.rs</code>.</li>
+<li>The Power key's confirmation and its request: <code>ask</code> in <code>userland/capsule_desktop_shell/src/server/handlers/power_off.rs:36</code>, served by <code>power.off</code> in <code>userland/capsule_power/src/off/mod.rs:38</code>.</li>
+</ul></li>
+<li>Copy and paste
+<ul>
+<li>In every desktop image: <code>nonos-capsule-clipboard</code> in the <code>microkernel-desktop-offline</code> list of <code>Cargo.toml</code>.</li>
+<li>The Terminal's Shift keys: <code>clip_key</code> in <code>userland/capsule_terminal/src/event/clip.rs:24</code>.</li>
+<li>A one-line field takes the first line, trimmed: <code>first_line</code> in <code>userland/app_skeleton/src/input/text/paste_line.rs:33-35</code>.</li>
+<li>The wallet takes one whole address only: <code>pasted</code> in <code>userland/capsule_wallet_nonos/src/wallet/event/address_text.rs:27-29</code>.</li>
+<li>16 copies, 64 KiB each, 256 KiB in all, ten minutes idle: <code>MAX_DEPTH</code> to <code>DEFAULT_IDLE_TIMEOUT_MS</code> in <code>userland/capsule_clipboard/src/protocol/limits.rs:17-24</code>.</li>
+<li>IPC and Memory only: <code>CAPSULE_REQUIRED_CAPS</code> in <code>userland/capsule_clipboard/Capsule.mk:13</code>.</li>
+<li>No check on who reads: <code>route</code> in <code>userland/capsule_clipboard/src/server/handlers/router.rs:25</code>.</li>
+</ul></li>
+<li>About and its Proofs screen
+<ul>
+<li>The seven sections: <code>SECTIONS</code> in <code>userland/capsule_about/src/about/section.rs:32</code>.</li>
+<li>The six headlines: <code>headline</code> in <code>userland/capsule_about/src/about/data/proofs/words.rs:25-32</code>.</li>
+<li>Unknown never drawn as a pass: <code>Mark</code> in <code>userland/capsule_about/src/about/data/proofs/session.rs:20-31</code>.</li>
+</ul></li>
+<li>What draws the screen
+<ul>
+<li>The compositor and its two ways to the display: <code>MkSurfacePresent</code> in <code>userland/compositor/README.md:5-10</code>.</li>
+<li>The window manager owns no pixels: <code>capsule_wm</code> in <code>userland/capsule_wm/README.md:5-7</code>.</li>
+<li>The desk and the chrome layers: <code>capsule_desktop_shell</code> in <code>userland/capsule_desktop_shell/README.md:5-9</code>.</li>
+</ul></li>
+</ul>
+<h2 id="see-also" class="kb-h">See also<a class="kb-anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="/docs/kernel/using/apps/">Everyday apps</a></li>
+<li><a href="/docs/kernel/using/terminal/">Terminal</a></li>
+<li><a href="/docs/kernel/using/files/">Files</a></li>
+<li><a href="/docs/kernel/using/settings/">Settings</a></li>
+<li><a href="/docs/kernel/using/marketplace/">Marketplace</a></li>
+<li><a href="/docs/kernel/using/keyboard-layouts/">Keyboard layouts</a></li>
+<li><a href="/docs/kernel/using/audio/">Sound and media</a></li>
+<li><a href="/docs/kernel/security/capsule-isolation/">Capsule isolation</a></li>
+<li><a href="/docs/kernel/security/stark-attestation/">STARK attestation</a></li>
+<li><a href="/docs/kernel/drivers/display/">Display drivers</a></li>
+</ul>
+    </div>
+    <nav class="kb-pager" aria-label="Previous and next page"><a class="kb-pg prev" href="/docs/kernel/using/wifi-and-networking/sources/" rel="prev"><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Previous</small><b>using/wifi-and-networking/sources.md</b></a><a class="kb-pg next" href="/docs/kernel/using/files/" rel="next"><small>Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small><b>Files</b></a></nav>
+    <footer class="kb-foot">
+      <p>Documentation for NØNOS 0.9.3.5. Rendered from <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/using/desktop.md" target="_blank" rel="noopener">docs/using/desktop.md</a> in NON-OS/microkernel at commit
+      <code>637b04b</code>, 2026-11-08. Where a page and the code disagree, the code is what runs.</p>
+    </footer>
+  </article>
+  <aside class="kb-toc" aria-label="On this page"><div class="kb-toc-in"><p>On this page</p><ol><li class="l2"><a href="#the-menu-bar">The menu bar</a></li><li class="l2"><a href="#the-dock">The dock</a></li><li class="l2"><a href="#the-launchpad">The Launchpad</a></li><li class="l2"><a href="#desktop-icons">Desktop icons</a></li><li class="l2"><a href="#windows">Windows</a></li><li class="l2"><a href="#apps-that-ship">Apps that ship</a></li><li class="l2"><a href="#keys-the-desktop-answers">Keys the desktop answers</a></li><li class="l2"><a href="#copy-and-paste">Copy and paste</a></li><li class="l2"><a href="#about-and-its-proofs-screen">About and its Proofs screen</a></li><li class="l2"><a href="#type">Type</a></li><li class="l2"><a href="#what-draws-the-screen">What draws the screen</a></li><li class="l2"><a href="#where-this-comes-from">Where this comes from</a></li><li class="l2"><a href="#see-also">See also</a></li></ol><div class="kb-toc-acts"><a href="https://github.com/NON-OS/microkernel/edit/main/docs/using/desktop.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a><a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Back to top</a></div></div></aside>
+</main>
+</div>
+<div class="kb-search" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="kb-search-box">
+    <label class="kb-search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" placeholder="Search every page" autocomplete="off" spellcheck="false" aria-label="Search every page"><kbd>esc</kbd></label>
+    <div class="kb-results" role="listbox"></div>
+    <p class="kb-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></p>
+  </div>
+</div>
+<div class="kb-lightbox" hidden><button class="kb-icon kb-lb-close" type="button" aria-label="Close">×</button><div class="kb-lb-in"></div></div>
+</body>
+</html>

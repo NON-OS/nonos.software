@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en" class="js roadmap" data-v="202610102033">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linux software on NØNOS · NØNOS</title>
+<meta name="description" content="CPython, SQLite, QuickJS, Tcl, Lua, Perl and BusyBox running unmodified on a Rust capability microkernel, with no Linux kernel underneath and no authority of their own.">
+<link rel="icon" href="/assets/img/favicon.svg?v=202610102033" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/GeistVariable.woff2?v=202610102033" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v=202610102033">
+<link rel="stylesheet" href="/css/roadmap.css?v=202610102033">
+<link rel="stylesheet" href="/css/pages.css?v=202610102033">
+<link rel="stylesheet" href="/css/paper.css?v=202610102033">
+<link rel="stylesheet" href="/css/tour.css?v=202610102033">
+
+<link rel="canonical" href="https://nonos.software/linux/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NØNOS">
+<meta property="og:title" content="Linux software on NØNOS">
+<meta property="og:description" content="CPython, SQLite, QuickJS, Tcl, Lua, Perl and BusyBox running unmodified on a Rust capability microkernel, with no Linux kernel underneath and no authority of their own.">
+<meta property="og:url" content="https://nonos.software/linux/">
+<meta property="og:image" content="https://nonos.software/assets/linux-tour/01-1600.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Linux software on NØNOS">
+<meta name="twitter:description" content="CPython, SQLite, QuickJS, Tcl, Lua, Perl and BusyBox running unmodified on a Rust capability microkernel, with no Linux kernel underneath and no authority of their own.">
+<meta name="twitter:image" content="https://nonos.software/assets/linux-tour/01-1600.webp">
+
+</head>
+<body class="rm doc">
+<div class="progress" aria-hidden="true"><i id="progress"></i></div>
+<header class="mast">
+  <a class="brand" href="/" aria-label="NØNOS home"><svg class="mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></a>
+  <nav class="mast-nav" aria-label="Primary">
+    <a class="pill light" href="/">Home <i class="dot"></i></a>
+    <a class="pill dark" href="/download/">Get 0.9.3.5 <i class="dot"></i></a>
+  </nav>
+</header>
+
+<main class="pg-doc pp tour">
+  <section class="pp-head">
+    <p class="n"><a href="/">NØNOS</a> · Linux software · the thread of 29 September 2026</p>
+    <h1 class="display pp-title">Linux software on NØNOS.</h1>
+    <p class="pp-sub">NØNOS is a capability microkernel written in Rust. There is no Linux kernel underneath and no
+    virtual machine, and it runs Linux programs anyway. Each one runs natively with no authority of its own, and its
+    output matches Linux byte for byte.</p>
+    <p class="pp-by">22 steps · CPython, SQLite, QuickJS, mruby, Tcl, Lua, Perl, BusyBox, ripgrep, zstd</p>
+    <svg class="stroke pp-stroke" viewBox="0 0 420 150" aria-hidden="true"><path pathLength="1" d="M8 96 C 118 18, 214 132, 412 44"/></svg>
+  </section>
+  <ol class="tour-steps">
+    <li class="tour-step" id="step-1">
+      <figure class="tour-fig"><a href="/assets/linux-tour/01-1600.webp?v=202610102033" target="_blank" rel="noopener">
+        <img src="/assets/linux-tour/01-1600.webp?v=202610102033" srcset="/assets/linux-tour/01-800.webp?v=202610102033 800w, /assets/linux-tour/01-1600.webp?v=202610102033 1600w" sizes="(max-width: 900px) 100vw, 1100px"
+             width="1920" height="1080" alt="The Mandelbrot set drawn in the terminal in 24-bit colour with half-block characters, two pixels per cell, by a one-line CPython program." loading="lazy" decoding="async"></a></figure>
+      <div class="tour-text"><p class="tour-n">01 <span>/ 22</span></p><p>NØNOS is a capability microkernel written in Rust. There is no Linux kernel underneath and no virtual machine.</p><p>It runs Linux software anyway. A tour, starting with CPython 3.12 drawing the Mandelbrot set in 24-bit colour: 240 × 86 pixels, every one identical to Linux.</p>
+        <a class="tour-post" href="https://x.com/nonossystems/status/2104930304242991396" target="_blank" rel="noopener">The post on X</a></div>
+    </li>
+    <li class="tour-step" id="step-2">
+      <figure class="tour-fig"><a href="/assets/linux-tour/02-1600.webp?v=202610102033" target="_blank" rel="noopener">
+        <img src="/assets/linux-tour/02-1600.webp?v=202610102033" srcset="/assets/linux-tour/02-800.webp?v=202610102033 800w, /assets/linux-tour/02-1600.webp?v=202610102033 1600w" sizes="(max-width: 900px) 100vw, 1100px"
+             width="1920" height="1080" alt="Three thousand digits of pi printed in the terminal with the Feynman point highlighted, a table of digit frequencies and the Mersenne exponents found by the Lucas-Lehmer test." loading="lazy" decoding="async"></a></figure>
+      <div class="tour-text"><p class="tour-n">02 <span>/ 22</span></p><p>CPython and big integers. Machin formula gives π to 3,000 decimals on 9,996-bit integers, the Feynman point (six 9s from decimal 762) is marked, every digit counted. Then Lucas-Lehmer on 2^p - 1 for all 115 primes below 640.</p>
+        <a class="tour-post" href="https://x.com/nonossystems/status/2104930309095543262" target="_blank" rel="noopener">The post on X</a></div>
+    </li>
+    <li class="tour-step" id="step-3">
+      <figure class="tour-fig"><a href="/assets/linux-tour/03-1600.webp?v=202610102033" target="_blank" rel="noopener">
+        <img src="/assets/linux-tour/03-1600.webp?v=202610102033" srcset="/assets/linux-tour/03-800.webp?v=202610102033 800w, /assets/linux-tour/03-1600.webp?v=202610102033 1600w" sizes="(max-width: 900px) 100vw, 1100px"
+             width="1920" height="1080" alt="Output of CPython analysing os.py: AST node counts drawn as bars, code object and bytecode totals, zlib sizes at nine levels and five digests." loading="lazy" decoding="async"></a></figure>
+      <div class="tour-text"><p class="tour-n">03 <span>/ 22</span></p><p>CPython reading its own standard library: os.py, 40,777 bytes, parsed into 4,113 AST nodes and compiled to 74 code objects holding 12,554 bytes of bytecode. Then zlib at levels 1 to 9 and five hash functions over the same bytes.</p>
+        <a class="tour-post" href="https://x.com/nonossystems/status/2104930313541493027" target="_blank" rel="noopener">The post on X</a></div>
+    </li>
+    <li class="tour-step" id="step-4">
+      <figure class="tour-fig"><a href="/assets/linux-tour/04-1600.webp?v=202610102033" target="_blank" rel="noopener">
+        <img src="/assets/linux-tour/04-1600.webp?v=202610102033" srcset="/assets/linux-tour/04-800.webp?v=202610102033 800w, /assets/linux-tour/04-1600.webp?v=202610102033 1600w" sizes="(max-width: 900px) 100vw, 1100px"
+             width="1920" height="1080" alt="A table per band of 20,000 with prime counts, twin pairs and largest gaps, computed by SQLite inside CPython.
+" loading="lazy" decoding="async"></a></figure>
+      <div class="tour-text"><p class="tour-n">04 <span>/ 22</span></p><p>Python with its sqlite3 module: the 17,984 primes below 200,000 go into an in-memory table and a lag() window function measures the gaps in bands of 20,000.</p><p>2,160 twin-prime pairs. The widest gap is 86, just after 155,921.</p>
+        <a class="tour-post" href="https://x.com/nonossystems/status/2104930317840593048" target="_blank" rel="noopener">The post on X</a></div>
+    </li>
+    <li class="tour-step" id="step-5">
+      <figure class="tour-fig"><a href="/assets/linux-tour/05-1600.webp?v=202610102033" target="_blank" rel="noopener">
+        <img src="/assets/linux-tour/05-1600.webp?v=202610102033" srcset="/assets/linux-tour/05-800.webp?v=202610102033 800w, /assets/linux-tour/05-1600.webp?v=202610102033 1600w" sizes="(max-width: 900px) 100vw, 1100px"
+             width="1920" height="1080" alt="A coloured maze filling the terminal, cells shaded from near to far with the exit path in white, drawn by CPython." loading="lazy" decoding="async"></a></figure>
+      <div class="tour-text"><p class="tour-n">05 <span>/ 22</span></p><p>A 42 × 18 maze carved by depth-first search, then flooded by breadth-first search: 1,511 cells, the farthest 850 steps from the entrance. Each cell is coloured by its distance; the 608-step path to the exit is drawn in white.</p>
+        <a class="tour-post" href="https://x.com/nonossystems/status/2104930322550854092" target="_blank" rel="noopener">The post on X</a></div>
+    </li>
+    <li class="tour-step" id="step-6">
+      <figure class="tour-fig"><a href="/assets/linux-tour/06-1600.webp?v=202610102033" target="_blank" rel="noopener">
+        <img src="/assets/linux-tour/06-1600.webp?v=202610102033" srcset="/assets/linux-tour/06-800.webp?v=202610102033 800w, /assets/linux-tour/06-1600.webp?v=202610102033 1600w" sizes="(max-width: 900px) 100vw, 1100px"
+             width="1920" height="1080" alt="SQLite box-drawn tables listing the longest functions in os.py, walk at 153 lines first, computed entirely in SQL." loading="lazy" decoding="async"></a></figure>
+      <div class="tour-text"><p class="tour-n">06 <span>/ 22</span></p><p>The sqlite3 shell on its own. readfile() loads os.py, a recursive CTE splits it into its 1,159 lines, and plain SQL finds every def and measures its body.</p><p>The longest function in os.py is walk(), at 153 lines.</p>
+        <a class="tour-post" href="https://x.com/nonossystems/status/2104930327286120880" target="_blank" rel="noopener">The post on X</a></div>
+    </li>
+    <li class="tour-step" id="step-7">
+      <figure class="tour-fig"><a href="/assets/linux-tour/07-1600.webp?v=202610102033" target="_blank" rel="noopener">
+        <img src="/assets/linux-tour/07-1600.webp?v=202610102033" srcset="/assets/linux-tour/07-800.webp?v=202610102033 800w, /assets/linux-tour/07-1600.webp?v=202610102033 1600w" sizes="(max-width: 900px) 100vw, 1100px"
+             width="1920" height="1080" alt="Coloured JSON from gojq with one entry per leading digit: observed count, Benford&#x27;s expected count and a bar, then the chi-squared value 0.015." loading="lazy" decoding="async"></a></figure>
+      <div class="tour-text"><p class="tour-n">07 <span>/ 22</span></p><p>SQLite takes the leading digit of the first 10,000 Fibonacci numbers and emits JSON; gojq groups it against Benford law.</p><p>The law predicts 3,010 leading 1s. Observed: 3,011. χ² = 0.015.</p>
+        <a class="tour-post" href="https://x.com/nonossystems/status/2104930332952904053" target="_blank" rel="noopener">The post on X</a></div>
+    </li>
+    <li class="tour-step" id="step-8">
+      <figure class="tour-fig"><a href="/assets/linux-tour/08-1600.webp?v=202610102033" target="_blank" rel="noopener">
+        <img src="/assets/linux-tour/08-1600.webp?v=202610102033" srcset="/assets/linux-tour/08-800.webp?v=202610102033 800w, /assets/linux-tour/08-1600.webp?v=202610102033 1600w" sizes="(max-width: 900px) 100vw, 1100px"
+             width="1920" height="1080" alt="A solved sudoku grid in the terminal, the 21 given digits in white and the solved digits in green with the node count below.
+" loading="lazy" decoding="async"></a></figure>
+      <div class="tour-text"><p class="tour-n">08 <span>/ 22</span></p><p>QuickJS solving a sudoku by backtracking over bitmasks of the digits each row, column and box still admits.</p><p>21 givens, 13,811 search nodes, all 27 units complete. Filled digits in green.</p>
+        <a class="tour-post" href="https://x.com/nonossystems/status/2104930338422272390" target="_blank" rel="noopener">The post on X</a></div>
+    </li>
+    <li class="tour-step" id="step-9">
+      <figure class="tour-fig"><a href="/assets/linux-tour/09-1600.webp?v=202610102033" target="_blank" rel="noopener">
+        <img src="/assets/linux-tour/09-1600.webp?v=202610102033" srcset="/assets/linux-tour/09-800.webp?v=202610102033 800w, /assets/linux-tour/09-1600.webp?v=202610102033 1600w" sizes="(max-width: 900px) 100vw, 1100px"
+             width="1920" height="1080" alt="A list of the 15 Mersenne prime exponents found by QuickJS, from 2 to 1279 with digit counts." loading="lazy" decoding="async"></a></figure>
+      <div class="tour-text"><p class="tour-n">09 <span>/ 22</span></p><p>QuickJS BigInt runs the Lucas-Lehmer test on all 211 prime exponents below 1,300.</p><p>It finds the 15 Mersenne primes in that range. The largest is 2^1279 - 1, a number of 386 digits.</p>
+        <a class="tour-post" href="https://x.com/nonossystems/status/2104930344319463794" target="_blank" rel="noopener">The post on X</a></div>
+    </li>
+    <li class="tour-step" id="step-10">
+      <figure class="tour-fig"><a href="/assets/linux-tour/10-1600.webp?v=202610102033" target="_blank" rel="noopener">
+        <img src="/assets/linux-tour/10-1600.webp?v=202610102033" srcset="/assets/linux-tour/10-800.webp?v=202610102033 800w, /assets/linux-tour/10-1600.webp?v=202610102033 1600w" sizes="(max-width: 900px) 100vw, 1100px"
+             width="1920" height="1080" alt="A Rule 30 cellular automaton drawn as a large triangle block characters, shaded from pink at the top to pale blue at the bottom and the summary line below it." loading="lazy" decoding="async"></a></figure>
+      <div class="tour-text"><p class="tour-n">10 <span>/ 22</span></p><p>mruby: Wolfram Rule 30 grown from a single live cell, 240 cells wide, 86 generations, two generations per text row, shaded in 24-bit colour. 3,876 live cells. Its centre column, which Mathematica once used for random numbers, begins 1101110011…</p>
+        <a class="tour-post" href="https://x.com/nonossystems/status/2104930348815602156" target="_blank" rel="noopener">The post on X</a></div>
+    </li>
+    <li class="tour-step" id="step-11">
+      <figure class="tour-fig"><a href="/assets/linux-tour/11-1600.webp?v=202610102033" target="_blank" rel="noopener">
+        <img src="/assets/linux-tour/11-1600.webp?v=202610102033" srcset="/assets/linux-tour/11-800.webp?v=202610102033 800w, /assets/linux-tour/11-1600.webp?v=202610102033 1600w" sizes="(max-width: 900px) 100vw, 1100px"
+             width="1920" height="1080" alt="Five lines of Tcl output: 2**1279-1 prime, 386 digits; 1000! with 2568 digits, 249 trailing zeros, digit sum 10539; Fibonacci(10000) with 2090 digits; Tcl 8.6.18." loading="lazy" decoding="async"></a></figure>
+      <div class="tour-text"><p class="tour-n">11 <span>/ 22</span></p><p>Tcl 8.6.18 and its arbitrary-precision integers. Lucas-Lehmer confirms 2^1279 - 1 is prime.</p><p>1000! has 2,568 digits, 249 trailing zeros and a digit sum of 10,539. Fibonacci(10000) has 2,090 digits and begins 33644764876431783266.</p>
+        <a class="tour-post" href="https://x.com/nonossystems/status/2104930353102061737" target="_blank" rel="noopener">The post on X</a></div>
+    </li>
+    <li class="tour-step" id="step-12">
+      <figure class="tour-fig"><a href="/assets/linux-tour/12-1600.webp?v=202610102033" target="_blank" rel="noopener">
+        <img src="/assets/linux-tour/12-1600.webp?v=202610102033" srcset="/assets/linux-tour/12-800.webp?v=202610102033 800w, /assets/linux-tour/12-1600.webp?v=202610102033 1600w" sizes="(max-width: 900px) 100vw, 1100px"
+             width="1920" height="1080" alt="SQLite tables fed by Lua: integers grouped by the number of distinct prime factors and the largest prime gaps below 10,000." loading="lazy" decoding="async"></a></figure>
+      <div class="tour-text"><p class="tour-n">12 <span>/ 22</span></p><p>Pipes across programs. BusyBox seq and factor feed Lua which turns 9,999 factorisations into one SQL INSERT. SQLite groups the integers by their number of distinct prime factors and finds the widest prime gap below 10,000: 36, after 9,551.</p>
+        <a class="tour-post" href="https://x.com/nonossystems/status/2104930358328508915" target="_blank" rel="noopener">The post on X</a></div>
+    </li>
+    <li class="tour-step" id="step-13">
+      <figure class="tour-fig"><a href="/assets/linux-tour/13-1600.webp?v=202610102033" target="_blank" rel="noopener">
+        <img src="/assets/linux-tour/13-1600.webp?v=202610102033" srcset="/assets/linux-tour/13-800.webp?v=202610102033 800w, /assets/linux-tour/13-1600.webp?v=202610102033 1600w" sizes="(max-width: 900px) 100vw, 1100px"
+             width="1920" height="1080" alt="An Ulam spiral of primes drawn with half-block characters with visible diagonal lines of primes." loading="lazy" decoding="async"></a></figure>
+      <div class="tour-text"><p class="tour-n">13 <span>/ 22</span></p><p>seq | factor | awk | lua. The 1,715 primes up to 14,641 laid on an Ulam spiral and drawn two rows per character cell. The diagonal streaks Stanisław Ulam noticed while doodling in 1963 appear without anyone asking for them.</p>
+        <a class="tour-post" href="https://x.com/nonossystems/status/2104930362946130145" target="_blank" rel="noopener">The post on X</a></div>
+    </li>
+    <li class="tour-step" id="step-14">
+      <figure class="tour-fig"><a href="/assets/linux-tour/14-1600.webp?v=202610102033" target="_blank" rel="noopener">
+        <img src="/assets/linux-tour/14-1600.webp?v=202610102033" srcset="/assets/linux-tour/14-800.webp?v=202610102033 800w, /assets/linux-tour/14-1600.webp?v=202610102033 1600w" sizes="(max-width: 900px) 100vw, 1100px"
+             width="1920" height="1080" alt="A ranked list of identifiers in os.py with counts, self first at 67, produced by rg, perl, sort and uniq." loading="lazy" decoding="async"></a></figure>
+      <div class="tour-text"><p class="tour-n">14 <span>/ 22</span></p><p>ripgrep drops the comment lines from os.py, Perl strips strings and keywords and prints each identifier and sort | uniq -c | sort ranks them.</p><p>1,378 identifiers, 291 distinct. The most frequent, unsurprisingly, is self: 67.</p>
+        <a class="tour-post" href="https://x.com/nonossystems/status/2104930368638091568" target="_blank" rel="noopener">The post on X</a></div>
+    </li>
+    <li class="tour-step" id="step-15">
+      <figure class="tour-fig"><a href="/assets/linux-tour/15-1600.webp?v=202610102033" target="_blank" rel="noopener">
+        <img src="/assets/linux-tour/15-1600.webp?v=202610102033" srcset="/assets/linux-tour/15-800.webp?v=202610102033 800w, /assets/linux-tour/15-1600.webp?v=202610102033 1600w" sizes="(max-width: 900px) 100vw, 1100px"
+             width="1920" height="1080" alt="The terminal showing the zstd version banner, the sha256 of the round trip, 5ac55e8c...4e9f8706, and the compressed size 167003." loading="lazy" decoding="async"></a></figure>
+      <div class="tour-text"><p class="tour-n">15 <span>/ 22</span></p><p>zstd 1.5.6 compresses the Lua interpreter at level 19 to 167,003 bytes, a second zstd inflates it in the same pipe and sha256sum checks the round trip.</p><p>Same size, same hash as on Linux, to the byte.</p>
+        <a class="tour-post" href="https://x.com/nonossystems/status/2104930373918392552" target="_blank" rel="noopener">The post on X</a></div>
+    </li>
+    <li class="tour-step" id="step-16">
+      <figure class="tour-fig"><a href="/assets/linux-tour/16-1600.webp?v=202610102033" target="_blank" rel="noopener">
+        <img src="/assets/linux-tour/16-1600.webp?v=202610102033" srcset="/assets/linux-tour/16-800.webp?v=202610102033 800w, /assets/linux-tour/16-1600.webp?v=202610102033 1600w" sizes="(max-width: 900px) 100vw, 1100px"
+             width="1920" height="1080" alt="A maximised NØNOS terminal. One command line pipes tclsh into mruby, lua, python, qjs and sqlite3 inside busybox sh. Below it, three SQLite box tables: composite 8770 numbers with average 84.5 Collatz steps and prime 1229 with 88.4; the five longest orbits, led by 6171 with 261 steps; 20 palindromic primes, the largest 929" loading="lazy" decoding="async"></a></figure>
+      <div class="tour-text"><p class="tour-n">16 <span>/ 22</span></p><p>All of them at once. One shell pipeline: Tcl counts to 10,000, Ruby walks every Collatz orbit, Lua tests primality, Python and JavaScript reshape the rows and SQLite does the statistics.</p><p>Seven Linux processes, six languages, three tables.</p>
+        <a class="tour-post" href="https://x.com/nonossystems/status/2104930379069366765" target="_blank" rel="noopener">The post on X</a></div>
+    </li>
+    <li class="tour-step" id="step-17">
+      <figure class="tour-fig"><a href="/assets/linux-tour/17-1600.webp?v=202610102033" target="_blank" rel="noopener">
+        <img src="/assets/linux-tour/17-1600.webp?v=202610102033" srcset="/assets/linux-tour/17-800.webp?v=202610102033 800w, /assets/linux-tour/17-1600.webp?v=202610102033 1600w" sizes="(max-width: 900px) 100vw, 1100px"
+             width="1920" height="1080" alt="The NØNOS Processes app, maximised, Overview screen, filtered on &#x27;foreign&#x27;. Seven rows: foreign:tclsh, foreign:mruby, foreign:sh, foreign:lua, foreign:python (11.6 MB), foreign:qjs and foreign:sqlite3, with PID, CPU, memory and syscalls per second. Cards across the top show processor, memory, activity and authority for the whole machine." loading="lazy" decoding="async"></a></figure>
+      <div class="tour-text"><p class="tour-n">17 <span>/ 22</span></p><p>Now the part that matters. The same pipeline, seen from the NØNOS Processes app: 7 Linux processes, each an ordinary row in the kernel process table, named after the program it exec with its resident memory and a live system-call rate.</p>
+        <a class="tour-post" href="https://x.com/nonossystems/status/2104930384995889426" target="_blank" rel="noopener">The post on X</a></div>
+    </li>
+    <li class="tour-step" id="step-18">
+      <figure class="tour-fig"><a href="/assets/linux-tour/18-1600.webp?v=202610102033" target="_blank" rel="noopener">
+        <img src="/assets/linux-tour/18-1600.webp?v=202610102033" srcset="/assets/linux-tour/18-800.webp?v=202610102033 800w, /assets/linux-tour/18-1600.webp?v=202610102033 1600w" sizes="(max-width: 900px) 100vw, 1100px"
+             width="1920" height="1080" alt="Processes screen with foreign:tclsh selected. The detail pane lists PID 68, state, uptime, resident 3.5 MB, syscalls 102 per second, Mmapped &#x27;kept by its supervisor&#x27; and at the bottom Authority 0 with no grant chips." loading="lazy" decoding="async"></a></figure>
+      <div class="tour-text"><p class="tour-n">18 <span>/ 22</span></p><p>Select one. foreign:tclsh: 3.5 MB resident, about a hundred Linux system calls a second, its memory map kept by its supervisor.</p><p>Now read the last line: Authority 0.</p><p>A Linux process on NØNOS holds no capability at all.</p>
+        <a class="tour-post" href="https://x.com/nonossystems/status/2104930390674944107" target="_blank" rel="noopener">The post on X</a></div>
+    </li>
+    <li class="tour-step" id="step-19">
+      <figure class="tour-fig"><a href="/assets/linux-tour/19-1600.webp?v=202610102033" target="_blank" rel="noopener">
+        <img src="/assets/linux-tour/19-1600.webp?v=202610102033" srcset="/assets/linux-tour/19-800.webp?v=202610102033 800w, /assets/linux-tour/19-1600.webp?v=202610102033 1600w" sizes="(max-width: 900px) 100vw, 1100px"
+             width="1920" height="1080" alt="The Authority screen filtered on &#x27;foreign&#x27;. Columns ADM, DBG, DRV, MMIO, IRQ, DMA, PIO, SPWB, SPWW, PCTL. Rows foreign:python, foreign:lua, foreign:sh, foreign:qjs, foreign:sqlite3, every cell empty. A legend at the bottom names each column.
+" loading="lazy" decoding="async"></a></figure>
+      <div class="tour-text"><p class="tour-n">19 <span>/ 22</span></p><p>The Authority view draws it as a matrix of the rights that matter: admin, debug, driver, MMIO, IRQ, DMA, port I/O, spawning, process control. Every Linux row is blank. The program can compute, and it can ask. It cannot reach hardware or another process on its own authority.</p>
+        <a class="tour-post" href="https://x.com/nonossystems/status/2104930396190486557" target="_blank" rel="noopener">The post on X</a></div>
+    </li>
+    <li class="tour-step" id="step-20">
+      <figure class="tour-fig"><a href="/assets/linux-tour/20-1600.webp?v=202610102033" target="_blank" rel="noopener">
+        <img src="/assets/linux-tour/20-1600.webp?v=202610102033" srcset="/assets/linux-tour/20-800.webp?v=202610102033 800w, /assets/linux-tour/20-1600.webp?v=202610102033 1600w" sizes="(max-width: 900px) 100vw, 1100px"
+             width="1920" height="1080" alt="The desktop with the terminal on the left, where the six-language pipeline has just started in the background and the Processes app on the right listing the seven Linux processes with their memory and syscall rates." loading="lazy" decoding="async"></a></figure>
+      <div class="tour-text"><p class="tour-n">20 <span>/ 22</span></p><p>How it works. The Linux binary runs natively, in ring 3, in an address space of its own. Each system call traps into the NØNOS kernel which parks the thread and hands the call to a supervisor process that speaks Linux. The supervisor answers; the thread resumes.</p>
+        <a class="tour-post" href="https://x.com/nonossystems/status/2104930400753668538" target="_blank" rel="noopener">The post on X</a></div>
+    </li>
+    <li class="tour-step" id="step-21">
+      <figure class="tour-fig"><a href="/assets/linux-tour/21-1600.webp?v=202610102033" target="_blank" rel="noopener">
+        <img src="/assets/linux-tour/21-1600.webp?v=202610102033" srcset="/assets/linux-tour/21-800.webp?v=202610102033 800w, /assets/linux-tour/21-1600.webp?v=202610102033 1600w" sizes="(max-width: 900px) 100vw, 1100px"
+             width="1920" height="1080" alt="Processes screen with foreign:python selected: PID 71, 11.6 MB resident, Mmapped &#x27;kept by its supervisor&#x27;, Authority 0. The table lists the seven Linux processes of the pipeline." loading="lazy" decoding="async"></a></figure>
+      <div class="tour-text"><p class="tour-n">21 <span>/ 22</span></p><p>So the kernel never implements Linux. It does one narrow thing: trap, park, hand over, resume.</p><p>Files, pipes, fork, mmap, futexes and signals are answered in user space by the supervisor. The kernel only enforces what the supervisor is allowed to do to its guest.</p>
+        <a class="tour-post" href="https://x.com/nonossystems/status/2104930405908660717" target="_blank" rel="noopener">The post on X</a></div>
+    </li>
+    <li class="tour-step" id="step-22">
+      <figure class="tour-fig"><a href="/assets/linux-tour/22-1600.webp?v=202610102033" target="_blank" rel="noopener">
+        <img src="/assets/linux-tour/22-1600.webp?v=202610102033" srcset="/assets/linux-tour/22-800.webp?v=202610102033 800w, /assets/linux-tour/22-1600.webp?v=202610102033 1600w" sizes="(max-width: 900px) 100vw, 1100px"
+             width="1920" height="1080" alt="The desktop after the pipeline finished: the terminal shows the three result tables and &#x27;Done&#x27;; the Processes app, filtered on &#x27;foreign&#x27;, lists no process" loading="lazy" decoding="async"></a></figure>
+      <div class="tour-text"><p class="tour-n">22 <span>/ 22</span></p><p>When the job ends its guests are reaped and the table is empty again. Before any of them ran, the binary signed identity, its manifest and a STARK proof were checked against a policy root built into the kernel. Every output in this thread is byte-for-byte what Linux prints.</p>
+        <a class="tour-post" href="https://x.com/nonossystems/status/2104930410887254454" target="_blank" rel="noopener">The post on X</a></div>
+    </li>
+  </ol>
+  <section class="tour-close">
+    <p class="n">How it works</p>
+    <p class="tour-close-t">A Linux program runs natively in its own address space. When it makes a system call, the
+    NØNOS kernel parks the thread and passes the call to a supervisor process that speaks Linux. The supervisor answers
+    in user space, and the thread carries on. The kernel never implements Linux itself. It only enforces what the
+    supervisor may do to its guest, and before any program runs, its signature, its manifest and a STARK proof are
+    checked against the policy root built into the kernel.</p>
+    <p class="acts">
+      <a class="pill dark" href="/docs/kernel/userland/linux-personality/">How the Linux personality works <i class="dot"></i></a>
+      <a class="pill light" href="/docs/kernel/using/linux-programs/">Run Linux programs <i class="dot"></i></a>
+      <a class="pill light" href="https://x.com/nonossystems/status/2104930304242991396" target="_blank" rel="noopener">The thread on X <i class="dot"></i></a>
+    </p>
+  </section>
+</main>
+<footer class="foot">
+  <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Gates, not dates</span><i></i><span>Signed</span><i></i><span>Measured</span><i></i><span>Proved</span><i></i><span>No telemetry</span><i></i><span>AGPL-3.0</span><i></i></div></div>
+  <div class="foot-grid">
+    <div class="foot-col foot-about">
+      <p class="foot-line">A Rust microkernel where the kernel and every program are signed, measured and proved before they run, and the proofs are published so anyone can check them.</p>
+      <p class="foot-meta"><span>v0.9.3.5</span><span>AGPL-3.0</span><span>No telemetry</span></p>
+    </div>
+    <div class="foot-col"><p class="foot-k">Read</p><a href="/">Home</a><a href="/docs/">Documentation</a>
+        <a href="/papers/">Research</a><a href="https://nonos.software/security-policy/">Security policy</a></div>
+    <div class="foot-col"><p class="foot-k">Hold us to it</p><a href="https://verify.nonos.software">verify.nonos.software</a><a href="https://git.nonos.software/">git.nonos.software</a><a href="https://github.com/NON-OS">GitHub</a></div>
+    <div class="foot-col"><p class="foot-k">Write to us</p><a href="mailto:ek@nonos.systems">ek@nonos.systems</a><a href="mailto:andrea@nonos.systems">andrea@nonos.systems</a>
+        <a href="mailto:edoardo@nonos.systems">edoardo@nonos.systems</a></div>
+  </div>
+  <p class="foot-word" aria-hidden="true"><span class="fw">N</span><span class="fw b">Ø</span><span class="fw">N</span><span class="fw">O</span><span class="fw">S</span></p>
+  <div class="foot-row">
+    <span class="brand"><svg class="mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></span>
+    <nav class="foot-nav" aria-label="Footer"><a href="/">Home</a><a href="https://nonos.software/docs/">Documentation</a><a href="https://git.nonos.software/">Git</a><a href="https://github.com/NON-OS">GitHub</a><a href="https://verify.nonos.software">Verify</a></nav>
+    <span class="foot-legal">© 2026 NØNOS · AGPL-3.0</span>
+  </div>
+</footer>
+<script type="module" src="/js/app/pages.js?v=202610102033"></script>
+</body>
+</html>

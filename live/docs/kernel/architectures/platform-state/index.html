@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en" data-v="202610102033">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Platform state: CPU architectures, many cores, GPU · NØNOS documentation</title>
+<meta name="description" content="Where NONOS stands on x86_64 SMP, on aarch64, and on a real GPU path, read from the code on main at (24 October 2026), and the order the work goes in.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/img/favicon.svg?v=202610102033" type="image/svg+xml">
+<link rel="canonical" href="https://nonos.software/docs/kernel/architectures/platform-state/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NØNOS">
+<meta property="og:title" content="Platform state: CPU architectures, many cores, GPU">
+<meta property="og:description" content="Where NONOS stands on x86_64 SMP, on aarch64, and on a real GPU path, read from the code on main at (24 October 2026), and the order the work goes in.">
+<meta property="og:url" content="https://nonos.software/docs/kernel/architectures/platform-state/">
+<meta property="og:image" content="https://nonos.software/assets/art/nonos-racks-og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/GeistVariable.woff2?v=202610102033" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/kdocs.css?v=202610102033">
+<script type="module" src="/js/app/kdocs.js?v=202610102033"></script>
+</head>
+<body class="kb">
+<a class="kb-skip" href="#kb-content">Skip to the page</a>
+<div class="kb-progress" aria-hidden="true"><i></i></div>
+<header class="kb-top">
+  <button class="kb-icon kb-menu" type="button" aria-label="Open the contents" aria-controls="kb-nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="kb-brand" href="/" aria-label="NØNOS home"><svg class="kb-mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></a>
+  <span class="kb-slash" aria-hidden="true">/</span>
+  <a class="kb-set" href="/docs/">Documentation</a>
+  <nav class="kb-sets" aria-label="Documentation sets">
+    <a href="/docs/" class="on">Kernel</a>
+    <a href="/docs/zkolang/">zKølang</a>
+    <a href="/papers/">Papers</a>
+  </nav>
+  <button class="kb-find" type="button" aria-label="Search the documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Search the docs</span><kbd>⌘K</kbd></button>
+  <a class="kb-icon kb-gh" href="https://github.com/NON-OS/microkernel/tree/main/docs" target="_blank" rel="noopener" aria-label="The documentation on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+  <a class="kb-get" href="/download/">Get 0.9.3.5</a>
+</header>
+<div class="kb-shell">
+  <aside class="kb-nav" id="kb-nav" aria-label="Every page">
+    <div class="kb-nav-in">
+      <a class="kb-home" href="/docs/">Where to start</a>
+      <section class="kb-group"><h2>Start here</h2><ul><li><a href="/docs/kernel/readme-where-to-start/">Where to start</a></li><li><a href="/docs/kernel/readme-a-security-reviewer/">A security reviewer</a></li><li><a href="/docs/kernel/readme-what-nonos-is/">What NONOS is</a></li><li><a href="/docs/kernel/readme-using-nonos/">Using NONOS</a></li><li><a href="/docs/kernel/readme-kernel/">Kernel</a></li><li><a href="/docs/kernel/readme-drivers/">Drivers</a></li><li><a href="/docs/kernel/readme-userland/">Userland</a></li><li><a href="/docs/kernel/readme-architectures/">Architectures</a></li></ul></section>
+      <section class="kb-group"><h2>What NONOS is</h2><ul><li><a href="/docs/kernel/overview/">The NONOS overview</a></li><li><a href="/docs/kernel/overview/glossary/">Glossary</a></li><li><a href="/docs/kernel/overview/mission/">Mission</a></li><li><a href="/docs/kernel/overview/architecture/">Architecture</a></li><li><a href="/docs/kernel/overview/design-principles/">Design principles</a></li><li><a href="/docs/kernel/overview/threat-model/">Threat model</a></li><li><a href="/docs/kernel/overview/faq/">FAQ</a></li><li><a href="/docs/kernel/overview/proving-the-kernel/">Proving the NØNOS kernel core in Lean</a></li><li><a href="/docs/kernel/overview/decisions/">Design decisions</a></li><li><a href="/docs/kernel/overview/diagrams/">Diagrams</a></li></ul></section>
+      <section class="kb-group"><h2>Install</h2><ul><li><a href="/docs/kernel/install/">Installing NONOS</a></li><li><a href="/docs/kernel/install/requirements/">Requirements</a></li><li><a href="/docs/kernel/install/get-an-image/">Get an image</a></li><li><a href="/docs/kernel/install/usb-stick/">Write a USB stick</a></li><li><a href="/docs/kernel/install/boot-modes/">Boot modes</a></li><li><a href="/docs/kernel/install/first-boot/">First boot</a></li><li><a href="/docs/kernel/install/install-to-disk/">Install to disk</a></li><li><a href="/docs/kernel/install/troubleshooting/">Troubleshooting</a></li><li><a href="/docs/kernel/install/update/">Update</a></li><li><a href="/docs/kernel/install/recovery/">Recovery</a></li></ul></section>
+      <section class="kb-group"><h2>Using NONOS</h2><ul><li><a href="/docs/kernel/using/">Using NONOS</a></li><li><a href="/docs/kernel/using/privacy-network/">Privacy networks</a></li><li><a href="/docs/kernel/using/wifi-and-networking/">Wi-Fi and networking</a></li><li><a href="/docs/kernel/using/desktop/">The desktop</a></li><li><a href="/docs/kernel/using/files/">Files</a></li><li><a href="/docs/kernel/using/apps/">Everyday apps</a></li><li><a href="/docs/kernel/using/settings/">Settings</a></li><li><a href="/docs/kernel/using/browser/">The Browser</a></li><li><a href="/docs/kernel/using/terminal/">Terminal</a></li><li><a href="/docs/kernel/using/command-line-tools/">Command-line tools</a></li><li><a href="/docs/kernel/using/linux-programs/">Linux programs</a></li><li><a href="/docs/kernel/using/local-ai/">Local model</a></li><li><a href="/docs/kernel/using/wallet/">Wallet</a></li><li><a href="/docs/kernel/using/marketplace/">Marketplace</a></li><li><a href="/docs/kernel/using/audio/">Sound and media</a></li><li><a href="/docs/kernel/using/keyboard-layouts/">Keyboard layouts</a></li><li><a href="/docs/kernel/using/audit/">The exposure map</a></li><li><a href="/docs/kernel/using/linux-box/">Run a program in a box</a></li><li><a href="/docs/kernel/using/privacy-apps/">Privacy apps</a></li><li><a href="/docs/kernel/using/monero/">Monero wallet</a></li><li><a href="/docs/kernel/using/simplex/">SimpleX Chat</a></li><li><a href="/docs/kernel/using/darkfi/">DarkFi</a></li></ul></section>
+      <section class="kb-group"><h2>Hardware</h2><ul><li><a href="/docs/kernel/hardware/matrix/">Hardware support matrix</a></li><li><a href="/docs/kernel/hardware/report/">Reporting a machine</a></li><li><a href="/docs/kernel/hardware/coverage/">Hardware coverage map</a></li><li><a href="/docs/kernel/hardware/real-hardware-kit/">The real-hardware kit</a></li><li><a href="/docs/kernel/hardware/mainstream/">Mainstream hardware</a></li><li><a href="/docs/kernel/hardware/real-hardware-checklist/">The real-hardware checklist</a></li><li><a href="/docs/kernel/hardware/gpu/">GPUs: what NONOS drives today, and what comes next</a></li><li><a href="/docs/kernel/hardware/coverage-storage/">Coverage: Storage</a></li><li><a href="/docs/kernel/hardware/coverage-net/">Coverage: Wired Ethernet</a></li><li><a href="/docs/kernel/hardware/coverage-gpu/">Coverage: Graphics</a></li><li><a href="/docs/kernel/hardware/coverage-platform/">Coverage: Platform and IOMMU</a></li><li><a href="/docs/kernel/hardware/bring-up/">Bring-up plans</a></li><li><a href="/docs/kernel/hardware/booted/">Hardware support by class, and the gaps in order (2026-10-24)</a></li><li><a href="/docs/kernel/hardware/coverage-wifi/">Coverage: Wi-Fi</a></li><li><a href="/docs/kernel/hardware/coverage-usb/">Coverage: USB</a></li><li><a href="/docs/kernel/hardware/coverage-audio/">Coverage: Audio</a></li><li><a href="/docs/kernel/hardware/coverage-input/">Coverage: Input, EC and battery</a></li><li><a href="/docs/kernel/hardware/platform-ids/">Platform controller ids</a></li><li><a href="/docs/kernel/hardware/procedure-gop/">Procedure: the firmware framebuffer (GOP) on a real machine</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel</h2><ul><li><a href="/docs/kernel/kernel/">The kernel</a></li><li><a href="/docs/kernel/kernel/boot-handoff/">Boot handoff</a></li><li><a href="/docs/kernel/kernel/memory-and-paging/">Memory and paging</a></li><li><a href="/docs/kernel/kernel/scheduler-and-smp/">Scheduler and SMP</a></li><li><a href="/docs/kernel/kernel/syscalls/">System calls</a></li><li><a href="/docs/kernel/kernel/capabilities/">Capabilities</a></li><li><a href="/docs/kernel/kernel/ipc/">IPC</a></li><li><a href="/docs/kernel/kernel/processes-and-spawn/">Processes and capsule spawn</a></li><li><a href="/docs/kernel/kernel/iommu/">IOMMU</a></li><li><a href="/docs/kernel/kernel/hardware-broker/">The hardware broker</a></li><li><a href="/docs/kernel/kernel/frame-allocator/">Frame allocator</a></li><li><a href="/docs/kernel/kernel/futex/">Futex</a></li><li><a href="/docs/kernel/kernel/timers/">Timers and clocks</a></li><li><a href="/docs/kernel/kernel/logging/">Kernel logging</a></li><li><a href="/docs/kernel/kernel/panic-and-boot-stop/">Panic and boot stop</a></li><li><a href="/docs/kernel/kernel/pci-and-acpi/">PCI and ACPI</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel internals</h2><ul><li><a href="/docs/kernel/internals/">Kernel internals: the source map</a></li><li><a href="/docs/kernel/internals/crypto/">crypto</a></li><li><a href="/docs/kernel/internals/security/">security</a></li><li><a href="/docs/kernel/internals/capabilities/">capabilities</a></li><li><a href="/docs/kernel/internals/fs/">fs</a></li><li><a href="/docs/kernel/internals/ipc/">ipc</a></li><li><a href="/docs/kernel/internals/arch/">arch</a></li><li><a href="/docs/kernel/internals/hardware/">hardware, bus and drivers</a></li><li><a href="/docs/kernel/internals/memory/">memory</a></li><li><a href="/docs/kernel/internals/boot/">boot and entry</a></li><li><a href="/docs/kernel/internals/kernel-core/">kernel_core</a></li><li><a href="/docs/kernel/internals/process/">process, sched, smp and context</a></li><li><a href="/docs/kernel/internals/interrupts/">interrupts</a></li><li><a href="/docs/kernel/internals/syscall/">syscall and usercopy</a></li><li><a href="/docs/kernel/internals/elf/">elf</a></li><li><a href="/docs/kernel/internals/services/">services</a></li><li><a href="/docs/kernel/internals/userspace/">userspace</a></li><li><a href="/docs/kernel/internals/support/">sys, time and log</a></li></ul></section>
+      <section class="kb-group"><h2>Security</h2><ul><li><a href="/docs/kernel/security/">Security</a></li><li><a href="/docs/kernel/security/protections-and-limits/">Protections and limits</a></li><li><a href="/docs/kernel/security/boot-chain-and-signatures/">Boot chain and signatures</a></li><li><a href="/docs/kernel/security/stark-attestation/">STARK attestation</a></li><li><a href="/docs/kernel/security/rollback-protection/">Rollback protection</a></li><li><a href="/docs/kernel/security/measured-boot-and-tpm/">Measured boot and the TPM</a></li><li><a href="/docs/kernel/security/capsule-isolation/">Capsule isolation</a></li><li><a href="/docs/kernel/security/device-secrets-and-keys/">Device secrets and keys</a></li><li><a href="/docs/kernel/security/randomness-and-cryptography/">Randomness and cryptography</a></li><li><a href="/docs/kernel/security/tls-and-certificates/">TLS and certificate trust</a></li><li><a href="/docs/kernel/security/anonymity-transports/">How the Nym and Anyone transports are built</a></li><li><a href="/docs/kernel/security/checking-the-claims/">Checking the security claims yourself</a></li><li><a href="/docs/kernel/security/reporting-a-vulnerability/">Reporting a vulnerability</a></li><li><a href="/docs/kernel/security/privacy-guarantees/">Privacy guarantees</a></li><li><a href="/docs/kernel/security/checking-the-claims-attestation-proofs/">Attestation proofs verify, and altered ones are refused</a></li><li><a href="/docs/kernel/security/privacy/">Privacy: every way off the machine</a></li><li><a href="/docs/kernel/security/service-names/">Service names</a></li><li><a href="/docs/kernel/security/audits/drivers/">Driver audit, 2026-10-11</a></li></ul></section>
+      <section class="kb-group"><h2>nsh: the attested shell</h2><ul><li><a href="/docs/kernel/nsh/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire/">nsh/1 wire format</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire-session/">nsh/1 session frames</a></li><li><a href="/docs/kernel/nsh/nsh-v1-attest/">nsh/1 host attestation</a></li><li><a href="/docs/kernel/nsh/nonosatt-v5/">NONOSATT version 5</a></li><li><a href="/docs/kernel/nsh/nsh-v1-roles/">nsh/1 roles and grants</a></li><li><a href="/docs/kernel/nsh/nsh-v1-record/">nsh/1 session record</a></li><li><a href="/docs/kernel/nsh/nsh-v1-refusals/">nsh/1 refusals</a></li><li><a href="/docs/kernel/nsh/nsh-server-runbook/">nsh in the server profile: the runbook</a></li><li><a href="/docs/kernel/nsh/nsh-front-devkit/">nsh.front / nsh.attest: the in-guest nsh/1 host</a></li><li><a href="/docs/kernel/nsh/nsh-vps-runbook/">nsh on a NØNOS guest: the runbook</a></li></ul></section>
+      <section class="kb-group"><h2>Drivers</h2><ul><li><a href="/docs/kernel/drivers/">Drivers</a></li><li><a href="/docs/kernel/drivers/storage/">Storage drivers</a></li><li><a href="/docs/kernel/drivers/broker-api/">Broker API</a></li><li><a href="/docs/kernel/drivers/writing-a-driver/">Writing a driver</a></li><li><a href="/docs/kernel/drivers/platform/">Platform</a></li><li><a href="/docs/kernel/drivers/display/">Display</a></li><li><a href="/docs/kernel/drivers/audio/">Audio: Intel HD Audio</a></li><li><a href="/docs/kernel/drivers/input/">Input drivers</a></li><li><a href="/docs/kernel/drivers/usb/">USB and the xHCI host controller</a></li><li><a href="/docs/kernel/drivers/wifi/">Wi-Fi drivers</a></li><li><a href="/docs/kernel/drivers/ethernet/">Ethernet drivers</a></li></ul></section>
+      <section class="kb-group"><h2>Userland</h2><ul><li><a href="/docs/kernel/userland/">Userland</a></li><li><a href="/docs/kernel/userland/manifests-and-capabilities/">Manifests and capabilities</a></li><li><a href="/docs/kernel/userland/libc/">libc and the Rust runtimes</a></li><li><a href="/docs/kernel/userland/writing-an-app/">Writing an app</a></li><li><a href="/docs/kernel/userland/shipping-an-app/">Shipping an app</a></li><li><a href="/docs/kernel/userland/signing-and-publisher-keys/">Signing and publisher keys</a></li><li><a href="/docs/kernel/userland/ipc-services/">IPC services</a></li><li><a href="/docs/kernel/userland/prove-job/">The prover job</a></li><li><a href="/docs/kernel/userland/linux-personality/">The Linux personality</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue/">The marketplace catalogue</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue-authentication/">Catalogue authentication</a></li></ul></section>
+      <section class="kb-group"><h2>ABI</h2><ul><li><a href="/docs/kernel/abi/">The ABI</a></li><li><a href="/docs/kernel/abi/capabilities/">Capabilities ABI</a></li><li><a href="/docs/kernel/abi/broker/">Broker</a></li><li><a href="/docs/kernel/abi/syscalls/">Syscalls</a></li><li><a href="/docs/kernel/abi/errors/">Errors</a></li><li><a href="/docs/kernel/abi/ipc/">IPC</a></li><li><a href="/docs/kernel/abi/driver_broker_abi/">Driver Broker ABI</a></li></ul></section>
+      <section class="kb-group"><h2>AgentProof</h2><ul><li><a href="/docs/kernel/agentproof/policy-format/">AgentProof box policies: the nonos-box 1 file</a></li><li><a href="/docs/kernel/agentproof/receipt/">AgentProof receipt v0: the format and the offline verifier</a></li><li><a href="/docs/kernel/agentproof/quickstart/">AgentProof quickstart: run an agent in a box and read what it tried</a></li><li><a href="/docs/kernel/agentproof/gauntlet/">The AgentProof Gauntlet: run an agent in a box on every change</a></li><li><a href="/docs/kernel/agentproof/receipt-verify/">The AgentProof receipt verifier</a></li></ul></section>
+      <section class="kb-group"><h2>Marketplace</h2><ul><li><a href="/docs/kernel/market/app-images/">App images: building and re-pinning one</a></li><li><a href="/docs/kernel/market/catalogue-boot-plan/">05: the boot plan for the 17 catalogue apps (0.9.3)</a></li></ul></section>
+      <section class="kb-group"><h2>Build</h2><ul><li><a href="/docs/kernel/build/">Build NONOS</a></li><li><a href="/docs/kernel/build/profiles/">Profiles</a></li><li><a href="/docs/kernel/build/reproducible-builds/">Reproducible builds</a></li><li><a href="/docs/kernel/build/sbom/">SBOM</a></li><li><a href="/docs/kernel/build/toolchain/">Toolchain</a></li><li><a href="/docs/kernel/build/host-tools/">Host tools</a></li><li><a href="/docs/kernel/build/ci/">CI</a></li><li><a href="/docs/kernel/build/nix-flake/">The Nix flake</a></li><li><a href="/docs/kernel/build/make-targets/">Make targets</a></li><li><a href="/docs/kernel/build/seal/">The seal</a></li><li><a href="/docs/kernel/build/reproduce-the-proofs/">Reproduce the proofs</a></li><li><a href="/docs/kernel/build/dev-mirror/">The development mirror</a></li><li><a href="/docs/kernel/build/feature-inventory/">Features: what the default image carries, and what it does not</a></li></ul></section>
+      <section class="kb-group"><h2>Release notes</h2><ul><li><a href="/docs/kernel/release/0.9.3/">NONOS 0.9.3 release notes</a></li><li><a href="/docs/kernel/release/0.9.2/">NONOS 0.9.2 release notes</a></li><li><a href="/docs/kernel/release/0.9.3.5/">NØNOS 0.9.3.5 (development state, BETA)</a></li><li><a href="/docs/kernel/release/nonos-harden/">nonos-harden: one GO or NO-GO before an image touches a machine</a></li></ul></section>
+      <section class="kb-group"><h2>Contributing</h2><ul><li><a href="/docs/kernel/contributing/">Contributing to NONOS</a></li><li><a href="/docs/kernel/contributing/tests-and-proofs/">Tests and proofs</a></li><li><a href="/docs/kernel/contributing/code-style/">Code style</a></li><li><a href="/docs/kernel/contributing/commits/">Commits</a></li><li><a href="/docs/kernel/contributing/review/">Review</a></li><li><a href="/docs/kernel/contributing/code-style-ui-copy/">Code style: UI copy</a></li></ul></section>
+      <section class="kb-group"><h2>Architectures</h2><ul><li><a href="/docs/kernel/architectures/">Architectures</a></li><li><a href="/docs/kernel/architectures/x86_64/">x86_64</a></li><li><a href="/docs/kernel/architectures/aarch64/">aarch64</a></li><li><a href="/docs/kernel/architectures/riscv64/">riscv64</a></li><li><a href="/docs/kernel/architectures/platform-state/" aria-current="page">Platform state: CPU architectures, many cores, GPU</a></li></ul></section>
+    </div>
+  </aside>
+  <div class="kb-scrim" aria-hidden="true"></div>
+  <main class="kb-main" id="kb-content">
+  <article class="kb-article" id="top">
+    <nav class="kb-crumbs" aria-label="Where this page is"><a href="/docs/">Documentation</a><i>/</i><span>Architectures</span></nav>
+    <h1 class="kb-title">Platform state: CPU architectures, many cores, GPU</h1>
+    <p class="kb-lede">Where NONOS stands on x86_64 SMP, on aarch64, and on a real GPU path, read from the code on main at (24 October 2026), and the order the work goes in.</p>
+    <div class="kb-meta">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>18 min read</span>
+      <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/architectures/platform-state.md" target="_blank" rel="noopener" title="The page as committed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M2 12h6.5M15.5 12H22"/></svg>637b04b</a>
+      <a href="https://github.com/NON-OS/microkernel/edit/main/docs/architectures/platform-state.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a>
+    </div>
+    <details class="kb-toc-m"><summary>On this page</summary><ol><li class="l2"><a href="#how-each-claim-is-marked">How each claim is marked</a></li><li class="l2"><a href="#x86_64">x86_64</a></li><li class="l3"><a href="#smp-bring-up">SMP bring-up</a></li><li class="l3"><a href="#per-cpu-data">Per-CPU data</a></li><li class="l3"><a href="#apic-and-x2apic">APIC and x2APIC</a></li><li class="l3"><a href="#tlb-shootdown">TLB shootdown</a></li><li class="l3"><a href="#scheduler">Scheduler</a></li><li class="l3"><a href="#numa">NUMA</a></li><li class="l3"><a href="#cpu-protection-features">CPU protection features</a></li><li class="l2"><a href="#aarch64">aarch64</a></li><li class="l3"><a href="#what-boots-in-qemu-virt">What boots in QEMU virt</a></li><li class="l3"><a href="#what-exists-for-real-boards">What exists for real boards</a></li><li class="l3"><a href="#dead-code-warnings">Dead-code warnings</a></li><li class="l3"><a href="#what-a-real-board-needs">What a real board needs</a></li><li class="l2"><a href="#gpu">GPU</a></li><li class="l3"><a href="#what-exists">What exists</a></li><li class="l3"><a href="#what-a-real-gpu-path-needs">What a real GPU path needs</a></li><li class="l2"><a href="#plan">Plan</a></li><li class="l2"><a href="#see-also">See also</a></li></ol></details>
+    <div class="kb-prose">
+<p>Where NONOS stands on x86_64 SMP, on aarch64, and on a real GPU path, read from the code on <code>main</code> at (24 October 2026), and the order the work goes in.</p>
+<h2 id="how-each-claim-is-marked" class="kb-h">How each claim is marked<a class="kb-anchor" href="#how-each-claim-is-marked" aria-label="Link to this section">#</a></h2>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Mark</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>booted</strong></td>
+<td>seen in a QEMU serial log; the page names the log</td>
+</tr>
+<tr>
+<td><strong>host-tested</strong></td>
+<td>a proof crate or host test exercises it; nothing has booted it</td>
+</tr>
+<tr>
+<td><strong>design</strong></td>
+<td>the code exists and reads as described, but no boot and no test exercises it</td>
+</tr>
+<tr>
+<td><strong>absent</strong></td>
+<td>no code</td>
+</tr>
+<tr>
+<td><strong>hardware-verified</strong></td>
+<td>seen on a named real machine</td>
+</tr>
+</tbody>
+</table></div>
+<p>Nothing on this page is booted yet. The SMP soak runs in <a href="#plan">the plan</a> are what move x86_64 lines to booted. The one hardware report NONOS has is the Gemini Lake laptop in <a href="/docs/kernel/architectures/x86_64/#on-real-hardware">x86_64</a>. It is single-socket and says nothing about core count, NUMA or the GPU.</p>
+<h2 id="x86_64" class="kb-h">x86_64<a class="kb-anchor" href="#x86_64" aria-label="Link to this section">#</a></h2>
+<h3 id="smp-bring-up" class="kb-h">SMP bring-up<a class="kb-anchor" href="#smp-bring-up" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>design.</strong> APs start only in a kernel built with <code>nonos-smp</code> (<code>src/kernel_core/init/start_secondary.rs:21-27</code>). The flake profiles add it (<code>tools/nix/config.nix:144</code>), but the Cargo default features do not, and neither do most <code>mk/</code> profiles, <code>nonos-mk-desktop-gui-prod</code> among them. <code>nonos-mk-smp-prod</code> is the make target that has it (<code>mk/20-build.mk:1247-1250</code>).</li>
+<li><strong>design.</strong> CPUs come from the MADT. Types 0 (LAPIC), 9 (x2APIC) and 10 (x2APIC NMI) are parsed (<code>src/arch/x86_64/acpi/parser/madt/parse.rs:44-56</code>), and online-capable entries are honoured on MADT revision 5 and later (<code>src/arch/x86_64/acpi/hw/madt_cpu.rs:47-52</code>).</li>
+<li><strong>design.</strong> <code>MAX_CPUS</code> is 256 (<code>src/smp/constants.rs:17</code>). Entries past it are counted <code>over_limit</code> and logged, not started.</li>
+<li><strong>design.</strong> APs start one at a time. Each gets INIT, then STARTUP twice, then 1000 ms to enter and 1000 ms to come online (<code>src/smp/init/ap_unit.rs:38-41</code>). At 64 CPUs a healthy boot pays 63 serial handshakes. A boot where every AP is dead pays up to 63 × 2 s.</li>
+<li><strong>design.</strong> One trampoline context slot at <code>0x8000</code> is rewritten for each AP (<code>src/smp/trampoline/install.rs:66-92</code>). An AP that is late and was not parked (the parking INIT's result is dropped, <code>src/smp/init/ap_unit.rs:97</code>) can read the next AP's stack and CPU number before its <code>boot_claim</code> CAS (<code>src/smp/ap/entry.rs:34</code>).</li>
+<li><strong>design.</strong> A failed stack allocation or trampoline write for one AP is swallowed by <code>unwrap_or(false)</code> and not logged (<code>src/smp/init/ap_start.rs:59</code>).</li>
+<li><strong>design.</strong> AP kernel stacks are 64 KiB, back to back, with no guard page between them (<code>src/smp/init/stack.rs:22-32</code>).</li>
+<li><strong>booted (QEMU q35 TCG <code>-cpu max</code>, forced with <code>nonos-smp-park-proof</code> and <code>nonos-smp-stuck-proof</code>).</strong> An AP that misses its online deadline is asked to park, parks at the next checkpoint of <code>bring_up</code>, where it holds no lock, and only then is reset by INIT and set <code>Offline</code> (<code>src/smp/init/ap_unit.rs</code>, <code>src/smp/ap/park.rs</code>). At <code>-smp 4</code> and <code>-smp 64</code> CPU 1 printed <code>[SMP] cpu 1 abandoned at bring-up: missed its online deadline; parked and reset by INIT</code>, the rest came online, and no later round targeted it. An AP that does not park within 100 ms stays <code>Starting</code> and a shootdown target: at <code>-smp 4</code> CPU 1 printed <code>stuck at bring-up</code> and the next kernel shootdown waited for it and stopped the machine at its 2 s deadline, as designed. Before this, such an AP ran kernel code unflushed. <a href="#tlb-shootdown">Shootdown</a> has the targeting.</li>
+<li><strong>booted, QEMU q35 TCG <code>-cpu max</code>, 24 October 2026.</strong> <code>microkernel-capsules</code> with <code>nonos-smp</code>, at and again with the shootdown and park changes: <code>-smp 1</code> reports <code>UP</code>; <code>-smp 2</code>, 4, 16 and 64 report <code>[SMP-PROOF] cpu_count=N PASS</code> with every AP online (<code>answered=63 online=64</code>). No run has a FATAL, PANIC, #GP or #PF line, and the first userland spawn comes at the same uptime with and without the changes (5004 to 5012 at up to 4 CPUs, 6007 to 6010 at 16, 14031 to 14032 at 64). The boot matrix also has <code>q35-smp2</code>, <code>q35-smp4</code>, <code>q35-smp8</code>, <code>i440fx-smp4</code> and <code>q35-iommu-smp4</code> cells (<code>scripts/bootmatrix/cells.py:50-63</code>), held to the same line; that workflow runs daily and is not a merge gate.</li>
+</ul>
+<h3 id="per-cpu-data" class="kb-h">Per-CPU data<a class="kb-anchor" href="#per-cpu-data" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>design.</strong> <code>PERCPU_DATA</code> is a static array of 256 blocks of 4 KiB, indexed by logical CPU number. GS_BASE points at the block in kernel mode (<code>src/smp/percpu/operations.rs:22-25</code>, <code>src/arch/percpu_base.rs:32-42</code>). Fixed offsets are asserted at build time (<code>src/smp/percpu/layout.rs:33-42</code>).</li>
+<li><strong>design.</strong> <code>cpu_id()</code> on x86_64 does not read GS. It runs CPUID for the APIC id, then scans the CPU table linearly (<code>src/arch/x86_64/abi.rs:64-79</code>, <code>src/smp/cpu.rs:25-27</code>). The reason is documented: several vectors still enter from user mode without <code>swapgs</code> (<code>src/smp/cpu_id.rs:24-43</code>). The cost is a CPUID, a VM exit under KVM, plus O(n) work on the syscall, tick and switch paths, and it grows with core count. There is no GS-relative reader in the tree.</li>
+<li><strong>design.</strong> Every per-CPU table is indexed by logical number, not APIC id, so sparse APIC ids are fine. The exception is the no-MADT fallback, which assumes dense ids <code>0..n</code> (<code>src/smp/topology/detection/probe_x86_64/mod.rs:77-79</code>).</li>
+<li><strong>design.</strong> <code>CPU_INFO</code> is never written (<code>src/smp/topology/detection/state.rs:28</code>). As a result <code>cpu_to_numa_node</code> always answers 0 and <code>cpus_share_cache</code> always answers false.</li>
+</ul>
+<h3 id="apic-and-x2apic" class="kb-h">APIC and x2APIC<a class="kb-anchor" href="#apic-and-x2apic" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>design.</strong> x2APIC is entered only when firmware already set EXTD, or when the CPU has x2APIC and the MADT names an id above <code>0xFE</code> (<code>src/sys/apic/local/x2apic.rs:46-60</code>). APs copy the boot CPU's mode. With x2APIC the ICR is MSR <code>0x830</code>. With xAPIC it is MMIO, with a 100 ms idle wait, and destinations above <code>0xFE</code> are refused (<code>src/arch/x86_64/interrupt/apic/plan.rs:85-91</code>). Every IPI uses physical destination mode.</li>
+<li><strong>design.</strong> Device interrupt destinations are held to <code>0xFE</code> or below (<code>src/arch/x86_64/interrupt/apic/irq_dest.rs</code>). Interrupts on a machine with CPUs above <code>0xFE</code> all land on CPUs with low ids. That is correct, but it is not spread.</li>
+</ul>
+<h3 id="tlb-shootdown" class="kb-h">TLB shootdown<a class="kb-anchor" href="#tlb-shootdown" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>design.</strong> One round runs at a time under <code>SHOOTDOWN_LOCK</code>, with interrupts masked. The request is a single global VA, page count and ack counter. Targets are every online or starting CPU for a kernel mapping, or the online CPUs whose <code>active_asid</code> matches for a user mapping; a starting target gets no vector and serves its own mark. Each target gets a pending flag and vector <code>0x40</code> (<code>src/memory/paging/manager/shootdown/broadcast.rs:26-70</code>, <code>select.rs:25-65</code>, <code>send.rs:32-50</code>).</li>
+<li><strong>design.</strong> The handler runs <code>invlpg</code> per page, or the full flush when the page count is 0, then acks (<code>handle.rs:60-75</code>). The full flush (<code>src/arch/paging/tlb.rs</code>, <code>invalidate_all</code>) clears CR4.PGE and sets it back with interrupts masked, then rewrites CR3, so GLOBAL kernel entries go too. Pending rounds are also served from the NMI path, from <code>lock_responsive</code> and from usercopy every 64 KiB.</li>
+<li><strong>design.</strong> At 50 ms the CPUs still pending get an NMI. At 2000 ms the machine stops (<code>wait.rs:34-64</code>). A failed <code>send_ipi</code> is dropped and recovered only by that 50 ms NMI (<code>send.rs:48</code>).</li>
+<li><strong>design.</strong> PCID and INVPCID are detected but never enabled. <code>enable_pcid</code> is reached only from <code>process::address_space::init</code>, which nothing calls (<code>src/process/address_space/api.rs:42-47</code>). Every CR3 write therefore flushes every non-GLOBAL entry, which is every user entry, and that is the only reason the <code>active_asid</code> filter is sound; CR4.PGE (below) keeps only kernel entries across it. A CPU that switched away from an address space holds no tagged entries for it. Turning PCID on without changing target selection would make shootdown unsound.</li>
+<li><strong>booted.</strong> Kernel PTEs carry GLOBAL (<code>src/memory/paging/manager/api/mapping/map_kernel_page.rs:23</code>), and no user PTE does: the only GLOBAL mappings are that, the IOAPIC and xAPIC windows and the kernel's layout sections (by audit, not enforced by the encoder). The kernel now sets CR4.PGE itself on every CPU where CPUID leaf 1 offers it, in the same bring-up that sets SMEP, SMAP and UMIP (<code>src/memory/mmu/mmu/protect/cr4/pge.rs</code>), reports it as a read-back in <code>ProtectionFlags::pge_enabled</code>, and an AP whose <code>pge=</code> differs from the boot CPU's fails <code>matches_boot</code> (<code>protect/per_cpu.rs</code>). Booted under OVMF at <code>-smp 1</code>, 2, 4, 16 and 64: every <code>[CPU-PROT]</code> line reads <code>pge=1</code>, every AP online, no FATAL. <code>nonos-smp-pge-proof</code>, a boot proof in no profile, sets PGE on the boot CPU alone before the kernel looks, as firmware may (<code>[PGE-PROOF] boot cpu pge forced before handoff, was=0 now=1</code>); at <code>-smp 4</code> and 64 every CPU still ends <code>pge=1</code>. <code>shootdown_proofs</code> takes PGE per CPU (off, boot CPU only, every CPU): a full flush that is a bare CR3 write leaves the stale entry wherever PGE is set (mutant, caught for both), and the toggling flush holds for all three. Not booted: a full-flush round (<code>pages=0</code>). The trace boots sent only 1- and 16-page rounds, so the toggle runs in the host model, not yet in a booted shootdown.</li>
+<li><strong>host-tested and booted.</strong> <code>userland/shootdown_proofs</code> searches every interleaving of one round with the CPUs it must reach and the APs that come up, park or are abandoned during it: every configuration up to 4 CPUs, 5 CPUs for the kernel's rules, the park path up to 3. Seven mutants are each caught. With <code>nonos-shootdown-trace</code>, each AP's bring-up at <code>-smp 64</code> sent 8 kernel rounds, each reaching every other online CPU but the abandoned CPU 1 (target set <code>…FD</code>), and each returned with every acknowledgement. No boot in this set made a user-address-space round, so the asid filter is not booted, and no host test covers it.</li>
+</ul>
+<h3 id="scheduler" class="kb-h">Scheduler<a class="kb-anchor" href="#scheduler" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>design.</strong> There is one machine-wide run queue, <code>PID_RUN_QUEUE</code>, a <code>Mutex&lt;VecDeque&lt;u32&gt;&gt;</code> (<code>src/process/scheduler/dispatch/run_queue.rs:39-95</code>). It has five strict priority bands, with round robin by pid inside a band. There are no per-CPU queues, no balancing, no affinity and no aging. A band holding more ready work than there are CPUs starves the bands below it. The tick preempts only user mode. <a href="/docs/kernel/kernel/scheduler-and-smp/">Scheduler and SMP</a> has the detail.</li>
+<li><strong>host-tested.</strong> <code>band_choice</code> alone is compiled into <code>kernel_proofs</code> (<code>userland/kernel_proofs/src/sched_pick/mod.rs</code>). No fairness property is stated or tested anywhere.</li>
+<li>At 64 CPUs every pick, wake and sleep takes the same lock. It will be the first scaling wall after <code>cpu_id()</code>.</li>
+</ul>
+<h3 id="numa" class="kb-h">NUMA<a class="kb-anchor" href="#numa" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>design.</strong> SRAT types 0, 1, 2, 3 and 5, SLIT and HMAT are parsed (<code>src/arch/x86_64/acpi/parser/other/srat.rs</code>, <code>slit_matrix.rs</code>, <code>hmat_load.rs</code>). The only consumer is the device-domain lookup in <code>src/hardware/broker/acpi/numa_store.rs</code>.</li>
+<li><strong>absent.</strong> Node-aware memory allocation and node-aware scheduling. <code>CpuDescriptor.numa_node</code> is always 0 (<code>src/smp/types.rs:54</code>).</li>
+</ul>
+<h3 id="cpu-protection-features" class="kb-h">CPU protection features<a class="kb-anchor" href="#cpu-protection-features" aria-label="Link to this section">#</a></h3>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Detected</th>
+<th>Boot CPU</th>
+<th>APs</th>
+<th>Mark</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NX</td>
+<td>yes</td>
+<td>EFER.NXE; boot stops without it</td>
+<td>trampoline sets it</td>
+<td>design</td>
+</tr>
+<tr>
+<td>SMEP, SMAP, UMIP</td>
+<td><code>src/memory/mmu/mmu/protect/cpuid.rs:36-45</code></td>
+<td>CR4, <code>protect/cr4.rs:32-51</code></td>
+<td>set again; an AP that differs runs no user code (<code>src/smp/ap/user_setup.rs:41-58</code>)</td>
+<td>design</td>
+</tr>
+<tr>
+<td>WP</td>
+<td>n/a</td>
+<td>CR0</td>
+<td>n/a</td>
+<td>design</td>
+</tr>
+<tr>
+<td>PCID, INVPCID</td>
+<td>yes</td>
+<td>never enabled (see shootdown)</td>
+<td>n/a</td>
+<td>design</td>
+</tr>
+<tr>
+<td>FSGSBASE</td>
+<td>yes</td>
+<td>never enabled</td>
+<td>n/a</td>
+<td>design</td>
+</tr>
+<tr>
+<td>CET shadow stack, IBT</td>
+<td>yes</td>
+<td>no CR4.CET, no <code>S_CET</code> or <code>U_CET</code> write</td>
+<td>n/a</td>
+<td>design</td>
+</tr>
+<tr>
+<td>PKU</td>
+<td>yes</td>
+<td>never enabled</td>
+<td>n/a</td>
+<td>design</td>
+</tr>
+<tr>
+<td>PKS</td>
+<td>absent</td>
+<td></td>
+<td></td>
+<td>absent</td>
+</tr>
+</tbody>
+</table></div>
+<p>Usercopy does not run inside a STAC and CLAC window. It walks the user page table in software and copies through the direct map (<code>src/usercopy/direct.rs:25-44</code>), so SMAP is never relaxed for a copy. <code>with_user_access</code> exists, but it is gated on CPUID rather than on CR4 (<code>src/arch/user_access/scope.rs:23-52</code>).</p>
+<h2 id="aarch64" class="kb-h">aarch64<a class="kb-anchor" href="#aarch64" aria-label="Link to this section">#</a></h2>
+<h3 id="what-boots-in-qemu-virt" class="kb-h">What boots in QEMU virt<a class="kb-anchor" href="#what-boots-in-qemu-virt" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>booted, 24 October 2026, QEMU 11.1 <code>virt</code> with GICv3 and <code>-cpu max</code>, 1 CPU.</strong> The aarch64 CI boot job runs only the two trap cells, <code>trap-sp0</code> and <code>trap-kernel-abort</code> (<code>.github/workflows/ci-boot-aarch64.yml:47-52</code>). The <code>core</code> cell named in the job's header is not in its matrix, and neither are <code>-smp</code> or <code>iommu=smmuv3</code>.
+<ul>
+<li><code>trap-sp0</code> passes.</li>
+<li><code>trap-kernel-abort</code> fails on. Every boot that returned from <code>boot::init</code> took a pointer-authentication failure (EC 0x1C), because <code>init</code> signed its return address with the MMU off and authenticated it after <code>init_mmu</code>. With the key installed after <code>init</code> returns (<code>src/arch/aarch64/boot/entry.rs</code>), the cell passes.</li>
+<li>The <code>core</code> image then reaches <code>[NONOS] Core ready</code> and stops at the bootloader check (next item).</li>
+</ul></li>
+<li><strong>design.</strong> The boot sequence:
+<ol type="1">
+<li>An arm64 Image header carries the device tree in <code>x0</code> and an optional NONOS handoff in <code>x1</code>.</li>
+<li>EL2 is dropped to EL1, and the kernel relocates itself.</li>
+<li>The MMU comes up with 4K granules and 48-bit TTBR0 and TTBR1, and the kernel moves to the high half.</li>
+<li>The GIC (v2 or v3, chosen from the tree), the generic timer at 10 ms and PSCI or spin-table secondaries come up.</li>
+<li>Then the shared <code>microkernel_init</code> and <code>microkernel_main</code> run (<code>src/arch/aarch64/asm/start.S</code>, <code>src/arch/aarch64/boot/{entry,init,finish,core_entry}.rs</code>).</li>
+</ol></li>
+<li><strong>booted.</strong> The boot stops at the bootloader check. With <code>-kernel</code> there is no loader evidence, and <code>refuse_unchecked_loader</code> starts no userspace (<code>src/kernel_core/init/entry/loader_refusal.rs:37-48</code>). No aarch64 boot reaches <code>[UKERNEL] Entering userspace</code>, a capsule or the desktop.</li>
+<li><strong>booted (QEMU <code>virt</code> GICv3 <code>-cpu max</code>, <code>-smp</code> 2/4/8: <code>online=N of N</code>, no refusal), 24 October 2026; no secondary-scheduled work yet, no hardware.</strong> Every secondary checks in: the boot prints <code>[SMP] online=8 of 8</code> at <code>-smp 8</code>. After 30 s each secondary is in <code>idle_states::wait</code> or its IRQ vector, taking its own tick. Before this, each secondary refused at <code>secondary timer tick</code>: the timer's PPI is banked per CPU, its one handler slot was filled by the boot CPU, and registering it again failed as already claimed. A secondary now checks the boot CPU's registration and enables only its own PPI (<code>timer::arm_on_secondary</code>). Nothing yet runs work on the secondaries past the bootloader check, so the scheduler on them has not been booted.</li>
+<li><strong>design.</strong> Parking reads Aff0 only (<code>MPIDR &amp; 0xFF</code>, <code>start.S:51-53</code>), so a core in cluster 1 with Aff0 of 0 would take the boot CPU's path.</li>
+<li><strong>booted (QEMU <code>virt</code> <code>-cpu max</code>, <code>trap-sp0</code> and <code>trap-kernel-abort</code>), host-tested (<code>arch_paging_proofs</code>, 44 tests); FEAT_TTL silicon not run.</strong> <code>tlbi vaae1is</code> got <code>va &gt;&gt; 12</code> unmasked (<code>src/arch/aarch64/mmu/tlb.rs:25-29</code>, <code>src/arch/aarch64/abi/tlb.rs:22-31</code>). For a kernel address, bits [47:44] of the operand become <code>0xF</code>. A CPU with FEAT_TTL (Armv8.4 and later) reads those bits as a level hint: 64K granule, level 3. NONOS maps with 4K granules, and the architecture does not require a TLBI with a wrong hint to invalidate anything. Both flush paths now take their operand from <code>tlbi_operand::vaae1is</code>, which masks to bits [43:0] and leaves TTL at 0, "no hint" (<code>src/arch/aarch64/mmu/tlbi_operand.rs</code>). <code>arch_paging_proofs</code> holds that encoding to the architecture's layout. QEMU TCG would not show the bug, and neither would the Pi 5's Cortex-A76 (Armv8.2, no FEAT_TTL).</li>
+</ul>
+<h3 id="what-exists-for-real-boards" class="kb-h">What exists for real boards<a class="kb-anchor" href="#what-exists-for-real-boards" aria-label="Link to this section">#</a></h3>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GICv2 and GICv3, ITS, GICv2m, SGIs for IPIs</td>
+<td>design; the GIC init no longer requires v3, so <a href="/docs/kernel/architectures/aarch64/">aarch64</a> is stale there</td>
+</tr>
+<tr>
+<td>PSCI over HVC or SMC, spin table</td>
+<td>design</td>
+</tr>
+<tr>
+<td>Per-CPU base in TPIDR_EL1, a single writer enforced by static check</td>
+<td>design</td>
+</tr>
+<tr>
+<td>Broadcast TLBI (<code>vmalle1is</code>, <code>vaae1is</code>, <code>aside1is</code>)</td>
+<td>booted on one CPU; the <code>vaae1is</code> operand is host-tested; FEAT_TTL silicon not run</td>
+</tr>
+<tr>
+<td>SMMUv3 (stage 1, two-level stream table, abort by default)</td>
+<td>host-tested (<code>smmu_proofs</code>); no QEMU lane gives <code>iommu=smmuv3</code></td>
+</tr>
+<tr>
+<td>SMMUv2</td>
+<td>absent; IORT parses its nodes, but there is no driver</td>
+</tr>
+<tr>
+<td>Device tree: memory, GIC, timer, PCIe ECAM, PL011, PL031, SMMU, <code>iommu-map</code>, <code>msi-map</code>, PSCI, CPUs, reserved memory, TPM</td>
+<td>design</td>
+</tr>
+<tr>
+<td>ACPI on ARM: MADT GICC, GTDT, SPCR, IORT, PPTT, SRAT, SLIT, HMAT, DBG2</td>
+<td>host-tested parsers; nothing calls them, and an ACPI-only boot is refused (<code>src/arch/aarch64/boot/dtb_adapter/parse/acpi.rs:30-39</code>)</td>
+</tr>
+<tr>
+<td>UEFI loader for aarch64</td>
+<td>absent; <code>nonos-bootloader</code> is x86_64-only in its toolchain file, <code>arch</code> module, ELF machine check, page-table builder and jump</td>
+</tr>
+<tr>
+<td>Kernel side of the loader handoff in <code>x1</code></td>
+<td>host-tested (<code>src/arch/aarch64/boot/loader/</code>)</td>
+</tr>
+<tr>
+<td>Display</td>
+<td>the GOP framebuffer through a handoff (no loader exists to supply one) or the Raspberry Pi mailbox framebuffer; no ramfb, and <code>simple-framebuffer</code> is found in the tree but nothing uses it</td>
+</tr>
+<tr>
+<td>virtio-gpu capsule for <code>aarch64-nonos-user</code></td>
+<td>builds in CI; never booted</td>
+</tr>
+<tr>
+<td>Desktop input</td>
+<td><code>microkernel-desktop-base</code> lacks <code>driver-virtio-input</code>, so the arm GUI target has no keyboard or pointer on <code>virt</code> (<code>Cargo.toml:933-948</code>)</td>
+</tr>
+<tr>
+<td>std-platform capsules</td>
+<td>do not build: the std layer issues x86_64 syscalls (<code>mk/20-build.mk:1158-1170</code>)</td>
+</tr>
+<tr>
+<td>Kernel stack guard pages</td>
+<td>absent; <code>arm_stack_guards</code> exists only on x86_64</td>
+</tr>
+<tr>
+<td>Power, reboot, sleep</td>
+<td>PSCI <code>SYSTEM_OFF</code> and <code>SYSTEM_RESET</code> only; no ACPI power-button equivalent</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="dead-code-warnings" class="kb-h">Dead-code warnings<a class="kb-anchor" href="#dead-code-warnings" aria-label="Link to this section">#</a></h3>
+<p>None: <code>--features nonos-arch-preview</code> and <code>--no-default-features --features microkernel-core,nonos-arch-preview</code> check with 0 warnings. The items whose only consumer was x86_64 code were answered without <code>allow</code>:</p>
+<ul>
+<li><code>zerostate::terminate_critical</code> and <code>CRITICAL_TOTAL_MS</code>: one <code>terminate_with(off, critical)</code> (<code>src/security/zerostate/terminate.rs</code>), which <code>terminate</code> calls with <code>false</code>; only the ACPI broker's critical watch passes <code>true</code>, as only ACPI reports a critical zone or battery.</li>
+<li><code>device_secret_caller</code>: its re-export is gone; the x86 seal read imports it from <code>device_proof::gate</code>.</li>
+<li><code>dev_unremapped::holds</code>: gone; the x86 MSI composer (<code>src/hardware/broker/irq/bind/message.rs</code>) reads the opt-in itself, as only x86 composes a compatibility format message.</li>
+</ul>
+<h3 id="what-a-real-board-needs" class="kb-h">What a real board needs<a class="kb-anchor" href="#what-a-real-board-needs" aria-label="Link to this section">#</a></h3>
+<p>A desktop on a UEFI Arm board, whether a Raspberry Pi 5 with community EDK2 firmware, an Ampere box or a SystemReady board, needs these pieces, in dependency order:</p>
+<ol type="1">
+<li><p><strong>An aarch64 UEFI loader.</strong> The <code>nonos-bootloader</code> build for <code>aarch64-unknown-uefi</code> needs:</p>
+<ul>
+<li>the x86 port I/O, CPUID, TSC, CR3 and <code>global_asm!</code> sites put behind the architecture boundary;</li>
+<li>an AArch64 TTBR0 and TTBR1 table builder in place of the PML4 builder;</li>
+<li>an <code>EM_AARCH64</code> ELF check;</li>
+<li>a jump that cleans the handoff to the point of coherency, disables the MMU and enters with <code>x0</code> set to the device tree and <code>x1</code> set to the handoff.</li>
+</ul>
+<p>It must hand over either the firmware's device tree (EFI DTB configuration table) with <code>/reserved-memory</code> covering the handoff and the modules, or an ACPI RSDP.</p></li>
+<li><p><strong>ACPI boot on the kernel side.</strong> SystemReady boards give ACPI, not a device tree. The parsers exist; <code>dtb_adapter</code> needs an ACPI twin that fills <code>BootInfo</code> from MADT GICC, GTDT, SPCR, IORT and the EFI memory map.</p></li>
+<li><p><strong>GOP framebuffer handoff on ARM.</strong> The record is architecture-neutral. Only <code>tsc_hz</code> and the SMEP, SMAP and UMIP flag bits mean something only on x86, and an ARM handoff must mark them as not applicable rather than zero.</p></li>
+<li><p><strong>SMMU coverage.</strong> SMMUv3 for server-class boards. The Pi 5 has no SMMU in front of PCIe, so the fail-closed broker refuses every DMA device there. That is the correct posture, and the page must say so rather than weaken it.</p></li>
+<li><p><strong>Pi 5 specifics.</strong> The RP1 south bridge sits behind PCIe and carries Ethernet, USB and GPIO. Its drivers are absent. Display needs either the firmware's GOP or a VC7 KMS capsule, which is absent.</p></li>
+</ol>
+<h2 id="gpu" class="kb-h">GPU<a class="kb-anchor" href="#gpu" aria-label="Link to this section">#</a></h2>
+<h3 id="what-exists" class="kb-h">What exists<a class="kb-anchor" href="#what-exists" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><p><strong>design.</strong> No log in the tree shows a desktop frame at this commit. Two boots were reported. On the GOP path the splash showed once and froze. On the virtio-gpu path the screen stayed black. The build session owns that fix. The display path is entirely capsules: compositor, window manager, shell, and one driver capsule per device (<code>virtio_gpu</code>, <code>vmware_svga</code>, <code>bga</code>, <code>intel_display</code>, <code>hv_synthvid</code>). The kernel keeps only the firmware framebuffer mapping, the boot log and panic screen, and the <code>MkSurfacePresent</code> blit used when no driver is up (<code>src/syscall/dispatch/router/graphics_present/blit.rs:22-67</code>).</p></li>
+<li><p><strong>design.</strong> Composition is all CPU. The compositor sends FLUSH with damage rectangles, and the driver copies them into its backing store, then does <code>TRANSFER_TO_HOST_2D</code> and <code>RESOURCE_FLUSH</code> (<code>userland/capsule_driver_virtio_gpu/src/display/show.rs:37-58</code>).</p></li>
+<li><p><strong>design.</strong> virtio-gpu offers <code>VIRGL</code>. The capsule runs one 3D probe, creates a context, clears and reads back, then tears down. It logs the result and draws nothing through 3D (<code>userland/capsule_driver_virtio_gpu/src/setup/probes.rs:53-55</code>). It polls and holds no interrupt.</p></li>
+<li><p><strong>design.</strong> <code>intel_display</code> covers display only: takeover on Haswell to Raptor Lake, modeset on Gen9, GGTT, planes, cursor, DP and HDMI. It has no render or GT engine and no GuC or HuC, and it has never booted, since QEMU has no Intel graphics. AMD has a register-document survey and no code. NVIDIA is enumerate-only.</p></li>
+<li><p><strong>design.</strong> DMA confinement is the strongest piece:</p>
+<ul>
+<li>every claim attaches the capsule's own IOMMU domain before the device is powered, and IOVAs map only the capsule's grants (<code>src/hardware/broker/claim/claim.rs:56-57</code>, <code>confine/capsule.rs:33-64</code>);</li>
+<li>a device no IOMMU unit translates is refused, and on x86 a claim without interrupt remapping is refused, except on a Standard boot with no unit in service at all, which takes the no-IOMMU posture: claims go ahead unconfined and the boot says so (<code>src/memory/iommu/no_iommu.rs</code>); Hardened and Air-Gapped stop instead;</li>
+<li>a virtio device must offer <code>ACCESS_PLATFORM</code>.</li>
+</ul>
+<p>VT-d and AMD-Vi are both on in every image and block faulting sources. AMD-Vi has booted enforcing under QEMU's <code>amd-iommu</code> (<code>docs/hardware/evidence/2026-10-25/seeded-iommu/</code>), not yet on an AMD machine. A QEMU boot with no vIOMMU, not Hardened or Air-Gapped, drives virtio-gpu unconfined under the posture, with <code>device DMA not confined by hardware</code> on the splash (<code>docs/release-evidence/0.9.3/gpu-469dddb58-no-iommu/</code>).</p></li>
+</ul>
+<h3 id="what-a-real-gpu-path-needs" class="kb-h">What a real GPU path needs<a class="kb-anchor" href="#what-a-real-gpu-path-needs" aria-label="Link to this section">#</a></h3>
+<p>In order, each step inside a capsule, none in the kernel:</p>
+<ol type="1">
+<li><p><strong>UEFI GOP.</strong> It works today as the fallback. It is unaccelerated, and on most real machines it is one fixed mode.</p></li>
+<li><p><strong>virtio-gpu 3D under QEMU (<code>virtio-vga-gl</code>, virglrenderer on the host).</strong> The pieces, in order:</p>
+<ul>
+<li>Turn the 3D probe into a context per client capsule.</li>
+<li>Give each context resources: <code>RESOURCE_CREATE_3D</code> and <code>ATTACH_BACKING</code>, backed by pages from the capsule's IOMMU domain only.</li>
+<li>Pass client command streams to <code>SUBMIT_3D</code> through a validated virgl command parser, which is fuzzed. The host is also hardened, but the capsule must not forward a stream it did not check.</li>
+<li>Track fences by interrupt rather than by polling.</li>
+<li>Let the compositor import a client's render target as a scanout source.</li>
+</ul>
+<p>The command parser and the per-context resource table are the new untrusted-input surface. Each gets a proof crate, a mutant, and a fuzz target.</p></li>
+<li><p><strong>Intel modeset in a capsule on real hardware.</strong> <code>intel_display</code> booted on a Gen9 to Gen12 machine with VT-d enforcing. It must survive takeover from GOP without a black screen, and recover on hotplug.</p></li>
+<li><p><strong>Intel command submission.</strong> A separate capsule from display. Its pieces:</p>
+<ul>
+<li>GuC firmware loading, with a signed blob that is versioned and measured;</li>
+<li>per-context PPGTT, where the GPU's own page tables map only that client's grants, layered under the IOMMU domain;</li>
+<li>execlists or GuC submission;</li>
+<li>a batch-buffer validator;</li>
+<li>a reset and hang path that cannot reach outside the capsule.</li>
+</ul>
+<p>This is the larger task. Nothing exists for it.</p></li>
+<li><p><strong>AMD.</strong> Display through DCN needs the AMD documents question settled first. Command submission needs PSP and SMU firmware handling, the same shape as Intel.</p></li>
+</ol>
+<p>The hard rule through all of it: the device's DMA is confined by the IOMMU to the capsule's own domain. Where a machine has no IOMMU in front of the GPU, the capsule gets no DMA at all.</p>
+<h2 id="plan" class="kb-h">Plan<a class="kb-anchor" href="#plan" aria-label="Link to this section">#</a></h2>
+<p>In the order the project set. Each step names its proof.</p>
+<ol type="1">
+<li><strong>x86_64 SMP at high core counts.</strong>
+<ul>
+<li>Done: shootdown targets <code>Starting</code> CPUs; an AP past its online deadline is parked cooperatively and only then reset; <code>shootdown_proofs</code> with its mutants; boots at <code>-smp 1</code>, 2, 4, 16 and 64 with every AP online and no FATAL (above).</li>
+<li>Done: CR4.PGE set on every CPU and checked equal to the boot CPU's; the full flush toggles it (above). Open: a booted full-flush round.</li>
+<li>Give each AP its own trampoline slot. Log every AP setup failure, and put a guard page between AP stacks.</li>
+<li>Make <code>cpu_id()</code> O(1).</li>
+<li>State the fairness property of the scheduler, then test it.</li>
+<li>A user-address-space shootdown in a boot and in a host test, for the asid filter.</li>
+</ul></li>
+<li><strong>aarch64 to a booted desktop on QEMU virt.</strong>
+<ul>
+<li>The aarch64 loader.</li>
+<li><code>driver-virtio-input</code> in the arm desktop profile.</li>
+<li>The <code>core</code> cell back in CI, and an <code>-smp 4</code> cell and an <code>iommu=smmuv3</code> cell.</li>
+<li>Then the real-board path documented against a Pi 5 with EDK2.</li>
+</ul></li>
+<li><strong>The GPU capsule.</strong> virtio-gpu 3D contexts with a fuzzed virgl validator, then Intel modeset booted on hardware, every lane booted with the IOMMU enforcing.</li>
+</ol>
+<h2 id="see-also" class="kb-h">See also<a class="kb-anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="/docs/kernel/architectures/x86_64/">x86_64</a></li>
+<li><a href="/docs/kernel/architectures/aarch64/">aarch64</a></li>
+<li><a href="/docs/kernel/kernel/scheduler-and-smp/">Scheduler and SMP</a></li>
+<li><a href="/docs/kernel/kernel/iommu/">IOMMU</a></li>
+<li><a href="/docs/kernel/hardware/matrix/">Hardware support matrix</a></li>
+</ul>
+    </div>
+    <nav class="kb-pager" aria-label="Previous and next page"><a class="kb-pg prev" href="/docs/kernel/architectures/riscv64/" rel="prev"><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Previous</small><b>riscv64</b></a></nav>
+    <footer class="kb-foot">
+      <p>Documentation for NØNOS 0.9.3.5. Rendered from <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/architectures/platform-state.md" target="_blank" rel="noopener">docs/architectures/platform-state.md</a> in NON-OS/microkernel at commit
+      <code>637b04b</code>, 2026-11-08. Where a page and the code disagree, the code is what runs.</p>
+    </footer>
+  </article>
+  <aside class="kb-toc" aria-label="On this page"><div class="kb-toc-in"><p>On this page</p><ol><li class="l2"><a href="#how-each-claim-is-marked">How each claim is marked</a></li><li class="l2"><a href="#x86_64">x86_64</a></li><li class="l3"><a href="#smp-bring-up">SMP bring-up</a></li><li class="l3"><a href="#per-cpu-data">Per-CPU data</a></li><li class="l3"><a href="#apic-and-x2apic">APIC and x2APIC</a></li><li class="l3"><a href="#tlb-shootdown">TLB shootdown</a></li><li class="l3"><a href="#scheduler">Scheduler</a></li><li class="l3"><a href="#numa">NUMA</a></li><li class="l3"><a href="#cpu-protection-features">CPU protection features</a></li><li class="l2"><a href="#aarch64">aarch64</a></li><li class="l3"><a href="#what-boots-in-qemu-virt">What boots in QEMU virt</a></li><li class="l3"><a href="#what-exists-for-real-boards">What exists for real boards</a></li><li class="l3"><a href="#dead-code-warnings">Dead-code warnings</a></li><li class="l3"><a href="#what-a-real-board-needs">What a real board needs</a></li><li class="l2"><a href="#gpu">GPU</a></li><li class="l3"><a href="#what-exists">What exists</a></li><li class="l3"><a href="#what-a-real-gpu-path-needs">What a real GPU path needs</a></li><li class="l2"><a href="#plan">Plan</a></li><li class="l2"><a href="#see-also">See also</a></li></ol><div class="kb-toc-acts"><a href="https://github.com/NON-OS/microkernel/edit/main/docs/architectures/platform-state.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a><a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Back to top</a></div></div></aside>
+</main>
+</div>
+<div class="kb-search" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="kb-search-box">
+    <label class="kb-search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" placeholder="Search every page" autocomplete="off" spellcheck="false" aria-label="Search every page"><kbd>esc</kbd></label>
+    <div class="kb-results" role="listbox"></div>
+    <p class="kb-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></p>
+  </div>
+</div>
+<div class="kb-lightbox" hidden><button class="kb-icon kb-lb-close" type="button" aria-label="Close">×</button><div class="kb-lb-in"></div></div>
+</body>
+</html>

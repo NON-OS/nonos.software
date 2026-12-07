@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en" data-v="202610102033">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Requirements · NØNOS documentation</title>
+<meta name="description" content="The processor, firmware, memory, stick and disk it needs.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/img/favicon.svg?v=202610102033" type="image/svg+xml">
+<link rel="canonical" href="https://nonos.software/docs/kernel/install/requirements/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NØNOS">
+<meta property="og:title" content="Requirements">
+<meta property="og:description" content="The processor, firmware, memory, stick and disk it needs.">
+<meta property="og:url" content="https://nonos.software/docs/kernel/install/requirements/">
+<meta property="og:image" content="https://nonos.software/assets/art/nonos-racks-og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/GeistVariable.woff2?v=202610102033" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/kdocs.css?v=202610102033">
+<script type="module" src="/js/app/kdocs.js?v=202610102033"></script>
+</head>
+<body class="kb">
+<a class="kb-skip" href="#kb-content">Skip to the page</a>
+<div class="kb-progress" aria-hidden="true"><i></i></div>
+<header class="kb-top">
+  <button class="kb-icon kb-menu" type="button" aria-label="Open the contents" aria-controls="kb-nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="kb-brand" href="/" aria-label="NØNOS home"><svg class="kb-mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></a>
+  <span class="kb-slash" aria-hidden="true">/</span>
+  <a class="kb-set" href="/docs/">Documentation</a>
+  <nav class="kb-sets" aria-label="Documentation sets">
+    <a href="/docs/" class="on">Kernel</a>
+    <a href="/docs/zkolang/">zKølang</a>
+    <a href="/papers/">Papers</a>
+  </nav>
+  <button class="kb-find" type="button" aria-label="Search the documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Search the docs</span><kbd>⌘K</kbd></button>
+  <a class="kb-icon kb-gh" href="https://github.com/NON-OS/microkernel/tree/main/docs" target="_blank" rel="noopener" aria-label="The documentation on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+  <a class="kb-get" href="/download/">Get 0.9.3.5</a>
+</header>
+<div class="kb-shell">
+  <aside class="kb-nav" id="kb-nav" aria-label="Every page">
+    <div class="kb-nav-in">
+      <a class="kb-home" href="/docs/">Where to start</a>
+      <section class="kb-group"><h2>Start here</h2><ul><li><a href="/docs/kernel/readme-where-to-start/">Where to start</a></li><li><a href="/docs/kernel/readme-a-security-reviewer/">A security reviewer</a></li><li><a href="/docs/kernel/readme-what-nonos-is/">What NONOS is</a></li><li><a href="/docs/kernel/readme-using-nonos/">Using NONOS</a></li><li><a href="/docs/kernel/readme-kernel/">Kernel</a></li><li><a href="/docs/kernel/readme-drivers/">Drivers</a></li><li><a href="/docs/kernel/readme-userland/">Userland</a></li><li><a href="/docs/kernel/readme-architectures/">Architectures</a></li></ul></section>
+      <section class="kb-group"><h2>What NONOS is</h2><ul><li><a href="/docs/kernel/overview/">The NONOS overview</a></li><li><a href="/docs/kernel/overview/glossary/">Glossary</a></li><li><a href="/docs/kernel/overview/mission/">Mission</a></li><li><a href="/docs/kernel/overview/architecture/">Architecture</a></li><li><a href="/docs/kernel/overview/design-principles/">Design principles</a></li><li><a href="/docs/kernel/overview/threat-model/">Threat model</a></li><li><a href="/docs/kernel/overview/faq/">FAQ</a></li><li><a href="/docs/kernel/overview/proving-the-kernel/">Proving the NØNOS kernel core in Lean</a></li><li><a href="/docs/kernel/overview/decisions/">Design decisions</a></li><li><a href="/docs/kernel/overview/diagrams/">Diagrams</a></li></ul></section>
+      <section class="kb-group"><h2>Install</h2><ul><li><a href="/docs/kernel/install/">Installing NONOS</a></li><li><a href="/docs/kernel/install/requirements/" aria-current="page">Requirements</a></li><li><a href="/docs/kernel/install/get-an-image/">Get an image</a></li><li><a href="/docs/kernel/install/usb-stick/">Write a USB stick</a></li><li><a href="/docs/kernel/install/boot-modes/">Boot modes</a></li><li><a href="/docs/kernel/install/first-boot/">First boot</a></li><li><a href="/docs/kernel/install/install-to-disk/">Install to disk</a></li><li><a href="/docs/kernel/install/troubleshooting/">Troubleshooting</a></li><li><a href="/docs/kernel/install/update/">Update</a></li><li><a href="/docs/kernel/install/recovery/">Recovery</a></li></ul></section>
+      <section class="kb-group"><h2>Using NONOS</h2><ul><li><a href="/docs/kernel/using/">Using NONOS</a></li><li><a href="/docs/kernel/using/privacy-network/">Privacy networks</a></li><li><a href="/docs/kernel/using/wifi-and-networking/">Wi-Fi and networking</a></li><li><a href="/docs/kernel/using/desktop/">The desktop</a></li><li><a href="/docs/kernel/using/files/">Files</a></li><li><a href="/docs/kernel/using/apps/">Everyday apps</a></li><li><a href="/docs/kernel/using/settings/">Settings</a></li><li><a href="/docs/kernel/using/browser/">The Browser</a></li><li><a href="/docs/kernel/using/terminal/">Terminal</a></li><li><a href="/docs/kernel/using/command-line-tools/">Command-line tools</a></li><li><a href="/docs/kernel/using/linux-programs/">Linux programs</a></li><li><a href="/docs/kernel/using/local-ai/">Local model</a></li><li><a href="/docs/kernel/using/wallet/">Wallet</a></li><li><a href="/docs/kernel/using/marketplace/">Marketplace</a></li><li><a href="/docs/kernel/using/audio/">Sound and media</a></li><li><a href="/docs/kernel/using/keyboard-layouts/">Keyboard layouts</a></li><li><a href="/docs/kernel/using/audit/">The exposure map</a></li><li><a href="/docs/kernel/using/linux-box/">Run a program in a box</a></li><li><a href="/docs/kernel/using/privacy-apps/">Privacy apps</a></li><li><a href="/docs/kernel/using/monero/">Monero wallet</a></li><li><a href="/docs/kernel/using/simplex/">SimpleX Chat</a></li><li><a href="/docs/kernel/using/darkfi/">DarkFi</a></li></ul></section>
+      <section class="kb-group"><h2>Hardware</h2><ul><li><a href="/docs/kernel/hardware/matrix/">Hardware support matrix</a></li><li><a href="/docs/kernel/hardware/report/">Reporting a machine</a></li><li><a href="/docs/kernel/hardware/coverage/">Hardware coverage map</a></li><li><a href="/docs/kernel/hardware/real-hardware-kit/">The real-hardware kit</a></li><li><a href="/docs/kernel/hardware/mainstream/">Mainstream hardware</a></li><li><a href="/docs/kernel/hardware/real-hardware-checklist/">The real-hardware checklist</a></li><li><a href="/docs/kernel/hardware/gpu/">GPUs: what NONOS drives today, and what comes next</a></li><li><a href="/docs/kernel/hardware/coverage-storage/">Coverage: Storage</a></li><li><a href="/docs/kernel/hardware/coverage-net/">Coverage: Wired Ethernet</a></li><li><a href="/docs/kernel/hardware/coverage-gpu/">Coverage: Graphics</a></li><li><a href="/docs/kernel/hardware/coverage-platform/">Coverage: Platform and IOMMU</a></li><li><a href="/docs/kernel/hardware/bring-up/">Bring-up plans</a></li><li><a href="/docs/kernel/hardware/booted/">Hardware support by class, and the gaps in order (2026-10-24)</a></li><li><a href="/docs/kernel/hardware/coverage-wifi/">Coverage: Wi-Fi</a></li><li><a href="/docs/kernel/hardware/coverage-usb/">Coverage: USB</a></li><li><a href="/docs/kernel/hardware/coverage-audio/">Coverage: Audio</a></li><li><a href="/docs/kernel/hardware/coverage-input/">Coverage: Input, EC and battery</a></li><li><a href="/docs/kernel/hardware/platform-ids/">Platform controller ids</a></li><li><a href="/docs/kernel/hardware/procedure-gop/">Procedure: the firmware framebuffer (GOP) on a real machine</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel</h2><ul><li><a href="/docs/kernel/kernel/">The kernel</a></li><li><a href="/docs/kernel/kernel/boot-handoff/">Boot handoff</a></li><li><a href="/docs/kernel/kernel/memory-and-paging/">Memory and paging</a></li><li><a href="/docs/kernel/kernel/scheduler-and-smp/">Scheduler and SMP</a></li><li><a href="/docs/kernel/kernel/syscalls/">System calls</a></li><li><a href="/docs/kernel/kernel/capabilities/">Capabilities</a></li><li><a href="/docs/kernel/kernel/ipc/">IPC</a></li><li><a href="/docs/kernel/kernel/processes-and-spawn/">Processes and capsule spawn</a></li><li><a href="/docs/kernel/kernel/iommu/">IOMMU</a></li><li><a href="/docs/kernel/kernel/hardware-broker/">The hardware broker</a></li><li><a href="/docs/kernel/kernel/frame-allocator/">Frame allocator</a></li><li><a href="/docs/kernel/kernel/futex/">Futex</a></li><li><a href="/docs/kernel/kernel/timers/">Timers and clocks</a></li><li><a href="/docs/kernel/kernel/logging/">Kernel logging</a></li><li><a href="/docs/kernel/kernel/panic-and-boot-stop/">Panic and boot stop</a></li><li><a href="/docs/kernel/kernel/pci-and-acpi/">PCI and ACPI</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel internals</h2><ul><li><a href="/docs/kernel/internals/">Kernel internals: the source map</a></li><li><a href="/docs/kernel/internals/crypto/">crypto</a></li><li><a href="/docs/kernel/internals/security/">security</a></li><li><a href="/docs/kernel/internals/capabilities/">capabilities</a></li><li><a href="/docs/kernel/internals/fs/">fs</a></li><li><a href="/docs/kernel/internals/ipc/">ipc</a></li><li><a href="/docs/kernel/internals/arch/">arch</a></li><li><a href="/docs/kernel/internals/hardware/">hardware, bus and drivers</a></li><li><a href="/docs/kernel/internals/memory/">memory</a></li><li><a href="/docs/kernel/internals/boot/">boot and entry</a></li><li><a href="/docs/kernel/internals/kernel-core/">kernel_core</a></li><li><a href="/docs/kernel/internals/process/">process, sched, smp and context</a></li><li><a href="/docs/kernel/internals/interrupts/">interrupts</a></li><li><a href="/docs/kernel/internals/syscall/">syscall and usercopy</a></li><li><a href="/docs/kernel/internals/elf/">elf</a></li><li><a href="/docs/kernel/internals/services/">services</a></li><li><a href="/docs/kernel/internals/userspace/">userspace</a></li><li><a href="/docs/kernel/internals/support/">sys, time and log</a></li></ul></section>
+      <section class="kb-group"><h2>Security</h2><ul><li><a href="/docs/kernel/security/">Security</a></li><li><a href="/docs/kernel/security/protections-and-limits/">Protections and limits</a></li><li><a href="/docs/kernel/security/boot-chain-and-signatures/">Boot chain and signatures</a></li><li><a href="/docs/kernel/security/stark-attestation/">STARK attestation</a></li><li><a href="/docs/kernel/security/rollback-protection/">Rollback protection</a></li><li><a href="/docs/kernel/security/measured-boot-and-tpm/">Measured boot and the TPM</a></li><li><a href="/docs/kernel/security/capsule-isolation/">Capsule isolation</a></li><li><a href="/docs/kernel/security/device-secrets-and-keys/">Device secrets and keys</a></li><li><a href="/docs/kernel/security/randomness-and-cryptography/">Randomness and cryptography</a></li><li><a href="/docs/kernel/security/tls-and-certificates/">TLS and certificate trust</a></li><li><a href="/docs/kernel/security/anonymity-transports/">How the Nym and Anyone transports are built</a></li><li><a href="/docs/kernel/security/checking-the-claims/">Checking the security claims yourself</a></li><li><a href="/docs/kernel/security/reporting-a-vulnerability/">Reporting a vulnerability</a></li><li><a href="/docs/kernel/security/privacy-guarantees/">Privacy guarantees</a></li><li><a href="/docs/kernel/security/checking-the-claims-attestation-proofs/">Attestation proofs verify, and altered ones are refused</a></li><li><a href="/docs/kernel/security/privacy/">Privacy: every way off the machine</a></li><li><a href="/docs/kernel/security/service-names/">Service names</a></li><li><a href="/docs/kernel/security/audits/drivers/">Driver audit, 2026-10-11</a></li></ul></section>
+      <section class="kb-group"><h2>nsh: the attested shell</h2><ul><li><a href="/docs/kernel/nsh/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire/">nsh/1 wire format</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire-session/">nsh/1 session frames</a></li><li><a href="/docs/kernel/nsh/nsh-v1-attest/">nsh/1 host attestation</a></li><li><a href="/docs/kernel/nsh/nonosatt-v5/">NONOSATT version 5</a></li><li><a href="/docs/kernel/nsh/nsh-v1-roles/">nsh/1 roles and grants</a></li><li><a href="/docs/kernel/nsh/nsh-v1-record/">nsh/1 session record</a></li><li><a href="/docs/kernel/nsh/nsh-v1-refusals/">nsh/1 refusals</a></li><li><a href="/docs/kernel/nsh/nsh-server-runbook/">nsh in the server profile: the runbook</a></li><li><a href="/docs/kernel/nsh/nsh-front-devkit/">nsh.front / nsh.attest: the in-guest nsh/1 host</a></li><li><a href="/docs/kernel/nsh/nsh-vps-runbook/">nsh on a NØNOS guest: the runbook</a></li></ul></section>
+      <section class="kb-group"><h2>Drivers</h2><ul><li><a href="/docs/kernel/drivers/">Drivers</a></li><li><a href="/docs/kernel/drivers/storage/">Storage drivers</a></li><li><a href="/docs/kernel/drivers/broker-api/">Broker API</a></li><li><a href="/docs/kernel/drivers/writing-a-driver/">Writing a driver</a></li><li><a href="/docs/kernel/drivers/platform/">Platform</a></li><li><a href="/docs/kernel/drivers/display/">Display</a></li><li><a href="/docs/kernel/drivers/audio/">Audio: Intel HD Audio</a></li><li><a href="/docs/kernel/drivers/input/">Input drivers</a></li><li><a href="/docs/kernel/drivers/usb/">USB and the xHCI host controller</a></li><li><a href="/docs/kernel/drivers/wifi/">Wi-Fi drivers</a></li><li><a href="/docs/kernel/drivers/ethernet/">Ethernet drivers</a></li></ul></section>
+      <section class="kb-group"><h2>Userland</h2><ul><li><a href="/docs/kernel/userland/">Userland</a></li><li><a href="/docs/kernel/userland/manifests-and-capabilities/">Manifests and capabilities</a></li><li><a href="/docs/kernel/userland/libc/">libc and the Rust runtimes</a></li><li><a href="/docs/kernel/userland/writing-an-app/">Writing an app</a></li><li><a href="/docs/kernel/userland/shipping-an-app/">Shipping an app</a></li><li><a href="/docs/kernel/userland/signing-and-publisher-keys/">Signing and publisher keys</a></li><li><a href="/docs/kernel/userland/ipc-services/">IPC services</a></li><li><a href="/docs/kernel/userland/prove-job/">The prover job</a></li><li><a href="/docs/kernel/userland/linux-personality/">The Linux personality</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue/">The marketplace catalogue</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue-authentication/">Catalogue authentication</a></li></ul></section>
+      <section class="kb-group"><h2>ABI</h2><ul><li><a href="/docs/kernel/abi/">The ABI</a></li><li><a href="/docs/kernel/abi/capabilities/">Capabilities ABI</a></li><li><a href="/docs/kernel/abi/broker/">Broker</a></li><li><a href="/docs/kernel/abi/syscalls/">Syscalls</a></li><li><a href="/docs/kernel/abi/errors/">Errors</a></li><li><a href="/docs/kernel/abi/ipc/">IPC</a></li><li><a href="/docs/kernel/abi/driver_broker_abi/">Driver Broker ABI</a></li></ul></section>
+      <section class="kb-group"><h2>AgentProof</h2><ul><li><a href="/docs/kernel/agentproof/policy-format/">AgentProof box policies: the nonos-box 1 file</a></li><li><a href="/docs/kernel/agentproof/receipt/">AgentProof receipt v0: the format and the offline verifier</a></li><li><a href="/docs/kernel/agentproof/quickstart/">AgentProof quickstart: run an agent in a box and read what it tried</a></li><li><a href="/docs/kernel/agentproof/gauntlet/">The AgentProof Gauntlet: run an agent in a box on every change</a></li><li><a href="/docs/kernel/agentproof/receipt-verify/">The AgentProof receipt verifier</a></li></ul></section>
+      <section class="kb-group"><h2>Marketplace</h2><ul><li><a href="/docs/kernel/market/app-images/">App images: building and re-pinning one</a></li><li><a href="/docs/kernel/market/catalogue-boot-plan/">05: the boot plan for the 17 catalogue apps (0.9.3)</a></li></ul></section>
+      <section class="kb-group"><h2>Build</h2><ul><li><a href="/docs/kernel/build/">Build NONOS</a></li><li><a href="/docs/kernel/build/profiles/">Profiles</a></li><li><a href="/docs/kernel/build/reproducible-builds/">Reproducible builds</a></li><li><a href="/docs/kernel/build/sbom/">SBOM</a></li><li><a href="/docs/kernel/build/toolchain/">Toolchain</a></li><li><a href="/docs/kernel/build/host-tools/">Host tools</a></li><li><a href="/docs/kernel/build/ci/">CI</a></li><li><a href="/docs/kernel/build/nix-flake/">The Nix flake</a></li><li><a href="/docs/kernel/build/make-targets/">Make targets</a></li><li><a href="/docs/kernel/build/seal/">The seal</a></li><li><a href="/docs/kernel/build/reproduce-the-proofs/">Reproduce the proofs</a></li><li><a href="/docs/kernel/build/dev-mirror/">The development mirror</a></li><li><a href="/docs/kernel/build/feature-inventory/">Features: what the default image carries, and what it does not</a></li></ul></section>
+      <section class="kb-group"><h2>Release notes</h2><ul><li><a href="/docs/kernel/release/0.9.3/">NONOS 0.9.3 release notes</a></li><li><a href="/docs/kernel/release/0.9.2/">NONOS 0.9.2 release notes</a></li><li><a href="/docs/kernel/release/0.9.3.5/">NØNOS 0.9.3.5 (development state, BETA)</a></li><li><a href="/docs/kernel/release/nonos-harden/">nonos-harden: one GO or NO-GO before an image touches a machine</a></li></ul></section>
+      <section class="kb-group"><h2>Contributing</h2><ul><li><a href="/docs/kernel/contributing/">Contributing to NONOS</a></li><li><a href="/docs/kernel/contributing/tests-and-proofs/">Tests and proofs</a></li><li><a href="/docs/kernel/contributing/code-style/">Code style</a></li><li><a href="/docs/kernel/contributing/commits/">Commits</a></li><li><a href="/docs/kernel/contributing/review/">Review</a></li><li><a href="/docs/kernel/contributing/code-style-ui-copy/">Code style: UI copy</a></li></ul></section>
+      <section class="kb-group"><h2>Architectures</h2><ul><li><a href="/docs/kernel/architectures/">Architectures</a></li><li><a href="/docs/kernel/architectures/x86_64/">x86_64</a></li><li><a href="/docs/kernel/architectures/aarch64/">aarch64</a></li><li><a href="/docs/kernel/architectures/riscv64/">riscv64</a></li><li><a href="/docs/kernel/architectures/platform-state/">Platform state: CPU architectures, many cores, GPU</a></li></ul></section>
+    </div>
+  </aside>
+  <div class="kb-scrim" aria-hidden="true"></div>
+  <main class="kb-main" id="kb-content">
+  <article class="kb-article" id="top">
+    <nav class="kb-crumbs" aria-label="Where this page is"><a href="/docs/">Documentation</a><i>/</i><span>Install</span></nav>
+    <h1 class="kb-title">Requirements</h1>
+    <p class="kb-lede">The processor, firmware, memory, stick and disk it needs.</p>
+    <div class="kb-meta">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>8 min read</span>
+      <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/install/requirements.md" target="_blank" rel="noopener" title="The page as committed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M2 12h6.5M15.5 12H22"/></svg>637b04b</a>
+      <a href="https://github.com/NON-OS/microkernel/edit/main/docs/install/requirements.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a>
+    </div>
+    <details class="kb-toc-m"><summary>On this page</summary><ol><li class="l2"><a href="#processor-and-firmware">Processor and firmware</a></li><li class="l2"><a href="#secure-boot-and-the-tpm">Secure Boot and the TPM</a></li><li class="l2"><a href="#memory">Memory</a></li><li class="l2"><a href="#usb-stick">USB stick</a></li><li class="l2"><a href="#a-disk-to-install-to">A disk to install to</a></li><li class="l2"><a href="#network">Network</a></li><li class="l2"><a href="#reported-on-real-hardware">Reported on real hardware</a></li><li class="l2"><a href="#where-this-comes-from">Where this comes from</a></li><li class="l2"><a href="#see-also">See also</a></li></ol></details>
+    <div class="kb-prose">
+<p>What a machine needs to boot NONOS 0.9.3 from a USB stick, and to install it on a disk.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Need</th>
+<th>What NONOS 0.9.3 asks for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#processor-and-firmware">Processor</a></td>
+<td>x86_64, with NX and at least 36 bits of physical address</td>
+</tr>
+<tr>
+<td><a href="#processor-and-firmware">Firmware</a></td>
+<td>UEFI; there is no legacy BIOS path</td>
+</tr>
+<tr>
+<td><a href="#processor-and-firmware">Random source</a></td>
+<td>RDRAND or a TPM, or virtio-rng in a virtual machine</td>
+</tr>
+<tr>
+<td><a href="#secure-boot-and-the-tpm">Secure Boot and a TPM</a></td>
+<td>neither, for Standard on a <code>standard</code> image; both, for Hardened</td>
+</tr>
+<tr>
+<td><a href="#memory">Memory</a></td>
+<td>no set minimum; the amount decides what runs</td>
+</tr>
+<tr>
+<td><a href="#usb-stick">USB stick</a></td>
+<td>2 GB or more</td>
+</tr>
+<tr>
+<td><a href="#a-disk-to-install-to">Install disk</a></td>
+<td>NVMe or SATA, 2177 MiB or more, with 512-byte blocks; the whole disk</td>
+</tr>
+<tr>
+<td><a href="#network">Network</a></td>
+<td>optional</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="processor-and-firmware" class="kb-h">Processor and firmware<a class="kb-anchor" href="#processor-and-firmware" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>An x86_64 processor, with one core or many. NONOS starts every core the firmware enables, up to 256, and uses them all. The image carries one loader, <code>EFI/BOOT/BOOTX64.EFI</code>, and an x86_64 kernel.</li>
+<li>UEFI firmware. The stick is a GPT disk whose only boot path is its EFI system partition, the <a href="/docs/kernel/overview/glossary/#esp">ESP</a>. There is no legacy BIOS path.</li>
+<li>The NX bit, and at least 36 bits of physical address. The loader stops on a processor without them, and its reason reads <code>This CPU has no NX bit</code> or <code>This CPU addresses under 36 bits of physical memory</code>.</li>
+<li>A hardware random source. Every boot entry needs one for the boot's keys, and the menu lists <code>HARDWARE RNG</code> as missing when none answers. The loader's own advice is to turn on RDRAND or the TPM in the firmware, or to give a virtual machine a virtio-rng device.</li>
+</ul>
+<h2 id="secure-boot-and-the-tpm" class="kb-h">Secure Boot and the TPM<a class="kb-anchor" href="#secure-boot-and-the-tpm" aria-label="Link to this section">#</a></h2>
+<p>What the firmware must have on depends on the boot entry you pick and on how the image was built.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Entry</th>
+<th>Secure Boot</th>
+<th>TPM 2.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Standard, Safe Mode, Recovery, Install</td>
+<td>not needed</td>
+<td>optional</td>
+</tr>
+<tr>
+<td>Air-Gapped</td>
+<td>not needed</td>
+<td>needed, for the <a href="/docs/kernel/overview/glossary/#rollback-floor">rollback floor</a></td>
+</tr>
+<tr>
+<td>Hardened</td>
+<td>on, with a platform key (PK) and a signature database (db)</td>
+<td>needed</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are the floors of an image built with the <code>standard</code>, <code>qemu</code> or <code>core</code> <a href="/docs/kernel/overview/glossary/#build-profile">build profile</a>. An image built <code>hardened</code> or <code>airgapped</code> uses the loader's production policy: every entry then needs <a href="/docs/kernel/overview/glossary/#secure-boot">Secure Boot</a> and a <a href="/docs/kernel/overview/glossary/#tpm">TPM</a>, because the menu can raise the build's floor and never lower it. The menu shows that floor as <code>BUILD FLOOR</code>, beside the Secure Boot and TPM state, before you choose.</p>
+<p>Unless the NONOS db certificate is enrolled in your firmware, turn Secure Boot off and boot Standard. Firmware with Secure Boot on starts a loader only when its own db trusts the signature, and the <a href="/docs/kernel/overview/glossary/#seal">seal</a> signs <code>BOOTX64.EFI</code> with the NONOS db key and no other. Without that key the loader is not signed for Secure Boot at all, and a <code>--release</code> seal of a <code>hardened</code> or <code>airgapped</code> image stops. With Secure Boot off the firmware starts any loader; <a href="/docs/kernel/security/boot-chain-and-signatures/#secure-boot">Boot chain and signatures</a> says what still holds. A <code>hardened</code> or <code>airgapped</code> image cannot boot that way, because every entry on it needs Secure Boot. This release documents no procedure for the enrollment, and booting with Secure Boot on is not tested in this release.</p>
+<p>A Standard boot runs without a TPM, with these things missing:</p>
+<ul>
+<li>No rollback floor. The menu shows <code>ROLLBACK</code> with <code>NO COUNTER</code>, the loader notes <code>No TPM: rollback protection is off</code>, and an older signed kernel would boot.</li>
+<li>No measured check of the loader. The kernel checks the loader file the loader handed over, on the loader's own word, and its log says <code>self-reported, not measured</code>.</li>
+<li>No key for an installed disk's <a href="/docs/kernel/overview/glossary/#data-volume">data volume</a>. The kernel derives that key from the TPM, and without one it leaves the volume closed.</li>
+<li>No remembered Wi-Fi networks. A remembered passphrase is sealed with ChaCha20-Poly1305 under a key the TPM derives, and is never written in the clear. Without a TPM, remembering a network fails with <code>No TPM to seal the passphrase with</code>.</li>
+</ul>
+<h2 id="memory" class="kb-h">Memory<a class="kb-anchor" href="#memory" aria-label="Link to this section">#</a></h2>
+<p>This release sets no minimum amount of memory: the loader's hardware check names only NX and the physical address width. What memory decides is what runs:</p>
+<ul>
+<li>On a boot from the stick, the session's data volume is held in RAM, and only when at least 256 MiB is free beyond what the kernel keeps for the system, which is the larger of 1 GiB and a quarter of memory. Below that, that boot has no data volume: the serial console says <code>[DATA] live boot:</code> with the memory free and <code>no volume in memory</code>, and a Qwen install stops with <code>Too little free memory to hold models on this live session</code>.</li>
+<li>The Qwen model step in setup offers only the tiers that fit this machine's memory (<a href="/docs/kernel/using/local-ai/">Local AI</a>).</li>
+<li>The QEMU boots give the virtual machine 8 GiB by default (<code>--mem 8G</code>), and the boot tool's help says Qwen, Linux programs and a second window need more than 2G.</li>
+</ul>
+<h2 id="usb-stick" class="kb-h">USB stick<a class="kb-anchor" href="#usb-stick" aria-label="Link to this section">#</a></h2>
+<p>The sealed image <code>nonos.img</code> is 1,043,148,800 bytes, about 995 MiB:</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Partition table, <a href="/docs/kernel/overview/glossary/#store">package store</a>, <a href="/docs/kernel/overview/glossary/#disk-plan">disk plan</a> and ESP</td>
+<td>384 MiB</td>
+</tr>
+<tr>
+<td>The Qwen3 0.6B model file, laid past the ESP</td>
+<td>639,446,688 bytes, rounded up to whole sectors</td>
+</tr>
+<tr>
+<td>Room for the backup partition table</td>
+<td>1 MiB</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use a stick of 2 GB or more. Writing the image erases everything on the stick.</p>
+<h2 id="a-disk-to-install-to" class="kb-h">A disk to install to<a class="kb-anchor" href="#a-disk-to-install-to" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>An NVMe disk or a SATA disk on an AHCI controller. Under QEMU, a virtio disk. A USB disk is never a target. eMMC and UFS installs are not in 0.9.3: their driver capsules have no publisher key and are not in a shipped image. The installer would list their disks (<code>ALL</code> in <code>userland/nonos_blk_client/src/driver/table.rs</code>), but no image starts <code>driver.sdhci0</code> or <code>driver.ufs0</code>.</li>
+<li>At least 2177 MiB, which a drive label calls 2.3 GB.</li>
+<li>512-byte logical blocks. A disk with 4096-byte blocks is listed and refused.</li>
+<li>Preferably, the firmware's storage mode set to AHCI. With Intel RST in RAID mode the SATA driver still takes the controller, and with VMD on the kernel brings up the drives behind it, but that bring-up has not run on a machine with a VMD (<a href="/docs/kernel/drivers/storage/vmd/">Intel VMD</a>). When an RST or VMD controller is on the bus and no disk shows, the installer says so; set the mode to AHCI then.</li>
+<li>The whole disk. The installer replaces everything on it, whatever it holds.</li>
+</ul>
+<p>Which controllers and chips have drivers, and what has been seen working, is in the <a href="/docs/kernel/hardware/matrix/">hardware support matrix</a>.</p>
+<h2 id="network" class="kb-h">Network<a class="kb-anchor" href="#network" aria-label="Link to this section">#</a></h2>
+<p>A network is optional: setup's default is no network at all.</p>
+<ul>
+<li>Wi-Fi goes through two drivers (<a href="/docs/kernel/drivers/wifi/">Wi-Fi drivers</a>). The Realtek RTL8821CE driver takes PCI ids 10ec:b821 and 10ec:c821. The Intel iwlwifi driver takes more Intel cards than it can join on, and on those it reports <code>card not supported yet</code> (<a href="/docs/kernel/drivers/wifi/iwlwifi/">iwlwifi</a>). NONOS 0.9.3 has no USB Wi-Fi driver.</li>
+<li>A wired card served by the e1000, RTL8169, RTL8139 or virtio-net driver is used as soon as a cable is plugged in. Read from the code, only virtio-net, in a virtual machine, gets an address that way: <code>net.core</code> drops every frame received through the other three, so DHCP gets no lease through them (<a href="/docs/kernel/drivers/ethernet/#the-receive-fault">the receive fault</a>).</li>
+</ul>
+<h2 id="reported-on-real-hardware" class="kb-h">Reported on real hardware<a class="kb-anchor" href="#reported-on-real-hardware" aria-label="Link to this section">#</a></h2>
+<p>These items were reported working on one machine: Wi-Fi on the Realtek RTL8821CE (scan, join, DHCP, DNS, browser traffic), the local Qwen model offline, the Linux programs sh, python3, sqlite3 and john, the installer writing to an internal NVMe disk and booting from it, the I2C-HID touchpad on Intel LPSS, the PS/2 keyboard with its layouts, Intel HD Audio, the power button and the volume keys. Works on an x86_64 laptop (Intel Gemini Lake, 8 GB), maintainer hardware report, 6 October 2026; the image commit was not recorded.</p>
+<h2 id="where-this-comes-from" class="kb-h">Where this comes from<a class="kb-anchor" href="#where-this-comes-from" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Processor and firmware
+<ul>
+<li>One loader and the kernel on the ESP: <code>esp</code> in <code>tools/nonos_seal/media.py:50-56</code>.</li>
+<li>The NX and physical address refusals: <code>verify_hardware_requirements</code> in <code>nonos-bootloader/src/boot/security/hardware.rs:27-35</code>.</li>
+<li><code>HARDWARE RNG</code> listed as missing: <code>missing</code> in <code>nonos-bootloader/src/bootmenu/ready.rs:51-58</code>.</li>
+<li>The advice on RDRAND, the TPM and virtio-rng: <code>PLATFORM</code> in <code>nonos-bootloader/src/display/boot/refusal/platform.rs:21-36</code>.</li>
+</ul></li>
+<li>Secure Boot and the TPM
+<ul>
+<li>The menu raises the build's floor and never lowers it: <code>policy_of</code> in <code>nonos-bootloader/src/bootmenu/ready.rs:40-49</code>.</li>
+<li><code>hardened</code> and <code>airgapped</code> use the production loader policy: <code>loader</code> in <code>tools/nix/config.nix:78-91</code>.</li>
+<li><code>BUILD FLOOR</code> beside the Secure Boot and TPM state: <code>facts</code> in <code>nonos-bootloader/src/bootmenu/platform.rs:31-48</code>.</li>
+<li>The loader signed with the db key alone, and the <code>--release</code> stop: <code>secure_boot</code> in <code>tools/nonos_seal/chain.py:97-104</code> and <code>tools/nonos_seal/__main__.py:150</code>.</li>
+<li><code>ROLLBACK</code> with <code>NO COUNTER</code>: <code>tpm_counter_ok</code> in <code>nonos-bootloader/src/bootmenu/platform.rs:42-46</code>.</li>
+<li>No floor without a TPM, and its note: <code>Floor::Unprotected</code> in <code>nonos-bootloader/src/boot/crypto/rollback/floor.rs:52-58</code>.</li>
+<li>The loader's word only: <code>decide</code> in <code>src/security/boot/loader_check/run.rs:34-55</code>, and its log line, <code>SelfReported</code> in <code>src/security/boot/loader_check/log.rs:30-31</code>.</li>
+<li>The data volume key from the TPM: <code>derive_for_kernel</code> in <code>src/fs/blockfs_volume/open_machine.rs:73-77</code>.</li>
+<li>Wi-Fi passphrases sealed with ChaCha20-Poly1305: <code>seal_file</code> in <code>userland/nonos_wifi_client/src/saved/file.rs:6-29</code>.</li>
+<li>The sealing key from the TPM: <code>with_key</code> in <code>userland/nonos_wifi_client/src/saved/key.rs:21-25</code>, and its refusal, <code>NoTpm</code> in <code>userland/nonos_wifi_client/src/saved/error.rs:35</code>.</li>
+</ul></li>
+<li>Memory
+<ul>
+<li>No minimum beyond NX and the address width: <code>verify_hardware_requirements</code> in <code>nonos-bootloader/src/boot/security/hardware.rs:27-35</code>.</li>
+<li>256 MiB free for a volume in RAM, and the <code>[DATA] live boot:</code> line: <code>LEAST</code> in <code>src/fs/blockfs_volume/session.rs:34-44</code>.</li>
+<li>The system's share, the larger of 1 GiB and a quarter: <code>reserve</code> in <code>src/fs/cryptoblock/ram.rs:55-58</code>.</li>
+<li>The Qwen install refusal: <code>WHY_NO_MEMORY</code> in <code>userland/market_proto/src/reason.rs:202-206</code>.</li>
+<li>8G by default, and the help on 2G: <code>mem</code> in <code>tools/nonos_qemu/__main__.py:64</code>.</li>
+</ul></li>
+<li>USB stick
+<ul>
+<li>384 MiB for the table, store, plan and ESP: <code>USB_MB</code> in <code>tools/nonos_seal/media.py:35</code>.</li>
+<li>The Qwen3 0.6B tier laid past the ESP: <code>STICK_TIER</code> in <code>tools/nonos_seal/media.py:41</code>.</li>
+<li>1 MiB kept for the backup table: <code>GPT_TAIL</code> in <code>tools/nonos_seal/media.py:44</code>.</li>
+<li>The model file's size: <code>QWEN3</code> in <code>userland/capsule_linux/src/linux/file/models/pinned_qwen3.rs:27-31</code>.</li>
+</ul></li>
+<li>A disk to install to
+<ul>
+<li>The drivers the installer asks: <code>ALL</code> in <code>userland/nonos_blk_client/src/driver/table.rs</code>.</li>
+<li>The capsules an image carries: <code>DESKTOP_BASE_SLUGS</code> in <code>mk/20-build.mk</code>, which names no <code>driver-sdhci</code> or <code>driver-ufs</code>.</li>
+<li>2177 MiB: <code>MIN_DISK_SECTORS</code> in <code>userland/nonos_disk/src/layout/sizes.rs:34-38</code>.</li>
+<li>4096-byte blocks refused: <code>refusal</code> in <code>userland/nonos_blk_client/src/disks/describe.rs:48-56</code>.</li>
+<li>RST in RAID mode taken by the SATA driver: <code>is_ahci_function</code> in <code>userland/capsule_driver_ahci/src/discover/rule.rs:46-55</code>.</li>
+<li>The installer's word on RST or VMD: <code>raid_hides_disks</code> in <code>userland/nonos_blk_client/src/disks/scan.rs:67-73</code>.</li>
+</ul></li>
+<li>Network
+<ul>
+<li>The two Wi-Fi drivers: <code>SERVICES</code> in <code>userland/nonos_wifi_client/src/driver/services.rs:32-34</code>.</li>
+<li>PCI ids 10ec:b821 and 10ec:c821: <code>RTL8821CE_DEVICE_IDS</code> in <code>userland/capsule_driver_rtl8821ce/src/constants/pci.rs</code>.</li>
+<li><code>card not supported yet</code>: <code>NoAirPath</code> in <code>userland/nonos_wifi_client/src/driver/stage.rs:60</code>.</li>
+<li>The wired drivers, used once a cable is in: <code>WIRED</code> in <code>userland/capsule_setup_wizard/src/network/wired.rs:3-14</code>.</li>
+</ul></li>
+</ul>
+<h2 id="see-also" class="kb-h">See also<a class="kb-anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="/docs/kernel/install/get-an-image/">Get an image</a></li>
+<li><a href="/docs/kernel/install/boot-modes/">Boot modes</a></li>
+<li><a href="/docs/kernel/install/install-to-disk/">Install to disk</a></li>
+<li><a href="/docs/kernel/hardware/matrix/">Hardware support matrix</a></li>
+<li><a href="/docs/kernel/security/measured-boot-and-tpm/">Measured boot and the TPM</a></li>
+<li><a href="/docs/kernel/security/rollback-protection/">Rollback protection</a></li>
+</ul>
+    </div>
+    <nav class="kb-pager" aria-label="Previous and next page"><a class="kb-pg prev" href="/docs/kernel/install/" rel="prev"><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Previous</small><b>Installing NONOS</b></a><a class="kb-pg next" href="/docs/kernel/install/get-an-image/" rel="next"><small>Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small><b>Get an image</b></a></nav>
+    <footer class="kb-foot">
+      <p>Documentation for NØNOS 0.9.3.5. Rendered from <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/install/requirements.md" target="_blank" rel="noopener">docs/install/requirements.md</a> in NON-OS/microkernel at commit
+      <code>637b04b</code>, 2026-11-08. Where a page and the code disagree, the code is what runs.</p>
+    </footer>
+  </article>
+  <aside class="kb-toc" aria-label="On this page"><div class="kb-toc-in"><p>On this page</p><ol><li class="l2"><a href="#processor-and-firmware">Processor and firmware</a></li><li class="l2"><a href="#secure-boot-and-the-tpm">Secure Boot and the TPM</a></li><li class="l2"><a href="#memory">Memory</a></li><li class="l2"><a href="#usb-stick">USB stick</a></li><li class="l2"><a href="#a-disk-to-install-to">A disk to install to</a></li><li class="l2"><a href="#network">Network</a></li><li class="l2"><a href="#reported-on-real-hardware">Reported on real hardware</a></li><li class="l2"><a href="#where-this-comes-from">Where this comes from</a></li><li class="l2"><a href="#see-also">See also</a></li></ol><div class="kb-toc-acts"><a href="https://github.com/NON-OS/microkernel/edit/main/docs/install/requirements.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a><a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Back to top</a></div></div></aside>
+</main>
+</div>
+<div class="kb-search" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="kb-search-box">
+    <label class="kb-search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" placeholder="Search every page" autocomplete="off" spellcheck="false" aria-label="Search every page"><kbd>esc</kbd></label>
+    <div class="kb-results" role="listbox"></div>
+    <p class="kb-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></p>
+  </div>
+</div>
+<div class="kb-lightbox" hidden><button class="kb-icon kb-lb-close" type="button" aria-label="Close">×</button><div class="kb-lb-in"></div></div>
+</body>
+</html>

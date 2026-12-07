@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" class="js roadmap" data-v="20261108a">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NØNOS 0.9.3.5 · NØNOS</title>
+<meta name="description" content="A kernel panic that could return a process into ring 0, an Admin capability that could escalate, two faults in the firmware table interpreter and a desktop that redrew whole screens for one keystroke, each fixed and proved. And nsh, a remote shell that proves the machine before you prove yourself.">
+<link rel="icon" href="/assets/img/favicon.svg?v=202610102033" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/GeistVariable.woff2?v=202610102033" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v=202610102033">
+<link rel="stylesheet" href="/css/roadmap.css?v=202610102033">
+<link rel="stylesheet" href="/css/pages.css?v=202610102033">
+<link rel="stylesheet" href="/css/art.css?v=20261022b">
+
+
+<link rel="canonical" href="https://nonos.software/news/nonos-0-9-3-5/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NØNOS">
+<meta property="og:title" content="NØNOS 0.9.3.5">
+<meta property="og:description" content="A kernel panic that could return a process into ring 0, an Admin capability that could escalate, two faults in the firmware table interpreter and a desktop that redrew whole screens for one keystroke, each fixed and proved. And nsh, a remote shell that proves the machine before you prove yourself.">
+<meta property="og:url" content="https://nonos.software/news/nonos-0-9-3-5/">
+<meta property="og:image" content="https://nonos.software/assets/img/news/nonos-0-9-3-5/cover.jpg">
+<meta property="og:image:width" content="3000">
+<meta property="og:image:height" content="1200">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NØNOS 0.9.3.5">
+<meta name="twitter:description" content="A kernel panic that could return a process into ring 0, an Admin capability that could escalate, two faults in the firmware table interpreter and a desktop that redrew whole screens for one keystroke, each fixed and proved. And nsh, a remote shell that proves the machine before you prove yourself.">
+<meta name="twitter:image" content="https://nonos.software/assets/img/news/nonos-0-9-3-5/cover.jpg">
+
+<style>.news-fig{margin:2rem 0}.news-fig img{display:block;width:100%;height:auto;border-radius:8px}.news-fig figcaption{font-size:.85rem;opacity:.7;margin-top:.6rem;line-height:1.45}.rm-body hr{border:0;border-top:1px solid currentColor;opacity:.15;margin:2.5rem 0}.rm-body ol{padding-left:1.4rem;margin:1rem 0}.rm-body li{margin:.5rem 0}</style>
+</head>
+<body class="rm doc">
+<div class="progress" aria-hidden="true"><i id="progress"></i></div>
+<header class="mast">
+  <a class="brand" href="/" aria-label="NØNOS home"><svg class="mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></a>
+  <nav class="mast-nav" aria-label="Primary">
+    <a class="pill light" href="/">Home <i class="dot"></i></a>
+    <a class="pill dark" href="/download/">Get 0.9.3.5 <i class="dot"></i></a>
+  </nav>
+</header>
+
+<main class="pg-doc">
+  <section class="pg-plate"><picture class="art-bg"><source type="image/webp" srcset="/assets/art/nonos-vault-1200.webp 1200w, /assets/art/nonos-vault-2400x1350.webp 2400w" sizes="100vw"><img src="/assets/art/nonos-vault-2400x1350.jpg" width="2400" height="1350" alt="A sealed vault door the size of a wall, the NØNOS mark glowing at its centre." fetchpriority="high" decoding="async"></picture>
+    <div class="pg-plate-in">
+      <p class="n"><a href="/news/">News</a> · 6 November 2026</p>
+      <h1 class="display pg-title">NØNOS 0.9.3.5: security fixes, fuzzing, machine-checked proofs and a shell that attests the machine</h1>
+    </div>
+  </section>
+  <section class="pg-lead">
+    <svg class="stroke pg-stroke" viewBox="0 0 380 120" aria-hidden="true"><path pathLength="1" d="M4 90 C 60 20, 120 140, 180 70 S 300 30, 372 60"/></svg>
+    <p class="lede pg-lede">A kernel panic that could return a process into ring 0, an Admin capability that could escalate, two faults in the firmware table interpreter and a desktop that redrew whole screens for one keystroke, each fixed and proved. And nsh, a remote shell that proves the machine before you prove yourself.</p>
+  </section>
+  <article class="pg-body rm-body">
+<p>Hi NØNOS Community,</p>
+<p>We are building the 0.9.3.5 image just tonight. It is later than we said,and the reason is worth a full explanation, because the delay bought a better system than the one we planned to ship.</p>
+<p>Every release ends the same way. We read our own code as an attacker would and we run the machine for hours under real programs. This time that last pass kept finding things worth fixing before a signature went on them: a kernel panic that could return a process into ring 0, an Admin capability that could escalate, two faults in the firmware table interpreter, a desktop that redrew whole screens for one keystroke and a design flaw in nsh that would have handed out a host secret keys inside the image. We fixed each one and also always proved the/each fix. That is the delay, explained.</p>
+<p>Below is what changed, what it means for security and how anyone can check it. Everything is in the source on main. The signed image is made separately with the release keys and the build never holds a key.</p>
+<hr>
+<div class="pg-h2"><svg class="stroke pg-stroke" viewBox="0 0 380 120" aria-hidden="true"><path pathLength="1" d="M6 60 C 120 6, 200 120, 372 40"/></svg><h2>nsh: a shell that proves the machine before you prove yourself</h2></div>
+<p>nsh is the remote shell of NØNOS. Most remote shells ask you to trust the machine you reach. You send a password or a key, and the host answers. If the host is not what you think it is, your credential has already gone. (nsh) runs in the other order. The client checks the host first and no credential leaves the client until the host has passed every check.</p>
+<p>What the client verifies, before it says anything about the user:</p>
+<ol>
+<li>The host signs the handshake with two keys at once, Ed25519 and ML-DSA-65. Both signatures must verify. A signature with one good half is refused.</li>
+<li>The host presents a TPM quote over a challenge made from this handshake and this host's keys, so an attestation recorded for another session or another machine is refused.</li>
+<li>The quote must bind the registry root and the DMA posture and select exactly the eight boot PCRs.</li>
+<li>An enrolment certificate, signed by your fleet authority for this host, this TPM key and these host keys and neither expired nor revoked.</li>
+<li>The boot chain: the PCRs must name a release you accept, the event log is replayed to recompute them and only enrolled boot applications and vendor-admitted capsules may appear.</li>
+<li>Device DMA must be confined by the IOMMU.</li>
+<li>Every capsule in the registry is vendor-admitted and the only capsule that holds Network is the release's own nsh.front, exactly once.</li>
+</ol>
+<p>The first failed check ends the session. The user sees which check failed, and no credential was ever sent.</p>
+<p>Then the user logs in. A grant, signed by a role authority the host role table lists, names the user key and a role such as auditor or operator. Each role has a fixed ceiling of capabilities and a longest session. An escalation adds capabilities for at most one hour, under the base grant and only with the approvals the role demands. The key exchange is X-Wing, X25519 and ML-KEM-768 together and frames are sealed with ChaCha20-Poly1305. A recorded session stays sealed against a quantum attacker later. When the session ends, the host sends a signed record of it: who logged in, under which attestation and which grant, with which capabilities and what happened. The record is a hash chain and anyone holding it, the attestation document and the fleet's keys can check it offline with nsh-verify-record.</p>
+<p>Two design decisions carry most of the security.</p>
+<p>The first is a split between two capsules. nsh.front listens on TCP 2222, holds the Network capability and never holds AttestRead. nsh.attest talks to the TPM and holds AttestRead and never holds Network. The kernel refuses a TPM quote to any process that can reach the network, so the capsule that is exposed to the world cannot ask for quotes, and the capsule that can ask for quotes cannot be reached from outside. A listen exists only on the direct route, never through the mixnet path.</p>
+<p>The second is where the hosts keys come from and this is the part we changed this week. Our first build of nsh compiled the host identity into nsh.front: the signing seed, the ML-DSA-65 secret key and an enrolment naming one TPM. That works for a lab. In a signed image anyone can download, it would have given the hosts secret keys to everyone and shown the same enrolment on every machine. We rebuilt it. The host now makes its own keys on the machine at its first boot and seals them to its TPM. </p>
+<p>nsh.attest holds them and signs for nsh.front over IPC, so nsh.front never holds a host secret. The enrolment is made per machine, so one image enrols on many TPMs. On a machine without a TPM, the capsule says so and refuses to claim attestation.</p>
+<p>It is proven in the tree: the wire layouts, the crypto against known-answer vectors, the client, the attestation checker, the role checks and the server, which runs against the real client in memory and over TCP.</p>
+<hr>
+<div class="pg-h2"><svg class="stroke pg-stroke" viewBox="0 0 380 120" aria-hidden="true"><path pathLength="1" d="M6 60 C 120 6, 200 120, 372 40"/></svg><h2>The kernel, hardened where it was weak</h2></div>
+<p><strong><em>*A panic that was also an exploit shape* </em></strong></p>
+<p>Each CPU built a 22,528-byte audit ring on its 32 KiB kernel stack before moving it to the heap. Kernel stacks sit next to each other with no guard page, so the first audited syscall on an extra CPU wrote past its stack and over the saved frame of the process below it. That process returned in ring 0 to address 0 or 0x200000000. Rings are now built on the heap, and every kernel stack has a guard page under it, so an overrun faults on the CPU that caused it.</p>
+<p><strong><em>*Admin is gone*</em></strong> </p>
+<p>The formal model found that a grant of Admin could escalate. We split Admin into AcpiOwner, PolicyPush and PowerControl. No process holds Admin now, and revoke is bounded. 27 capsules also lost Crypto, because random bytes no longer need a capability.</p>
+<p><em><strong>*Proofs about the code that runs*</strong></em> </p>
+<p>Five kernel properties are proven in Lean 4 with no sorry and the gate code is extracted from the Rust source. 290 proof crates run in one CI lane. Anyone can check out the tree, run lake build and read the result.</p>
+<p><strong><em>*Fuzzing*</em></strong> </p>
+<p>The AML interpreter runs firmware tables, so hostile firmware reaches it. Fuzzing found a field defined in terms of itself that overflowed the stack and a slot that refers to itself that leaked. Both are fixed. New targets cover the SOCKS5 wire of the mixnet client, the graphics wire between a driver and the compositor, a client's requests to the compositor, and the PNG, BMP, GIF and JPEG decoders.</p>
+<p><strong><em>*DMA*</em></strong> </p>
+<p>The IOMMU path was audited and guard pages now surround surface views. A compromised device reaches only what it is mapped to.</p>
+<hr>
+<div class="pg-h2"><svg class="stroke pg-stroke" viewBox="0 0 380 120" aria-hidden="true"><path pathLength="1" d="M6 60 C 120 6, 200 120, 372 40"/></svg><h2>A desktop that does less work</h2></div>
+<p>An idle desktop now composes almost nothing. A key typed in a terminal repaints a few rows. A Linux window is drawn from the programs own pages and each commit copies only the boxes that changed with direct scanout through IOMMU-confined imports on Intel, a full-screen 1080p program costs the compositor a band of 1,344 pixels where it used to handle 2,073,600.</p>
+<p>Windows resize from their edges, minimize to the dock and come back where they were. Linux programs run on our Linux personality in boxes with no virtual machine, and the kernel enforces each box. On a booted guest we opened foot, KeePassXC, mpv, zathura and Telegram Desktop. The lock screen takes a passphrase at setup, hashes it with Argon2id through the keyring and locks itself when idle.</p>
+<hr>
+<div class="pg-h2"><svg class="stroke pg-stroke" viewBox="0 0 380 120" aria-hidden="true"><path pathLength="1" d="M6 60 C 120 6, 200 120, 372 40"/></svg><h2>Supply chain and the network</h2></div>
+<p>Marketplace apps are prebuilt images, fetched four chunks at a time over the mixnet with a resumable cache and each is pinned by content hash with a digest for every page. In this release an upstream update changed one package. The pin caught it and the changed bytes never shipped. TCP SYN normalisation and random SNI are on, and Loopix cover traffic runs at a low rate.</p>
+<hr>
+<div class="pg-h2"><svg class="stroke pg-stroke" viewBox="0 0 380 120" aria-hidden="true"><path pathLength="1" d="M6 60 C 120 6, 200 120, 372 40"/></svg><h2>What it does not do yet</h2></div>
+<p>0.9.3.5 is a beta. Hardware coverage is narrow and there is no external audit yet. The Lean proofs do not cover the whole kernel yet and the compiler, the hardware and side channels sit outside them. Leaving apps with Ctrl+Q still ends in a page fault inside its box. TLS ClientHello normalisation comes in the next release.</p>
+<hr>
+<p># Check it yourself </p>
+<p>The build is reproducible. Sealing is a separate step with the release keys: it signs every capsule certificate and manifest, signs the kernel and the loader and enrolls the whole capsule set under one STARK policy root. Anyone can rebuild the public source and compare it to the sealed image. Everything is AGPL, and every claim above names a proof crate or a doc you can run.</p>
+<p>See you tonight with official release,</p>
+<p>MAIN NON-OS/microkernel.git updated after the seal with all the work and commits.</p>
+<p>eK</p>
+</article>
+  <nav class="pg-nav"><a class="pg-nav-a" href="/news/proving-the-nonos-kernel-in-lean/"><small>Earlier</small><span>Proving the NØNOS kernel in Lean</span></a><span></span></nav>
+</main>
+<footer class="foot">
+  <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Gates, not dates</span><i></i><span>Signed</span><i></i><span>Measured</span><i></i><span>Proved</span><i></i><span>No telemetry</span><i></i><span>AGPL-3.0</span><i></i></div></div>
+  <div class="foot-grid">
+    <div class="foot-col foot-about">
+      <p class="foot-line">A Rust microkernel where the kernel and every program are signed, measured and proved before they run, and the proofs are published so anyone can check them.</p>
+      <p class="foot-meta"><span>v0.9.3.5</span><span>AGPL-3.0</span><span>No telemetry</span></p>
+    </div>
+    <div class="foot-col"><p class="foot-k">Read</p><a href="/">Home</a><a href="/docs/">Documentation</a>
+        <a href="/papers/">Research</a><a href="/docs/run/qemu/">Run it in QEMU</a><a href="/use-cases/">Use cases</a><a href="/security-policy/">Security policy</a><a href="/brand/">Brand</a></div>
+    <div class="foot-col"><p class="foot-k">Hold us to it</p><a href="https://verify.nonos.software">verify.nonos.software</a><a href="https://git.nonos.software/">git.nonos.software</a><a href="https://github.com/NON-OS">GitHub</a></div>
+    <div class="foot-col"><p class="foot-k">Write to us</p><a href="mailto:ek@nonos.systems">ek@nonos.systems</a><a href="mailto:andrea@nonos.systems">andrea@nonos.systems</a>
+        <a href="mailto:edoardo@nonos.systems">edoardo@nonos.systems</a></div>
+  </div>
+  <p class="foot-word" aria-hidden="true"><span class="fw">N</span><span class="fw b">Ø</span><span class="fw">N</span><span class="fw">O</span><span class="fw">S</span></p>
+  <div class="foot-row">
+    <span class="brand"><svg class="mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></span>
+    <nav class="foot-nav" aria-label="Footer"><a href="/">Home</a><a href="https://nonos.software/docs/">Documentation</a><a href="https://git.nonos.software/">Git</a><a href="https://github.com/NON-OS">GitHub</a><a href="https://verify.nonos.software">Verify</a></nav>
+    <span class="foot-legal">© 2026 NØNOS · AGPL-3.0</span>
+  </div>
+</footer>
+<script type="module" src="/js/app/pages.js?v=202610102033"></script>
+</body>
+</html>

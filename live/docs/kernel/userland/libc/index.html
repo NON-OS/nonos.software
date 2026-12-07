@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en" data-v="202610102033">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>libc and the Rust runtimes · NØNOS documentation</title>
+<meta name="description" content="Then Manifests and capabilities and libc and the Rust runtimes.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/img/favicon.svg?v=202610102033" type="image/svg+xml">
+<link rel="canonical" href="https://nonos.software/docs/kernel/userland/libc/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NØNOS">
+<meta property="og:title" content="libc and the Rust runtimes">
+<meta property="og:description" content="Then Manifests and capabilities and libc and the Rust runtimes.">
+<meta property="og:url" content="https://nonos.software/docs/kernel/userland/libc/">
+<meta property="og:image" content="https://nonos.software/assets/art/nonos-racks-og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/GeistVariable.woff2?v=202610102033" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/kdocs.css?v=202610102033">
+<script type="module" src="/js/app/kdocs.js?v=202610102033"></script>
+</head>
+<body class="kb">
+<a class="kb-skip" href="#kb-content">Skip to the page</a>
+<div class="kb-progress" aria-hidden="true"><i></i></div>
+<header class="kb-top">
+  <button class="kb-icon kb-menu" type="button" aria-label="Open the contents" aria-controls="kb-nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="kb-brand" href="/" aria-label="NØNOS home"><svg class="kb-mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></a>
+  <span class="kb-slash" aria-hidden="true">/</span>
+  <a class="kb-set" href="/docs/">Documentation</a>
+  <nav class="kb-sets" aria-label="Documentation sets">
+    <a href="/docs/" class="on">Kernel</a>
+    <a href="/docs/zkolang/">zKølang</a>
+    <a href="/papers/">Papers</a>
+  </nav>
+  <button class="kb-find" type="button" aria-label="Search the documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Search the docs</span><kbd>⌘K</kbd></button>
+  <a class="kb-icon kb-gh" href="https://github.com/NON-OS/microkernel/tree/main/docs" target="_blank" rel="noopener" aria-label="The documentation on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+  <a class="kb-get" href="/download/">Get 0.9.3.5</a>
+</header>
+<div class="kb-shell">
+  <aside class="kb-nav" id="kb-nav" aria-label="Every page">
+    <div class="kb-nav-in">
+      <a class="kb-home" href="/docs/">Where to start</a>
+      <section class="kb-group"><h2>Start here</h2><ul><li><a href="/docs/kernel/readme-where-to-start/">Where to start</a></li><li><a href="/docs/kernel/readme-a-security-reviewer/">A security reviewer</a></li><li><a href="/docs/kernel/readme-what-nonos-is/">What NONOS is</a></li><li><a href="/docs/kernel/readme-using-nonos/">Using NONOS</a></li><li><a href="/docs/kernel/readme-kernel/">Kernel</a></li><li><a href="/docs/kernel/readme-drivers/">Drivers</a></li><li><a href="/docs/kernel/readme-userland/">Userland</a></li><li><a href="/docs/kernel/readme-architectures/">Architectures</a></li></ul></section>
+      <section class="kb-group"><h2>What NONOS is</h2><ul><li><a href="/docs/kernel/overview/">The NONOS overview</a></li><li><a href="/docs/kernel/overview/glossary/">Glossary</a></li><li><a href="/docs/kernel/overview/mission/">Mission</a></li><li><a href="/docs/kernel/overview/architecture/">Architecture</a></li><li><a href="/docs/kernel/overview/design-principles/">Design principles</a></li><li><a href="/docs/kernel/overview/threat-model/">Threat model</a></li><li><a href="/docs/kernel/overview/faq/">FAQ</a></li><li><a href="/docs/kernel/overview/proving-the-kernel/">Proving the NØNOS kernel core in Lean</a></li><li><a href="/docs/kernel/overview/decisions/">Design decisions</a></li><li><a href="/docs/kernel/overview/diagrams/">Diagrams</a></li></ul></section>
+      <section class="kb-group"><h2>Install</h2><ul><li><a href="/docs/kernel/install/">Installing NONOS</a></li><li><a href="/docs/kernel/install/requirements/">Requirements</a></li><li><a href="/docs/kernel/install/get-an-image/">Get an image</a></li><li><a href="/docs/kernel/install/usb-stick/">Write a USB stick</a></li><li><a href="/docs/kernel/install/boot-modes/">Boot modes</a></li><li><a href="/docs/kernel/install/first-boot/">First boot</a></li><li><a href="/docs/kernel/install/install-to-disk/">Install to disk</a></li><li><a href="/docs/kernel/install/troubleshooting/">Troubleshooting</a></li><li><a href="/docs/kernel/install/update/">Update</a></li><li><a href="/docs/kernel/install/recovery/">Recovery</a></li></ul></section>
+      <section class="kb-group"><h2>Using NONOS</h2><ul><li><a href="/docs/kernel/using/">Using NONOS</a></li><li><a href="/docs/kernel/using/privacy-network/">Privacy networks</a></li><li><a href="/docs/kernel/using/wifi-and-networking/">Wi-Fi and networking</a></li><li><a href="/docs/kernel/using/desktop/">The desktop</a></li><li><a href="/docs/kernel/using/files/">Files</a></li><li><a href="/docs/kernel/using/apps/">Everyday apps</a></li><li><a href="/docs/kernel/using/settings/">Settings</a></li><li><a href="/docs/kernel/using/browser/">The Browser</a></li><li><a href="/docs/kernel/using/terminal/">Terminal</a></li><li><a href="/docs/kernel/using/command-line-tools/">Command-line tools</a></li><li><a href="/docs/kernel/using/linux-programs/">Linux programs</a></li><li><a href="/docs/kernel/using/local-ai/">Local model</a></li><li><a href="/docs/kernel/using/wallet/">Wallet</a></li><li><a href="/docs/kernel/using/marketplace/">Marketplace</a></li><li><a href="/docs/kernel/using/audio/">Sound and media</a></li><li><a href="/docs/kernel/using/keyboard-layouts/">Keyboard layouts</a></li><li><a href="/docs/kernel/using/audit/">The exposure map</a></li><li><a href="/docs/kernel/using/linux-box/">Run a program in a box</a></li><li><a href="/docs/kernel/using/privacy-apps/">Privacy apps</a></li><li><a href="/docs/kernel/using/monero/">Monero wallet</a></li><li><a href="/docs/kernel/using/simplex/">SimpleX Chat</a></li><li><a href="/docs/kernel/using/darkfi/">DarkFi</a></li></ul></section>
+      <section class="kb-group"><h2>Hardware</h2><ul><li><a href="/docs/kernel/hardware/matrix/">Hardware support matrix</a></li><li><a href="/docs/kernel/hardware/report/">Reporting a machine</a></li><li><a href="/docs/kernel/hardware/coverage/">Hardware coverage map</a></li><li><a href="/docs/kernel/hardware/real-hardware-kit/">The real-hardware kit</a></li><li><a href="/docs/kernel/hardware/mainstream/">Mainstream hardware</a></li><li><a href="/docs/kernel/hardware/real-hardware-checklist/">The real-hardware checklist</a></li><li><a href="/docs/kernel/hardware/gpu/">GPUs: what NONOS drives today, and what comes next</a></li><li><a href="/docs/kernel/hardware/coverage-storage/">Coverage: Storage</a></li><li><a href="/docs/kernel/hardware/coverage-net/">Coverage: Wired Ethernet</a></li><li><a href="/docs/kernel/hardware/coverage-gpu/">Coverage: Graphics</a></li><li><a href="/docs/kernel/hardware/coverage-platform/">Coverage: Platform and IOMMU</a></li><li><a href="/docs/kernel/hardware/bring-up/">Bring-up plans</a></li><li><a href="/docs/kernel/hardware/booted/">Hardware support by class, and the gaps in order (2026-10-24)</a></li><li><a href="/docs/kernel/hardware/coverage-wifi/">Coverage: Wi-Fi</a></li><li><a href="/docs/kernel/hardware/coverage-usb/">Coverage: USB</a></li><li><a href="/docs/kernel/hardware/coverage-audio/">Coverage: Audio</a></li><li><a href="/docs/kernel/hardware/coverage-input/">Coverage: Input, EC and battery</a></li><li><a href="/docs/kernel/hardware/platform-ids/">Platform controller ids</a></li><li><a href="/docs/kernel/hardware/procedure-gop/">Procedure: the firmware framebuffer (GOP) on a real machine</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel</h2><ul><li><a href="/docs/kernel/kernel/">The kernel</a></li><li><a href="/docs/kernel/kernel/boot-handoff/">Boot handoff</a></li><li><a href="/docs/kernel/kernel/memory-and-paging/">Memory and paging</a></li><li><a href="/docs/kernel/kernel/scheduler-and-smp/">Scheduler and SMP</a></li><li><a href="/docs/kernel/kernel/syscalls/">System calls</a></li><li><a href="/docs/kernel/kernel/capabilities/">Capabilities</a></li><li><a href="/docs/kernel/kernel/ipc/">IPC</a></li><li><a href="/docs/kernel/kernel/processes-and-spawn/">Processes and capsule spawn</a></li><li><a href="/docs/kernel/kernel/iommu/">IOMMU</a></li><li><a href="/docs/kernel/kernel/hardware-broker/">The hardware broker</a></li><li><a href="/docs/kernel/kernel/frame-allocator/">Frame allocator</a></li><li><a href="/docs/kernel/kernel/futex/">Futex</a></li><li><a href="/docs/kernel/kernel/timers/">Timers and clocks</a></li><li><a href="/docs/kernel/kernel/logging/">Kernel logging</a></li><li><a href="/docs/kernel/kernel/panic-and-boot-stop/">Panic and boot stop</a></li><li><a href="/docs/kernel/kernel/pci-and-acpi/">PCI and ACPI</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel internals</h2><ul><li><a href="/docs/kernel/internals/">Kernel internals: the source map</a></li><li><a href="/docs/kernel/internals/crypto/">crypto</a></li><li><a href="/docs/kernel/internals/security/">security</a></li><li><a href="/docs/kernel/internals/capabilities/">capabilities</a></li><li><a href="/docs/kernel/internals/fs/">fs</a></li><li><a href="/docs/kernel/internals/ipc/">ipc</a></li><li><a href="/docs/kernel/internals/arch/">arch</a></li><li><a href="/docs/kernel/internals/hardware/">hardware, bus and drivers</a></li><li><a href="/docs/kernel/internals/memory/">memory</a></li><li><a href="/docs/kernel/internals/boot/">boot and entry</a></li><li><a href="/docs/kernel/internals/kernel-core/">kernel_core</a></li><li><a href="/docs/kernel/internals/process/">process, sched, smp and context</a></li><li><a href="/docs/kernel/internals/interrupts/">interrupts</a></li><li><a href="/docs/kernel/internals/syscall/">syscall and usercopy</a></li><li><a href="/docs/kernel/internals/elf/">elf</a></li><li><a href="/docs/kernel/internals/services/">services</a></li><li><a href="/docs/kernel/internals/userspace/">userspace</a></li><li><a href="/docs/kernel/internals/support/">sys, time and log</a></li></ul></section>
+      <section class="kb-group"><h2>Security</h2><ul><li><a href="/docs/kernel/security/">Security</a></li><li><a href="/docs/kernel/security/protections-and-limits/">Protections and limits</a></li><li><a href="/docs/kernel/security/boot-chain-and-signatures/">Boot chain and signatures</a></li><li><a href="/docs/kernel/security/stark-attestation/">STARK attestation</a></li><li><a href="/docs/kernel/security/rollback-protection/">Rollback protection</a></li><li><a href="/docs/kernel/security/measured-boot-and-tpm/">Measured boot and the TPM</a></li><li><a href="/docs/kernel/security/capsule-isolation/">Capsule isolation</a></li><li><a href="/docs/kernel/security/device-secrets-and-keys/">Device secrets and keys</a></li><li><a href="/docs/kernel/security/randomness-and-cryptography/">Randomness and cryptography</a></li><li><a href="/docs/kernel/security/tls-and-certificates/">TLS and certificate trust</a></li><li><a href="/docs/kernel/security/anonymity-transports/">How the Nym and Anyone transports are built</a></li><li><a href="/docs/kernel/security/checking-the-claims/">Checking the security claims yourself</a></li><li><a href="/docs/kernel/security/reporting-a-vulnerability/">Reporting a vulnerability</a></li><li><a href="/docs/kernel/security/privacy-guarantees/">Privacy guarantees</a></li><li><a href="/docs/kernel/security/checking-the-claims-attestation-proofs/">Attestation proofs verify, and altered ones are refused</a></li><li><a href="/docs/kernel/security/privacy/">Privacy: every way off the machine</a></li><li><a href="/docs/kernel/security/service-names/">Service names</a></li><li><a href="/docs/kernel/security/audits/drivers/">Driver audit, 2026-10-11</a></li></ul></section>
+      <section class="kb-group"><h2>nsh: the attested shell</h2><ul><li><a href="/docs/kernel/nsh/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire/">nsh/1 wire format</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire-session/">nsh/1 session frames</a></li><li><a href="/docs/kernel/nsh/nsh-v1-attest/">nsh/1 host attestation</a></li><li><a href="/docs/kernel/nsh/nonosatt-v5/">NONOSATT version 5</a></li><li><a href="/docs/kernel/nsh/nsh-v1-roles/">nsh/1 roles and grants</a></li><li><a href="/docs/kernel/nsh/nsh-v1-record/">nsh/1 session record</a></li><li><a href="/docs/kernel/nsh/nsh-v1-refusals/">nsh/1 refusals</a></li><li><a href="/docs/kernel/nsh/nsh-server-runbook/">nsh in the server profile: the runbook</a></li><li><a href="/docs/kernel/nsh/nsh-front-devkit/">nsh.front / nsh.attest: the in-guest nsh/1 host</a></li><li><a href="/docs/kernel/nsh/nsh-vps-runbook/">nsh on a NØNOS guest: the runbook</a></li></ul></section>
+      <section class="kb-group"><h2>Drivers</h2><ul><li><a href="/docs/kernel/drivers/">Drivers</a></li><li><a href="/docs/kernel/drivers/storage/">Storage drivers</a></li><li><a href="/docs/kernel/drivers/broker-api/">Broker API</a></li><li><a href="/docs/kernel/drivers/writing-a-driver/">Writing a driver</a></li><li><a href="/docs/kernel/drivers/platform/">Platform</a></li><li><a href="/docs/kernel/drivers/display/">Display</a></li><li><a href="/docs/kernel/drivers/audio/">Audio: Intel HD Audio</a></li><li><a href="/docs/kernel/drivers/input/">Input drivers</a></li><li><a href="/docs/kernel/drivers/usb/">USB and the xHCI host controller</a></li><li><a href="/docs/kernel/drivers/wifi/">Wi-Fi drivers</a></li><li><a href="/docs/kernel/drivers/ethernet/">Ethernet drivers</a></li></ul></section>
+      <section class="kb-group"><h2>Userland</h2><ul><li><a href="/docs/kernel/userland/">Userland</a></li><li><a href="/docs/kernel/userland/manifests-and-capabilities/">Manifests and capabilities</a></li><li><a href="/docs/kernel/userland/libc/" aria-current="page">libc and the Rust runtimes</a></li><li><a href="/docs/kernel/userland/writing-an-app/">Writing an app</a></li><li><a href="/docs/kernel/userland/shipping-an-app/">Shipping an app</a></li><li><a href="/docs/kernel/userland/signing-and-publisher-keys/">Signing and publisher keys</a></li><li><a href="/docs/kernel/userland/ipc-services/">IPC services</a></li><li><a href="/docs/kernel/userland/prove-job/">The prover job</a></li><li><a href="/docs/kernel/userland/linux-personality/">The Linux personality</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue/">The marketplace catalogue</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue-authentication/">Catalogue authentication</a></li></ul></section>
+      <section class="kb-group"><h2>ABI</h2><ul><li><a href="/docs/kernel/abi/">The ABI</a></li><li><a href="/docs/kernel/abi/capabilities/">Capabilities ABI</a></li><li><a href="/docs/kernel/abi/broker/">Broker</a></li><li><a href="/docs/kernel/abi/syscalls/">Syscalls</a></li><li><a href="/docs/kernel/abi/errors/">Errors</a></li><li><a href="/docs/kernel/abi/ipc/">IPC</a></li><li><a href="/docs/kernel/abi/driver_broker_abi/">Driver Broker ABI</a></li></ul></section>
+      <section class="kb-group"><h2>AgentProof</h2><ul><li><a href="/docs/kernel/agentproof/policy-format/">AgentProof box policies: the nonos-box 1 file</a></li><li><a href="/docs/kernel/agentproof/receipt/">AgentProof receipt v0: the format and the offline verifier</a></li><li><a href="/docs/kernel/agentproof/quickstart/">AgentProof quickstart: run an agent in a box and read what it tried</a></li><li><a href="/docs/kernel/agentproof/gauntlet/">The AgentProof Gauntlet: run an agent in a box on every change</a></li><li><a href="/docs/kernel/agentproof/receipt-verify/">The AgentProof receipt verifier</a></li></ul></section>
+      <section class="kb-group"><h2>Marketplace</h2><ul><li><a href="/docs/kernel/market/app-images/">App images: building and re-pinning one</a></li><li><a href="/docs/kernel/market/catalogue-boot-plan/">05: the boot plan for the 17 catalogue apps (0.9.3)</a></li></ul></section>
+      <section class="kb-group"><h2>Build</h2><ul><li><a href="/docs/kernel/build/">Build NONOS</a></li><li><a href="/docs/kernel/build/profiles/">Profiles</a></li><li><a href="/docs/kernel/build/reproducible-builds/">Reproducible builds</a></li><li><a href="/docs/kernel/build/sbom/">SBOM</a></li><li><a href="/docs/kernel/build/toolchain/">Toolchain</a></li><li><a href="/docs/kernel/build/host-tools/">Host tools</a></li><li><a href="/docs/kernel/build/ci/">CI</a></li><li><a href="/docs/kernel/build/nix-flake/">The Nix flake</a></li><li><a href="/docs/kernel/build/make-targets/">Make targets</a></li><li><a href="/docs/kernel/build/seal/">The seal</a></li><li><a href="/docs/kernel/build/reproduce-the-proofs/">Reproduce the proofs</a></li><li><a href="/docs/kernel/build/dev-mirror/">The development mirror</a></li><li><a href="/docs/kernel/build/feature-inventory/">Features: what the default image carries, and what it does not</a></li></ul></section>
+      <section class="kb-group"><h2>Release notes</h2><ul><li><a href="/docs/kernel/release/0.9.3/">NONOS 0.9.3 release notes</a></li><li><a href="/docs/kernel/release/0.9.2/">NONOS 0.9.2 release notes</a></li><li><a href="/docs/kernel/release/0.9.3.5/">NØNOS 0.9.3.5 (development state, BETA)</a></li><li><a href="/docs/kernel/release/nonos-harden/">nonos-harden: one GO or NO-GO before an image touches a machine</a></li></ul></section>
+      <section class="kb-group"><h2>Contributing</h2><ul><li><a href="/docs/kernel/contributing/">Contributing to NONOS</a></li><li><a href="/docs/kernel/contributing/tests-and-proofs/">Tests and proofs</a></li><li><a href="/docs/kernel/contributing/code-style/">Code style</a></li><li><a href="/docs/kernel/contributing/commits/">Commits</a></li><li><a href="/docs/kernel/contributing/review/">Review</a></li><li><a href="/docs/kernel/contributing/code-style-ui-copy/">Code style: UI copy</a></li></ul></section>
+      <section class="kb-group"><h2>Architectures</h2><ul><li><a href="/docs/kernel/architectures/">Architectures</a></li><li><a href="/docs/kernel/architectures/x86_64/">x86_64</a></li><li><a href="/docs/kernel/architectures/aarch64/">aarch64</a></li><li><a href="/docs/kernel/architectures/riscv64/">riscv64</a></li><li><a href="/docs/kernel/architectures/platform-state/">Platform state: CPU architectures, many cores, GPU</a></li></ul></section>
+    </div>
+  </aside>
+  <div class="kb-scrim" aria-hidden="true"></div>
+  <main class="kb-main" id="kb-content">
+  <article class="kb-article" id="top">
+    <nav class="kb-crumbs" aria-label="Where this page is"><a href="/docs/">Documentation</a><i>/</i><span>Userland</span></nav>
+    <h1 class="kb-title">libc and the Rust runtimes</h1>
+    <p class="kb-lede">Then Manifests and capabilities and libc and the Rust runtimes.</p>
+    <div class="kb-meta">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>6 min read</span>
+      <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/userland/libc.md" target="_blank" rel="noopener" title="The page as committed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M2 12h6.5M15.5 12H22"/></svg>637b04b</a>
+      <a href="https://github.com/NON-OS/microkernel/edit/main/docs/userland/libc.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a>
+    </div>
+    <details class="kb-toc-m"><summary>On this page</summary><ol><li class="l2"><a href="#nonos_libc">nonos_libc</a></li><li class="l3"><a href="#how-a-call-reaches-the-kernel">How a call reaches the kernel</a></li><li class="l3"><a href="#what-it-covers">What it covers</a></li><li class="l3"><a href="#heap-and-panics">Heap and panics</a></li><li class="l3"><a href="#what-it-does-not-do">What it does not do</a></li><li class="l2"><a href="#rust-std-for-capsules">Rust std for capsules</a></li><li class="l2"><a href="#the-native-runtime">The native runtime</a></li><li class="l2"><a href="#the-sdk">The SDK</a></li><li class="l2"><a href="#the-toolkit">The toolkit</a></li><li class="l2"><a href="#see-also">See also</a></li></ol></details>
+    <div class="kb-prose">
+<p>A <a href="/docs/kernel/overview/glossary/#capsule">capsule</a> reaches the kernel through one of three userland layers; each is described below with what it implements, what it leaves out and which capsules use it.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Where</th>
+<th>Used by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nonos_libc</code></td>
+<td><code>userland/libc/</code></td>
+<td>almost every capsule</td>
+</tr>
+<tr>
+<td>the <code>std</code> platform layer</td>
+<td><code>toolchain/nonos-std/</code>, <code>toolchain/nonos-rt/</code></td>
+<td>17 capsules written against <code>std</code></td>
+</tr>
+<tr>
+<td>the native runtime and SDK</td>
+<td><code>userland/nonos_runtime/</code>, <code>userland/sdk/</code></td>
+<td>no capsule in this release</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="nonos_libc" class="kb-h">nonos_libc<a class="kb-anchor" href="#nonos_libc" aria-label="Link to this section">#</a></h2>
+<p>Despite the name, <code>nonos_libc</code> is not a C library. It is a <code>no_std</code> Rust crate, package <code>nonos_userland_libc</code> with library name <code>nonos_libc</code>, built as an rlib (<code>userland/libc/Cargo.toml:12-28</code>, <code>nonos_libc</code>). It has no file descriptors, no <code>errno</code> variable and no POSIX calls. What it offers is the NONOS system call interface as plain functions, most of them <code>extern "C"</code> and named <code>mk_*</code>, for example <code>mk_ipc_call</code> (<code>userland/libc/src/ipc/call.rs:19-28</code>).</p>
+<p>Of the 97 capsules the build includes, 84 name it in their <code>Cargo.toml</code>. Of the other thirteen, ten are built from upstream Rust source on the <code>std</code> layer and have no <code>Cargo.toml</code> in their capsule directory. The last three are <code>capsule_egui_proof</code>, which reaches the crate through <code>app_skeleton</code>, <code>capsule_std_proof</code>, a plain <code>std</code> program, and <code>capsule_nonos_install</code>, written in assembly with an empty <code>[dependencies]</code> table (<code>userland/capsule_nonos_install/Cargo.toml:18-23</code>, <code>nonos_install</code>).</p>
+<h3 id="how-a-call-reaches-the-kernel" class="kb-h">How a call reaches the kernel<a class="kb-anchor" href="#how-a-call-reaches-the-kernel" aria-label="Link to this section">#</a></h3>
+<p>On x86_64 a naked function moves the call number into <code>rax</code> and the six arguments into <code>rdi</code>, <code>rsi</code>, <code>rdx</code>, <code>r10</code>, <code>r8</code> and <code>r9</code>, then executes <code>syscall</code> (<code>userland/libc/src/syscall/raw/x86_asm.rs:17-37</code>, <code>raw_syscall_asm</code>). On aarch64 the number goes in <code>x8</code>, the arguments in <code>x0</code> to <code>x5</code>, and the call is <code>svc #0</code> (<code>userland/libc/src/syscall/raw/aarch64.rs:33-61</code>, <code>raw</code>). Any other architecture gets a stub that returns -38, ENOSYS, without trapping (<code>userland/libc/src/syscall/raw/fallback.rs:17-27</code>, <code>raw</code>).</p>
+<p>Call numbers are four-character tags packed into an integer, so <code>MICL</code> is the IPC call (<code>userland/libc/src/syscall/numbers/ipc.rs:18-25</code>, <code>N_MK_IPC_CALL</code>). A negative return is a negative errno. The numbers and their capability gates are in <a href="/docs/kernel/abi/syscalls/">ABI: system calls</a>.</p>
+<h3 id="what-it-covers" class="kb-h">What it covers<a class="kb-anchor" href="#what-it-covers" aria-label="Link to this section">#</a></h3>
+<p>The crate root re-exports one module per area (<code>userland/libc/src/lib.rs:64-137</code>, <code>mk_ipc_call</code>):</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Functions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IPC and services</td>
+<td><code>mk_ipc_send</code>, <code>mk_ipc_recv</code>, <code>mk_ipc_call</code>, <code>mk_ipc_call_timeout</code>, <code>mk_ipc_recv_from</code>, <code>mk_ipc_reply</code>, <code>mk_ipc_send_to_pid</code>, <code>mk_service_lookup</code>, <code>mk_service_register</code></td>
+</tr>
+<tr>
+<td>memory</td>
+<td><code>mk_mmap</code>, <code>mk_munmap</code>, and a heap (below)</td>
+</tr>
+<tr>
+<td>processes</td>
+<td><code>mk_args</code>, <code>mk_getpid</code>, <code>mk_kill</code>, <code>mk_pid_alive</code>, <code>mk_wait</code>, <code>mk_exit</code>, <code>mk_yield</code></td>
+</tr>
+<tr>
+<td>threads</td>
+<td><code>mk_thread_spawn</code>, which starts a thread in the same process at an entry and a stack the caller provides</td>
+</tr>
+<tr>
+<td>time</td>
+<td><code>mk_time_millis</code>, <code>mk_time_rtc</code>, <code>mk_uptime_ms</code>, <code>mk_time_adjust</code></td>
+</tr>
+<tr>
+<td>cryptography</td>
+<td><code>crypto_random</code>, <code>crypto_hash</code>, <code>crypto_encrypt</code>, <code>crypto_decrypt</code>, HKDF, HMAC, Keccak-256, X25519</td>
+</tr>
+<tr>
+<td><a href="/docs/kernel/overview/glossary/#hardware-broker">hardware broker</a></td>
+<td>device claim and release, MMIO, IRQ, DMA and port I/O for <a href="/docs/kernel/overview/glossary/#driver-capsule">driver capsules</a></td>
+</tr>
+<tr>
+<td>graphics and input</td>
+<td>surface register, attach, share and present, input events</td>
+</tr>
+<tr>
+<td>capsules and apps</td>
+<td><code>mk_capsule_load</code>, <code>mk_capsule_verify</code>, <code>mk_app_install</code>, <code>mk_app_launch</code>, <code>mk_spawn_instance</code>, <code>mk_tool_run</code></td>
+</tr>
+<tr>
+<td>storage</td>
+<td><code>mk_store_read</code>, <code>mk_store_write</code>, the <a href="/docs/kernel/overview/glossary/#data-volume">data volume</a> calls</td>
+</tr>
+<tr>
+<td>Linux guests</td>
+<td>the <code>mk_foreign_*</code> calls the <a href="/docs/kernel/overview/glossary/#linux-personality">Linux personality</a> uses</td>
+</tr>
+<tr>
+<td>logging</td>
+<td><code>mk_debug</code>, one line of at most 256 bytes on the serial log, refused to a capsule without Debug</td>
+</tr>
+<tr>
+<td>other</td>
+<td>reboot and shutdown, attestation queries, capability checks, process statistics, the terminal's standard streams</td>
+</tr>
+</tbody>
+</table></div>
+<p>The 256-byte bound is <code>MAX_LEN</code> in the kernel's handler (<code>src/syscall/microkernel/debug.rs:37-45</code>, <code>MAX_LEN</code>). Having a function does not mean a capsule may call it. Each call has a gate in the kernel, most of them a capability, and a capsule that fails it gets an error back; see <a href="/docs/kernel/userland/manifests-and-capabilities/">Manifests and capabilities</a>.</p>
+<h3 id="heap-and-panics" class="kb-h">Heap and panics<a class="kb-anchor" href="#heap-and-panics" aria-label="Link to this section">#</a></h3>
+<p>With the default <code>heap</code> feature the crate registers a global allocator over <code>linked_list_allocator</code> (<code>userland/libc/Cargo.toml:35-37</code>, <code>heap</code>). The allocator zeroes every block as it is freed, with volatile writes the compiler cannot remove, so copies of secrets do not outlive their drop (<code>userland/libc/src/heap/zero_on_free.rs:62-77</code>, <code>dealloc</code>). <code>heap_init</code> maps 16 MiB (<code>userland/libc/src/heap/init.rs:22-37</code>, <code>INITIAL_HEAP_SIZE</code>). A capsule that needs more calls <code>heap_init_sized</code> first; a region over 1 GiB is mapped in 1 GiB pieces, because the kernel maps at most that much per call (<code>userland/libc/src/heap/span.rs:26-27</code>, <code>PIECE</code>; <code>src/syscall/microkernel/memory/consts.rs:19</code>, <code>MAX_MMAP_SIZE</code>).</p>
+<p>With the default <code>panic-handler</code> feature, a panic writes one <code>[PANIC]</code> line with the location and message through <code>mk_debug</code> and exits with status 134 (<code>userland/libc/src/panic.rs:41-47</code>, <code>mk_exit</code>). A capsule without Debug leaves only the exit status. A <code>std</code> capsule that links the crate turns both features off and keeps the <code>std</code> allocator and panic runtime, as <code>capsule_mdview</code> does in its <code>nonos_libc</code> dependency (<code>userland/capsule_mdview/Cargo.toml:21</code>).</p>
+<h3 id="what-it-does-not-do" class="kb-h">What it does not do<a class="kb-anchor" href="#what-it-does-not-do" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>No C header. The build does produce a static archive, <code>libnonos_libc.a</code> (<code>mk/20-build.mk:186</code>, <code>USERLAND_LIBC</code>), but no header file ships beside it and no capsule in this release is written in C.</li>
+<li>No file API. Files are reached through the <code>vfs_pool</code> service over IPC; see <a href="/docs/kernel/userland/ipc-services/">IPC services</a>.</li>
+<li>No signals, <code>fork</code> or <code>exec</code> for the calling capsule. The <code>mk_foreign_*</code> calls act on Linux guests, not on the caller, and a capsule that wants another program started asks the kernel through a launcher call such as <code>mk_app_launch</code> or <code>mk_tool_run</code>.</li>
+<li>On riscv64 every call returns ENOSYS, through the stub above.</li>
+</ul>
+<h2 id="rust-std-for-capsules" class="kb-h">Rust std for capsules<a class="kb-anchor" href="#rust-std-for-capsules" aria-label="Link to this section">#</a></h2>
+<p>Seventeen capsules are ordinary Rust programs that use <code>std</code>. Seven are compiled from their own directory with <code>-Zbuild-std=std,panic_abort</code>: <code>std_proof</code>, <code>install-cli</code>, <code>egui_proof</code>, <code>mdview</code>, <code>qrgen</code>, <code>shield</code> and the development test <code>shield-vectors</code>. The other ten are built by rules of their own in <code>mk/20-build.mk</code> and copied in: nine unmodified crates.io programs, <code>ripgrep</code>, <code>sd</code> and the seven tools in <code>userland/apps.list</code>, and <code>tokio-smoke</code>, a test of the async runtime built from source in <code>userland/upstream-src/</code> with patches to <code>mio</code>, <code>socket2</code> and <code>tokio</code> (<code>mk/20-build.mk:316-319</code>, <code>UPSTREAM_TOKIO_SMOKE_SRC</code>). Every one of them links the start object built from <code>toolchain/nonos-rt</code> (<code>mk/20-build.mk:236-241</code>, <code>NONOS_RT_OBJ</code>; <code>nonos-mk/capsule.mk:128-129</code>, <code>NONOS_RT_OBJ</code>).</p>
+<p>The platform layer in <code>toolchain/nonos-std/sys/</code> gives <code>std</code> its NONOS backends: allocation, arguments, environment, files over <code>vfs_pool</code>, sockets over <code>net.sockets</code> and <code>net.dns</code>, random numbers, threads, thread-local keys, time and standard I/O. Some parts are missing or refused:</p>
+<ul>
+<li>Symbolic and hard links, and reading a link, return <code>Unsupported</code>, because the <a href="/docs/kernel/overview/glossary/#file-store">file store</a> does not model links (<code>toolchain/nonos-std/sys/fs/nonos/ops/links.rs:24-34</code>, <code>symlink</code>).</li>
+<li>There is no process module in the layer, so <code>std::process::Command</code> cannot start a program.</li>
+<li><code>TcpStream</code> goes to <code>net.sockets</code> and DNS to <code>net.dns</code> by name (<code>toolchain/nonos-std/sys/net/connection/nonos/transport/consts.rs:21-24</code>, <code>SK_NAME</code>). A <code>std</code> capsule still needs Network for either service to answer it.</li>
+<li><code>TcpStream</code> opens a plain stream socket, kind 1, never a mixnet socket, so a <code>std</code> program's connections do not follow the default network chosen in Settings (<code>toolchain/nonos-std/sys/net/connection/nonos/tcp_stream/connect.rs:41-48</code>, <code>connect_addr</code>). A name resolves through <code>net.dns</code> to one IPv4 address.</li>
+</ul>
+<p><code>remove_dir_all</code> is implemented, by walking the directory (<code>toolchain/nonos-std/sys/fs/nonos/ops/remove_dir_all.rs:27-38</code>, <code>remove_dir_all</code>).</p>
+<h2 id="the-native-runtime" class="kb-h">The native runtime<a class="kb-anchor" href="#the-native-runtime" aria-label="Link to this section">#</a></h2>
+<p><code>nonos_runtime</code> is a second, smaller stack beside <code>nonos_libc</code> that does not depend on it. It ties together <code>nonos-abi</code>, <code>nonos-alloc</code>, <code>nonos-panic</code>, <code>nonos-cap</code>, <code>nonos-ipc</code>, <code>nonos-service</code>, <code>nonos-surface</code> and <code>nonos-log</code> (<code>userland/nonos_runtime/Cargo.toml:20-31</code>, <code>nonos_runtime</code>).</p>
+<ul>
+<li><code>nonos_main!</code> emits <code>_start</code>, which calls <code>run</code> (<code>userland/nonos_runtime/src/macros.rs:17-25</code>, <code>nonos_main</code>).</li>
+<li><code>run</code> calls <code>boot</code>, then the entry function, then the cleanup hooks, and exits with 0; a failed <code>boot</code> exits with 1 (<code>userland/nonos_runtime/src/run.rs:21-28</code>, <code>run_cleanup</code>).</li>
+<li><code>boot</code> maps a fixed 16 MiB heap (<code>userland/nonos_alloc/src/init.rs:24</code>, <code>INITIAL_HEAP_SIZE</code>) and records the <a href="/docs/kernel/overview/glossary/#capability-word">capability word</a> the program says it has (<code>userland/nonos_runtime/src/boot.rs:20-24</code>, <code>set_granted</code>). The record is informational: the kernel enforces the word from the signed <a href="/docs/kernel/overview/glossary/#manifest">manifest</a>, whatever the program records.</li>
+</ul>
+<p>No capsule in this release uses it. Its users are the crates in <code>userland/nonos_examples/</code> and three crates of the SDK, and no <code>Capsule.mk</code> builds any of them.</p>
+<h2 id="the-sdk" class="kb-h">The SDK<a class="kb-anchor" href="#the-sdk" aria-label="Link to this section">#</a></h2>
+<p><code>userland/sdk/</code> holds nine crates and two example apps: <code>nonos_sdk</code>, <code>nonos_prelude</code>, <code>nonos_app</code>, <code>nonos_window</code>, <code>nonos_ui</code>, <code>nonos_appkit</code>, <code>nonos_desktop</code>, <code>nonos_font</code> and <code>nonos_std</code>. The last is a <code>no_std</code> library shaped like <code>std</code> and built on <code>nonos_libc</code>, not on the runtime. No <code>Capsule.mk</code> builds an SDK crate, so no SDK app is signed, enrolled or in an image. The one capsule crate that uses one, <code>capsule_gui_proof</code>, depends on <code>nonos_std</code> and has no <code>Capsule.mk</code> either (<code>userland/capsule_gui_proof/Cargo.toml:24</code>, <code>nonos_std</code>). Every capsule with a tile on the dock or in the Launchpad is built on <code>nonos_app_skeleton</code> instead, the path <a href="/docs/kernel/userland/writing-an-app/">Writing an app</a> follows.</p>
+<h2 id="the-toolkit" class="kb-h">The toolkit<a class="kb-anchor" href="#the-toolkit" aria-label="Link to this section">#</a></h2>
+<p><code>userland/toolkit/</code> is the drawing library the desktop apps link, and the same crate builds a small <code>toolkit</code> service capsule (<code>userland/toolkit/Cargo.toml:11-17</code>, <code>nonos_toolkit</code>). Because it is linked into each app, its drawing code runs in that app's process, with that app's capabilities. Twenty-five crates directly under <code>userland/</code> name it in their <code>Cargo.toml</code>, <code>app_skeleton</code>, the shared base of the desktop apps, among them.</p>
+<h2 id="see-also" class="kb-h">See also<a class="kb-anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="/docs/kernel/abi/syscalls/">ABI: system calls</a></li>
+<li><a href="/docs/kernel/abi/errors/">ABI: errors</a></li>
+<li><a href="/docs/kernel/userland/ipc-services/">IPC services</a></li>
+<li><a href="/docs/kernel/build/toolchain/">Toolchain</a></li>
+<li><a href="/docs/kernel/userland/">Userland</a></li>
+</ul>
+    </div>
+    <nav class="kb-pager" aria-label="Previous and next page"><a class="kb-pg prev" href="/docs/kernel/userland/manifests-and-capabilities-how-the-word-2/" rel="prev"><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Previous</small><b>Manifests and capabilities: How the word is fixed, continued</b></a><a class="kb-pg next" href="/docs/kernel/userland/writing-an-app/" rel="next"><small>Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small><b>Writing an app</b></a></nav>
+    <footer class="kb-foot">
+      <p>Documentation for NØNOS 0.9.3.5. Rendered from <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/userland/libc.md" target="_blank" rel="noopener">docs/userland/libc.md</a> in NON-OS/microkernel at commit
+      <code>637b04b</code>, 2026-11-08. Where a page and the code disagree, the code is what runs.</p>
+    </footer>
+  </article>
+  <aside class="kb-toc" aria-label="On this page"><div class="kb-toc-in"><p>On this page</p><ol><li class="l2"><a href="#nonos_libc">nonos_libc</a></li><li class="l3"><a href="#how-a-call-reaches-the-kernel">How a call reaches the kernel</a></li><li class="l3"><a href="#what-it-covers">What it covers</a></li><li class="l3"><a href="#heap-and-panics">Heap and panics</a></li><li class="l3"><a href="#what-it-does-not-do">What it does not do</a></li><li class="l2"><a href="#rust-std-for-capsules">Rust std for capsules</a></li><li class="l2"><a href="#the-native-runtime">The native runtime</a></li><li class="l2"><a href="#the-sdk">The SDK</a></li><li class="l2"><a href="#the-toolkit">The toolkit</a></li><li class="l2"><a href="#see-also">See also</a></li></ol><div class="kb-toc-acts"><a href="https://github.com/NON-OS/microkernel/edit/main/docs/userland/libc.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a><a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Back to top</a></div></div></aside>
+</main>
+</div>
+<div class="kb-search" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="kb-search-box">
+    <label class="kb-search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" placeholder="Search every page" autocomplete="off" spellcheck="false" aria-label="Search every page"><kbd>esc</kbd></label>
+    <div class="kb-results" role="listbox"></div>
+    <p class="kb-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></p>
+  </div>
+</div>
+<div class="kb-lightbox" hidden><button class="kb-icon kb-lb-close" type="button" aria-label="Close">×</button><div class="kb-lb-in"></div></div>
+</body>
+</html>

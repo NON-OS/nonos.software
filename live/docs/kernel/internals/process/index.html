@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en" data-v="202610102033">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>process, sched, smp and context · NØNOS documentation</title>
+<meta name="description" content="The scheduler this preempts and the exits it triggers.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/img/favicon.svg?v=202610102033" type="image/svg+xml">
+<link rel="canonical" href="https://nonos.software/docs/kernel/internals/process/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NØNOS">
+<meta property="og:title" content="process, sched, smp and context">
+<meta property="og:description" content="The scheduler this preempts and the exits it triggers.">
+<meta property="og:url" content="https://nonos.software/docs/kernel/internals/process/">
+<meta property="og:image" content="https://nonos.software/assets/art/nonos-racks-og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/GeistVariable.woff2?v=202610102033" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/kdocs.css?v=202610102033">
+<script type="module" src="/js/app/kdocs.js?v=202610102033"></script>
+</head>
+<body class="kb">
+<a class="kb-skip" href="#kb-content">Skip to the page</a>
+<div class="kb-progress" aria-hidden="true"><i></i></div>
+<header class="kb-top">
+  <button class="kb-icon kb-menu" type="button" aria-label="Open the contents" aria-controls="kb-nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="kb-brand" href="/" aria-label="NØNOS home"><svg class="kb-mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></a>
+  <span class="kb-slash" aria-hidden="true">/</span>
+  <a class="kb-set" href="/docs/">Documentation</a>
+  <nav class="kb-sets" aria-label="Documentation sets">
+    <a href="/docs/" class="on">Kernel</a>
+    <a href="/docs/zkolang/">zKølang</a>
+    <a href="/papers/">Papers</a>
+  </nav>
+  <button class="kb-find" type="button" aria-label="Search the documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Search the docs</span><kbd>⌘K</kbd></button>
+  <a class="kb-icon kb-gh" href="https://github.com/NON-OS/microkernel/tree/main/docs" target="_blank" rel="noopener" aria-label="The documentation on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+  <a class="kb-get" href="/download/">Get 0.9.3.5</a>
+</header>
+<div class="kb-shell">
+  <aside class="kb-nav" id="kb-nav" aria-label="Every page">
+    <div class="kb-nav-in">
+      <a class="kb-home" href="/docs/">Where to start</a>
+      <section class="kb-group"><h2>Start here</h2><ul><li><a href="/docs/kernel/readme-where-to-start/">Where to start</a></li><li><a href="/docs/kernel/readme-a-security-reviewer/">A security reviewer</a></li><li><a href="/docs/kernel/readme-what-nonos-is/">What NONOS is</a></li><li><a href="/docs/kernel/readme-using-nonos/">Using NONOS</a></li><li><a href="/docs/kernel/readme-kernel/">Kernel</a></li><li><a href="/docs/kernel/readme-drivers/">Drivers</a></li><li><a href="/docs/kernel/readme-userland/">Userland</a></li><li><a href="/docs/kernel/readme-architectures/">Architectures</a></li></ul></section>
+      <section class="kb-group"><h2>What NONOS is</h2><ul><li><a href="/docs/kernel/overview/">The NONOS overview</a></li><li><a href="/docs/kernel/overview/glossary/">Glossary</a></li><li><a href="/docs/kernel/overview/mission/">Mission</a></li><li><a href="/docs/kernel/overview/architecture/">Architecture</a></li><li><a href="/docs/kernel/overview/design-principles/">Design principles</a></li><li><a href="/docs/kernel/overview/threat-model/">Threat model</a></li><li><a href="/docs/kernel/overview/faq/">FAQ</a></li><li><a href="/docs/kernel/overview/proving-the-kernel/">Proving the NØNOS kernel core in Lean</a></li><li><a href="/docs/kernel/overview/decisions/">Design decisions</a></li><li><a href="/docs/kernel/overview/diagrams/">Diagrams</a></li></ul></section>
+      <section class="kb-group"><h2>Install</h2><ul><li><a href="/docs/kernel/install/">Installing NONOS</a></li><li><a href="/docs/kernel/install/requirements/">Requirements</a></li><li><a href="/docs/kernel/install/get-an-image/">Get an image</a></li><li><a href="/docs/kernel/install/usb-stick/">Write a USB stick</a></li><li><a href="/docs/kernel/install/boot-modes/">Boot modes</a></li><li><a href="/docs/kernel/install/first-boot/">First boot</a></li><li><a href="/docs/kernel/install/install-to-disk/">Install to disk</a></li><li><a href="/docs/kernel/install/troubleshooting/">Troubleshooting</a></li><li><a href="/docs/kernel/install/update/">Update</a></li><li><a href="/docs/kernel/install/recovery/">Recovery</a></li></ul></section>
+      <section class="kb-group"><h2>Using NONOS</h2><ul><li><a href="/docs/kernel/using/">Using NONOS</a></li><li><a href="/docs/kernel/using/privacy-network/">Privacy networks</a></li><li><a href="/docs/kernel/using/wifi-and-networking/">Wi-Fi and networking</a></li><li><a href="/docs/kernel/using/desktop/">The desktop</a></li><li><a href="/docs/kernel/using/files/">Files</a></li><li><a href="/docs/kernel/using/apps/">Everyday apps</a></li><li><a href="/docs/kernel/using/settings/">Settings</a></li><li><a href="/docs/kernel/using/browser/">The Browser</a></li><li><a href="/docs/kernel/using/terminal/">Terminal</a></li><li><a href="/docs/kernel/using/command-line-tools/">Command-line tools</a></li><li><a href="/docs/kernel/using/linux-programs/">Linux programs</a></li><li><a href="/docs/kernel/using/local-ai/">Local model</a></li><li><a href="/docs/kernel/using/wallet/">Wallet</a></li><li><a href="/docs/kernel/using/marketplace/">Marketplace</a></li><li><a href="/docs/kernel/using/audio/">Sound and media</a></li><li><a href="/docs/kernel/using/keyboard-layouts/">Keyboard layouts</a></li><li><a href="/docs/kernel/using/audit/">The exposure map</a></li><li><a href="/docs/kernel/using/linux-box/">Run a program in a box</a></li><li><a href="/docs/kernel/using/privacy-apps/">Privacy apps</a></li><li><a href="/docs/kernel/using/monero/">Monero wallet</a></li><li><a href="/docs/kernel/using/simplex/">SimpleX Chat</a></li><li><a href="/docs/kernel/using/darkfi/">DarkFi</a></li></ul></section>
+      <section class="kb-group"><h2>Hardware</h2><ul><li><a href="/docs/kernel/hardware/matrix/">Hardware support matrix</a></li><li><a href="/docs/kernel/hardware/report/">Reporting a machine</a></li><li><a href="/docs/kernel/hardware/coverage/">Hardware coverage map</a></li><li><a href="/docs/kernel/hardware/real-hardware-kit/">The real-hardware kit</a></li><li><a href="/docs/kernel/hardware/mainstream/">Mainstream hardware</a></li><li><a href="/docs/kernel/hardware/real-hardware-checklist/">The real-hardware checklist</a></li><li><a href="/docs/kernel/hardware/gpu/">GPUs: what NONOS drives today, and what comes next</a></li><li><a href="/docs/kernel/hardware/coverage-storage/">Coverage: Storage</a></li><li><a href="/docs/kernel/hardware/coverage-net/">Coverage: Wired Ethernet</a></li><li><a href="/docs/kernel/hardware/coverage-gpu/">Coverage: Graphics</a></li><li><a href="/docs/kernel/hardware/coverage-platform/">Coverage: Platform and IOMMU</a></li><li><a href="/docs/kernel/hardware/bring-up/">Bring-up plans</a></li><li><a href="/docs/kernel/hardware/booted/">Hardware support by class, and the gaps in order (2026-10-24)</a></li><li><a href="/docs/kernel/hardware/coverage-wifi/">Coverage: Wi-Fi</a></li><li><a href="/docs/kernel/hardware/coverage-usb/">Coverage: USB</a></li><li><a href="/docs/kernel/hardware/coverage-audio/">Coverage: Audio</a></li><li><a href="/docs/kernel/hardware/coverage-input/">Coverage: Input, EC and battery</a></li><li><a href="/docs/kernel/hardware/platform-ids/">Platform controller ids</a></li><li><a href="/docs/kernel/hardware/procedure-gop/">Procedure: the firmware framebuffer (GOP) on a real machine</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel</h2><ul><li><a href="/docs/kernel/kernel/">The kernel</a></li><li><a href="/docs/kernel/kernel/boot-handoff/">Boot handoff</a></li><li><a href="/docs/kernel/kernel/memory-and-paging/">Memory and paging</a></li><li><a href="/docs/kernel/kernel/scheduler-and-smp/">Scheduler and SMP</a></li><li><a href="/docs/kernel/kernel/syscalls/">System calls</a></li><li><a href="/docs/kernel/kernel/capabilities/">Capabilities</a></li><li><a href="/docs/kernel/kernel/ipc/">IPC</a></li><li><a href="/docs/kernel/kernel/processes-and-spawn/">Processes and capsule spawn</a></li><li><a href="/docs/kernel/kernel/iommu/">IOMMU</a></li><li><a href="/docs/kernel/kernel/hardware-broker/">The hardware broker</a></li><li><a href="/docs/kernel/kernel/frame-allocator/">Frame allocator</a></li><li><a href="/docs/kernel/kernel/futex/">Futex</a></li><li><a href="/docs/kernel/kernel/timers/">Timers and clocks</a></li><li><a href="/docs/kernel/kernel/logging/">Kernel logging</a></li><li><a href="/docs/kernel/kernel/panic-and-boot-stop/">Panic and boot stop</a></li><li><a href="/docs/kernel/kernel/pci-and-acpi/">PCI and ACPI</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel internals</h2><ul><li><a href="/docs/kernel/internals/">Kernel internals: the source map</a></li><li><a href="/docs/kernel/internals/crypto/">crypto</a></li><li><a href="/docs/kernel/internals/security/">security</a></li><li><a href="/docs/kernel/internals/capabilities/">capabilities</a></li><li><a href="/docs/kernel/internals/fs/">fs</a></li><li><a href="/docs/kernel/internals/ipc/">ipc</a></li><li><a href="/docs/kernel/internals/arch/">arch</a></li><li><a href="/docs/kernel/internals/hardware/">hardware, bus and drivers</a></li><li><a href="/docs/kernel/internals/memory/">memory</a></li><li><a href="/docs/kernel/internals/boot/">boot and entry</a></li><li><a href="/docs/kernel/internals/kernel-core/">kernel_core</a></li><li><a href="/docs/kernel/internals/process/" aria-current="page">process, sched, smp and context</a></li><li><a href="/docs/kernel/internals/interrupts/">interrupts</a></li><li><a href="/docs/kernel/internals/syscall/">syscall and usercopy</a></li><li><a href="/docs/kernel/internals/elf/">elf</a></li><li><a href="/docs/kernel/internals/services/">services</a></li><li><a href="/docs/kernel/internals/userspace/">userspace</a></li><li><a href="/docs/kernel/internals/support/">sys, time and log</a></li></ul></section>
+      <section class="kb-group"><h2>Security</h2><ul><li><a href="/docs/kernel/security/">Security</a></li><li><a href="/docs/kernel/security/protections-and-limits/">Protections and limits</a></li><li><a href="/docs/kernel/security/boot-chain-and-signatures/">Boot chain and signatures</a></li><li><a href="/docs/kernel/security/stark-attestation/">STARK attestation</a></li><li><a href="/docs/kernel/security/rollback-protection/">Rollback protection</a></li><li><a href="/docs/kernel/security/measured-boot-and-tpm/">Measured boot and the TPM</a></li><li><a href="/docs/kernel/security/capsule-isolation/">Capsule isolation</a></li><li><a href="/docs/kernel/security/device-secrets-and-keys/">Device secrets and keys</a></li><li><a href="/docs/kernel/security/randomness-and-cryptography/">Randomness and cryptography</a></li><li><a href="/docs/kernel/security/tls-and-certificates/">TLS and certificate trust</a></li><li><a href="/docs/kernel/security/anonymity-transports/">How the Nym and Anyone transports are built</a></li><li><a href="/docs/kernel/security/checking-the-claims/">Checking the security claims yourself</a></li><li><a href="/docs/kernel/security/reporting-a-vulnerability/">Reporting a vulnerability</a></li><li><a href="/docs/kernel/security/privacy-guarantees/">Privacy guarantees</a></li><li><a href="/docs/kernel/security/checking-the-claims-attestation-proofs/">Attestation proofs verify, and altered ones are refused</a></li><li><a href="/docs/kernel/security/privacy/">Privacy: every way off the machine</a></li><li><a href="/docs/kernel/security/service-names/">Service names</a></li><li><a href="/docs/kernel/security/audits/drivers/">Driver audit, 2026-10-11</a></li></ul></section>
+      <section class="kb-group"><h2>nsh: the attested shell</h2><ul><li><a href="/docs/kernel/nsh/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire/">nsh/1 wire format</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire-session/">nsh/1 session frames</a></li><li><a href="/docs/kernel/nsh/nsh-v1-attest/">nsh/1 host attestation</a></li><li><a href="/docs/kernel/nsh/nonosatt-v5/">NONOSATT version 5</a></li><li><a href="/docs/kernel/nsh/nsh-v1-roles/">nsh/1 roles and grants</a></li><li><a href="/docs/kernel/nsh/nsh-v1-record/">nsh/1 session record</a></li><li><a href="/docs/kernel/nsh/nsh-v1-refusals/">nsh/1 refusals</a></li><li><a href="/docs/kernel/nsh/nsh-server-runbook/">nsh in the server profile: the runbook</a></li><li><a href="/docs/kernel/nsh/nsh-front-devkit/">nsh.front / nsh.attest: the in-guest nsh/1 host</a></li><li><a href="/docs/kernel/nsh/nsh-vps-runbook/">nsh on a NØNOS guest: the runbook</a></li></ul></section>
+      <section class="kb-group"><h2>Drivers</h2><ul><li><a href="/docs/kernel/drivers/">Drivers</a></li><li><a href="/docs/kernel/drivers/storage/">Storage drivers</a></li><li><a href="/docs/kernel/drivers/broker-api/">Broker API</a></li><li><a href="/docs/kernel/drivers/writing-a-driver/">Writing a driver</a></li><li><a href="/docs/kernel/drivers/platform/">Platform</a></li><li><a href="/docs/kernel/drivers/display/">Display</a></li><li><a href="/docs/kernel/drivers/audio/">Audio: Intel HD Audio</a></li><li><a href="/docs/kernel/drivers/input/">Input drivers</a></li><li><a href="/docs/kernel/drivers/usb/">USB and the xHCI host controller</a></li><li><a href="/docs/kernel/drivers/wifi/">Wi-Fi drivers</a></li><li><a href="/docs/kernel/drivers/ethernet/">Ethernet drivers</a></li></ul></section>
+      <section class="kb-group"><h2>Userland</h2><ul><li><a href="/docs/kernel/userland/">Userland</a></li><li><a href="/docs/kernel/userland/manifests-and-capabilities/">Manifests and capabilities</a></li><li><a href="/docs/kernel/userland/libc/">libc and the Rust runtimes</a></li><li><a href="/docs/kernel/userland/writing-an-app/">Writing an app</a></li><li><a href="/docs/kernel/userland/shipping-an-app/">Shipping an app</a></li><li><a href="/docs/kernel/userland/signing-and-publisher-keys/">Signing and publisher keys</a></li><li><a href="/docs/kernel/userland/ipc-services/">IPC services</a></li><li><a href="/docs/kernel/userland/prove-job/">The prover job</a></li><li><a href="/docs/kernel/userland/linux-personality/">The Linux personality</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue/">The marketplace catalogue</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue-authentication/">Catalogue authentication</a></li></ul></section>
+      <section class="kb-group"><h2>ABI</h2><ul><li><a href="/docs/kernel/abi/">The ABI</a></li><li><a href="/docs/kernel/abi/capabilities/">Capabilities ABI</a></li><li><a href="/docs/kernel/abi/broker/">Broker</a></li><li><a href="/docs/kernel/abi/syscalls/">Syscalls</a></li><li><a href="/docs/kernel/abi/errors/">Errors</a></li><li><a href="/docs/kernel/abi/ipc/">IPC</a></li><li><a href="/docs/kernel/abi/driver_broker_abi/">Driver Broker ABI</a></li></ul></section>
+      <section class="kb-group"><h2>AgentProof</h2><ul><li><a href="/docs/kernel/agentproof/policy-format/">AgentProof box policies: the nonos-box 1 file</a></li><li><a href="/docs/kernel/agentproof/receipt/">AgentProof receipt v0: the format and the offline verifier</a></li><li><a href="/docs/kernel/agentproof/quickstart/">AgentProof quickstart: run an agent in a box and read what it tried</a></li><li><a href="/docs/kernel/agentproof/gauntlet/">The AgentProof Gauntlet: run an agent in a box on every change</a></li><li><a href="/docs/kernel/agentproof/receipt-verify/">The AgentProof receipt verifier</a></li></ul></section>
+      <section class="kb-group"><h2>Marketplace</h2><ul><li><a href="/docs/kernel/market/app-images/">App images: building and re-pinning one</a></li><li><a href="/docs/kernel/market/catalogue-boot-plan/">05: the boot plan for the 17 catalogue apps (0.9.3)</a></li></ul></section>
+      <section class="kb-group"><h2>Build</h2><ul><li><a href="/docs/kernel/build/">Build NONOS</a></li><li><a href="/docs/kernel/build/profiles/">Profiles</a></li><li><a href="/docs/kernel/build/reproducible-builds/">Reproducible builds</a></li><li><a href="/docs/kernel/build/sbom/">SBOM</a></li><li><a href="/docs/kernel/build/toolchain/">Toolchain</a></li><li><a href="/docs/kernel/build/host-tools/">Host tools</a></li><li><a href="/docs/kernel/build/ci/">CI</a></li><li><a href="/docs/kernel/build/nix-flake/">The Nix flake</a></li><li><a href="/docs/kernel/build/make-targets/">Make targets</a></li><li><a href="/docs/kernel/build/seal/">The seal</a></li><li><a href="/docs/kernel/build/reproduce-the-proofs/">Reproduce the proofs</a></li><li><a href="/docs/kernel/build/dev-mirror/">The development mirror</a></li><li><a href="/docs/kernel/build/feature-inventory/">Features: what the default image carries, and what it does not</a></li></ul></section>
+      <section class="kb-group"><h2>Release notes</h2><ul><li><a href="/docs/kernel/release/0.9.3/">NONOS 0.9.3 release notes</a></li><li><a href="/docs/kernel/release/0.9.2/">NONOS 0.9.2 release notes</a></li><li><a href="/docs/kernel/release/0.9.3.5/">NØNOS 0.9.3.5 (development state, BETA)</a></li><li><a href="/docs/kernel/release/nonos-harden/">nonos-harden: one GO or NO-GO before an image touches a machine</a></li></ul></section>
+      <section class="kb-group"><h2>Contributing</h2><ul><li><a href="/docs/kernel/contributing/">Contributing to NONOS</a></li><li><a href="/docs/kernel/contributing/tests-and-proofs/">Tests and proofs</a></li><li><a href="/docs/kernel/contributing/code-style/">Code style</a></li><li><a href="/docs/kernel/contributing/commits/">Commits</a></li><li><a href="/docs/kernel/contributing/review/">Review</a></li><li><a href="/docs/kernel/contributing/code-style-ui-copy/">Code style: UI copy</a></li></ul></section>
+      <section class="kb-group"><h2>Architectures</h2><ul><li><a href="/docs/kernel/architectures/">Architectures</a></li><li><a href="/docs/kernel/architectures/x86_64/">x86_64</a></li><li><a href="/docs/kernel/architectures/aarch64/">aarch64</a></li><li><a href="/docs/kernel/architectures/riscv64/">riscv64</a></li><li><a href="/docs/kernel/architectures/platform-state/">Platform state: CPU architectures, many cores, GPU</a></li></ul></section>
+    </div>
+  </aside>
+  <div class="kb-scrim" aria-hidden="true"></div>
+  <main class="kb-main" id="kb-content">
+  <article class="kb-article" id="top">
+    <nav class="kb-crumbs" aria-label="Where this page is"><a href="/docs/">Documentation</a><i>/</i><span>Kernel internals</span></nav>
+    <h1 class="kb-title">process, sched, smp and context</h1>
+    <p class="kb-lede">The scheduler this preempts and the exits it triggers.</p>
+    <div class="kb-meta">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>4 min read</span>
+      <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/internals/process.md" target="_blank" rel="noopener" title="The page as committed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M2 12h6.5M15.5 12H22"/></svg>637b04b</a>
+      <a href="https://github.com/NON-OS/microkernel/edit/main/docs/internals/process.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a>
+    </div>
+    <details class="kb-toc-m"><summary>On this page</summary><ol><li class="l2"><a href="#how-a-process-runs-preempts-and-exits">How a process runs, preempts and exits</a></li><li class="l2"><a href="#process">process</a></li><li class="l3"><a href="#the-canonical-scheduler">The canonical scheduler</a></li><li class="l2"><a href="#sched">sched</a></li><li class="l2"><a href="#smp">smp</a></li><li class="l2"><a href="#context">context</a></li><li class="l2"><a href="#wiring">Wiring</a></li><li class="l2"><a href="#see-also">See also</a></li></ol></details>
+    <div class="kb-prose">
+<p><code>src/process/</code> owns process lifecycle and all per-process state: the process control block and table, address spaces, file-descriptor tables, signals, the foreign (Linux) guests, exit and teardown: and, as a submodule, the canonical scheduler. <code>src/sched/</code>, <code>src/smp/</code> and <code>src/context/</code> sit beside it: <code>sched</code> is a thin forwarding shim onto the real scheduler, <code>smp</code> starts and coordinates the other CPUs, and <code>context</code> tracks what the current CPU is running.</p>
+<h2 id="how-a-process-runs-preempts-and-exits" class="kb-h">How a process runs, preempts and exits<a class="kb-anchor" href="#how-a-process-runs-preempts-and-exits" aria-label="Link to this section">#</a></h2>
+<figure class="kb-mmd"><div class="kb-mmd-in"><svg style="--w:643.4453125px" aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 643.4453125 862" height="862" class="flowchart" xmlns="http://www.w3.org/2000/svg" id="m1b45e50183"><style>#m1b45e50183{font-family:Geist,system-ui,sans-serif;font-size:14px;fill:#0a0b0d;}#m1b45e50183 .error-icon{fill:#fafbfc;}#m1b45e50183 .error-text{fill:#050403;stroke:#050403;}#m1b45e50183 .edge-thickness-normal{stroke-width:1px;}#m1b45e50183 .edge-thickness-thick{stroke-width:3.5px;}#m1b45e50183 .edge-pattern-solid{stroke-dasharray:0;}#m1b45e50183 .edge-thickness-invisible{stroke-width:0;fill:none;}#m1b45e50183 .edge-pattern-dashed{stroke-dasharray:3;}#m1b45e50183 .edge-pattern-dotted{stroke-dasharray:2;}#m1b45e50183 .marker{fill:#7a808a;stroke:#7a808a;}#m1b45e50183 .marker.cross{stroke:#7a808a;}#m1b45e50183 svg{font-family:Geist,system-ui,sans-serif;font-size:14px;}#m1b45e50183 p{margin:0;}#m1b45e50183 .label{font-family:Geist,system-ui,sans-serif;color:#0a0b0d;}#m1b45e50183 .cluster-label text{fill:#050403;}#m1b45e50183 .cluster-label span{color:#050403;}#m1b45e50183 .cluster-label span p{background-color:transparent;}#m1b45e50183 .label text,#m1b45e50183 span{fill:#0a0b0d;color:#0a0b0d;}#m1b45e50183 .node rect,#m1b45e50183 .node circle,#m1b45e50183 .node ellipse,#m1b45e50183 .node polygon,#m1b45e50183 .node path{fill:#f7f8fa;stroke:#a3a9b3;stroke-width:1px;}#m1b45e50183 .rough-node .label text,#m1b45e50183 .node .label text,#m1b45e50183 .image-shape .label,#m1b45e50183 .icon-shape .label{text-anchor:middle;}#m1b45e50183 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#m1b45e50183 .rough-node .label,#m1b45e50183 .node .label,#m1b45e50183 .image-shape .label,#m1b45e50183 .icon-shape .label{text-align:center;}#m1b45e50183 .node.clickable{cursor:pointer;}#m1b45e50183 .root .anchor path{fill:#7a808a!important;stroke-width:0;stroke:#7a808a;}#m1b45e50183 .arrowheadPath{fill:#000000;}#m1b45e50183 .edgePath .path{stroke:#7a808a;stroke-width:2.0px;}#m1b45e50183 .flowchart-link{stroke:#7a808a;fill:none;}#m1b45e50183 .edgeLabel{background-color:#ffffff;text-align:center;}#m1b45e50183 .edgeLabel p{background-color:#ffffff;}#m1b45e50183 .edgeLabel rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#m1b45e50183 .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#m1b45e50183 .cluster rect{fill:#fafbfc;stroke:#d4d8df;stroke-width:1px;}#m1b45e50183 .cluster text{fill:#050403;}#m1b45e50183 .cluster span{color:#050403;}#m1b45e50183 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Geist,system-ui,sans-serif;font-size:12px;background:#fafbfc;border:1px solid hsl(210, 0%, 88.431372549%);border-radius:2px;pointer-events:none;z-index:100;}#m1b45e50183 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#0a0b0d;}#m1b45e50183 rect.text{fill:none;stroke-width:0;}#m1b45e50183 .icon-shape,#m1b45e50183 .image-shape{background-color:#ffffff;text-align:center;}#m1b45e50183 .icon-shape p,#m1b45e50183 .image-shape p{background-color:#ffffff;padding:2px;}#m1b45e50183 .icon-shape rect,#m1b45e50183 .image-shape rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#m1b45e50183 :root{--mermaid-font-family:Geist,system-ui,sans-serif;}</style><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="m1b45e50183_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="m1b45e50183_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="m1b45e50183_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="m1b45e50183_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="m1b45e50183_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="m1b45e50183_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#m1b45e50183_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_spawn_cp_0" d="M155.445,59L155.445,63.167C155.445,67.333,155.445,75.667,155.445,83.333C155.445,91,155.445,98,155.445,101.5L155.445,105"></path><path marker-end="url(#m1b45e50183_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_cp_arq_1" d="M155.445,181L155.445,186.917C155.445,192.833,155.445,204.667,155.445,215.833C155.445,227,155.445,237.5,155.445,242.75L155.445,248"></path><path marker-end="url(#m1b45e50183_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_arq_run_2" d="M155.445,345L155.445,349.167C155.445,353.333,155.445,361.667,155.445,369.333C155.445,377,155.445,384,155.445,387.5L155.445,391"></path><path marker-end="url(#m1b45e50183_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_run_exec_3" d="M155.445,467L155.445,471.167C155.445,475.333,155.445,483.667,155.445,491.333C155.445,499,155.445,506,155.445,509.5L155.445,513"></path><path marker-end="url(#m1b45e50183_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_timer_tick_4" d="M489.188,59L489.188,63.167C489.188,67.333,489.188,75.667,489.188,83.333C489.188,91,489.188,98,489.188,101.5L489.188,105"></path><path marker-end="url(#m1b45e50183_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_tick_preempt_5" d="M489.188,181L489.188,186.917C489.188,192.833,489.188,204.667,489.188,217.583C489.188,230.5,489.188,244.5,489.188,251.5L489.188,258.5"></path><path marker-end="url(#m1b45e50183_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_fault_eay_6" d="M488.844,456.5L488.844,462.417C488.844,468.333,488.844,480.167,488.844,489.583C488.844,499,488.844,506,488.844,509.5L488.844,513"></path><path marker-end="url(#m1b45e50183_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_exec_td_7" d="M155.445,589L155.445,594.917C155.445,600.833,155.445,612.667,168.627,624.237C181.809,635.808,208.172,647.116,221.354,652.769L234.536,658.423"></path><path marker-end="url(#m1b45e50183_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_eay_td_8" d="M488.844,589L488.844,594.917C488.844,600.833,488.844,612.667,475.662,624.237C462.48,635.808,436.117,647.116,422.935,652.769L409.753,658.423"></path><path marker-end="url(#m1b45e50183_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_td_broker_9" d="M322.145,732L322.145,737.917C322.145,743.833,322.145,755.667,322.145,766.833C322.145,778,322.145,788.5,322.145,793.75L322.145,799"></path></g><g class="edgeLabels"><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g transform="translate(489.1875, 216.5)" class="edgeLabel"><g transform="translate(-35.4296875, -10.5)" class="label"><foreignObject height="21" width="70.859375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>sched::tick</p></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g transform="translate(155.4453125, 624.5)" class="edgeLabel"><g transform="translate(-36.21875, -10.5)" class="label"><foreignObject height="21" width="72.4375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>exit or fault</p></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g transform="translate(322.14453125, 767.5)" class="edgeLabel"><g transform="translate(-46.015625, -10.5)" class="label"><foreignObject height="21" width="92.03125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>release claims</p></span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(155.4453125, 33.5)" id="flowchart-spawn-798" class="node default"><rect height="51" width="235.546875" y="-25.5" x="-117.7734375" style="" class="basic label-container"></rect><g transform="translate(-87.7734375, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="175.546875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>kernel_core spawn_verified</p></span></div></foreignObject></g></g><g transform="translate(155.4453125, 145)" id="flowchart-cp-799" class="node default"><rect height="72" width="264.09375" y="-36" x="-132.046875" style="" class="basic label-container"></rect><g transform="translate(-102.046875, -21)" style="" class="label"><rect></rect><foreignObject height="42" width="204.09375"><div style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>create_process<br>process/core/table/create.rs:27</p></span></div></foreignObject></g></g><g transform="translate(155.4453125, 298.5)" id="flowchart-arq-801" class="node default"><rect height="93" width="294.890625" y="-46.5" x="-147.4453125" style="" class="basic label-container"></rect><g transform="translate(-117.4453125, -31.5)" style="" class="label"><rect></rect><foreignObject height="63" width="234.890625"><div style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>sched::add_to_run_queue<br>(shim -&gt; scheduler/dispatch/run_queue.rs:41)</p></span></div></foreignObject></g></g><g transform="translate(155.4453125, 431)" id="flowchart-run-803" class="node default"><rect height="72" width="249.890625" y="-36" x="-124.9453125" style="" class="basic label-container"></rect><g transform="translate(-94.9453125, -21)" style="" class="label"><rect></rect><foreignObject height="42" width="189.890625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>scheduler::run()<br>process/scheduler/core.rs:60</p></span></div></foreignObject></g></g><g transform="translate(155.4453125, 553)" id="flowchart-exec-805" class="node default"><rect height="72" width="292.09375" y="-36" x="-146.046875" style="" class="basic label-container"></rect><g transform="translate(-116.046875, -21)" style="" class="label"><rect></rect><foreignObject height="42" width="232.09375"><div style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>exec_process -&gt; user mode<br>process/userspace/transitions.rs:28</p></span></div></foreignObject></g></g><g transform="translate(489.1875, 33.5)" id="flowchart-timer-806" class="node default"><rect height="51" width="120.359375" y="-25.5" x="-60.1796875" style="" class="basic label-container"></rect><g transform="translate(-30.1796875, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="60.359375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>timer IRQ</p></span></div></foreignObject></g></g><g transform="translate(489.1875, 145)" id="flowchart-tick-807" class="node default"><rect height="72" width="292.515625" y="-36" x="-146.2578125" style="" class="basic label-container"></rect><g transform="translate(-116.2578125, -21)" style="" class="label"><rect></rect><foreignObject height="42" width="232.515625"><div style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>interrupts::timer::on_timer_interrupt<br>interrupts/timer/tick.rs:17</p></span></div></foreignObject></g></g><g transform="translate(489.1875, 298.5)" id="flowchart-preempt-809" class="node default"><rect height="72" width="272.59375" y="-36" x="-136.296875" style="" class="basic label-container"></rect><g transform="translate(-106.296875, -21)" style="" class="label"><rect></rect><foreignObject height="42" width="212.59375"><div style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>preemption::tick<br>scheduler/preemption/mod.rs:33</p></span></div></foreignObject></g></g><g transform="translate(488.84375, 431)" id="flowchart-fault-810" class="node default"><rect height="51" width="154.453125" y="-25.5" x="-77.2265625" style="" class="basic label-container"></rect><g transform="translate(-47.2265625, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="94.453125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>CPU exception</p></span></div></foreignObject></g></g><g transform="translate(488.84375, 553)" id="flowchart-eay-811" class="node default"><rect height="72" width="274.703125" y="-36" x="-137.3515625" style="" class="basic label-container"></rect><g transform="translate(-107.3515625, -21)" style="" class="label"><rect></rect><foreignObject height="42" width="214.703125"><div style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>exit_and_yield<br>process/exit/exit_and_yield.rs:26</p></span></div></foreignObject></g></g><g transform="translate(322.14453125, 696)" id="flowchart-td-813" class="node default"><rect height="72" width="239.375" y="-36" x="-119.6875" style="" class="basic label-container"></rect><g transform="translate(-89.6875, -21)" style="" class="label"><rect></rect><foreignObject height="42" width="179.375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>teardown<br>process/exit/teardown.rs:21</p></span></div></foreignObject></g></g><g transform="translate(322.14453125, 828.5)" id="flowchart-broker-817" class="node default"><rect height="51" width="300.265625" y="-25.5" x="-150.1328125" style="" class="basic label-container"></rect><g transform="translate(-120.1328125, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="240.265625"><div style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>hardware::broker::release_all_for_pid</p></span></div></foreignObject></g></g></g></g></g></svg></div><button class="kb-zoom" type="button" aria-label="Open the diagram full size"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></figure>
+<p>A process is created by the spawn path, made runnable through the <code>sched</code> shim, and picked up by the scheduler's dispatch loop, which enters user mode. The timer interrupt drives preemption through the same shim. When a process exits (deliberately or because an exception killed it) <code>teardown</code> runs, and it is teardown that gives back every hardware claim the process held, by calling into the <a href="/docs/kernel/internals/hardware/">hardware</a> broker.</p>
+<h2 id="process" class="kb-h">process<a class="kb-anchor" href="#process" aria-label="Link to this section">#</a></h2>
+<div class="kb-code"><div class="kb-code-bar"><span>text</span><button class="kb-copy" type="button">Copy</button></div><pre><code>src/process/
+  core/            pcb.rs (ProcessControlBlock), table/ (create), api (context_switch), isolation
+  address_space/   fork, ops, pcid, pte, tlb
+  context/         the saved CPU register context and its install
+  exit/            teardown, exit_and_yield, finalize, postmortem, reap
+  foreign/         (x86_64) the Linux-guest frames, exec, trap, signal (~55 files)
+  scheduler/       THE canonical scheduler (see below)
+  signal/          signal frames and queues
+  userspace/       the user-mode transition and its asm
+  accounting/, fd_table.rs, manager.rs, alarm.rs, caps.rs</code></pre></div>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Where</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>struct ProcessControlBlock</code></td>
+<td><code>src/process/core/pcb.rs:31</code></td>
+<td>The PCB: one process's whole state.</td>
+</tr>
+<tr>
+<td><code>create_process</code></td>
+<td><code>src/process/core/table/create.rs:27</code></td>
+<td>Allocate a new process in the table.</td>
+</tr>
+<tr>
+<td><code>context_switch</code></td>
+<td><code>src/process/core/api.rs:54</code></td>
+<td>Switch the CPU to a given pid.</td>
+</tr>
+<tr>
+<td><code>teardown</code></td>
+<td><code>src/process/exit/teardown.rs:21</code></td>
+<td>Tear a process down; releases its hardware claims at <code>:48-51</code>.</td>
+</tr>
+<tr>
+<td><code>exit_and_yield</code></td>
+<td><code>src/process/exit/exit_and_yield.rs:26</code></td>
+<td>Exit the current process and reschedule; never returns.</td>
+</tr>
+<tr>
+<td><code>exec_process</code></td>
+<td><code>src/process/userspace/transitions.rs:28</code></td>
+<td>Enter user mode for a process image.</td>
+</tr>
+<tr>
+<td><code>struct ForeignFrame</code></td>
+<td><code>src/process/foreign/frame.rs:36</code></td>
+<td>A parked Linux-guest register frame.</td>
+</tr>
+<tr>
+<td><code>is_foreign</code></td>
+<td><code>src/process/foreign/registry.rs:41</code></td>
+<td>Whether a pid is a Linux guest.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="the-canonical-scheduler" class="kb-h">The canonical scheduler<a class="kb-anchor" href="#the-canonical-scheduler" aria-label="Link to this section">#</a></h3>
+<p><code>src/process/scheduler/</code> is the real scheduler: the dispatcher loop, the pid run queue, the realtime and deadline tiers, preemption and time-slicing, and the policy/affinity registry the syscall layer uses.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Where</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>run</code></td>
+<td><code>src/process/scheduler/core.rs:60</code></td>
+<td>The main dispatcher loop; never returns.</td>
+</tr>
+<tr>
+<td><code>enter</code></td>
+<td><code>src/process/scheduler/core.rs:97</code></td>
+<td>Enter the scheduler.</td>
+</tr>
+<tr>
+<td><code>init</code></td>
+<td><code>src/process/scheduler/core.rs:39</code></td>
+<td>Initialize scheduler state.</td>
+</tr>
+<tr>
+<td><code>add_to_run_queue</code></td>
+<td><code>src/process/scheduler/dispatch/run_queue.rs:41</code></td>
+<td>Make a pid runnable.</td>
+</tr>
+<tr>
+<td><code>sleep_until</code></td>
+<td><code>src/process/scheduler/dispatch/sleep.rs:19</code></td>
+<td>Sleep a pid until a wake time.</td>
+</tr>
+<tr>
+<td><code>tick</code> / <code>yield_now</code></td>
+<td><code>src/process/scheduler/preemption/mod.rs:33</code> / <code>:35</code></td>
+<td>The preemption tick and voluntary yield.</td>
+</tr>
+<tr>
+<td><code>struct RunQueue</code></td>
+<td><code>src/process/scheduler/runqueue/types.rs:20</code></td>
+<td>The run queue itself.</td>
+</tr>
+<tr>
+<td><code>set_policy</code> / <code>set_affinity</code></td>
+<td><code>src/process/scheduler/policy.rs:47</code> / <code>:122</code></td>
+<td>Back <code>sched_setscheduler</code> and affinity.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sched" class="kb-h">sched<a class="kb-anchor" href="#sched" aria-label="Link to this section">#</a></h2>
+<p><code>src/sched/</code> is <strong>a forwarding shim only</strong>: frozen, no new code (<code>src/sched/mod.rs:17-22</code> names it the Phase-1 kill list and points at <code>src/process/scheduler</code> as the canonical authority). Every item in it is a <code>pub use crate::process::scheduler::…</code> re-export. Despite that, <code>crate::sched::*</code> is the path the rest of the kernel actually calls: <code>crate::sched::tick()</code>, <code>add_to_run_queue</code>, <code>yield_now</code>, <code>wake_process</code>: so external callers go through <code>sched</code>, which forwards into <code>process::scheduler</code>. When reading the tree, treat <code>sched</code> as the public name and <code>process::scheduler</code> as the implementation.</p>
+<h2 id="smp" class="kb-h">smp<a class="kb-anchor" href="#smp" aria-label="Link to this section">#</a></h2>
+<p><code>src/smp/</code> brings up and coordinates the other CPUs: boot-CPU init, application-processor (AP) bring-up, per-CPU data, inter-processor interrupts, topology, TLB-shootdown service, and preemption signalling.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Where</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>init_bsp</code></td>
+<td><code>src/smp/init/bsp.rs:24</code></td>
+<td>Boot-CPU SMP init.</td>
+</tr>
+<tr>
+<td><code>start_aps</code></td>
+<td><code>src/smp/init/start.rs:31</code></td>
+<td>Bring every application processor online.</td>
+</tr>
+<tr>
+<td><code>ap_entry</code></td>
+<td><code>src/smp/ap/entry.rs:25</code></td>
+<td>The AP trampoline entry point.</td>
+</tr>
+<tr>
+<td><code>current_cpu</code> / <code>is_bsp</code></td>
+<td><code>src/smp/cpu.rs:30</code> / <code>:43</code></td>
+<td>The current CPU descriptor; whether it is the boot CPU.</td>
+</tr>
+<tr>
+<td><code>call_on_cpu</code> / <code>call_on_all</code></td>
+<td><code>src/smp/ipi/operations.rs:46</code> / <code>:75</code></td>
+<td>Targeted and broadcast IPIs.</td>
+</tr>
+<tr>
+<td><code>install_ipi_gates</code></td>
+<td><code>src/smp/mod.rs:53</code></td>
+<td>Install the IPI vectors into the IDT.</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>init_bsp</code> is called from the core-services init stage and <code>start_aps</code> from <code>start_secondary.rs</code>. <code>smp</code> injects its IPI vectors <strong>into</strong> <a href="/docs/kernel/internals/interrupts/">interrupts</a> (<code>src/interrupts/idt/table.rs:44</code>), and <code>src/smp/preempt.rs:42</code> calls back into the scheduler.</p>
+<h2 id="context" class="kb-h">context<a class="kb-anchor" href="#context" aria-label="Link to this section">#</a></h2>
+<p><code>src/context/</code> is a small current-execution-context tracker: whether the CPU is in the kernel or running a specific process (its pid, capability word and page table), and the capability checks that reads. It is distinct from <code>src/process/context/</code>, which holds the saved register state.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Where</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>enum ExecutionContext</code></td>
+<td><code>src/context/types.rs:58</code></td>
+<td>Kernel vs a specific process.</td>
+</tr>
+<tr>
+<td><code>get_current_context</code></td>
+<td><code>src/context/current.rs:78</code></td>
+<td>Read the current execution context.</td>
+</tr>
+<tr>
+<td><code>set_process_context</code></td>
+<td><code>src/context/current.rs:106</code></td>
+<td>Set pid + capabilities + page table on a switch.</td>
+</tr>
+<tr>
+<td><code>require_capability</code></td>
+<td><code>src/context/capability.rs:38</code></td>
+<td>Require a capability or return a <code>ContextError</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="wiring" class="kb-h">Wiring<a class="kb-anchor" href="#wiring" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>process</strong> is reached from <a href="/docs/kernel/internals/kernel-core/">kernel_core</a> spawn, from <a href="/docs/kernel/internals/interrupts/">interrupts</a> exception handlers (which call <code>exit_and_yield</code> to kill a faulting process), and from the <a href="/docs/kernel/internals/syscall/">syscall</a> layer; it calls out to the <a href="/docs/kernel/internals/hardware/">hardware</a> broker (claim release), <a href="#context">context</a> and the paging layer in <a href="/docs/kernel/internals/memory/">memory</a>.</li>
+<li><strong>scheduler</strong> is reached almost entirely through the <code>sched</code> shim; the timer path in <a href="/docs/kernel/internals/interrupts/">interrupts</a> is its main driver.</li>
+<li><strong>smp</strong> is called from <a href="/docs/kernel/internals/kernel-core/">kernel_core</a> init, installs gates into <a href="/docs/kernel/internals/interrupts/">interrupts</a>, and calls the scheduler to preempt.</li>
+</ul>
+<h2 id="see-also" class="kb-h">See also<a class="kb-anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="/docs/kernel/kernel/scheduler-and-smp/">Scheduler and SMP</a> and <a href="/docs/kernel/kernel/processes-and-spawn/">Processes and capsule spawn</a>: the behavior side.</li>
+<li><a href="/docs/kernel/internals/interrupts/">interrupts</a>: the timer tick that preempts and the exceptions that kill.</li>
+<li><a href="/docs/kernel/internals/hardware/">hardware</a>: the broker teardown reaches to release claims.</li>
+<li><a href="/docs/kernel/userland/linux-personality/">Linux personality</a>: what the <code>foreign/</code> guests are.</li>
+</ul>
+    </div>
+    <nav class="kb-pager" aria-label="Previous and next page"><a class="kb-pg prev" href="/docs/kernel/internals/kernel-core/" rel="prev"><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Previous</small><b>kernel_core</b></a><a class="kb-pg next" href="/docs/kernel/internals/interrupts/" rel="next"><small>Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small><b>interrupts</b></a></nav>
+    <footer class="kb-foot">
+      <p>Documentation for NØNOS 0.9.3.5. Rendered from <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/internals/process.md" target="_blank" rel="noopener">docs/internals/process.md</a> in NON-OS/microkernel at commit
+      <code>637b04b</code>, 2026-11-08. Where a page and the code disagree, the code is what runs.</p>
+    </footer>
+  </article>
+  <aside class="kb-toc" aria-label="On this page"><div class="kb-toc-in"><p>On this page</p><ol><li class="l2"><a href="#how-a-process-runs-preempts-and-exits">How a process runs, preempts and exits</a></li><li class="l2"><a href="#process">process</a></li><li class="l3"><a href="#the-canonical-scheduler">The canonical scheduler</a></li><li class="l2"><a href="#sched">sched</a></li><li class="l2"><a href="#smp">smp</a></li><li class="l2"><a href="#context">context</a></li><li class="l2"><a href="#wiring">Wiring</a></li><li class="l2"><a href="#see-also">See also</a></li></ol><div class="kb-toc-acts"><a href="https://github.com/NON-OS/microkernel/edit/main/docs/internals/process.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a><a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Back to top</a></div></div></aside>
+</main>
+</div>
+<div class="kb-search" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="kb-search-box">
+    <label class="kb-search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" placeholder="Search every page" autocomplete="off" spellcheck="false" aria-label="Search every page"><kbd>esc</kbd></label>
+    <div class="kb-results" role="listbox"></div>
+    <p class="kb-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></p>
+  </div>
+</div>
+<div class="kb-lightbox" hidden><button class="kb-icon kb-lb-close" type="button" aria-label="Close">×</button><div class="kb-lb-in"></div></div>
+</body>
+</html>

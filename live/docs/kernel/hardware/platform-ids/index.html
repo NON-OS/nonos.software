@@ -1,0 +1,1136 @@
+<!doctype html>
+<html lang="en" data-v="202610102033">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Platform controller ids · NØNOS documentation</title>
+<meta name="description" content="The xHCI, HD Audio, SATA, I2C, SMBus, VMD and ACP functions of every Intel platform from the 300-series PCH to Arrow and Lunar Lake, and every AMD platform from Raven Ridge to Strix Point, with the source of each id.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/img/favicon.svg?v=202610102033" type="image/svg+xml">
+<link rel="canonical" href="https://nonos.software/docs/kernel/hardware/platform-ids/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NØNOS">
+<meta property="og:title" content="Platform controller ids">
+<meta property="og:description" content="The xHCI, HD Audio, SATA, I2C, SMBus, VMD and ACP functions of every Intel platform from the 300-series PCH to Arrow and Lunar Lake, and every AMD platform from Raven Ridge to Strix Point, with the source of each id.">
+<meta property="og:url" content="https://nonos.software/docs/kernel/hardware/platform-ids/">
+<meta property="og:image" content="https://nonos.software/assets/art/nonos-racks-og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/GeistVariable.woff2?v=202610102033" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/kdocs.css?v=202610102033">
+<script type="module" src="/js/app/kdocs.js?v=202610102033"></script>
+</head>
+<body class="kb">
+<a class="kb-skip" href="#kb-content">Skip to the page</a>
+<div class="kb-progress" aria-hidden="true"><i></i></div>
+<header class="kb-top">
+  <button class="kb-icon kb-menu" type="button" aria-label="Open the contents" aria-controls="kb-nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="kb-brand" href="/" aria-label="NØNOS home"><svg class="kb-mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></a>
+  <span class="kb-slash" aria-hidden="true">/</span>
+  <a class="kb-set" href="/docs/">Documentation</a>
+  <nav class="kb-sets" aria-label="Documentation sets">
+    <a href="/docs/" class="on">Kernel</a>
+    <a href="/docs/zkolang/">zKølang</a>
+    <a href="/papers/">Papers</a>
+  </nav>
+  <button class="kb-find" type="button" aria-label="Search the documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Search the docs</span><kbd>⌘K</kbd></button>
+  <a class="kb-icon kb-gh" href="https://github.com/NON-OS/microkernel/tree/main/docs" target="_blank" rel="noopener" aria-label="The documentation on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+  <a class="kb-get" href="/download/">Get 0.9.3.5</a>
+</header>
+<div class="kb-shell">
+  <aside class="kb-nav" id="kb-nav" aria-label="Every page">
+    <div class="kb-nav-in">
+      <a class="kb-home" href="/docs/">Where to start</a>
+      <section class="kb-group"><h2>Start here</h2><ul><li><a href="/docs/kernel/readme-where-to-start/">Where to start</a></li><li><a href="/docs/kernel/readme-a-security-reviewer/">A security reviewer</a></li><li><a href="/docs/kernel/readme-what-nonos-is/">What NONOS is</a></li><li><a href="/docs/kernel/readme-using-nonos/">Using NONOS</a></li><li><a href="/docs/kernel/readme-kernel/">Kernel</a></li><li><a href="/docs/kernel/readme-drivers/">Drivers</a></li><li><a href="/docs/kernel/readme-userland/">Userland</a></li><li><a href="/docs/kernel/readme-architectures/">Architectures</a></li></ul></section>
+      <section class="kb-group"><h2>What NONOS is</h2><ul><li><a href="/docs/kernel/overview/">The NONOS overview</a></li><li><a href="/docs/kernel/overview/glossary/">Glossary</a></li><li><a href="/docs/kernel/overview/mission/">Mission</a></li><li><a href="/docs/kernel/overview/architecture/">Architecture</a></li><li><a href="/docs/kernel/overview/design-principles/">Design principles</a></li><li><a href="/docs/kernel/overview/threat-model/">Threat model</a></li><li><a href="/docs/kernel/overview/faq/">FAQ</a></li><li><a href="/docs/kernel/overview/proving-the-kernel/">Proving the NØNOS kernel core in Lean</a></li><li><a href="/docs/kernel/overview/decisions/">Design decisions</a></li><li><a href="/docs/kernel/overview/diagrams/">Diagrams</a></li></ul></section>
+      <section class="kb-group"><h2>Install</h2><ul><li><a href="/docs/kernel/install/">Installing NONOS</a></li><li><a href="/docs/kernel/install/requirements/">Requirements</a></li><li><a href="/docs/kernel/install/get-an-image/">Get an image</a></li><li><a href="/docs/kernel/install/usb-stick/">Write a USB stick</a></li><li><a href="/docs/kernel/install/boot-modes/">Boot modes</a></li><li><a href="/docs/kernel/install/first-boot/">First boot</a></li><li><a href="/docs/kernel/install/install-to-disk/">Install to disk</a></li><li><a href="/docs/kernel/install/troubleshooting/">Troubleshooting</a></li><li><a href="/docs/kernel/install/update/">Update</a></li><li><a href="/docs/kernel/install/recovery/">Recovery</a></li></ul></section>
+      <section class="kb-group"><h2>Using NONOS</h2><ul><li><a href="/docs/kernel/using/">Using NONOS</a></li><li><a href="/docs/kernel/using/privacy-network/">Privacy networks</a></li><li><a href="/docs/kernel/using/wifi-and-networking/">Wi-Fi and networking</a></li><li><a href="/docs/kernel/using/desktop/">The desktop</a></li><li><a href="/docs/kernel/using/files/">Files</a></li><li><a href="/docs/kernel/using/apps/">Everyday apps</a></li><li><a href="/docs/kernel/using/settings/">Settings</a></li><li><a href="/docs/kernel/using/browser/">The Browser</a></li><li><a href="/docs/kernel/using/terminal/">Terminal</a></li><li><a href="/docs/kernel/using/command-line-tools/">Command-line tools</a></li><li><a href="/docs/kernel/using/linux-programs/">Linux programs</a></li><li><a href="/docs/kernel/using/local-ai/">Local model</a></li><li><a href="/docs/kernel/using/wallet/">Wallet</a></li><li><a href="/docs/kernel/using/marketplace/">Marketplace</a></li><li><a href="/docs/kernel/using/audio/">Sound and media</a></li><li><a href="/docs/kernel/using/keyboard-layouts/">Keyboard layouts</a></li><li><a href="/docs/kernel/using/audit/">The exposure map</a></li><li><a href="/docs/kernel/using/linux-box/">Run a program in a box</a></li><li><a href="/docs/kernel/using/privacy-apps/">Privacy apps</a></li><li><a href="/docs/kernel/using/monero/">Monero wallet</a></li><li><a href="/docs/kernel/using/simplex/">SimpleX Chat</a></li><li><a href="/docs/kernel/using/darkfi/">DarkFi</a></li></ul></section>
+      <section class="kb-group"><h2>Hardware</h2><ul><li><a href="/docs/kernel/hardware/matrix/">Hardware support matrix</a></li><li><a href="/docs/kernel/hardware/report/">Reporting a machine</a></li><li><a href="/docs/kernel/hardware/coverage/">Hardware coverage map</a></li><li><a href="/docs/kernel/hardware/real-hardware-kit/">The real-hardware kit</a></li><li><a href="/docs/kernel/hardware/mainstream/">Mainstream hardware</a></li><li><a href="/docs/kernel/hardware/real-hardware-checklist/">The real-hardware checklist</a></li><li><a href="/docs/kernel/hardware/gpu/">GPUs: what NONOS drives today, and what comes next</a></li><li><a href="/docs/kernel/hardware/coverage-storage/">Coverage: Storage</a></li><li><a href="/docs/kernel/hardware/coverage-net/">Coverage: Wired Ethernet</a></li><li><a href="/docs/kernel/hardware/coverage-gpu/">Coverage: Graphics</a></li><li><a href="/docs/kernel/hardware/coverage-platform/">Coverage: Platform and IOMMU</a></li><li><a href="/docs/kernel/hardware/bring-up/">Bring-up plans</a></li><li><a href="/docs/kernel/hardware/booted/">Hardware support by class, and the gaps in order (2026-10-24)</a></li><li><a href="/docs/kernel/hardware/coverage-wifi/">Coverage: Wi-Fi</a></li><li><a href="/docs/kernel/hardware/coverage-usb/">Coverage: USB</a></li><li><a href="/docs/kernel/hardware/coverage-audio/">Coverage: Audio</a></li><li><a href="/docs/kernel/hardware/coverage-input/">Coverage: Input, EC and battery</a></li><li><a href="/docs/kernel/hardware/platform-ids/" aria-current="page">Platform controller ids</a></li><li><a href="/docs/kernel/hardware/procedure-gop/">Procedure: the firmware framebuffer (GOP) on a real machine</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel</h2><ul><li><a href="/docs/kernel/kernel/">The kernel</a></li><li><a href="/docs/kernel/kernel/boot-handoff/">Boot handoff</a></li><li><a href="/docs/kernel/kernel/memory-and-paging/">Memory and paging</a></li><li><a href="/docs/kernel/kernel/scheduler-and-smp/">Scheduler and SMP</a></li><li><a href="/docs/kernel/kernel/syscalls/">System calls</a></li><li><a href="/docs/kernel/kernel/capabilities/">Capabilities</a></li><li><a href="/docs/kernel/kernel/ipc/">IPC</a></li><li><a href="/docs/kernel/kernel/processes-and-spawn/">Processes and capsule spawn</a></li><li><a href="/docs/kernel/kernel/iommu/">IOMMU</a></li><li><a href="/docs/kernel/kernel/hardware-broker/">The hardware broker</a></li><li><a href="/docs/kernel/kernel/frame-allocator/">Frame allocator</a></li><li><a href="/docs/kernel/kernel/futex/">Futex</a></li><li><a href="/docs/kernel/kernel/timers/">Timers and clocks</a></li><li><a href="/docs/kernel/kernel/logging/">Kernel logging</a></li><li><a href="/docs/kernel/kernel/panic-and-boot-stop/">Panic and boot stop</a></li><li><a href="/docs/kernel/kernel/pci-and-acpi/">PCI and ACPI</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel internals</h2><ul><li><a href="/docs/kernel/internals/">Kernel internals: the source map</a></li><li><a href="/docs/kernel/internals/crypto/">crypto</a></li><li><a href="/docs/kernel/internals/security/">security</a></li><li><a href="/docs/kernel/internals/capabilities/">capabilities</a></li><li><a href="/docs/kernel/internals/fs/">fs</a></li><li><a href="/docs/kernel/internals/ipc/">ipc</a></li><li><a href="/docs/kernel/internals/arch/">arch</a></li><li><a href="/docs/kernel/internals/hardware/">hardware, bus and drivers</a></li><li><a href="/docs/kernel/internals/memory/">memory</a></li><li><a href="/docs/kernel/internals/boot/">boot and entry</a></li><li><a href="/docs/kernel/internals/kernel-core/">kernel_core</a></li><li><a href="/docs/kernel/internals/process/">process, sched, smp and context</a></li><li><a href="/docs/kernel/internals/interrupts/">interrupts</a></li><li><a href="/docs/kernel/internals/syscall/">syscall and usercopy</a></li><li><a href="/docs/kernel/internals/elf/">elf</a></li><li><a href="/docs/kernel/internals/services/">services</a></li><li><a href="/docs/kernel/internals/userspace/">userspace</a></li><li><a href="/docs/kernel/internals/support/">sys, time and log</a></li></ul></section>
+      <section class="kb-group"><h2>Security</h2><ul><li><a href="/docs/kernel/security/">Security</a></li><li><a href="/docs/kernel/security/protections-and-limits/">Protections and limits</a></li><li><a href="/docs/kernel/security/boot-chain-and-signatures/">Boot chain and signatures</a></li><li><a href="/docs/kernel/security/stark-attestation/">STARK attestation</a></li><li><a href="/docs/kernel/security/rollback-protection/">Rollback protection</a></li><li><a href="/docs/kernel/security/measured-boot-and-tpm/">Measured boot and the TPM</a></li><li><a href="/docs/kernel/security/capsule-isolation/">Capsule isolation</a></li><li><a href="/docs/kernel/security/device-secrets-and-keys/">Device secrets and keys</a></li><li><a href="/docs/kernel/security/randomness-and-cryptography/">Randomness and cryptography</a></li><li><a href="/docs/kernel/security/tls-and-certificates/">TLS and certificate trust</a></li><li><a href="/docs/kernel/security/anonymity-transports/">How the Nym and Anyone transports are built</a></li><li><a href="/docs/kernel/security/checking-the-claims/">Checking the security claims yourself</a></li><li><a href="/docs/kernel/security/reporting-a-vulnerability/">Reporting a vulnerability</a></li><li><a href="/docs/kernel/security/privacy-guarantees/">Privacy guarantees</a></li><li><a href="/docs/kernel/security/checking-the-claims-attestation-proofs/">Attestation proofs verify, and altered ones are refused</a></li><li><a href="/docs/kernel/security/privacy/">Privacy: every way off the machine</a></li><li><a href="/docs/kernel/security/service-names/">Service names</a></li><li><a href="/docs/kernel/security/audits/drivers/">Driver audit, 2026-10-11</a></li></ul></section>
+      <section class="kb-group"><h2>nsh: the attested shell</h2><ul><li><a href="/docs/kernel/nsh/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire/">nsh/1 wire format</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire-session/">nsh/1 session frames</a></li><li><a href="/docs/kernel/nsh/nsh-v1-attest/">nsh/1 host attestation</a></li><li><a href="/docs/kernel/nsh/nonosatt-v5/">NONOSATT version 5</a></li><li><a href="/docs/kernel/nsh/nsh-v1-roles/">nsh/1 roles and grants</a></li><li><a href="/docs/kernel/nsh/nsh-v1-record/">nsh/1 session record</a></li><li><a href="/docs/kernel/nsh/nsh-v1-refusals/">nsh/1 refusals</a></li><li><a href="/docs/kernel/nsh/nsh-server-runbook/">nsh in the server profile: the runbook</a></li><li><a href="/docs/kernel/nsh/nsh-front-devkit/">nsh.front / nsh.attest: the in-guest nsh/1 host</a></li><li><a href="/docs/kernel/nsh/nsh-vps-runbook/">nsh on a NØNOS guest: the runbook</a></li></ul></section>
+      <section class="kb-group"><h2>Drivers</h2><ul><li><a href="/docs/kernel/drivers/">Drivers</a></li><li><a href="/docs/kernel/drivers/storage/">Storage drivers</a></li><li><a href="/docs/kernel/drivers/broker-api/">Broker API</a></li><li><a href="/docs/kernel/drivers/writing-a-driver/">Writing a driver</a></li><li><a href="/docs/kernel/drivers/platform/">Platform</a></li><li><a href="/docs/kernel/drivers/display/">Display</a></li><li><a href="/docs/kernel/drivers/audio/">Audio: Intel HD Audio</a></li><li><a href="/docs/kernel/drivers/input/">Input drivers</a></li><li><a href="/docs/kernel/drivers/usb/">USB and the xHCI host controller</a></li><li><a href="/docs/kernel/drivers/wifi/">Wi-Fi drivers</a></li><li><a href="/docs/kernel/drivers/ethernet/">Ethernet drivers</a></li></ul></section>
+      <section class="kb-group"><h2>Userland</h2><ul><li><a href="/docs/kernel/userland/">Userland</a></li><li><a href="/docs/kernel/userland/manifests-and-capabilities/">Manifests and capabilities</a></li><li><a href="/docs/kernel/userland/libc/">libc and the Rust runtimes</a></li><li><a href="/docs/kernel/userland/writing-an-app/">Writing an app</a></li><li><a href="/docs/kernel/userland/shipping-an-app/">Shipping an app</a></li><li><a href="/docs/kernel/userland/signing-and-publisher-keys/">Signing and publisher keys</a></li><li><a href="/docs/kernel/userland/ipc-services/">IPC services</a></li><li><a href="/docs/kernel/userland/prove-job/">The prover job</a></li><li><a href="/docs/kernel/userland/linux-personality/">The Linux personality</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue/">The marketplace catalogue</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue-authentication/">Catalogue authentication</a></li></ul></section>
+      <section class="kb-group"><h2>ABI</h2><ul><li><a href="/docs/kernel/abi/">The ABI</a></li><li><a href="/docs/kernel/abi/capabilities/">Capabilities ABI</a></li><li><a href="/docs/kernel/abi/broker/">Broker</a></li><li><a href="/docs/kernel/abi/syscalls/">Syscalls</a></li><li><a href="/docs/kernel/abi/errors/">Errors</a></li><li><a href="/docs/kernel/abi/ipc/">IPC</a></li><li><a href="/docs/kernel/abi/driver_broker_abi/">Driver Broker ABI</a></li></ul></section>
+      <section class="kb-group"><h2>AgentProof</h2><ul><li><a href="/docs/kernel/agentproof/policy-format/">AgentProof box policies: the nonos-box 1 file</a></li><li><a href="/docs/kernel/agentproof/receipt/">AgentProof receipt v0: the format and the offline verifier</a></li><li><a href="/docs/kernel/agentproof/quickstart/">AgentProof quickstart: run an agent in a box and read what it tried</a></li><li><a href="/docs/kernel/agentproof/gauntlet/">The AgentProof Gauntlet: run an agent in a box on every change</a></li><li><a href="/docs/kernel/agentproof/receipt-verify/">The AgentProof receipt verifier</a></li></ul></section>
+      <section class="kb-group"><h2>Marketplace</h2><ul><li><a href="/docs/kernel/market/app-images/">App images: building and re-pinning one</a></li><li><a href="/docs/kernel/market/catalogue-boot-plan/">05: the boot plan for the 17 catalogue apps (0.9.3)</a></li></ul></section>
+      <section class="kb-group"><h2>Build</h2><ul><li><a href="/docs/kernel/build/">Build NONOS</a></li><li><a href="/docs/kernel/build/profiles/">Profiles</a></li><li><a href="/docs/kernel/build/reproducible-builds/">Reproducible builds</a></li><li><a href="/docs/kernel/build/sbom/">SBOM</a></li><li><a href="/docs/kernel/build/toolchain/">Toolchain</a></li><li><a href="/docs/kernel/build/host-tools/">Host tools</a></li><li><a href="/docs/kernel/build/ci/">CI</a></li><li><a href="/docs/kernel/build/nix-flake/">The Nix flake</a></li><li><a href="/docs/kernel/build/make-targets/">Make targets</a></li><li><a href="/docs/kernel/build/seal/">The seal</a></li><li><a href="/docs/kernel/build/reproduce-the-proofs/">Reproduce the proofs</a></li><li><a href="/docs/kernel/build/dev-mirror/">The development mirror</a></li><li><a href="/docs/kernel/build/feature-inventory/">Features: what the default image carries, and what it does not</a></li></ul></section>
+      <section class="kb-group"><h2>Release notes</h2><ul><li><a href="/docs/kernel/release/0.9.3/">NONOS 0.9.3 release notes</a></li><li><a href="/docs/kernel/release/0.9.2/">NONOS 0.9.2 release notes</a></li><li><a href="/docs/kernel/release/0.9.3.5/">NØNOS 0.9.3.5 (development state, BETA)</a></li><li><a href="/docs/kernel/release/nonos-harden/">nonos-harden: one GO or NO-GO before an image touches a machine</a></li></ul></section>
+      <section class="kb-group"><h2>Contributing</h2><ul><li><a href="/docs/kernel/contributing/">Contributing to NONOS</a></li><li><a href="/docs/kernel/contributing/tests-and-proofs/">Tests and proofs</a></li><li><a href="/docs/kernel/contributing/code-style/">Code style</a></li><li><a href="/docs/kernel/contributing/commits/">Commits</a></li><li><a href="/docs/kernel/contributing/review/">Review</a></li><li><a href="/docs/kernel/contributing/code-style-ui-copy/">Code style: UI copy</a></li></ul></section>
+      <section class="kb-group"><h2>Architectures</h2><ul><li><a href="/docs/kernel/architectures/">Architectures</a></li><li><a href="/docs/kernel/architectures/x86_64/">x86_64</a></li><li><a href="/docs/kernel/architectures/aarch64/">aarch64</a></li><li><a href="/docs/kernel/architectures/riscv64/">riscv64</a></li><li><a href="/docs/kernel/architectures/platform-state/">Platform state: CPU architectures, many cores, GPU</a></li></ul></section>
+    </div>
+  </aside>
+  <div class="kb-scrim" aria-hidden="true"></div>
+  <main class="kb-main" id="kb-content">
+  <article class="kb-article" id="top">
+    <nav class="kb-crumbs" aria-label="Where this page is"><a href="/docs/">Documentation</a><i>/</i><span>Hardware</span></nav>
+    <h1 class="kb-title">Platform controller ids</h1>
+    <p class="kb-lede">The xHCI, HD Audio, SATA, I2C, SMBus, VMD and ACP functions of every Intel platform from the 300-series PCH to Arrow and Lunar Lake, and every AMD platform from Raven Ridge to Strix Point, with the source of each id.</p>
+    <div class="kb-meta">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>12 min read</span>
+      <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/hardware/platform-ids.md" target="_blank" rel="noopener" title="The page as committed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M2 12h6.5M15.5 12H22"/></svg>637b04b</a>
+      <a href="https://github.com/NON-OS/microkernel/edit/main/docs/hardware/platform-ids.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a>
+    </div>
+    <details class="kb-toc-m"><summary>On this page</summary><ol><li class="l2"><a href="#what-nonos-claims">What NONOS claims</a></li><li class="l2"><a href="#how-to-read-this">How to read this</a></li><li class="l2"><a href="#intel">Intel</a></li><li class="l3"><a href="#xhci-pch-or-soc-standalone-and-tcss--thunderbolt-4--usb4">xHCI (PCH or SoC standalone, and TCSS / Thunderbolt 4 / USB4)</a></li><li class="l3"><a href="#hd-audio-same-id-whether-hda-or-sof-dsp-state-is-in-the-class-code">HD Audio (same id whether HDA or SOF; DSP state is in the class code)</a></li><li class="l3"><a href="#sata-ahci">SATA AHCI</a></li><li class="l3"><a href="#i2c-intel-lpss-designware-bound-by-intel-lpss-pci">I2C (Intel LPSS DesignWare, bound by intel-lpss-pci)</a></li><li class="l3"><a href="#smbus-i2c-i801">SMBus (i2c-i801)</a></li><li class="l3"><a href="#vmd-intel-volume-management-device-bound-by-vmd">VMD (Intel Volume Management Device, bound by vmd)</a></li><li class="l2"><a href="#amd">AMD</a></li><li class="l3"><a href="#xhci">xHCI</a></li><li class="l3"><a href="#hd-audio-plain-hda-amd-has-no-dsp-mode-hda">HD Audio (plain HDA; AMD has no DSP-mode HDA)</a></li><li class="l3"><a href="#acp-audio-co-processor-102215e2-told-apart-by-pci-revision">ACP (Audio Co-Processor): 1022:15e2, told apart by PCI revision</a></li><li class="l3"><a href="#sata-smbus-i2c-vmd-on-amd">SATA, SMBus, I2C, VMD on AMD</a></li></ol></details>
+    <div class="kb-prose">
+<p>The xHCI, HD Audio, SATA, I2C, SMBus, VMD and ACP functions of every Intel platform from the 300-series PCH to Arrow and Lunar Lake, and every AMD platform from Raven Ridge to Strix Point, with the source of each id. What NONOS does with them is in <a href="/docs/kernel/hardware/mainstream/">Mainstream hardware</a>. Gathered for NØNOS. All sources were fetched on 2026-10-27. Linux sources are <code>torvalds/linux</code> master as of that date. pci.ids is version 2026.10.27.</p>
+<h2 id="what-nonos-claims" class="kb-h">What NONOS claims<a class="kb-anchor" href="#what-nonos-claims" aria-label="Link to this section">#</a></h2>
+<p>Checked against the drivers on 27 October 2026, by how each matches:</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>How NONOS matches it</th>
+<th>Every platform below claimed?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>xHCI (PCH, SoC, AMD FCH and PROM21, Thunderbolt/USB4 TCSS)</td>
+<td>class 0c/03/30, any vendor (<code>capsule_driver_xhci</code>, broker scope)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>HD Audio</td>
+<td>class 04/03 from any vendor, 04/01 from Intel (<code>capsule_driver_hda</code>)</td>
+<td>Yes for the codec path. Intel 04/03/80 is claimed as 04/03; a DSP-only machine's microphones need SOF, which NONOS does not have</td>
+</tr>
+<tr>
+<td>SATA AHCI</td>
+<td>class 01/06, any vendor (<code>capsule_driver_ahci</code>)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>NVMe</td>
+<td>class 01/08/02, any vendor (<code>capsule_driver_nvme</code>)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Intel LPSS I2C</td>
+<td>id table with each family's clock (<code>capsule_driver_i2c_pci</code>, <code>src/hardware/inventory/i2c_host.rs</code>)</td>
+<td>Yes, Cannon Lake to Lunar Lake since 27 October 2026; others through the unlisted gate</td>
+</tr>
+<tr>
+<td>AMD DesignWare I2C</td>
+<td>ACPI AMDI0010</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>SMBus</td>
+<td>Intel class 0c/05 with an I/O BAR (<code>capsule_driver_smbus</code>)</td>
+<td>Intel yes; AMD FCH 1022:790b no</td>
+</tr>
+<tr>
+<td>Intel VMD</td>
+<td>kernel id table, Linux's <code>vmd</code> ids (<code>src/drivers/pci/vmd/domain/ids.rs</code>)</td>
+<td>Yes, but for 28c1; never run on a VMD machine</td>
+</tr>
+<tr>
+<td>AMD ACP</td>
+<td>none</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Intel Touch Host Controller (Lunar Lake a848/a84a)</td>
+<td>none</td>
+<td>No</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="how-to-read-this" class="kb-h">How to read this<a class="kb-anchor" href="#how-to-read-this" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>What a source proves.</strong> When a cell cites a Linux driver, that driver's id table or its comments name the id and the platform. When a cell cites only <a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a>, the id exists and has that name in the community database, but no driver table ties it to a platform. Where the name in pci.ids and the name in Linux disagree, the row says so.</li>
+<li><strong>UNVERIFIED</strong> marks any id or platform mapping could not be confirmed in a primary source.</li>
+<li><strong>Class codes</strong> are base/sub/prog-if:
+<ul>
+<li>xHCI is <code>0c/03/30</code>.</li>
+<li>AHCI is <code>01/06/01</code>.</li>
+<li>VMD is <code>01/04/00</code> (RAID). Linux-hardware files 9a0b/467f/a77f under "Storage/raid" in <a href="https://github.com/linuxhw/DevicePopulation" class="ext" target="_blank" rel="noopener">DevicePopulation</a>.</li>
+<li>Intel LPSS I2C is <code>0c/80/00</code>. Linux-hardware files a0e8/51e8 under "Serial bus controller".</li>
+<li>SMBus is <code>0c/05/00</code>.</li>
+<li>AMD ACP is <code>04/80/00</code>. Linux-hardware files 1022:15e2 under "Multimedia controller".</li>
+<li>None of the drivers below match on the I2C, VMD or ACP class codes, so those three are UNVERIFIED as exact prog-if values.</li>
+</ul></li>
+<li><strong>Intel HD Audio (HDA): one id, three class codes.</strong> Intel HDA uses the same PCI device id whether the audio DSP is on or off. Firmware sets the class code, and Linux decides from it (<a href="https://github.com/torvalds/linux/blob/master/sound/hda/core/intel-dsp-config.c" class="ext" target="_blank" rel="noopener">intel-dsp-config.c</a>, <code>snd_intel_dsp_driver_probe</code>):
+<ul>
+<li><code>04/03/00</code> means no DSP, so the legacy <code>snd-hda-intel</code> driver is used.</li>
+<li><code>04/01/00</code> means a DSP is present and may be needed for digital microphones (DMIC) or SSP. SOF (Sound Open Firmware) or AVS is used.</li>
+<li><code>04/03/80</code> means either driver may be used.</li>
+<li>So the tables below give one HDA id per platform. "DSP/SOF function" is a class-code state of that one function, not a separate PCI function.</li>
+</ul></li>
+<li><strong>Intel I2C.</strong> Intel LPSS (Low Power Subsystem) I2C functions are bound by the MFD driver <code>intel-lpss-pci</code> (<a href="https://github.com/torvalds/linux/blob/master/drivers/mfd/intel-lpss-pci.c" class="ext" target="_blank" rel="noopener">intel-lpss-pci.c</a>). It creates <code>i2c_designware</code> platform children. <code>i2c-designware-pcidrv.c</code> only covers Medfield, Merrifield, Baytrail and similar (<a href="https://github.com/torvalds/linux/blob/master/drivers/i2c/busses/i2c-designware-pcidrv.c" class="ext" target="_blank" rel="noopener">i2c-designware-pcidrv.c</a>).</li>
+<li><strong>AMD I2C is not PCI.</strong> It is the ACPI devices <code>AMDI0010</code> and <code>AMDI0019</code> (<code>AMD0010</code> on older parts), bound by <code>i2c-designware-platdrv</code> (<a href="https://github.com/torvalds/linux/blob/master/drivers/i2c/busses/i2c-designware-platdrv.c" class="ext" target="_blank" rel="noopener">platdrv</a>). Clock setup is in <a href="https://github.com/torvalds/linux/blob/master/drivers/acpi/acpi_apd.c" class="ext" target="_blank" rel="noopener">acpi_apd.c</a>.</li>
+<li><strong>xHCI binds by class.</strong> <code>xhci-pci</code> matches every <code>0c/03/30</code> function. Its named ids exist only for quirks (<a href="https://github.com/torvalds/linux/blob/master/drivers/usb/host/xhci-pci.c" class="ext" target="_blank" rel="noopener">xhci-pci.c</a>). Missing ids below do not mean "unsupported".</li>
+</ul>
+<h2 id="intel" class="kb-h">Intel<a class="kb-anchor" href="#intel" aria-label="Link to this section">#</a></h2>
+<h3 id="xhci-pch-or-soc-standalone-and-tcss--thunderbolt-4--usb4" class="kb-h">xHCI (PCH or SoC standalone, and TCSS / Thunderbolt 4 / USB4)<a class="kb-anchor" href="#xhci-pch-or-soc-standalone-and-tcss--thunderbolt-4--usb4" aria-label="Link to this section">#</a></h3>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Function</th>
+<th>vendor:device</th>
+<th>Class</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coffee Lake-S/H (300-series PCH, CNL-H)</td>
+<td>PCH xHCI</td>
+<td>8086:a36d</td>
+<td>0c/03/30</td>
+<td><a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a> ("300/C240 Series ... USB 3.1 xHCI")</td>
+</tr>
+<tr>
+<td>Whiskey Lake / CNL-U (CNP-LP)</td>
+<td>PCH xHCI</td>
+<td>8086:9ded</td>
+<td>0c/03/30</td>
+<td><a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a></td>
+</tr>
+<tr>
+<td>Comet Lake-U (400 On-Package)</td>
+<td>PCH xHCI</td>
+<td>8086:02ed</td>
+<td>0c/03/30</td>
+<td><a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a></td>
+</tr>
+<tr>
+<td>Comet Lake-H/S (400 series)</td>
+<td>PCH xHCI</td>
+<td>8086:06ed</td>
+<td>0c/03/30</td>
+<td><a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a></td>
+</tr>
+<tr>
+<td>Comet Lake B460/H410 (CML-V PCH)</td>
+<td>PCH xHCI</td>
+<td>8086:a3af</td>
+<td>0c/03/30</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/usb/host/xhci-pci.c" class="ext" target="_blank" rel="noopener">xhci-pci.c</a> <code>COMET_LAKE_XHCI 0xa3af</code>; <a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a></td>
+</tr>
+<tr>
+<td>Ice Lake-U/Y</td>
+<td>PCH xHCI</td>
+<td>8086:34ed</td>
+<td>0c/03/30</td>
+<td><a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a></td>
+</tr>
+<tr>
+<td>Ice Lake-U/Y</td>
+<td>TCSS (TBT3) xHCI</td>
+<td>8086:8a13</td>
+<td>0c/03/30</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/usb/host/xhci-pci.c" class="ext" target="_blank" rel="noopener">xhci-pci.c</a> <code>ICE_LAKE_XHCI 0x8a13</code></td>
+</tr>
+<tr>
+<td>Tiger Lake-UP3/UP4</td>
+<td>PCH xHCI</td>
+<td>8086:a0ed</td>
+<td>0c/03/30</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/usb/host/xhci-pci.c" class="ext" target="_blank" rel="noopener">xhci-pci.c</a> <code>TIGER_LAKE_PCH_XHCI</code></td>
+</tr>
+<tr>
+<td>Tiger Lake-UP3/UP4</td>
+<td>TCSS (TBT4) xHCI</td>
+<td>8086:9a13</td>
+<td>0c/03/30</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/usb/host/xhci-pci.c" class="ext" target="_blank" rel="noopener">xhci-pci.c</a> <code>TIGER_LAKE_XHCI</code></td>
+</tr>
+<tr>
+<td>Tiger Lake-H (500 series PCH)</td>
+<td>PCH xHCI</td>
+<td>8086:43ed</td>
+<td>0c/03/30</td>
+<td><a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a></td>
+</tr>
+<tr>
+<td>Tiger Lake-H</td>
+<td>TCSS xHCI</td>
+<td>8086:9a17</td>
+<td>0c/03/30</td>
+<td><a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a></td>
+</tr>
+<tr>
+<td>Alder Lake-S (600 series)</td>
+<td>PCH xHCI</td>
+<td>8086:7ae0</td>
+<td>0c/03/30</td>
+<td><a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a></td>
+</tr>
+<tr>
+<td>Alder Lake-P/U and Raptor Lake-P/U/H (shared PCH-P die)</td>
+<td>PCH xHCI</td>
+<td>8086:51ed</td>
+<td>0c/03/30</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/usb/host/xhci-pci.c" class="ext" target="_blank" rel="noopener">xhci-pci.c</a> <code>ALDER_LAKE_PCH_XHCI</code>. That RPL-P reuses it is UNVERIFIED: pci.ids names it only "Alder Lake PCH".</td>
+</tr>
+<tr>
+<td>Alder Lake-P</td>
+<td>TCSS (TBT4) xHCI</td>
+<td>8086:461e</td>
+<td>0c/03/30</td>
+<td><a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a>. Its NHI 463e/466d is in <a href="https://github.com/torvalds/linux/blob/master/drivers/thunderbolt/nhi.h" class="ext" target="_blank" rel="noopener">nhi.h</a>.</td>
+</tr>
+<tr>
+<td>Alder Lake-N</td>
+<td>PCH xHCI</td>
+<td>8086:54ed</td>
+<td>0c/03/30</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/usb/host/xhci-pci.c" class="ext" target="_blank" rel="noopener">xhci-pci.c</a> <code>ALDER_LAKE_N_PCH_XHCI</code></td>
+</tr>
+<tr>
+<td>Alder Lake-N</td>
+<td>SoC xHCI</td>
+<td>8086:464e</td>
+<td>0c/03/30</td>
+<td><a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a></td>
+</tr>
+<tr>
+<td>Raptor Lake-S (700 series)</td>
+<td>PCH xHCI</td>
+<td>8086:7a60</td>
+<td>0c/03/30</td>
+<td><a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a></td>
+</tr>
+<tr>
+<td>Raptor Lake-P</td>
+<td>TCSS (TBT4) xHCI</td>
+<td>8086:a71e</td>
+<td>0c/03/30</td>
+<td><a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a>. Its NHI a73e/a76d is in <a href="https://github.com/torvalds/linux/blob/master/drivers/thunderbolt/nhi.h" class="ext" target="_blank" rel="noopener">nhi.h</a>.</td>
+</tr>
+<tr>
+<td>Meteor Lake-H/U</td>
+<td>SoC xHCI</td>
+<td>8086:7e7d</td>
+<td>0c/03/30</td>
+<td><a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a></td>
+</tr>
+<tr>
+<td>Meteor Lake-H/U (and Arrow Lake, see note 1)</td>
+<td>TCSS xHCI</td>
+<td>8086:7ec0</td>
+<td>0c/03/30</td>
+<td><a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a> ("Core Ultra 200 Series Processors USB xHCI"). Linux <a href="https://github.com/torvalds/linux/blob/master/drivers/thunderbolt/nhi.h" class="ext" target="_blank" rel="noopener">nhi.h</a> names the sibling NHI 0x7ec2 <code>MTL_P_NHI0</code>.</td>
+</tr>
+<tr>
+<td>Arrow Lake-S (800 series PCH)</td>
+<td>PCH xHCI</td>
+<td>8086:7f6e</td>
+<td>0c/03/30</td>
+<td><a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a></td>
+</tr>
+<tr>
+<td>Arrow Lake-H/U</td>
+<td>SoC "standalone" xHCI</td>
+<td>8086:777d</td>
+<td>0c/03/30</td>
+<td><a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a>. The platform is inferred from the 77xx block, which <a href="https://github.com/torvalds/linux/blob/master/drivers/mfd/intel-lpss-pci.c" class="ext" target="_blank" rel="noopener">intel-lpss-pci.c</a> labels ARL-H.</td>
+</tr>
+<tr>
+<td>Arrow Lake-H/S</td>
+<td>TCSS xHCI</td>
+<td>8086:7ec0 (UNVERIFIED)</td>
+<td>0c/03/30</td>
+<td>See note 1</td>
+</tr>
+<tr>
+<td>Lunar Lake</td>
+<td>SoC standalone xHCI</td>
+<td>8086:a87d</td>
+<td>0c/03/30</td>
+<td><a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a></td>
+</tr>
+<tr>
+<td>Lunar Lake</td>
+<td>TCSS xHCI</td>
+<td>8086:a831</td>
+<td>0c/03/30</td>
+<td><a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a>. Its NHI a833/a834 is in <a href="https://github.com/torvalds/linux/blob/master/drivers/thunderbolt/nhi.h" class="ext" target="_blank" rel="noopener">nhi.h</a> <code>LNL_NHI0/1</code>.</td>
+</tr>
+<tr>
+<td>Discrete Thunderbolt 4/5 (Maple Ridge, Barlow Ridge)</td>
+<td>xHCI / NHI</td>
+<td>8086:1138 (Maple Ridge xHCI); NHI 5781/5784 (Barlow Ridge)</td>
+<td>0c/03/30</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/usb/host/xhci-pci.c" class="ext" target="_blank" rel="noopener">xhci-pci.c</a>; <a href="https://github.com/torvalds/linux/blob/master/drivers/thunderbolt/nhi.h" class="ext" target="_blank" rel="noopener">nhi.h</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Note 1: pci.ids now labels 7ec0–7ec7 "Core Ultra 200 Series Processors". Linux names that block MTL-P. Arrow Lake-H is built from the Meteor Lake SoC lineage, so sharing is plausible. No lspci from an Arrow Lake machine showing 7ec0 was found, so it is UNVERIFIED.</p>
+<h3 id="hd-audio-same-id-whether-hda-or-sof-dsp-state-is-in-the-class-code" class="kb-h">HD Audio (same id whether HDA or SOF; DSP state is in the class code)<a class="kb-anchor" href="#hd-audio-same-id-whether-hda-or-sof-dsp-state-is-in-the-class-code" aria-label="Link to this section">#</a></h3>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>vendor:device</th>
+<th>Class options</th>
+<th>Linux default when DSP class is set</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coffee Lake (CNL-H PCH)</td>
+<td>8086:a348</td>
+<td>04/03/00 or 04/01/00</td>
+<td>SOF only if DMIC or SoundWire is present</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/sound/hda/controllers/intel.c" class="ext" target="_blank" rel="noopener">hda intel.c</a> <code>HDA_CNL_H</code>; <a href="https://github.com/torvalds/linux/blob/master/sound/hda/core/intel-dsp-config.c" class="ext" target="_blank" rel="noopener">intel-dsp-config.c</a></td>
+</tr>
+<tr>
+<td>Whiskey/Cannon Lake-LP</td>
+<td>8086:9dc8</td>
+<td>same</td>
+<td>SOF if DMIC/SoundWire</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/sound/hda/controllers/intel.c" class="ext" target="_blank" rel="noopener">hda</a>; <a href="https://github.com/torvalds/linux/blob/master/sound/hda/core/intel-dsp-config.c" class="ext" target="_blank" rel="noopener">dspcfg</a></td>
+</tr>
+<tr>
+<td>Comet Lake-LP</td>
+<td>8086:02c8</td>
+<td>same</td>
+<td>SOF if DMIC/SoundWire</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/sound/hda/controllers/intel.c" class="ext" target="_blank" rel="noopener">hda</a></td>
+</tr>
+<tr>
+<td>Comet Lake-H</td>
+<td>8086:06c8</td>
+<td>same</td>
+<td>SOF if DMIC/SoundWire</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/sound/hda/controllers/intel.c" class="ext" target="_blank" rel="noopener">hda</a></td>
+</tr>
+<tr>
+<td>Comet Lake-S / CML-V</td>
+<td>8086:a3f0</td>
+<td>04/03/00</td>
+<td>legacy</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/sound/hda/controllers/intel.c" class="ext" target="_blank" rel="noopener">hda</a> <code>HDA_CML_S</code></td>
+</tr>
+<tr>
+<td>Ice Lake-LP</td>
+<td>8086:34c8</td>
+<td>same</td>
+<td>SOF if DMIC/SoundWire</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/sound/hda/controllers/intel.c" class="ext" target="_blank" rel="noopener">hda</a></td>
+</tr>
+<tr>
+<td>Tiger Lake-LP</td>
+<td>8086:a0c8</td>
+<td>same</td>
+<td>SOF if DMIC/SoundWire</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/sound/hda/controllers/intel.c" class="ext" target="_blank" rel="noopener">hda</a>; <a href="https://github.com/torvalds/linux/blob/master/sound/hda/core/intel-dsp-config.c" class="ext" target="_blank" rel="noopener">dspcfg</a></td>
+</tr>
+<tr>
+<td>Tiger Lake-H</td>
+<td>8086:43c8</td>
+<td>same</td>
+<td>SOF if DMIC/SoundWire</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/sound/hda/controllers/intel.c" class="ext" target="_blank" rel="noopener">hda</a></td>
+</tr>
+<tr>
+<td>Alder Lake-S</td>
+<td>8086:7ad0</td>
+<td>same</td>
+<td>SOF if DMIC/SoundWire</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/sound/hda/controllers/intel.c" class="ext" target="_blank" rel="noopener">hda</a></td>
+</tr>
+<tr>
+<td>Alder Lake-P / -PS / -PX / -M</td>
+<td>8086:51c8 / 51c9 / 51cd / 51cc</td>
+<td>same</td>
+<td>SOF if DMIC/SoundWire</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/sound/hda/controllers/intel.c" class="ext" target="_blank" rel="noopener">hda</a></td>
+</tr>
+<tr>
+<td>Alder Lake-N</td>
+<td>8086:54c8</td>
+<td>same</td>
+<td>SOF if DMIC/SoundWire</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/sound/hda/controllers/intel.c" class="ext" target="_blank" rel="noopener">hda</a></td>
+</tr>
+<tr>
+<td>Raptor Lake-S (700 PCH)</td>
+<td>8086:7a50</td>
+<td>same</td>
+<td>SOF if DMIC/SoundWire</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/sound/hda/controllers/intel.c" class="ext" target="_blank" rel="noopener">hda</a> <code>HDA_RPL_S</code></td>
+</tr>
+<tr>
+<td>Raptor Lake-P/U/H</td>
+<td>8086:51ca, 51cb (M: 51ce, PX: 51cf)</td>
+<td>same</td>
+<td>SOF if DMIC/SoundWire</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/sound/hda/controllers/intel.c" class="ext" target="_blank" rel="noopener">hda</a> <code>HDA_RPL_P_0/1</code></td>
+</tr>
+<tr>
+<td>Meteor Lake-H/U</td>
+<td>8086:7e28</td>
+<td>same</td>
+<td>SOF if DMIC/SoundWire; firmware <code>intel/sof-ipc4/mtl/sof-mtl.ri</code></td>
+<td><a href="https://github.com/torvalds/linux/blob/master/sound/hda/controllers/intel.c" class="ext" target="_blank" rel="noopener">hda</a> <code>HDA_MTL</code>; <a href="https://github.com/torvalds/linux/blob/master/sound/soc/sof/intel/pci-mtl.c" class="ext" target="_blank" rel="noopener">pci-mtl.c</a></td>
+</tr>
+<tr>
+<td>Arrow Lake-S (800 PCH "ACE")</td>
+<td>8086:7f50</td>
+<td>same</td>
+<td>SOF <code>intel/sof-ipc4/arl-s/sof-arl-s.ri</code></td>
+<td><a href="https://github.com/torvalds/linux/blob/master/sound/hda/controllers/intel.c" class="ext" target="_blank" rel="noopener">hda</a> <code>HDA_ARL_S</code>; <a href="https://github.com/torvalds/linux/blob/master/sound/soc/sof/intel/pci-mtl.c" class="ext" target="_blank" rel="noopener">pci-mtl.c</a></td>
+</tr>
+<tr>
+<td>Arrow Lake-H/U</td>
+<td>8086:7728</td>
+<td>same</td>
+<td>SOF <code>intel/sof-ipc4/arl/sof-arl.ri</code></td>
+<td><a href="https://github.com/torvalds/linux/blob/master/sound/hda/controllers/intel.c" class="ext" target="_blank" rel="noopener">hda</a> <code>HDA_ARL</code>; <a href="https://github.com/torvalds/linux/blob/master/sound/soc/sof/intel/pci-mtl.c" class="ext" target="_blank" rel="noopener">pci-mtl.c</a></td>
+</tr>
+<tr>
+<td>Lunar Lake</td>
+<td>8086:a828</td>
+<td>same</td>
+<td>SOF <code>intel/sof-ipc4/lnl/sof-lnl.ri</code></td>
+<td><a href="https://github.com/torvalds/linux/blob/master/sound/hda/controllers/intel.c" class="ext" target="_blank" rel="noopener">hda</a> <code>HDA_LNL_P</code>; <a href="https://github.com/torvalds/linux/blob/master/sound/soc/sof/intel/pci-lnl.c" class="ext" target="_blank" rel="noopener">pci-lnl.c</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Linux-hardware labels a0c8, 34c8 and a348 "cAVS" or "Smart Sound". That reflects the class most often seen in probes: OEM laptops with DMIC ship the 04/01 class (<a href="https://github.com/linuxhw/DevicePopulation" class="ext" target="_blank" rel="noopener">DevicePopulation</a>).</p>
+<h3 id="sata-ahci" class="kb-h">SATA AHCI<a class="kb-anchor" href="#sata-ahci" aria-label="Link to this section">#</a></h3>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>vendor:device (AHCI)</th>
+<th>RAID-mode ids</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coffee Lake (300 series)</td>
+<td>8086:a352 (desktop), a353 (mobile)</td>
+<td>a355/a356/a357, a35e (Optane)</td>
+<td><a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a>; <a href="https://github.com/torvalds/linux/blob/master/drivers/ata/ahci.c" class="ext" target="_blank" rel="noopener">ahci.c</a> lists a356 as "Cannon Lake PCH-H RAID"</td>
+</tr>
+<tr>
+<td>Whiskey/CNL-LP</td>
+<td>8086:9dd3</td>
+<td>-</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/ata/ahci.c" class="ext" target="_blank" rel="noopener">ahci.c</a> "Cannon Lake PCH-LP AHCI"</td>
+</tr>
+<tr>
+<td>Comet Lake-U</td>
+<td>8086:02d3</td>
+<td>02d5/02d7</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/ata/ahci.c" class="ext" target="_blank" rel="noopener">ahci.c</a> "Comet Lake PCH-U AHCI"</td>
+</tr>
+<tr>
+<td>Comet Lake-H/S</td>
+<td>8086:06d2/06d3</td>
+<td>06d5/06d7, 06de</td>
+<td><a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a>; <a href="https://github.com/torvalds/linux/blob/master/drivers/ata/ahci.c" class="ext" target="_blank" rel="noopener">ahci.c</a> (06d6, 06d7)</td>
+</tr>
+<tr>
+<td>Ice Lake-LP</td>
+<td>8086:34d3</td>
+<td>-</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/ata/ahci.c" class="ext" target="_blank" rel="noopener">ahci.c</a></td>
+</tr>
+<tr>
+<td>Tiger Lake-LP</td>
+<td>8086:a0d3</td>
+<td>a0d5/a0d7</td>
+<td><a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a></td>
+</tr>
+<tr>
+<td>Tiger Lake-H (500 series)</td>
+<td>8086:43d2/43d3</td>
+<td>43d4–43d7</td>
+<td><a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a>; <a href="https://github.com/torvalds/linux/blob/master/drivers/ata/ahci.c" class="ext" target="_blank" rel="noopener">ahci.c</a></td>
+</tr>
+<tr>
+<td>Alder Lake-S</td>
+<td>8086:7ae2</td>
+<td>-</td>
+<td><a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a></td>
+</tr>
+<tr>
+<td>Alder Lake-P / RPL-P</td>
+<td>8086:51d3</td>
+<td>-</td>
+<td><a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a></td>
+</tr>
+<tr>
+<td>Alder Lake-N</td>
+<td>8086:54d3</td>
+<td>-</td>
+<td><a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a></td>
+</tr>
+<tr>
+<td>Raptor Lake-S</td>
+<td>8086:7a62</td>
+<td>-</td>
+<td><a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a></td>
+</tr>
+<tr>
+<td>Meteor Lake</td>
+<td>none found in pci.ids or ahci.c (UNVERIFIED whether the SoC has SATA at all)</td>
+<td>(</td>
+<td>)</td>
+</tr>
+<tr>
+<td>Arrow Lake-S (800 series)</td>
+<td>8086:7f62</td>
+<td>7f66</td>
+<td><a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a></td>
+</tr>
+<tr>
+<td>Arrow Lake-H</td>
+<td>8086:7763</td>
+<td>7767</td>
+<td><a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a> ("200H/200V"; the H/V split is UNVERIFIED)</td>
+</tr>
+<tr>
+<td>Lunar Lake</td>
+<td>none found</td>
+<td>(</td>
+<td>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Any <code>01/06/01</code> function binds <code>ahci</code> by class (<a href="https://github.com/torvalds/linux/blob/master/drivers/ata/ahci.c" class="ext" target="_blank" rel="noopener">ahci.c</a>, <code>PCI_CLASS_STORAGE_SATA_AHCI</code>). The per-id entries add only quirks and RAID-mode ids.</p>
+<h3 id="i2c-intel-lpss-designware-bound-by-intel-lpss-pci" class="kb-h">I2C (Intel LPSS DesignWare, bound by intel-lpss-pci)<a class="kb-anchor" href="#i2c-intel-lpss-designware-bound-by-intel-lpss-pci" aria-label="Link to this section">#</a></h3>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>I2C function ids (I2C0..I2C5 or more)</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CNL-H (300 series)</td>
+<td>8086:a368, a369, a36a, a36b</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/mfd/intel-lpss-pci.c" class="ext" target="_blank" rel="noopener">lpss</a> "CNL-H"</td>
+</tr>
+<tr>
+<td>CNL-LP</td>
+<td>8086:9de8–9deb, 9dc5, 9dc6</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/mfd/intel-lpss-pci.c" class="ext" target="_blank" rel="noopener">lpss</a> "CNL-LP"</td>
+</tr>
+<tr>
+<td>CML-LP</td>
+<td>8086:02e8–02eb, 02c5, 02c6</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/mfd/intel-lpss-pci.c" class="ext" target="_blank" rel="noopener">lpss</a> "CML-LP"</td>
+</tr>
+<tr>
+<td>CML-H</td>
+<td>8086:06e8–06eb</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/mfd/intel-lpss-pci.c" class="ext" target="_blank" rel="noopener">lpss</a> "CML-H"</td>
+</tr>
+<tr>
+<td>CML-V</td>
+<td>8086:a3e0–a3e3</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/mfd/intel-lpss-pci.c" class="ext" target="_blank" rel="noopener">lpss</a> "CML-V"</td>
+</tr>
+<tr>
+<td>ICL-LP</td>
+<td>8086:34e8–34eb, 34c5, 34c6</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/mfd/intel-lpss-pci.c" class="ext" target="_blank" rel="noopener">lpss</a> "ICL-LP"</td>
+</tr>
+<tr>
+<td>TGL-LP</td>
+<td>8086:a0e8–a0eb, a0c5, a0c6, a0d8, a0d9</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/mfd/intel-lpss-pci.c" class="ext" target="_blank" rel="noopener">lpss</a> "TGL-LP"</td>
+</tr>
+<tr>
+<td>TGL-H</td>
+<td>8086:43e8–43eb, 43ad, 43ae, 43d8</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/mfd/intel-lpss-pci.c" class="ext" target="_blank" rel="noopener">lpss</a> "TGL-H"</td>
+</tr>
+<tr>
+<td>ADL-S</td>
+<td>8086:7acc–7acf, 7afc, 7afd</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/mfd/intel-lpss-pci.c" class="ext" target="_blank" rel="noopener">lpss</a> "ADL-S"</td>
+</tr>
+<tr>
+<td>ADL-P (and RPL-P, same PCH; UNVERIFIED)</td>
+<td>8086:51e8–51eb, 51c5, 51c6, 51d8, 51d9</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/mfd/intel-lpss-pci.c" class="ext" target="_blank" rel="noopener">lpss</a> "ADL-P"</td>
+</tr>
+<tr>
+<td>ADL-M / ADL-N</td>
+<td>8086:54e8–54eb, 54c5, 54c6</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/mfd/intel-lpss-pci.c" class="ext" target="_blank" rel="noopener">lpss</a> "ADL-M". That ADL-N shares these is UNVERIFIED.</td>
+</tr>
+<tr>
+<td>RPL-S</td>
+<td>8086:7a4c–7a4f, 7a7c, 7a7d</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/mfd/intel-lpss-pci.c" class="ext" target="_blank" rel="noopener">lpss</a> "RPL-S"</td>
+</tr>
+<tr>
+<td>MTL-P</td>
+<td>8086:7e78–7e7b, 7e50, 7e51</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/mfd/intel-lpss-pci.c" class="ext" target="_blank" rel="noopener">lpss</a> "MTL-P"</td>
+</tr>
+<tr>
+<td>ARL-S (800 PCH, which Linux calls "MTP-S")</td>
+<td>8086:7f4c–7f4f, 7f7a, 7f7b</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/mfd/intel-lpss-pci.c" class="ext" target="_blank" rel="noopener">lpss</a> "MTP-S"; <a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a> "800 Series Chipset Family I2C"</td>
+</tr>
+<tr>
+<td>ARL-H</td>
+<td>8086:7778–777b, 7750, 7751</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/mfd/intel-lpss-pci.c" class="ext" target="_blank" rel="noopener">lpss</a> "ARL-H"</td>
+</tr>
+<tr>
+<td>LNL-M</td>
+<td>8086:a878–a87b, a850, a851</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/mfd/intel-lpss-pci.c" class="ext" target="_blank" rel="noopener">lpss</a> "LNL-M"</td>
+</tr>
+<tr>
+<td>LNL (touch path)</td>
+<td>8086:a848, a84a (THC QuickI2C)</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/hid/intel-thc-hid/intel-quicki2c/quicki2c-dev.h" class="ext" target="_blank" rel="noopener">quicki2c-dev.h</a>. Lunar Lake touchpads may sit behind the Touch Host Controller instead of LPSS (UNVERIFIED which OEMs do this).</td>
+</tr>
+<tr>
+<td>AMD (all of Raven…Strix)</td>
+<td>not PCI: ACPI <code>AMDI0010</code> (<code>AMDI0019</code> with arbitration semaphore)</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/i2c/busses/i2c-designware-platdrv.c" class="ext" target="_blank" rel="noopener">platdrv</a>; <a href="https://github.com/torvalds/linux/blob/master/drivers/acpi/acpi_apd.c" class="ext" target="_blank" rel="noopener">acpi_apd.c</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="smbus-i2c-i801" class="kb-h">SMBus (i2c-i801)<a class="kb-anchor" href="#smbus-i2c-i801" aria-label="Link to this section">#</a></h3>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>vendor:device</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cannon Lake-H (300)</td>
+<td>8086:a323</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/i2c/busses/i2c-i801.c" class="ext" target="_blank" rel="noopener">i2c-i801.c</a> header table</td>
+</tr>
+<tr>
+<td>Cannon Lake-LP</td>
+<td>8086:9da3</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/i2c/busses/i2c-i801.c" class="ext" target="_blank" rel="noopener">i801</a></td>
+</tr>
+<tr>
+<td>Comet Lake (LP)</td>
+<td>8086:02a3</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/i2c/busses/i2c-i801.c" class="ext" target="_blank" rel="noopener">i801</a></td>
+</tr>
+<tr>
+<td>Comet Lake-H</td>
+<td>8086:06a3</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/i2c/busses/i2c-i801.c" class="ext" target="_blank" rel="noopener">i801</a></td>
+</tr>
+<tr>
+<td>Comet Lake-V</td>
+<td>8086:a3a3</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/i2c/busses/i2c-i801.c" class="ext" target="_blank" rel="noopener">i801</a></td>
+</tr>
+<tr>
+<td>Ice Lake-LP</td>
+<td>8086:34a3</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/i2c/busses/i2c-i801.c" class="ext" target="_blank" rel="noopener">i801</a></td>
+</tr>
+<tr>
+<td>Tiger Lake-LP / -H</td>
+<td>8086:a0a3 / 43a3</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/i2c/busses/i2c-i801.c" class="ext" target="_blank" rel="noopener">i801</a></td>
+</tr>
+<tr>
+<td>Alder Lake-S / -P / -M (N)</td>
+<td>8086:7aa3 / 51a3 / 54a3</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/i2c/busses/i2c-i801.c" class="ext" target="_blank" rel="noopener">i801</a></td>
+</tr>
+<tr>
+<td>Raptor Lake-S</td>
+<td>8086:7a23</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/i2c/busses/i2c-i801.c" class="ext" target="_blank" rel="noopener">i801</a></td>
+</tr>
+<tr>
+<td>Meteor Lake-P / SoC-S / PCH-S (800 series, used with ARL-S)</td>
+<td>8086:7e22 / ae22 / 7f23</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/i2c/busses/i2c-i801.c" class="ext" target="_blank" rel="noopener">i801</a></td>
+</tr>
+<tr>
+<td>Arrow Lake-H</td>
+<td>8086:7722</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/i2c/busses/i2c-i801.c" class="ext" target="_blank" rel="noopener">i801</a></td>
+</tr>
+<tr>
+<td>Lunar Lake</td>
+<td>8086:a822 (pci.ids)</td>
+<td><strong>Not in the i2c-i801 id table on master</strong> (<a href="https://github.com/torvalds/linux/blob/master/drivers/i2c/busses/i2c-i801.c" class="ext" target="_blank" rel="noopener">i801</a>; <a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a>)</td>
+</tr>
+<tr>
+<td>AMD FCH (Raven…Strix, AM5)</td>
+<td>1022:790b</td>
+<td><code>i2c-piix4</code>, <code>PCI_DEVICE_ID_AMD_KERNCZ_SMBUS</code> (<a href="https://github.com/torvalds/linux/blob/master/include/linux/pci_ids.h" class="ext" target="_blank" rel="noopener">pci_ids.h</a>; <a href="https://github.com/torvalds/linux/blob/master/drivers/i2c/busses/i2c-piix4.c" class="ext" target="_blank" rel="noopener">i2c-piix4.c</a>). That every listed AMD platform uses 790b is UNVERIFIED.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="vmd-intel-volume-management-device-bound-by-vmd" class="kb-h">VMD (Intel Volume Management Device, bound by <code>vmd</code>)<a class="kb-anchor" href="#vmd-intel-volume-management-device-bound-by-vmd" aria-label="Link to this section">#</a></h3>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>vendor:device</th>
+<th>Platform</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8086:9a0b</td>
+<td>Tiger Lake</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/pci/controller/vmd.c" class="ext" target="_blank" rel="noopener">vmd.c</a> <code>VMD_9A0B</code> (client feats). Platform from <a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a> "Volume Management Device NVMe RAID Controller" plus the TGL 9axx block (UNVERIFIED).</td>
+</tr>
+<tr>
+<td>8086:4c3d</td>
+<td>Rocket Lake-S (500 series): UNVERIFIED</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/pci/controller/vmd.c" class="ext" target="_blank" rel="noopener">vmd.c</a></td>
+</tr>
+<tr>
+<td>8086:467f</td>
+<td>Alder Lake</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/pci/controller/vmd.c" class="ext" target="_blank" rel="noopener">vmd.c</a>. ADL platform inferred from the 46xx block (UNVERIFIED).</td>
+</tr>
+<tr>
+<td>8086:a77f</td>
+<td>Raptor Lake ("RST Volume Management Device Controller")</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/pci/controller/vmd.c" class="ext" target="_blank" rel="noopener">vmd.c</a>; <a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a>. P vs S is UNVERIFIED.</td>
+</tr>
+<tr>
+<td>8086:7d0b</td>
+<td>Meteor Lake / Arrow Lake-H / (Lunar Lake?)</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/pci/controller/vmd.c" class="ext" target="_blank" rel="noopener">vmd.c</a> (<code>VMD_FEAT_INTERRUPT_QUIRK</code>); <a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a> "Core Ultra 200H/200V ... VMD". Lunar Lake use is UNVERIFIED.</td>
+</tr>
+<tr>
+<td>8086:ad0b</td>
+<td>Arrow Lake-S</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/pci/controller/vmd.c" class="ext" target="_blank" rel="noopener">vmd.c</a>; <a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a> "Core Ultra 200 Series Processors VMD"</td>
+</tr>
+<tr>
+<td>8086:b60b, b06f, b07f, d70b, d73b</td>
+<td>Panther Lake / Nova Lake and later (outside scope)</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/pci/controller/vmd.c" class="ext" target="_blank" rel="noopener">vmd.c</a>; <a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a> d70b "Series 4"</td>
+</tr>
+<tr>
+<td>8086:09ab</td>
+<td>Placeholder "RST VMD Managed Controller" seen when VMD hides the NVMe (system-peripheral class); no driver</td>
+<td><a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a>; <a href="https://github.com/linuxhw/DevicePopulation" class="ext" target="_blank" rel="noopener">DevicePopulation</a> files it under "System peripheral"</td>
+</tr>
+</tbody>
+</table></div>
+<p>Prevalence: see mainstream.md, storage section.</p>
+<h2 id="amd" class="kb-h">AMD<a class="kb-anchor" href="#amd" aria-label="Link to this section">#</a></h2>
+<h3 id="xhci" class="kb-h">xHCI<a class="kb-anchor" href="#xhci" aria-label="Link to this section">#</a></h3>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Function</th>
+<th>vendor:device</th>
+<th>Class</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Raven Ridge / Picasso (Ryzen 2000/3000 mobile, APU desktop)</td>
+<td>SoC xHCI ×2</td>
+<td>1022:15e0, 1022:15e1</td>
+<td>0c/03/30</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/usb/host/xhci-pci.c" class="ext" target="_blank" rel="noopener">xhci-pci.c</a> <code>RAVEN_15E0/15E1</code>; <a href="https://github.com/coreboot/coreboot/blob/main/src/include/device/pci_ids.h" class="ext" target="_blank" rel="noopener">coreboot pci_ids.h</a> <code>FAM17H_MODEL18H_XHCI0/1</code></td>
+</tr>
+<tr>
+<td>Raven2 / Dali / Pollock</td>
+<td>SoC xHCI</td>
+<td>1022:15e5</td>
+<td>0c/03/30</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/usb/host/xhci-pci.c" class="ext" target="_blank" rel="noopener">xhci-pci.c</a> <code>RAVEN2_XHCI</code>; <a href="https://github.com/coreboot/coreboot/blob/main/src/include/device/pci_ids.h" class="ext" target="_blank" rel="noopener">cb</a></td>
+</tr>
+<tr>
+<td>Renoir / Lucienne / Cezanne / Barcelo</td>
+<td>SoC xHCI (two functions, same id)</td>
+<td>1022:1639</td>
+<td>0c/03/30</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/usb/host/xhci-pci.c" class="ext" target="_blank" rel="noopener">xhci-pci.c</a> <code>RENOIR_XHCI</code>; <a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a> "Renoir/Cezanne USB 3.1"</td>
+</tr>
+<tr>
+<td>Rembrandt (Ryzen 6000)</td>
+<td>USB4-capable xHCI #1–#8</td>
+<td>1022:161a, 161b, 161d, 161e, 15d6, 15d7, 161c, 161f</td>
+<td>0c/03/30</td>
+<td><a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a> "Rembrandt USB4 XHCI controller #n"</td>
+</tr>
+<tr>
+<td>Rembrandt</td>
+<td>USB4 NHI</td>
+<td>1022:162e, 162f</td>
+<td>0c/03/40 (UNVERIFIED)</td>
+<td><a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a></td>
+</tr>
+<tr>
+<td>Phoenix / Hawk Point (Ryzen 7040/8040, 8000G)</td>
+<td>SoC xHCI</td>
+<td>1022:15b9 confirmed as "AMD Family 19h USB XHCI Host Controller". 15ba, 15c0, 15c1 are UNVERIFIED (not in pci.ids, Linux or coreboot).</td>
+<td>0c/03/30</td>
+<td><a href="https://linux-hardware.org/?id=pci:1022-15b9" class="ext" target="_blank" rel="noopener">linux-hardware 1022:15b9</a></td>
+</tr>
+<tr>
+<td>Phoenix</td>
+<td>USB4 NHI</td>
+<td>1022:15c4, 15c5 ("Phoenix USB4/Thunderbolt NHI"); 1668, 1669 ("Pink Sardine USB4 NHI")</td>
+<td>-</td>
+<td><a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a></td>
+</tr>
+<tr>
+<td>Phoenix2</td>
+<td>SoC xHCI</td>
+<td>1022:15bb, 15c2, 15c3</td>
+<td>0c/03/30</td>
+<td><a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a></td>
+</tr>
+<tr>
+<td>Hawk Point</td>
+<td>same SoC as Phoenix</td>
+<td>GPU id differs (1002:1900/1901); xHCI ids assumed identical to Phoenix (UNVERIFIED</td>
+<td>)</td>
+<td><a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a></td>
+</tr>
+<tr>
+<td>Raphael / Granite Ridge (AM5 CPU)</td>
+<td>CPU-integrated xHCI</td>
+<td>1022:15b6, 15b7 (USB 3.x), 15b8 (USB 2.0)</td>
+<td>0c/03/30</td>
+<td><a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a> "Raphael/Granite Ridge USB 3.1 xHCI"</td>
+</tr>
+<tr>
+<td>AM5 600-series chipset (Promontory 21: B650/X670, A620)</td>
+<td>chipset xHCI</td>
+<td>1022:43f7 (600 series), 43f9, 43fa (A620)</td>
+<td>0c/03/30</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/usb/host/xhci-pci.c" class="ext" target="_blank" rel="noopener">xhci-pci.c</a> <code>PROM21_XHCI_43F7/43F9/43FA</code>; <a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a></td>
+</tr>
+<tr>
+<td>AM5 800-series chipset (X870/B850)</td>
+<td>chipset xHCI</td>
+<td>1022:43fc, 43fd</td>
+<td>0c/03/30</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/usb/host/xhci-pci.c" class="ext" target="_blank" rel="noopener">xhci-pci.c</a> <code>PROM21_XHCI_43FC/43FD</code>; <a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a></td>
+</tr>
+<tr>
+<td>AM4 500/300 chipset (for comparison)</td>
+<td>chipset xHCI</td>
+<td>1022:43ee (500), 43ec (A520), 43b9/43ba/43bb/43bc (Promontory A)</td>
+<td>0c/03/30</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/usb/host/xhci-pci.c" class="ext" target="_blank" rel="noopener">xhci-pci.c</a>; <a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a></td>
+</tr>
+<tr>
+<td>Strix Point (Ryzen AI 300)</td>
+<td>SoC xHCI</td>
+<td>1022:151a, 151b, 151e, 151f</td>
+<td>0c/03/30</td>
+<td><a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a> "Strix USB 3.1 xHCI"</td>
+</tr>
+<tr>
+<td>Strix Point</td>
+<td>USB4 NHI</td>
+<td>1022:151c, 151d</td>
+<td>-</td>
+<td><a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="hd-audio-plain-hda-amd-has-no-dsp-mode-hda" class="kb-h">HD Audio (plain HDA; AMD has no DSP-mode HDA)<a class="kb-anchor" href="#hd-audio-plain-hda-amd-has-no-dsp-mode-hda" aria-label="Link to this section">#</a></h3>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Function</th>
+<th>vendor:device</th>
+<th>Class</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Raven → Strix Point, Raphael (all Zen APUs since Raven)</td>
+<td>"Ryzen HD Audio Controller" (analog codec link)</td>
+<td>1022:15e3</td>
+<td>04/03/00</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/sound/hda/controllers/intel.c" class="ext" target="_blank" rel="noopener">hda intel.c</a> <code>/* AMD Raven */ PCI_VDEVICE(AMD, 0x15e3)</code>. AM5 is shown by the X870E quirk on 15e3 in the same file. Strix is UNVERIFIED.</td>
+</tr>
+<tr>
+<td>Raven / Picasso</td>
+<td>iGPU HDMI/DP audio</td>
+<td>1002:15de</td>
+<td>04/03/00</td>
+<td><a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a></td>
+</tr>
+<tr>
+<td>Renoir / Cezanne</td>
+<td>iGPU HDMI/DP audio</td>
+<td>1002:1637</td>
+<td>04/03/00</td>
+<td><a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a></td>
+</tr>
+<tr>
+<td>Rembrandt / Phoenix / Raphael / Strix</td>
+<td>iGPU HDMI/DP audio "Radeon High Definition Audio Controller"</td>
+<td>1002:1640</td>
+<td>04/03/00</td>
+<td><a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a>. The per-platform mapping is UNVERIFIED.</td>
+</tr>
+<tr>
+<td>AM4 Matisse / Vermeer (for comparison)</td>
+<td>Starship/Matisse HDA</td>
+<td>1022:1487</td>
+<td>04/03/00</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/sound/hda/controllers/intel.c" class="ext" target="_blank" rel="noopener">hda</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="acp-audio-co-processor-102215e2-told-apart-by-pci-revision" class="kb-h">ACP (Audio Co-Processor): 1022:15e2, told apart by PCI revision<a class="kb-anchor" href="#acp-audio-co-processor-102215e2-told-apart-by-pci-revision" aria-label="Link to this section">#</a></h3>
+<p>All ACP generations use device id 1022:15e2 (<a href="https://github.com/torvalds/linux/blob/master/sound/soc/amd/mach-config.h" class="ext" target="_blank" rel="noopener">mach-config.h</a> <code>ACP_PCI_DEV_ID 0x15E2</code>). The driver chosen depends on the revision byte.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>ACP rev</th>
+<th>Linux driver (non-SOF)</th>
+<th>SOF variant (only on DMI-listed machines)</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Raven / Picasso</td>
+<td>0x00</td>
+<td><code>snd-pci-acp3x</code> (I2S)</td>
+<td>-</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/sound/soc/amd/raven/pci-acp3x.c" class="ext" target="_blank" rel="noopener">raven/pci-acp3x.c</a></td>
+</tr>
+<tr>
+<td>Renoir / Cezanne</td>
+<td>0x01</td>
+<td><code>snd-rn-pci-acp3x</code> (PDM DMIC); <code>snd-acp-pci</code> "acp_asoc_renoir"</td>
+<td><code>sof-rn.ri</code> (<code>ACP_RN_PCI_ID 0x01</code>)</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/sound/soc/amd/renoir/rn-pci-acp3x.c" class="ext" target="_blank" rel="noopener">rn-pci-acp3x.c</a>; <a href="https://github.com/torvalds/linux/blob/master/sound/soc/amd/acp/acp-pci.c" class="ext" target="_blank" rel="noopener">acp-pci.c</a>; <a href="https://github.com/torvalds/linux/blob/master/sound/soc/sof/amd/acp.h" class="ext" target="_blank" rel="noopener">sof acp.h</a>; <a href="https://github.com/torvalds/linux/blob/master/sound/soc/sof/amd/pci-rn.c" class="ext" target="_blank" rel="noopener">pci-rn.c</a></td>
+</tr>
+<tr>
+<td>Van Gogh (Steam Deck)</td>
+<td>0x50</td>
+<td>-</td>
+<td><code>sof-vangogh</code></td>
+<td><a href="https://github.com/torvalds/linux/blob/master/sound/soc/sof/amd/acp.h" class="ext" target="_blank" rel="noopener">sof acp.h</a></td>
+</tr>
+<tr>
+<td>Rembrandt (Yellow Carp)</td>
+<td>0x6f (0x60 also accepted)</td>
+<td><code>snd-acp6x</code> (yc) PDM DMIC</td>
+<td><code>sof-rmb.ri</code></td>
+<td><a href="https://github.com/torvalds/linux/blob/master/sound/soc/amd/yc/pci-acp6x.c" class="ext" target="_blank" rel="noopener">yc pci-acp6x.c</a>; <a href="https://github.com/torvalds/linux/blob/master/sound/soc/sof/amd/pci-rmb.c" class="ext" target="_blank" rel="noopener">pci-rmb.c</a></td>
+</tr>
+<tr>
+<td>"RPL" in AMD driver = Raphael (desktop AM5) (expansion UNVERIFIED</td>
+<td>0x62</td>
+<td><code>snd-acp6x</code></td>
+<td>)</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/sound/soc/amd/yc/pci-acp6x.c" class="ext" target="_blank" rel="noopener">yc pci-acp6x.c</a> (<code>case 0x62: /* RPL */</code>)</td>
+</tr>
+<tr>
+<td>Phoenix / Hawk Point (Pink Sardine, ACP 6.3)</td>
+<td>0x63</td>
+<td><code>snd-pci-ps</code> (PDM DMIC and SoundWire)</td>
+<td><code>sof-acp_6_3.ri</code></td>
+<td><a href="https://github.com/torvalds/linux/blob/master/sound/soc/amd/ps/pci-ps.c" class="ext" target="_blank" rel="noopener">pci-ps.c</a>; <a href="https://github.com/torvalds/linux/blob/master/sound/soc/amd/ps/acp63.h" class="ext" target="_blank" rel="noopener">acp63.h</a>; <a href="https://github.com/torvalds/linux/blob/master/sound/soc/sof/amd/pci-acp63.c" class="ext" target="_blank" rel="noopener">pci-acp63.c</a></td>
+</tr>
+<tr>
+<td>Strix Point / Krackan / Strix Halo (ACP 7.0/7.1/7.2)</td>
+<td>0x70, 0x71, 0x72</td>
+<td><code>snd-pci-ps</code></td>
+<td><code>sof-acp_7_0.ri</code></td>
+<td><a href="https://github.com/torvalds/linux/blob/master/sound/soc/amd/ps/pci-ps.c" class="ext" target="_blank" rel="noopener">pci-ps.c</a>; <a href="https://github.com/torvalds/linux/blob/master/sound/soc/amd/acp-config.c" class="ext" target="_blank" rel="noopener">acp-config.c</a> (comments "Strix Point, ACP 7.0" and "Strix Point, ACP 7.2"); <a href="https://github.com/torvalds/linux/blob/master/sound/soc/sof/amd/pci-acp70.c" class="ext" target="_blank" rel="noopener">pci-acp70.c</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="sata-smbus-i2c-vmd-on-amd" class="kb-h">SATA, SMBus, I2C, VMD on AMD<a class="kb-anchor" href="#sata-smbus-i2c-vmd-on-amd" aria-label="Link to this section">#</a></h3>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Class</th>
+<th>vendor:device</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FCH (Raven…Cezanne laptops/APUs)</td>
+<td>SATA AHCI</td>
+<td>1022:7901</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/ata/ahci.c" class="ext" target="_blank" rel="noopener">ahci.c</a> (<code>PCI_VDEVICE(AMD, 0x7901)</code>); <a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a></td>
+</tr>
+<tr>
+<td>AM5 600-series chipset (PROM21)</td>
+<td>SATA AHCI</td>
+<td>1022:43f6</td>
+<td><a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a> "600 Series Chipset SATA Controller"</td>
+</tr>
+<tr>
+<td>AM4 500 / 400 / 300</td>
+<td>SATA AHCI</td>
+<td>1022:43eb / 43c8 / 43b7</td>
+<td><a href="https://pci-ids.ucw.cz/v2.2/pci.ids" class="ext" target="_blank" rel="noopener">pci.ids</a></td>
+</tr>
+<tr>
+<td>All</td>
+<td>SMBus</td>
+<td>1022:790b (i2c-piix4)</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/include/linux/pci_ids.h" class="ext" target="_blank" rel="noopener">pci_ids.h</a></td>
+</tr>
+<tr>
+<td>All</td>
+<td>I2C</td>
+<td>ACPI AMDI0010 / AMDI0019, not PCI</td>
+<td><a href="https://github.com/torvalds/linux/blob/master/drivers/i2c/busses/i2c-designware-platdrv.c" class="ext" target="_blank" rel="noopener">platdrv</a></td>
+</tr>
+<tr>
+<td>All</td>
+<td>VMD</td>
+<td>none (AMD uses RAIDXpert2 on the chipset, not VMD)</td>
+<td><a href="https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b650-plus-wifi/techspec/" class="ext" target="_blank" rel="noopener">ASUS TUF B650 spec</a> ("AMD RAIDXpert2 Technology")</td>
+</tr>
+</tbody>
+</table></div>
+    </div>
+    <nav class="kb-pager" aria-label="Previous and next page"><a class="kb-pg prev" href="/docs/kernel/hardware/coverage-input/" rel="prev"><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Previous</small><b>Coverage: Input, EC and battery</b></a><a class="kb-pg next" href="/docs/kernel/hardware/procedure-gop/" rel="next"><small>Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small><b>Procedure: the firmware framebuffer (GOP) on a real machine</b></a></nav>
+    <footer class="kb-foot">
+      <p>Documentation for NØNOS 0.9.3.5. Rendered from <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/hardware/platform-ids.md" target="_blank" rel="noopener">docs/hardware/platform-ids.md</a> in NON-OS/microkernel at commit
+      <code>637b04b</code>, 2026-11-08. Where a page and the code disagree, the code is what runs.</p>
+    </footer>
+  </article>
+  <aside class="kb-toc" aria-label="On this page"><div class="kb-toc-in"><p>On this page</p><ol><li class="l2"><a href="#what-nonos-claims">What NONOS claims</a></li><li class="l2"><a href="#how-to-read-this">How to read this</a></li><li class="l2"><a href="#intel">Intel</a></li><li class="l3"><a href="#xhci-pch-or-soc-standalone-and-tcss--thunderbolt-4--usb4">xHCI (PCH or SoC standalone, and TCSS / Thunderbolt 4 / USB4)</a></li><li class="l3"><a href="#hd-audio-same-id-whether-hda-or-sof-dsp-state-is-in-the-class-code">HD Audio (same id whether HDA or SOF; DSP state is in the class code)</a></li><li class="l3"><a href="#sata-ahci">SATA AHCI</a></li><li class="l3"><a href="#i2c-intel-lpss-designware-bound-by-intel-lpss-pci">I2C (Intel LPSS DesignWare, bound by intel-lpss-pci)</a></li><li class="l3"><a href="#smbus-i2c-i801">SMBus (i2c-i801)</a></li><li class="l3"><a href="#vmd-intel-volume-management-device-bound-by-vmd">VMD (Intel Volume Management Device, bound by vmd)</a></li><li class="l2"><a href="#amd">AMD</a></li><li class="l3"><a href="#xhci">xHCI</a></li><li class="l3"><a href="#hd-audio-plain-hda-amd-has-no-dsp-mode-hda">HD Audio (plain HDA; AMD has no DSP-mode HDA)</a></li><li class="l3"><a href="#acp-audio-co-processor-102215e2-told-apart-by-pci-revision">ACP (Audio Co-Processor): 1022:15e2, told apart by PCI revision</a></li><li class="l3"><a href="#sata-smbus-i2c-vmd-on-amd">SATA, SMBus, I2C, VMD on AMD</a></li></ol><div class="kb-toc-acts"><a href="https://github.com/NON-OS/microkernel/edit/main/docs/hardware/platform-ids.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a><a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Back to top</a></div></div></aside>
+</main>
+</div>
+<div class="kb-search" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="kb-search-box">
+    <label class="kb-search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" placeholder="Search every page" autocomplete="off" spellcheck="false" aria-label="Search every page"><kbd>esc</kbd></label>
+    <div class="kb-results" role="listbox"></div>
+    <p class="kb-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></p>
+  </div>
+</div>
+<div class="kb-lightbox" hidden><button class="kb-icon kb-lb-close" type="button" aria-label="Close">×</button><div class="kb-lb-in"></div></div>
+</body>
+</html>

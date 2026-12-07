@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en" data-v="202610102033">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The seal · NØNOS documentation</title>
+<meta name="description" content="What turns unsigned artifacts into a bootable image, and what to do without the release keys.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/img/favicon.svg?v=202610102033" type="image/svg+xml">
+<link rel="canonical" href="https://nonos.software/docs/kernel/build/seal/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NØNOS">
+<meta property="og:title" content="The seal">
+<meta property="og:description" content="What turns unsigned artifacts into a bootable image, and what to do without the release keys.">
+<meta property="og:url" content="https://nonos.software/docs/kernel/build/seal/">
+<meta property="og:image" content="https://nonos.software/assets/art/nonos-racks-og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/GeistVariable.woff2?v=202610102033" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/kdocs.css?v=202610102033">
+<script type="module" src="/js/app/kdocs.js?v=202610102033"></script>
+</head>
+<body class="kb">
+<a class="kb-skip" href="#kb-content">Skip to the page</a>
+<div class="kb-progress" aria-hidden="true"><i></i></div>
+<header class="kb-top">
+  <button class="kb-icon kb-menu" type="button" aria-label="Open the contents" aria-controls="kb-nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="kb-brand" href="/" aria-label="NØNOS home"><svg class="kb-mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></a>
+  <span class="kb-slash" aria-hidden="true">/</span>
+  <a class="kb-set" href="/docs/">Documentation</a>
+  <nav class="kb-sets" aria-label="Documentation sets">
+    <a href="/docs/" class="on">Kernel</a>
+    <a href="/docs/zkolang/">zKølang</a>
+    <a href="/papers/">Papers</a>
+  </nav>
+  <button class="kb-find" type="button" aria-label="Search the documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Search the docs</span><kbd>⌘K</kbd></button>
+  <a class="kb-icon kb-gh" href="https://github.com/NON-OS/microkernel/tree/main/docs" target="_blank" rel="noopener" aria-label="The documentation on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+  <a class="kb-get" href="/download/">Get 0.9.3.5</a>
+</header>
+<div class="kb-shell">
+  <aside class="kb-nav" id="kb-nav" aria-label="Every page">
+    <div class="kb-nav-in">
+      <a class="kb-home" href="/docs/">Where to start</a>
+      <section class="kb-group"><h2>Start here</h2><ul><li><a href="/docs/kernel/readme-where-to-start/">Where to start</a></li><li><a href="/docs/kernel/readme-a-security-reviewer/">A security reviewer</a></li><li><a href="/docs/kernel/readme-what-nonos-is/">What NONOS is</a></li><li><a href="/docs/kernel/readme-using-nonos/">Using NONOS</a></li><li><a href="/docs/kernel/readme-kernel/">Kernel</a></li><li><a href="/docs/kernel/readme-drivers/">Drivers</a></li><li><a href="/docs/kernel/readme-userland/">Userland</a></li><li><a href="/docs/kernel/readme-architectures/">Architectures</a></li></ul></section>
+      <section class="kb-group"><h2>What NONOS is</h2><ul><li><a href="/docs/kernel/overview/">The NONOS overview</a></li><li><a href="/docs/kernel/overview/glossary/">Glossary</a></li><li><a href="/docs/kernel/overview/mission/">Mission</a></li><li><a href="/docs/kernel/overview/architecture/">Architecture</a></li><li><a href="/docs/kernel/overview/design-principles/">Design principles</a></li><li><a href="/docs/kernel/overview/threat-model/">Threat model</a></li><li><a href="/docs/kernel/overview/faq/">FAQ</a></li><li><a href="/docs/kernel/overview/proving-the-kernel/">Proving the NØNOS kernel core in Lean</a></li><li><a href="/docs/kernel/overview/decisions/">Design decisions</a></li><li><a href="/docs/kernel/overview/diagrams/">Diagrams</a></li></ul></section>
+      <section class="kb-group"><h2>Install</h2><ul><li><a href="/docs/kernel/install/">Installing NONOS</a></li><li><a href="/docs/kernel/install/requirements/">Requirements</a></li><li><a href="/docs/kernel/install/get-an-image/">Get an image</a></li><li><a href="/docs/kernel/install/usb-stick/">Write a USB stick</a></li><li><a href="/docs/kernel/install/boot-modes/">Boot modes</a></li><li><a href="/docs/kernel/install/first-boot/">First boot</a></li><li><a href="/docs/kernel/install/install-to-disk/">Install to disk</a></li><li><a href="/docs/kernel/install/troubleshooting/">Troubleshooting</a></li><li><a href="/docs/kernel/install/update/">Update</a></li><li><a href="/docs/kernel/install/recovery/">Recovery</a></li></ul></section>
+      <section class="kb-group"><h2>Using NONOS</h2><ul><li><a href="/docs/kernel/using/">Using NONOS</a></li><li><a href="/docs/kernel/using/privacy-network/">Privacy networks</a></li><li><a href="/docs/kernel/using/wifi-and-networking/">Wi-Fi and networking</a></li><li><a href="/docs/kernel/using/desktop/">The desktop</a></li><li><a href="/docs/kernel/using/files/">Files</a></li><li><a href="/docs/kernel/using/apps/">Everyday apps</a></li><li><a href="/docs/kernel/using/settings/">Settings</a></li><li><a href="/docs/kernel/using/browser/">The Browser</a></li><li><a href="/docs/kernel/using/terminal/">Terminal</a></li><li><a href="/docs/kernel/using/command-line-tools/">Command-line tools</a></li><li><a href="/docs/kernel/using/linux-programs/">Linux programs</a></li><li><a href="/docs/kernel/using/local-ai/">Local model</a></li><li><a href="/docs/kernel/using/wallet/">Wallet</a></li><li><a href="/docs/kernel/using/marketplace/">Marketplace</a></li><li><a href="/docs/kernel/using/audio/">Sound and media</a></li><li><a href="/docs/kernel/using/keyboard-layouts/">Keyboard layouts</a></li><li><a href="/docs/kernel/using/audit/">The exposure map</a></li><li><a href="/docs/kernel/using/linux-box/">Run a program in a box</a></li><li><a href="/docs/kernel/using/privacy-apps/">Privacy apps</a></li><li><a href="/docs/kernel/using/monero/">Monero wallet</a></li><li><a href="/docs/kernel/using/simplex/">SimpleX Chat</a></li><li><a href="/docs/kernel/using/darkfi/">DarkFi</a></li></ul></section>
+      <section class="kb-group"><h2>Hardware</h2><ul><li><a href="/docs/kernel/hardware/matrix/">Hardware support matrix</a></li><li><a href="/docs/kernel/hardware/report/">Reporting a machine</a></li><li><a href="/docs/kernel/hardware/coverage/">Hardware coverage map</a></li><li><a href="/docs/kernel/hardware/real-hardware-kit/">The real-hardware kit</a></li><li><a href="/docs/kernel/hardware/mainstream/">Mainstream hardware</a></li><li><a href="/docs/kernel/hardware/real-hardware-checklist/">The real-hardware checklist</a></li><li><a href="/docs/kernel/hardware/gpu/">GPUs: what NONOS drives today, and what comes next</a></li><li><a href="/docs/kernel/hardware/coverage-storage/">Coverage: Storage</a></li><li><a href="/docs/kernel/hardware/coverage-net/">Coverage: Wired Ethernet</a></li><li><a href="/docs/kernel/hardware/coverage-gpu/">Coverage: Graphics</a></li><li><a href="/docs/kernel/hardware/coverage-platform/">Coverage: Platform and IOMMU</a></li><li><a href="/docs/kernel/hardware/bring-up/">Bring-up plans</a></li><li><a href="/docs/kernel/hardware/booted/">Hardware support by class, and the gaps in order (2026-10-24)</a></li><li><a href="/docs/kernel/hardware/coverage-wifi/">Coverage: Wi-Fi</a></li><li><a href="/docs/kernel/hardware/coverage-usb/">Coverage: USB</a></li><li><a href="/docs/kernel/hardware/coverage-audio/">Coverage: Audio</a></li><li><a href="/docs/kernel/hardware/coverage-input/">Coverage: Input, EC and battery</a></li><li><a href="/docs/kernel/hardware/platform-ids/">Platform controller ids</a></li><li><a href="/docs/kernel/hardware/procedure-gop/">Procedure: the firmware framebuffer (GOP) on a real machine</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel</h2><ul><li><a href="/docs/kernel/kernel/">The kernel</a></li><li><a href="/docs/kernel/kernel/boot-handoff/">Boot handoff</a></li><li><a href="/docs/kernel/kernel/memory-and-paging/">Memory and paging</a></li><li><a href="/docs/kernel/kernel/scheduler-and-smp/">Scheduler and SMP</a></li><li><a href="/docs/kernel/kernel/syscalls/">System calls</a></li><li><a href="/docs/kernel/kernel/capabilities/">Capabilities</a></li><li><a href="/docs/kernel/kernel/ipc/">IPC</a></li><li><a href="/docs/kernel/kernel/processes-and-spawn/">Processes and capsule spawn</a></li><li><a href="/docs/kernel/kernel/iommu/">IOMMU</a></li><li><a href="/docs/kernel/kernel/hardware-broker/">The hardware broker</a></li><li><a href="/docs/kernel/kernel/frame-allocator/">Frame allocator</a></li><li><a href="/docs/kernel/kernel/futex/">Futex</a></li><li><a href="/docs/kernel/kernel/timers/">Timers and clocks</a></li><li><a href="/docs/kernel/kernel/logging/">Kernel logging</a></li><li><a href="/docs/kernel/kernel/panic-and-boot-stop/">Panic and boot stop</a></li><li><a href="/docs/kernel/kernel/pci-and-acpi/">PCI and ACPI</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel internals</h2><ul><li><a href="/docs/kernel/internals/">Kernel internals: the source map</a></li><li><a href="/docs/kernel/internals/crypto/">crypto</a></li><li><a href="/docs/kernel/internals/security/">security</a></li><li><a href="/docs/kernel/internals/capabilities/">capabilities</a></li><li><a href="/docs/kernel/internals/fs/">fs</a></li><li><a href="/docs/kernel/internals/ipc/">ipc</a></li><li><a href="/docs/kernel/internals/arch/">arch</a></li><li><a href="/docs/kernel/internals/hardware/">hardware, bus and drivers</a></li><li><a href="/docs/kernel/internals/memory/">memory</a></li><li><a href="/docs/kernel/internals/boot/">boot and entry</a></li><li><a href="/docs/kernel/internals/kernel-core/">kernel_core</a></li><li><a href="/docs/kernel/internals/process/">process, sched, smp and context</a></li><li><a href="/docs/kernel/internals/interrupts/">interrupts</a></li><li><a href="/docs/kernel/internals/syscall/">syscall and usercopy</a></li><li><a href="/docs/kernel/internals/elf/">elf</a></li><li><a href="/docs/kernel/internals/services/">services</a></li><li><a href="/docs/kernel/internals/userspace/">userspace</a></li><li><a href="/docs/kernel/internals/support/">sys, time and log</a></li></ul></section>
+      <section class="kb-group"><h2>Security</h2><ul><li><a href="/docs/kernel/security/">Security</a></li><li><a href="/docs/kernel/security/protections-and-limits/">Protections and limits</a></li><li><a href="/docs/kernel/security/boot-chain-and-signatures/">Boot chain and signatures</a></li><li><a href="/docs/kernel/security/stark-attestation/">STARK attestation</a></li><li><a href="/docs/kernel/security/rollback-protection/">Rollback protection</a></li><li><a href="/docs/kernel/security/measured-boot-and-tpm/">Measured boot and the TPM</a></li><li><a href="/docs/kernel/security/capsule-isolation/">Capsule isolation</a></li><li><a href="/docs/kernel/security/device-secrets-and-keys/">Device secrets and keys</a></li><li><a href="/docs/kernel/security/randomness-and-cryptography/">Randomness and cryptography</a></li><li><a href="/docs/kernel/security/tls-and-certificates/">TLS and certificate trust</a></li><li><a href="/docs/kernel/security/anonymity-transports/">How the Nym and Anyone transports are built</a></li><li><a href="/docs/kernel/security/checking-the-claims/">Checking the security claims yourself</a></li><li><a href="/docs/kernel/security/reporting-a-vulnerability/">Reporting a vulnerability</a></li><li><a href="/docs/kernel/security/privacy-guarantees/">Privacy guarantees</a></li><li><a href="/docs/kernel/security/checking-the-claims-attestation-proofs/">Attestation proofs verify, and altered ones are refused</a></li><li><a href="/docs/kernel/security/privacy/">Privacy: every way off the machine</a></li><li><a href="/docs/kernel/security/service-names/">Service names</a></li><li><a href="/docs/kernel/security/audits/drivers/">Driver audit, 2026-10-11</a></li></ul></section>
+      <section class="kb-group"><h2>nsh: the attested shell</h2><ul><li><a href="/docs/kernel/nsh/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire/">nsh/1 wire format</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire-session/">nsh/1 session frames</a></li><li><a href="/docs/kernel/nsh/nsh-v1-attest/">nsh/1 host attestation</a></li><li><a href="/docs/kernel/nsh/nonosatt-v5/">NONOSATT version 5</a></li><li><a href="/docs/kernel/nsh/nsh-v1-roles/">nsh/1 roles and grants</a></li><li><a href="/docs/kernel/nsh/nsh-v1-record/">nsh/1 session record</a></li><li><a href="/docs/kernel/nsh/nsh-v1-refusals/">nsh/1 refusals</a></li><li><a href="/docs/kernel/nsh/nsh-server-runbook/">nsh in the server profile: the runbook</a></li><li><a href="/docs/kernel/nsh/nsh-front-devkit/">nsh.front / nsh.attest: the in-guest nsh/1 host</a></li><li><a href="/docs/kernel/nsh/nsh-vps-runbook/">nsh on a NØNOS guest: the runbook</a></li></ul></section>
+      <section class="kb-group"><h2>Drivers</h2><ul><li><a href="/docs/kernel/drivers/">Drivers</a></li><li><a href="/docs/kernel/drivers/storage/">Storage drivers</a></li><li><a href="/docs/kernel/drivers/broker-api/">Broker API</a></li><li><a href="/docs/kernel/drivers/writing-a-driver/">Writing a driver</a></li><li><a href="/docs/kernel/drivers/platform/">Platform</a></li><li><a href="/docs/kernel/drivers/display/">Display</a></li><li><a href="/docs/kernel/drivers/audio/">Audio: Intel HD Audio</a></li><li><a href="/docs/kernel/drivers/input/">Input drivers</a></li><li><a href="/docs/kernel/drivers/usb/">USB and the xHCI host controller</a></li><li><a href="/docs/kernel/drivers/wifi/">Wi-Fi drivers</a></li><li><a href="/docs/kernel/drivers/ethernet/">Ethernet drivers</a></li></ul></section>
+      <section class="kb-group"><h2>Userland</h2><ul><li><a href="/docs/kernel/userland/">Userland</a></li><li><a href="/docs/kernel/userland/manifests-and-capabilities/">Manifests and capabilities</a></li><li><a href="/docs/kernel/userland/libc/">libc and the Rust runtimes</a></li><li><a href="/docs/kernel/userland/writing-an-app/">Writing an app</a></li><li><a href="/docs/kernel/userland/shipping-an-app/">Shipping an app</a></li><li><a href="/docs/kernel/userland/signing-and-publisher-keys/">Signing and publisher keys</a></li><li><a href="/docs/kernel/userland/ipc-services/">IPC services</a></li><li><a href="/docs/kernel/userland/prove-job/">The prover job</a></li><li><a href="/docs/kernel/userland/linux-personality/">The Linux personality</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue/">The marketplace catalogue</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue-authentication/">Catalogue authentication</a></li></ul></section>
+      <section class="kb-group"><h2>ABI</h2><ul><li><a href="/docs/kernel/abi/">The ABI</a></li><li><a href="/docs/kernel/abi/capabilities/">Capabilities ABI</a></li><li><a href="/docs/kernel/abi/broker/">Broker</a></li><li><a href="/docs/kernel/abi/syscalls/">Syscalls</a></li><li><a href="/docs/kernel/abi/errors/">Errors</a></li><li><a href="/docs/kernel/abi/ipc/">IPC</a></li><li><a href="/docs/kernel/abi/driver_broker_abi/">Driver Broker ABI</a></li></ul></section>
+      <section class="kb-group"><h2>AgentProof</h2><ul><li><a href="/docs/kernel/agentproof/policy-format/">AgentProof box policies: the nonos-box 1 file</a></li><li><a href="/docs/kernel/agentproof/receipt/">AgentProof receipt v0: the format and the offline verifier</a></li><li><a href="/docs/kernel/agentproof/quickstart/">AgentProof quickstart: run an agent in a box and read what it tried</a></li><li><a href="/docs/kernel/agentproof/gauntlet/">The AgentProof Gauntlet: run an agent in a box on every change</a></li><li><a href="/docs/kernel/agentproof/receipt-verify/">The AgentProof receipt verifier</a></li></ul></section>
+      <section class="kb-group"><h2>Marketplace</h2><ul><li><a href="/docs/kernel/market/app-images/">App images: building and re-pinning one</a></li><li><a href="/docs/kernel/market/catalogue-boot-plan/">05: the boot plan for the 17 catalogue apps (0.9.3)</a></li></ul></section>
+      <section class="kb-group"><h2>Build</h2><ul><li><a href="/docs/kernel/build/">Build NONOS</a></li><li><a href="/docs/kernel/build/profiles/">Profiles</a></li><li><a href="/docs/kernel/build/reproducible-builds/">Reproducible builds</a></li><li><a href="/docs/kernel/build/sbom/">SBOM</a></li><li><a href="/docs/kernel/build/toolchain/">Toolchain</a></li><li><a href="/docs/kernel/build/host-tools/">Host tools</a></li><li><a href="/docs/kernel/build/ci/">CI</a></li><li><a href="/docs/kernel/build/nix-flake/">The Nix flake</a></li><li><a href="/docs/kernel/build/make-targets/">Make targets</a></li><li><a href="/docs/kernel/build/seal/" aria-current="page">The seal</a></li><li><a href="/docs/kernel/build/reproduce-the-proofs/">Reproduce the proofs</a></li><li><a href="/docs/kernel/build/dev-mirror/">The development mirror</a></li><li><a href="/docs/kernel/build/feature-inventory/">Features: what the default image carries, and what it does not</a></li></ul></section>
+      <section class="kb-group"><h2>Release notes</h2><ul><li><a href="/docs/kernel/release/0.9.3/">NONOS 0.9.3 release notes</a></li><li><a href="/docs/kernel/release/0.9.2/">NONOS 0.9.2 release notes</a></li><li><a href="/docs/kernel/release/0.9.3.5/">NØNOS 0.9.3.5 (development state, BETA)</a></li><li><a href="/docs/kernel/release/nonos-harden/">nonos-harden: one GO or NO-GO before an image touches a machine</a></li></ul></section>
+      <section class="kb-group"><h2>Contributing</h2><ul><li><a href="/docs/kernel/contributing/">Contributing to NONOS</a></li><li><a href="/docs/kernel/contributing/tests-and-proofs/">Tests and proofs</a></li><li><a href="/docs/kernel/contributing/code-style/">Code style</a></li><li><a href="/docs/kernel/contributing/commits/">Commits</a></li><li><a href="/docs/kernel/contributing/review/">Review</a></li><li><a href="/docs/kernel/contributing/code-style-ui-copy/">Code style: UI copy</a></li></ul></section>
+      <section class="kb-group"><h2>Architectures</h2><ul><li><a href="/docs/kernel/architectures/">Architectures</a></li><li><a href="/docs/kernel/architectures/x86_64/">x86_64</a></li><li><a href="/docs/kernel/architectures/aarch64/">aarch64</a></li><li><a href="/docs/kernel/architectures/riscv64/">riscv64</a></li><li><a href="/docs/kernel/architectures/platform-state/">Platform state: CPU architectures, many cores, GPU</a></li></ul></section>
+    </div>
+  </aside>
+  <div class="kb-scrim" aria-hidden="true"></div>
+  <main class="kb-main" id="kb-content">
+  <article class="kb-article" id="top">
+    <nav class="kb-crumbs" aria-label="Where this page is"><a href="/docs/">Documentation</a><i>/</i><span>Build</span></nav>
+    <h1 class="kb-title">The seal</h1>
+    <p class="kb-lede">What turns unsigned artifacts into a bootable image, and what to do without the release keys.</p>
+    <div class="kb-meta">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>8 min read</span>
+      <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/build/seal.md" target="_blank" rel="noopener" title="The page as committed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M2 12h6.5M15.5 12H22"/></svg>637b04b</a>
+      <a href="https://github.com/NON-OS/microkernel/edit/main/docs/build/seal.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a>
+    </div>
+    <details class="kb-toc-m"><summary>On this page</summary><ol><li class="l2"><a href="#what-the-seal-is">What the seal is</a></li><li class="l2"><a href="#who-runs-it">Who runs it</a></li><li class="l2"><a href="#the-six-phases">The six phases</a></li><li class="l2"><a href="#what-it-signs">What it signs</a></li><li class="l2"><a href="#what-it-writes">What it writes</a></li><li class="l2"><a href="#the-checks-at-the-end">The checks at the end</a></li><li class="l2"><a href="#without-the-release-keys">Without the release keys</a></li><li class="l2"><a href="#see-also">See also</a></li></ol></details>
+    <div class="kb-prose">
+<p>See what turns the build's unsigned artifacts into a bootable image, what it signs and writes, and how to get an image you can boot without the release keys.</p>
+<h2 id="what-the-seal-is" class="kb-h">What the seal is<a class="kb-anchor" href="#what-the-seal-is" aria-label="Link to this section">#</a></h2>
+<p>The <a href="/docs/kernel/overview/glossary/#seal">seal</a> is the one step between the reproducible build and a bootable image. It adds what only the keys can add, and it compiles nothing itself: every artifact it seals comes from a <code>nix build</code> of the tree, and the build never holds a key (<code>seal</code>, <code>Makefile:11-14</code>).</p>
+<div class="kb-code"><div class="kb-code-bar"><span>text</span><button class="kb-copy" type="button">Copy</button></div><pre><code>make seal
+make seal PROFILE=hardened SEAL_ARGS=--release
+nix run .#seal -- --profile hardened --release</code></pre></div>
+<p>Not tested in this release.</p>
+<p><code>make seal</code> runs <code>nix run .#seal</code>, which runs <code>tools/nonos-seal</code> with the flake's tools on <code>PATH</code> (<code>seal</code>, <code>tools/nix/apps.nix:40</code>). Run any other way, it stops and says to run it as <code>nix run .#seal</code> from the checkout (<code>preflight</code>, <code>tools/nonos_seal/__main__.py:42-44</code>).</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>option</th>
+<th>effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--profile P</code></td>
+<td>seals profile <code>P</code> instead of the one <code>nonos.toml</code> names</td>
+</tr>
+<tr>
+<td><code>--release</code></td>
+<td>a release: refuses a dirty tree and a development loader, and, for a profile whose <a href="/docs/kernel/overview/glossary/#loader-policy">loader policy</a> is <code>production</code>, a missing <a href="/docs/kernel/overview/glossary/#secure-boot">Secure Boot</a> db key</td>
+</tr>
+<tr>
+<td><code>--out DIR</code></td>
+<td>where the sealed image goes, <code>target/release</code> by default</td>
+</tr>
+<tr>
+<td><code>--mirror URL</code></td>
+<td>the NONOS model repository the model catalogue names</td>
+</tr>
+</tbody>
+</table></div>
+<p>The options are defined in <code>main</code> (<code>tools/nonos_seal/__main__.py:100-107</code>).</p>
+<h2 id="who-runs-it" class="kb-h">Who runs it<a class="kb-anchor" href="#who-runs-it" aria-label="Link to this section">#</a></h2>
+<p>The maintainers run the release seal on their own machine, where the release keys are. The kernel's private signing keys are not committed; the seal copies only their public halves into the tree for the loader to compile in (<code>kernelKeys</code>, <code>tools/nix/image.nix:127-134</code>). The <code>release</code> bundle CI publishes is unsigned, and the workflow that builds it holds no key (<code>release</code>, <code>.github/workflows/ci-release-artifacts.yml:3-5</code>); the <code>release</code> workflow then signs build provenance over the release assets (<code>attest-build-provenance</code>, <code>.github/workflows/release.yml:110-113</code>). CI jobs in production trust mode read an Ed25519 seed from the <code>SIGNING_KEY_BASE64</code> repository secret and stop without it (<code>SIGNING_KEY_BASE64</code>, <code>nonos-ci/setup-signing-key.sh:22-29</code>). What that secret holds is a repository setting, not visible in the tree.</p>
+<p>With <code>--release</code>, the seal refuses a tree that differs from the commit outside <code>nonos-data/trust/</code>, <code>nonos-data/market/</code> and <code>nonos-data/models/</code>, where it writes its own output (<code>preflight</code>, <code>tools/nonos_seal/__main__.py:45-49</code>), and refuses any profile with the development loader (<code>release</code>, <code>tools/nonos_seal/__main__.py:119-120</code>).</p>
+<h2 id="the-six-phases" class="kb-h">The six phases<a class="kb-anchor" href="#the-six-phases" aria-label="Link to this section">#</a></h2>
+<figure class="kb-mmd"><div class="kb-mmd-in"><svg style="--w:906.703125px" aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 906.703125 67" height="67" class="flowchart" xmlns="http://www.w3.org/2000/svg" id="m11ac15ea41"><style>#m11ac15ea41{font-family:Geist,system-ui,sans-serif;font-size:14px;fill:#0a0b0d;}#m11ac15ea41 .error-icon{fill:#fafbfc;}#m11ac15ea41 .error-text{fill:#050403;stroke:#050403;}#m11ac15ea41 .edge-thickness-normal{stroke-width:1px;}#m11ac15ea41 .edge-thickness-thick{stroke-width:3.5px;}#m11ac15ea41 .edge-pattern-solid{stroke-dasharray:0;}#m11ac15ea41 .edge-thickness-invisible{stroke-width:0;fill:none;}#m11ac15ea41 .edge-pattern-dashed{stroke-dasharray:3;}#m11ac15ea41 .edge-pattern-dotted{stroke-dasharray:2;}#m11ac15ea41 .marker{fill:#7a808a;stroke:#7a808a;}#m11ac15ea41 .marker.cross{stroke:#7a808a;}#m11ac15ea41 svg{font-family:Geist,system-ui,sans-serif;font-size:14px;}#m11ac15ea41 p{margin:0;}#m11ac15ea41 .label{font-family:Geist,system-ui,sans-serif;color:#0a0b0d;}#m11ac15ea41 .cluster-label text{fill:#050403;}#m11ac15ea41 .cluster-label span{color:#050403;}#m11ac15ea41 .cluster-label span p{background-color:transparent;}#m11ac15ea41 .label text,#m11ac15ea41 span{fill:#0a0b0d;color:#0a0b0d;}#m11ac15ea41 .node rect,#m11ac15ea41 .node circle,#m11ac15ea41 .node ellipse,#m11ac15ea41 .node polygon,#m11ac15ea41 .node path{fill:#f7f8fa;stroke:#a3a9b3;stroke-width:1px;}#m11ac15ea41 .rough-node .label text,#m11ac15ea41 .node .label text,#m11ac15ea41 .image-shape .label,#m11ac15ea41 .icon-shape .label{text-anchor:middle;}#m11ac15ea41 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#m11ac15ea41 .rough-node .label,#m11ac15ea41 .node .label,#m11ac15ea41 .image-shape .label,#m11ac15ea41 .icon-shape .label{text-align:center;}#m11ac15ea41 .node.clickable{cursor:pointer;}#m11ac15ea41 .root .anchor path{fill:#7a808a!important;stroke-width:0;stroke:#7a808a;}#m11ac15ea41 .arrowheadPath{fill:#000000;}#m11ac15ea41 .edgePath .path{stroke:#7a808a;stroke-width:2.0px;}#m11ac15ea41 .flowchart-link{stroke:#7a808a;fill:none;}#m11ac15ea41 .edgeLabel{background-color:#ffffff;text-align:center;}#m11ac15ea41 .edgeLabel p{background-color:#ffffff;}#m11ac15ea41 .edgeLabel rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#m11ac15ea41 .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#m11ac15ea41 .cluster rect{fill:#fafbfc;stroke:#d4d8df;stroke-width:1px;}#m11ac15ea41 .cluster text{fill:#050403;}#m11ac15ea41 .cluster span{color:#050403;}#m11ac15ea41 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Geist,system-ui,sans-serif;font-size:12px;background:#fafbfc;border:1px solid hsl(210, 0%, 88.431372549%);border-radius:2px;pointer-events:none;z-index:100;}#m11ac15ea41 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#0a0b0d;}#m11ac15ea41 rect.text{fill:none;stroke-width:0;}#m11ac15ea41 .icon-shape,#m11ac15ea41 .image-shape{background-color:#ffffff;text-align:center;}#m11ac15ea41 .icon-shape p,#m11ac15ea41 .image-shape p{background-color:#ffffff;padding:2px;}#m11ac15ea41 .icon-shape rect,#m11ac15ea41 .image-shape rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#m11ac15ea41 :root{--mermaid-font-family:Geist,system-ui,sans-serif;}</style><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="m11ac15ea41_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="m11ac15ea41_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="m11ac15ea41_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="m11ac15ea41_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="m11ac15ea41_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="m11ac15ea41_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#m11ac15ea41_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_inputs_capsules_0" d="M107.75,33.5L111.917,33.5C116.083,33.5,124.417,33.5,132.083,33.5C139.75,33.5,146.75,33.5,150.25,33.5L153.75,33.5"></path><path marker-end="url(#m11ac15ea41_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_capsules_kernel_1" d="M275.141,33.5L279.307,33.5C283.474,33.5,291.807,33.5,299.474,33.5C307.141,33.5,314.141,33.5,317.641,33.5L321.141,33.5"></path><path marker-end="url(#m11ac15ea41_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_kernel_bootloader_2" d="M424.656,33.5L428.823,33.5C432.99,33.5,441.323,33.5,448.99,33.5C456.656,33.5,463.656,33.5,467.156,33.5L470.656,33.5"></path><path marker-end="url(#m11ac15ea41_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_bootloader_image_3" d="M604.391,33.5L608.557,33.5C612.724,33.5,621.057,33.5,628.724,33.5C636.391,33.5,643.391,33.5,646.891,33.5L650.391,33.5"></path><path marker-end="url(#m11ac15ea41_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_image_verify_4" d="M753.703,33.5L757.87,33.5C762.036,33.5,770.37,33.5,778.036,33.5C785.703,33.5,792.703,33.5,796.203,33.5L799.703,33.5"></path></g><g class="edgeLabels"><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(57.875, 33.5)" id="flowchart-inputs-110" class="node default"><rect height="51" width="99.75" y="-25.5" x="-49.875" style="" class="basic label-container"></rect><g transform="translate(-19.875, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="39.75"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>inputs</p></span></div></foreignObject></g></g><g transform="translate(216.4453125, 33.5)" id="flowchart-capsules-111" class="node default"><rect height="51" width="117.390625" y="-25.5" x="-58.6953125" style="" class="basic label-container"></rect><g transform="translate(-28.6953125, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="57.390625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>capsules</p></span></div></foreignObject></g></g><g transform="translate(374.8984375, 33.5)" id="flowchart-kernel-113" class="node default"><rect height="51" width="99.515625" y="-25.5" x="-49.7578125" style="" class="basic label-container"></rect><g transform="translate(-19.7578125, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="39.515625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>kernel</p></span></div></foreignObject></g></g><g transform="translate(539.5234375, 33.5)" id="flowchart-bootloader-115" class="node default"><rect height="51" width="129.734375" y="-25.5" x="-64.8671875" style="" class="basic label-container"></rect><g transform="translate(-34.8671875, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="69.734375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>bootloader</p></span></div></foreignObject></g></g><g transform="translate(704.046875, 33.5)" id="flowchart-image-117" class="node default"><rect height="51" width="99.3125" y="-25.5" x="-49.65625" style="" class="basic label-container"></rect><g transform="translate(-19.65625, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="39.3125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>image</p></span></div></foreignObject></g></g><g transform="translate(851.203125, 33.5)" id="flowchart-verify-119" class="node default"><rect height="51" width="95" y="-25.5" x="-47.5" style="" class="basic label-container"></rect><g transform="translate(-17.5, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="35"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>verify</p></span></div></foreignObject></g></g></g></g></g></svg></div><button class="kb-zoom" type="button" aria-label="Open the diagram full size"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></figure>
+<p>The seal runs six phases in the order the trust chain needs them (<code>say</code>, <code>tools/nonos_seal/__main__.py:132-167</code>):</p>
+<ol type="1">
+<li>inputs: the market index and the model catalogue, which the market capsule and the model fetcher embed, signed with the market operator key (<code>INDEX</code>, <code>tools/nonos_seal/market.py:17-31</code>). Without that key the seal stops here for every image except one with the development loader, because the image would ship an empty Marketplace and no Qwen tier to fetch (<code>required</code>, <code>tools/nonos_seal/market.py:71-81</code>, <code>tools/nonos_seal/__main__.py:134-135</code>).</li>
+<li>capsules: each <a href="/docs/kernel/overview/glossary/#capsule">capsule</a>'s <a href="/docs/kernel/overview/glossary/#nonos-id-certificate">NONOS ID certificate</a> and signed <a href="/docs/kernel/overview/glossary/#manifest">manifest</a>, then one STARK <a href="/docs/kernel/overview/glossary/#enrollment">enrollment</a> of the whole set under the <a href="/docs/kernel/overview/glossary/#policy-root">policy root</a>. When git shows no capsule source changed since the commit the set was enrolled at, the seal checks the enrollment already in the tree against what was built and keeps it (<code>current_capsules</code>, <code>tools/nonos_seal/__main__.py:76-97</code>).</li>
+<li>kernel: the kernel, built by the flake against that <a href="/docs/kernel/overview/glossary/#trust-set">trust set</a>, enrolled under its own root.</li>
+<li>bootloader: the loader, built against the kernel's root and public keys, enrolled under its own root.</li>
+<li>image: the kernel signed with its <a href="/docs/kernel/overview/glossary/#trailer">trailer</a> embedded, the boot records, Secure Boot signing of the loader when the db key is present, then the ESP, the package store, the USB image and the ISO. Without the device policy key there is no <code>kernel.approval</code>, and the <a href="/docs/kernel/overview/glossary/#tpm">TPM</a> keeps the <a href="/docs/kernel/overview/glossary/#device-secret">device secret</a> sealed (<code>records</code>, <code>tools/nonos_seal/chain.py:77-94</code>).</li>
+<li>verify: every check the boot will make, run against what was written, then a fresh build of the tree compared with what was sealed.</li>
+</ol>
+<p>Each phase writes only public files into <code>nonos-data/</code> and stages them with <code>git add</code> through <code>stage</code>, which first refuses to run if git would track a private key (<code>stage</code>, <code>tools/nonos_seal/keys.py:66-68</code>). The next phase then asks the flake to build its artifact from the tree as it now stands.</p>
+<h2 id="what-it-signs" class="kb-h">What it signs<a class="kb-anchor" href="#what-it-signs" aria-label="Link to this section">#</a></h2>
+<p>The build receipt lists what a seal signs (<code>signs</code>, <code>tools/nonos-receipt:156-161</code>):</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>what</th>
+<th>signed with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>every capsule's certificate and manifest</td>
+<td>Ed25519 and ML-DSA-65, with the <a href="/docs/kernel/overview/glossary/#publisher">publisher</a> keys</td>
+</tr>
+<tr>
+<td>the kernel, at the <a href="/docs/kernel/overview/glossary/#rollback-index">rollback index</a></td>
+<td>Ed25519 and ML-DSA-65</td>
+</tr>
+<tr>
+<td><code>boot_root.approval</code> and <code>kernel.approval</code></td>
+<td>the device policy key</td>
+</tr>
+<tr>
+<td><code>BOOTX64.EFI</code></td>
+<td>the Secure Boot db key, when the seal has one</td>
+</tr>
+</tbody>
+</table></div>
+<p>On top of the signatures, the capsules, the kernel and the loader each carry a STARK membership trailer. A <a href="/docs/kernel/overview/glossary/#development-image">development image</a> carries only the Merkle path in each trailer, with no <a href="/docs/kernel/overview/glossary/#stark-proof">STARK proof</a>, which only its own gates accept (<code>path_only</code>, <code>tools/nonos_seal/__main__.py:123-130</code>). <a href="/docs/kernel/security/boot-chain-and-signatures/">Boot chain and signatures</a> and <a href="/docs/kernel/security/stark-attestation/">STARK attestation</a> describe how the boot checks them.</p>
+<h2 id="what-it-writes" class="kb-h">What it writes<a class="kb-anchor" href="#what-it-writes" aria-label="Link to this section">#</a></h2>
+<p>Everything goes to <code>target/release/&lt;name&gt;/</code>, where the name is the profile's, with <code>-dev</code> or <code>-live</code> when they apply (<code>out</code>, <code>tools/nonos_seal/__main__.py:109-116</code>):</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>output</th>
+<th>what it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>esp/</code></td>
+<td>the ESP the image boots from</td>
+</tr>
+<tr>
+<td><code>nonos.img</code></td>
+<td>the USB image</td>
+</tr>
+<tr>
+<td><code>nonos.iso</code></td>
+<td>a UEFI ISO of the same ESP</td>
+</tr>
+<tr>
+<td><code>build-receipt.json</code></td>
+<td>the roots, the loader, the kernel and the media by hash (<code>build_receipt</code>, <code>tools/nonos_seal/__main__.py:160-162</code>)</td>
+</tr>
+<tr>
+<td><code>nonos-release.json</code></td>
+<td>the configuration, the build manifest and every sealed file by sha256 (<code>record</code>, <code>tools/nonos_seal/verify.py:98-110</code>)</td>
+</tr>
+<tr>
+<td><code>logs/</code></td>
+<td>one log per command the seal ran</td>
+</tr>
+<tr>
+<td><code>work/</code></td>
+<td>the files in between: the kernel ELF, the trailers, the signed kernel and the loader</td>
+</tr>
+<tr>
+<td><code>packages/</code></td>
+<td>the Linux packages for the mirror, when <code>linux_packages</code> is set</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a href="/docs/kernel/overview/glossary/#esp">ESP</a> holds <code>EFI/BOOT/BOOTX64.EFI</code>, and under <code>EFI/nonos/</code> the signed <code>kernel.bin</code>, <code>bootloader.trailer</code>, <code>boot_root.approval</code>, <code>boot.cfg</code> and, when the seal made one, <code>kernel.approval</code>, with <code>startup.nsh</code> at its root (<code>esp</code>, <code>tools/nonos_seal/media.py:50-65</code>). The seal's own description says these are the files the installer writes to a disk, so the stick and the installed disk boot the same files (<code>tools/nonos_seal/media.py</code>).</p>
+<p>The USB image starts as a 384 MiB GPT disk with one EFI partition named <code>NONOS-ESP</code> from 128 MiB, and the <a href="/docs/kernel/overview/glossary/#package-store">package store</a> written from LBA 256 (<code>USB_MB</code>, <code>tools/nonos_seal/media.py:34-35</code>, <code>usb</code>, <code>tools/nonos_seal/media.py:96-107</code>). The seal then lays the files of the pinned <code>qwen3-0.6b</code> Qwen tier past the ESP and moves the partition table's backup to the new end of the disk (<code>stick_tier</code>, <code>tools/nonos_seal/media.py:110-123</code>). That step downloads the tier from huggingface.co unless its files are already in <code>target/models/files</code> and match their pins (<code>fetch</code>, <code>tools/nonos_qwen_tier/download.py:27-54</code>).</p>
+<p>The FAT serial and every timestamp on the media are pinned, so the media carry no clock (<code>IMAGE_DATE</code>, <code>tools/nonos_seal/media.py:45-47</code>).</p>
+<p>After a seal, commit the files it staged under <code>nonos-data/</code>, so the next <code>nix build</code> of the tree gives exactly the sealed kernel and loader (<code>say</code>, <code>tools/nonos_seal/__main__.py:168-170</code>).</p>
+<h2 id="the-checks-at-the-end" class="kb-h">The checks at the end<a class="kb-anchor" href="#the-checks-at-the-end" aria-label="Link to this section">#</a></h2>
+<p>Phase 6 stops the seal on the first failure (<code>checks</code>, <code>tools/nonos_seal/verify.py:51-86</code>):</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>check</th>
+<th>what it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>the trust ledger, every file of the trust set by sha256</td>
+</tr>
+<tr>
+<td>B</td>
+<td>every manifest signature, Ed25519 and ML-DSA-65, under the <a href="/docs/kernel/overview/glossary/#trust-anchor">trust anchor</a> policy</td>
+</tr>
+<tr>
+<td>C</td>
+<td>each binary's declared capabilities against its signed manifest</td>
+</tr>
+<tr>
+<td>D</td>
+<td>every STARK membership proof, by the same verifier the kernel and the loader run</td>
+</tr>
+<tr>
+<td>E</td>
+<td>the capsules a fresh build gives against the ones signed</td>
+</tr>
+<tr>
+<td>F</td>
+<td>the kernel and loader a fresh <code>nix build</code> gives against the ones sealed</td>
+</tr>
+</tbody>
+</table></div>
+<p>Check F ties a sealed image to its source even though the seal itself is not reproducible: the unsigned kernel and loader inside it must be byte for byte what <code>nix build</code> gives from the tree the seal leaves, once its staged files are committed. <a href="/docs/kernel/build/reproducible-builds/">reproducible-builds.md</a> has the rest.</p>
+<h2 id="without-the-release-keys" class="kb-h">Without the release keys<a class="kb-anchor" href="#without-the-release-keys" aria-label="Link to this section">#</a></h2>
+<p>Without them you cannot make a release image, but two ways give an image you can boot.</p>
+<p>The supported way is a development image:</p>
+<div class="kb-code"><div class="kb-code-bar"><span>text</span><button class="kb-copy" type="button">Copy</button></div><pre><code>make dev-image
+make dev-boot
+make dev-image PROFILE=standard
+make dev-boot PROFILE=standard</code></pre></div>
+<p>Not tested in this release.</p>
+<p><code>make dev-image</code> copies the checkout's source into <code>target/dev/tree</code>, leaving out key directories, <code>target/</code> and <code>result</code> (<code>KEEP_OUT</code>, <code>tools/nonos-dev-image:43-45</code>). It makes that copy its own git repository, makes CI's throwaway keys there and a throwaway market operator key, and seals the profile's development twin with them (<code>keys</code>, <code>tools/nonos-dev-image:117-143</code>). The release keys beside a real checkout are never read. The image lands in <code>target/dev/tree/target/release/&lt;profile&gt;-dev/nonos.img</code>, and <code>make dev-boot</code> boots it (<code>DEV_ATTR</code>, <code>Makefile:73-78</code>).</p>
+<p>The other way is the older make build in <code>mk/</code>, which signs with local development keys it generates when none are there; <a href="/docs/kernel/build/make-targets/">make-targets.md</a> lists its targets. Neither image is a release, and the seal refuses a development twin for one.</p>
+<p>CI's boot smoke test seals the full qemu profile, not its development twin, with scratch keys that exist only on the runner, then boots it (<code>Seal</code>, <code>.github/workflows/ci-boot-smoke.yml:82-89</code>). Those scratch keys include no market operator key, and the seal refuses any image without the development loader when that key is missing, so as the workflow stands at this commit its seal step stops in phase 1 (<code>required</code>, <code>tools/nonos_seal/market.py:71-81</code>). <code>make dev-image</code> makes a throwaway operator key for this reason (<code>seed</code>, <code>tools/nonos-dev-image:127-138</code>).</p>
+<h2 id="see-also" class="kb-h">See also<a class="kb-anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="/docs/kernel/build/profiles/">Profiles</a></li>
+<li><a href="/docs/kernel/build/reproducible-builds/">Reproducible builds</a></li>
+<li><a href="/docs/kernel/build/host-tools/">Host tools</a></li>
+<li><a href="/docs/kernel/security/device-secrets-and-keys/">Device secrets and keys</a></li>
+<li><a href="/docs/kernel/userland/signing-and-publisher-keys/">Signing and publisher keys</a></li>
+<li><a href="/docs/kernel/security/boot-chain-and-signatures/">Boot chain and signatures</a></li>
+</ul>
+    </div>
+    <nav class="kb-pager" aria-label="Previous and next page"><a class="kb-pg prev" href="/docs/kernel/build/make-targets/" rel="prev"><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Previous</small><b>Make targets</b></a><a class="kb-pg next" href="/docs/kernel/build/reproduce-the-proofs/" rel="next"><small>Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small><b>Reproduce the proofs</b></a></nav>
+    <footer class="kb-foot">
+      <p>Documentation for NØNOS 0.9.3.5. Rendered from <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/build/seal.md" target="_blank" rel="noopener">docs/build/seal.md</a> in NON-OS/microkernel at commit
+      <code>637b04b</code>, 2026-11-08. Where a page and the code disagree, the code is what runs.</p>
+    </footer>
+  </article>
+  <aside class="kb-toc" aria-label="On this page"><div class="kb-toc-in"><p>On this page</p><ol><li class="l2"><a href="#what-the-seal-is">What the seal is</a></li><li class="l2"><a href="#who-runs-it">Who runs it</a></li><li class="l2"><a href="#the-six-phases">The six phases</a></li><li class="l2"><a href="#what-it-signs">What it signs</a></li><li class="l2"><a href="#what-it-writes">What it writes</a></li><li class="l2"><a href="#the-checks-at-the-end">The checks at the end</a></li><li class="l2"><a href="#without-the-release-keys">Without the release keys</a></li><li class="l2"><a href="#see-also">See also</a></li></ol><div class="kb-toc-acts"><a href="https://github.com/NON-OS/microkernel/edit/main/docs/build/seal.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a><a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Back to top</a></div></div></aside>
+</main>
+</div>
+<div class="kb-search" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="kb-search-box">
+    <label class="kb-search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" placeholder="Search every page" autocomplete="off" spellcheck="false" aria-label="Search every page"><kbd>esc</kbd></label>
+    <div class="kb-results" role="listbox"></div>
+    <p class="kb-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></p>
+  </div>
+</div>
+<div class="kb-lightbox" hidden><button class="kb-icon kb-lb-close" type="button" aria-label="Close">×</button><div class="kb-lb-in"></div></div>
+</body>
+</html>

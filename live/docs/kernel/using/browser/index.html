@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en" data-v="202610102033">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Browser · NØNOS documentation</title>
+<meta name="description" content="Privacy networks and The Browser: getting online, and how your connections leave the machine.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/img/favicon.svg?v=202610102033" type="image/svg+xml">
+<link rel="canonical" href="https://nonos.software/docs/kernel/using/browser/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NØNOS">
+<meta property="og:title" content="The Browser">
+<meta property="og:description" content="Privacy networks and The Browser: getting online, and how your connections leave the machine.">
+<meta property="og:url" content="https://nonos.software/docs/kernel/using/browser/">
+<meta property="og:image" content="https://nonos.software/assets/art/nonos-racks-og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/GeistVariable.woff2?v=202610102033" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/kdocs.css?v=202610102033">
+<script type="module" src="/js/app/kdocs.js?v=202610102033"></script>
+</head>
+<body class="kb">
+<a class="kb-skip" href="#kb-content">Skip to the page</a>
+<div class="kb-progress" aria-hidden="true"><i></i></div>
+<header class="kb-top">
+  <button class="kb-icon kb-menu" type="button" aria-label="Open the contents" aria-controls="kb-nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="kb-brand" href="/" aria-label="NØNOS home"><svg class="kb-mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></a>
+  <span class="kb-slash" aria-hidden="true">/</span>
+  <a class="kb-set" href="/docs/">Documentation</a>
+  <nav class="kb-sets" aria-label="Documentation sets">
+    <a href="/docs/" class="on">Kernel</a>
+    <a href="/docs/zkolang/">zKølang</a>
+    <a href="/papers/">Papers</a>
+  </nav>
+  <button class="kb-find" type="button" aria-label="Search the documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Search the docs</span><kbd>⌘K</kbd></button>
+  <a class="kb-icon kb-gh" href="https://github.com/NON-OS/microkernel/tree/main/docs" target="_blank" rel="noopener" aria-label="The documentation on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+  <a class="kb-get" href="/download/">Get 0.9.3.5</a>
+</header>
+<div class="kb-shell">
+  <aside class="kb-nav" id="kb-nav" aria-label="Every page">
+    <div class="kb-nav-in">
+      <a class="kb-home" href="/docs/">Where to start</a>
+      <section class="kb-group"><h2>Start here</h2><ul><li><a href="/docs/kernel/readme-where-to-start/">Where to start</a></li><li><a href="/docs/kernel/readme-a-security-reviewer/">A security reviewer</a></li><li><a href="/docs/kernel/readme-what-nonos-is/">What NONOS is</a></li><li><a href="/docs/kernel/readme-using-nonos/">Using NONOS</a></li><li><a href="/docs/kernel/readme-kernel/">Kernel</a></li><li><a href="/docs/kernel/readme-drivers/">Drivers</a></li><li><a href="/docs/kernel/readme-userland/">Userland</a></li><li><a href="/docs/kernel/readme-architectures/">Architectures</a></li></ul></section>
+      <section class="kb-group"><h2>What NONOS is</h2><ul><li><a href="/docs/kernel/overview/">The NONOS overview</a></li><li><a href="/docs/kernel/overview/glossary/">Glossary</a></li><li><a href="/docs/kernel/overview/mission/">Mission</a></li><li><a href="/docs/kernel/overview/architecture/">Architecture</a></li><li><a href="/docs/kernel/overview/design-principles/">Design principles</a></li><li><a href="/docs/kernel/overview/threat-model/">Threat model</a></li><li><a href="/docs/kernel/overview/faq/">FAQ</a></li><li><a href="/docs/kernel/overview/proving-the-kernel/">Proving the NØNOS kernel core in Lean</a></li><li><a href="/docs/kernel/overview/decisions/">Design decisions</a></li><li><a href="/docs/kernel/overview/diagrams/">Diagrams</a></li></ul></section>
+      <section class="kb-group"><h2>Install</h2><ul><li><a href="/docs/kernel/install/">Installing NONOS</a></li><li><a href="/docs/kernel/install/requirements/">Requirements</a></li><li><a href="/docs/kernel/install/get-an-image/">Get an image</a></li><li><a href="/docs/kernel/install/usb-stick/">Write a USB stick</a></li><li><a href="/docs/kernel/install/boot-modes/">Boot modes</a></li><li><a href="/docs/kernel/install/first-boot/">First boot</a></li><li><a href="/docs/kernel/install/install-to-disk/">Install to disk</a></li><li><a href="/docs/kernel/install/troubleshooting/">Troubleshooting</a></li><li><a href="/docs/kernel/install/update/">Update</a></li><li><a href="/docs/kernel/install/recovery/">Recovery</a></li></ul></section>
+      <section class="kb-group"><h2>Using NONOS</h2><ul><li><a href="/docs/kernel/using/">Using NONOS</a></li><li><a href="/docs/kernel/using/privacy-network/">Privacy networks</a></li><li><a href="/docs/kernel/using/wifi-and-networking/">Wi-Fi and networking</a></li><li><a href="/docs/kernel/using/desktop/">The desktop</a></li><li><a href="/docs/kernel/using/files/">Files</a></li><li><a href="/docs/kernel/using/apps/">Everyday apps</a></li><li><a href="/docs/kernel/using/settings/">Settings</a></li><li><a href="/docs/kernel/using/browser/" aria-current="page">The Browser</a></li><li><a href="/docs/kernel/using/terminal/">Terminal</a></li><li><a href="/docs/kernel/using/command-line-tools/">Command-line tools</a></li><li><a href="/docs/kernel/using/linux-programs/">Linux programs</a></li><li><a href="/docs/kernel/using/local-ai/">Local model</a></li><li><a href="/docs/kernel/using/wallet/">Wallet</a></li><li><a href="/docs/kernel/using/marketplace/">Marketplace</a></li><li><a href="/docs/kernel/using/audio/">Sound and media</a></li><li><a href="/docs/kernel/using/keyboard-layouts/">Keyboard layouts</a></li><li><a href="/docs/kernel/using/audit/">The exposure map</a></li><li><a href="/docs/kernel/using/linux-box/">Run a program in a box</a></li><li><a href="/docs/kernel/using/privacy-apps/">Privacy apps</a></li><li><a href="/docs/kernel/using/monero/">Monero wallet</a></li><li><a href="/docs/kernel/using/simplex/">SimpleX Chat</a></li><li><a href="/docs/kernel/using/darkfi/">DarkFi</a></li></ul></section>
+      <section class="kb-group"><h2>Hardware</h2><ul><li><a href="/docs/kernel/hardware/matrix/">Hardware support matrix</a></li><li><a href="/docs/kernel/hardware/report/">Reporting a machine</a></li><li><a href="/docs/kernel/hardware/coverage/">Hardware coverage map</a></li><li><a href="/docs/kernel/hardware/real-hardware-kit/">The real-hardware kit</a></li><li><a href="/docs/kernel/hardware/mainstream/">Mainstream hardware</a></li><li><a href="/docs/kernel/hardware/real-hardware-checklist/">The real-hardware checklist</a></li><li><a href="/docs/kernel/hardware/gpu/">GPUs: what NONOS drives today, and what comes next</a></li><li><a href="/docs/kernel/hardware/coverage-storage/">Coverage: Storage</a></li><li><a href="/docs/kernel/hardware/coverage-net/">Coverage: Wired Ethernet</a></li><li><a href="/docs/kernel/hardware/coverage-gpu/">Coverage: Graphics</a></li><li><a href="/docs/kernel/hardware/coverage-platform/">Coverage: Platform and IOMMU</a></li><li><a href="/docs/kernel/hardware/bring-up/">Bring-up plans</a></li><li><a href="/docs/kernel/hardware/booted/">Hardware support by class, and the gaps in order (2026-10-24)</a></li><li><a href="/docs/kernel/hardware/coverage-wifi/">Coverage: Wi-Fi</a></li><li><a href="/docs/kernel/hardware/coverage-usb/">Coverage: USB</a></li><li><a href="/docs/kernel/hardware/coverage-audio/">Coverage: Audio</a></li><li><a href="/docs/kernel/hardware/coverage-input/">Coverage: Input, EC and battery</a></li><li><a href="/docs/kernel/hardware/platform-ids/">Platform controller ids</a></li><li><a href="/docs/kernel/hardware/procedure-gop/">Procedure: the firmware framebuffer (GOP) on a real machine</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel</h2><ul><li><a href="/docs/kernel/kernel/">The kernel</a></li><li><a href="/docs/kernel/kernel/boot-handoff/">Boot handoff</a></li><li><a href="/docs/kernel/kernel/memory-and-paging/">Memory and paging</a></li><li><a href="/docs/kernel/kernel/scheduler-and-smp/">Scheduler and SMP</a></li><li><a href="/docs/kernel/kernel/syscalls/">System calls</a></li><li><a href="/docs/kernel/kernel/capabilities/">Capabilities</a></li><li><a href="/docs/kernel/kernel/ipc/">IPC</a></li><li><a href="/docs/kernel/kernel/processes-and-spawn/">Processes and capsule spawn</a></li><li><a href="/docs/kernel/kernel/iommu/">IOMMU</a></li><li><a href="/docs/kernel/kernel/hardware-broker/">The hardware broker</a></li><li><a href="/docs/kernel/kernel/frame-allocator/">Frame allocator</a></li><li><a href="/docs/kernel/kernel/futex/">Futex</a></li><li><a href="/docs/kernel/kernel/timers/">Timers and clocks</a></li><li><a href="/docs/kernel/kernel/logging/">Kernel logging</a></li><li><a href="/docs/kernel/kernel/panic-and-boot-stop/">Panic and boot stop</a></li><li><a href="/docs/kernel/kernel/pci-and-acpi/">PCI and ACPI</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel internals</h2><ul><li><a href="/docs/kernel/internals/">Kernel internals: the source map</a></li><li><a href="/docs/kernel/internals/crypto/">crypto</a></li><li><a href="/docs/kernel/internals/security/">security</a></li><li><a href="/docs/kernel/internals/capabilities/">capabilities</a></li><li><a href="/docs/kernel/internals/fs/">fs</a></li><li><a href="/docs/kernel/internals/ipc/">ipc</a></li><li><a href="/docs/kernel/internals/arch/">arch</a></li><li><a href="/docs/kernel/internals/hardware/">hardware, bus and drivers</a></li><li><a href="/docs/kernel/internals/memory/">memory</a></li><li><a href="/docs/kernel/internals/boot/">boot and entry</a></li><li><a href="/docs/kernel/internals/kernel-core/">kernel_core</a></li><li><a href="/docs/kernel/internals/process/">process, sched, smp and context</a></li><li><a href="/docs/kernel/internals/interrupts/">interrupts</a></li><li><a href="/docs/kernel/internals/syscall/">syscall and usercopy</a></li><li><a href="/docs/kernel/internals/elf/">elf</a></li><li><a href="/docs/kernel/internals/services/">services</a></li><li><a href="/docs/kernel/internals/userspace/">userspace</a></li><li><a href="/docs/kernel/internals/support/">sys, time and log</a></li></ul></section>
+      <section class="kb-group"><h2>Security</h2><ul><li><a href="/docs/kernel/security/">Security</a></li><li><a href="/docs/kernel/security/protections-and-limits/">Protections and limits</a></li><li><a href="/docs/kernel/security/boot-chain-and-signatures/">Boot chain and signatures</a></li><li><a href="/docs/kernel/security/stark-attestation/">STARK attestation</a></li><li><a href="/docs/kernel/security/rollback-protection/">Rollback protection</a></li><li><a href="/docs/kernel/security/measured-boot-and-tpm/">Measured boot and the TPM</a></li><li><a href="/docs/kernel/security/capsule-isolation/">Capsule isolation</a></li><li><a href="/docs/kernel/security/device-secrets-and-keys/">Device secrets and keys</a></li><li><a href="/docs/kernel/security/randomness-and-cryptography/">Randomness and cryptography</a></li><li><a href="/docs/kernel/security/tls-and-certificates/">TLS and certificate trust</a></li><li><a href="/docs/kernel/security/anonymity-transports/">How the Nym and Anyone transports are built</a></li><li><a href="/docs/kernel/security/checking-the-claims/">Checking the security claims yourself</a></li><li><a href="/docs/kernel/security/reporting-a-vulnerability/">Reporting a vulnerability</a></li><li><a href="/docs/kernel/security/privacy-guarantees/">Privacy guarantees</a></li><li><a href="/docs/kernel/security/checking-the-claims-attestation-proofs/">Attestation proofs verify, and altered ones are refused</a></li><li><a href="/docs/kernel/security/privacy/">Privacy: every way off the machine</a></li><li><a href="/docs/kernel/security/service-names/">Service names</a></li><li><a href="/docs/kernel/security/audits/drivers/">Driver audit, 2026-10-11</a></li></ul></section>
+      <section class="kb-group"><h2>nsh: the attested shell</h2><ul><li><a href="/docs/kernel/nsh/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire/">nsh/1 wire format</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire-session/">nsh/1 session frames</a></li><li><a href="/docs/kernel/nsh/nsh-v1-attest/">nsh/1 host attestation</a></li><li><a href="/docs/kernel/nsh/nonosatt-v5/">NONOSATT version 5</a></li><li><a href="/docs/kernel/nsh/nsh-v1-roles/">nsh/1 roles and grants</a></li><li><a href="/docs/kernel/nsh/nsh-v1-record/">nsh/1 session record</a></li><li><a href="/docs/kernel/nsh/nsh-v1-refusals/">nsh/1 refusals</a></li><li><a href="/docs/kernel/nsh/nsh-server-runbook/">nsh in the server profile: the runbook</a></li><li><a href="/docs/kernel/nsh/nsh-front-devkit/">nsh.front / nsh.attest: the in-guest nsh/1 host</a></li><li><a href="/docs/kernel/nsh/nsh-vps-runbook/">nsh on a NØNOS guest: the runbook</a></li></ul></section>
+      <section class="kb-group"><h2>Drivers</h2><ul><li><a href="/docs/kernel/drivers/">Drivers</a></li><li><a href="/docs/kernel/drivers/storage/">Storage drivers</a></li><li><a href="/docs/kernel/drivers/broker-api/">Broker API</a></li><li><a href="/docs/kernel/drivers/writing-a-driver/">Writing a driver</a></li><li><a href="/docs/kernel/drivers/platform/">Platform</a></li><li><a href="/docs/kernel/drivers/display/">Display</a></li><li><a href="/docs/kernel/drivers/audio/">Audio: Intel HD Audio</a></li><li><a href="/docs/kernel/drivers/input/">Input drivers</a></li><li><a href="/docs/kernel/drivers/usb/">USB and the xHCI host controller</a></li><li><a href="/docs/kernel/drivers/wifi/">Wi-Fi drivers</a></li><li><a href="/docs/kernel/drivers/ethernet/">Ethernet drivers</a></li></ul></section>
+      <section class="kb-group"><h2>Userland</h2><ul><li><a href="/docs/kernel/userland/">Userland</a></li><li><a href="/docs/kernel/userland/manifests-and-capabilities/">Manifests and capabilities</a></li><li><a href="/docs/kernel/userland/libc/">libc and the Rust runtimes</a></li><li><a href="/docs/kernel/userland/writing-an-app/">Writing an app</a></li><li><a href="/docs/kernel/userland/shipping-an-app/">Shipping an app</a></li><li><a href="/docs/kernel/userland/signing-and-publisher-keys/">Signing and publisher keys</a></li><li><a href="/docs/kernel/userland/ipc-services/">IPC services</a></li><li><a href="/docs/kernel/userland/prove-job/">The prover job</a></li><li><a href="/docs/kernel/userland/linux-personality/">The Linux personality</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue/">The marketplace catalogue</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue-authentication/">Catalogue authentication</a></li></ul></section>
+      <section class="kb-group"><h2>ABI</h2><ul><li><a href="/docs/kernel/abi/">The ABI</a></li><li><a href="/docs/kernel/abi/capabilities/">Capabilities ABI</a></li><li><a href="/docs/kernel/abi/broker/">Broker</a></li><li><a href="/docs/kernel/abi/syscalls/">Syscalls</a></li><li><a href="/docs/kernel/abi/errors/">Errors</a></li><li><a href="/docs/kernel/abi/ipc/">IPC</a></li><li><a href="/docs/kernel/abi/driver_broker_abi/">Driver Broker ABI</a></li></ul></section>
+      <section class="kb-group"><h2>AgentProof</h2><ul><li><a href="/docs/kernel/agentproof/policy-format/">AgentProof box policies: the nonos-box 1 file</a></li><li><a href="/docs/kernel/agentproof/receipt/">AgentProof receipt v0: the format and the offline verifier</a></li><li><a href="/docs/kernel/agentproof/quickstart/">AgentProof quickstart: run an agent in a box and read what it tried</a></li><li><a href="/docs/kernel/agentproof/gauntlet/">The AgentProof Gauntlet: run an agent in a box on every change</a></li><li><a href="/docs/kernel/agentproof/receipt-verify/">The AgentProof receipt verifier</a></li></ul></section>
+      <section class="kb-group"><h2>Marketplace</h2><ul><li><a href="/docs/kernel/market/app-images/">App images: building and re-pinning one</a></li><li><a href="/docs/kernel/market/catalogue-boot-plan/">05: the boot plan for the 17 catalogue apps (0.9.3)</a></li></ul></section>
+      <section class="kb-group"><h2>Build</h2><ul><li><a href="/docs/kernel/build/">Build NONOS</a></li><li><a href="/docs/kernel/build/profiles/">Profiles</a></li><li><a href="/docs/kernel/build/reproducible-builds/">Reproducible builds</a></li><li><a href="/docs/kernel/build/sbom/">SBOM</a></li><li><a href="/docs/kernel/build/toolchain/">Toolchain</a></li><li><a href="/docs/kernel/build/host-tools/">Host tools</a></li><li><a href="/docs/kernel/build/ci/">CI</a></li><li><a href="/docs/kernel/build/nix-flake/">The Nix flake</a></li><li><a href="/docs/kernel/build/make-targets/">Make targets</a></li><li><a href="/docs/kernel/build/seal/">The seal</a></li><li><a href="/docs/kernel/build/reproduce-the-proofs/">Reproduce the proofs</a></li><li><a href="/docs/kernel/build/dev-mirror/">The development mirror</a></li><li><a href="/docs/kernel/build/feature-inventory/">Features: what the default image carries, and what it does not</a></li></ul></section>
+      <section class="kb-group"><h2>Release notes</h2><ul><li><a href="/docs/kernel/release/0.9.3/">NONOS 0.9.3 release notes</a></li><li><a href="/docs/kernel/release/0.9.2/">NONOS 0.9.2 release notes</a></li><li><a href="/docs/kernel/release/0.9.3.5/">NØNOS 0.9.3.5 (development state, BETA)</a></li><li><a href="/docs/kernel/release/nonos-harden/">nonos-harden: one GO or NO-GO before an image touches a machine</a></li></ul></section>
+      <section class="kb-group"><h2>Contributing</h2><ul><li><a href="/docs/kernel/contributing/">Contributing to NONOS</a></li><li><a href="/docs/kernel/contributing/tests-and-proofs/">Tests and proofs</a></li><li><a href="/docs/kernel/contributing/code-style/">Code style</a></li><li><a href="/docs/kernel/contributing/commits/">Commits</a></li><li><a href="/docs/kernel/contributing/review/">Review</a></li><li><a href="/docs/kernel/contributing/code-style-ui-copy/">Code style: UI copy</a></li></ul></section>
+      <section class="kb-group"><h2>Architectures</h2><ul><li><a href="/docs/kernel/architectures/">Architectures</a></li><li><a href="/docs/kernel/architectures/x86_64/">x86_64</a></li><li><a href="/docs/kernel/architectures/aarch64/">aarch64</a></li><li><a href="/docs/kernel/architectures/riscv64/">riscv64</a></li><li><a href="/docs/kernel/architectures/platform-state/">Platform state: CPU architectures, many cores, GPU</a></li></ul></section>
+    </div>
+  </aside>
+  <div class="kb-scrim" aria-hidden="true"></div>
+  <main class="kb-main" id="kb-content">
+  <article class="kb-article" id="top">
+    <nav class="kb-crumbs" aria-label="Where this page is"><a href="/docs/">Documentation</a><i>/</i><span>Using NONOS</span></nav>
+    <h1 class="kb-title">The Browser</h1>
+    <p class="kb-lede">Privacy networks and The Browser: getting online, and how your connections leave the machine.</p>
+    <div class="kb-meta">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>21 min read</span>
+      <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/using/browser.md" target="_blank" rel="noopener" title="The page as committed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M2 12h6.5M15.5 12H22"/></svg>637b04b</a>
+      <a href="https://github.com/NON-OS/microkernel/edit/main/docs/using/browser.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a>
+    </div>
+    <details class="kb-toc-m"><summary>On this page</summary><ol><li class="l2"><a href="#open-the-browser">Open the Browser</a></li><li class="l2"><a href="#open-a-page-or-search">Open a page or search</a></li><li class="l2"><a href="#keys">Keys</a></li><li class="l2"><a href="#links-forms-and-windows">Links, forms and windows</a></li><li class="l2"><a href="#the-about-pages">The about: pages</a></li><li class="l2"><a href="#which-network-a-page-leaves-through">Which network a page leaves through</a></li><li class="l3"><a href="#the-network-a-window-starts-on">The network a window starts on</a></li><li class="l3"><a href="#switch-the-network-for-this-window">Switch the network for this window</a></li><li class="l3"><a href="#how-each-connection-leaves">How each connection leaves</a></li><li class="l3"><a href="#no-fallback">No fallback</a></li><li class="l3"><a href="#short-anyone-names">Short .anyone names</a></li><li class="l2"><a href="#your-own-socks5-proxy">Your own SOCKS5 proxy</a></li><li class="l2"><a href="#how-long-a-page-may-wait">How long a page may wait</a></li><li class="l2"><a href="#secure-connections">Secure connections</a></li><li class="l2"><a href="#what-a-site-learns">What a site learns</a></li><li class="l2"><a href="#what-renders">What renders</a></li><li class="l2"><a href="#what-page-scripts-can-do">What page scripts can do</a></li><li class="l2"><a href="#what-the-browser-keeps">What the Browser keeps</a></li><li class="l2"><a href="#limits">Limits</a></li><li class="l2"><a href="#when-a-page-does-not-load">When a page does not load</a></li><li class="l2"><a href="#what-is-tested">What is tested</a></li><li class="l2"><a href="#where-this-comes-from">Where this comes from</a></li><li class="l2"><a href="#see-also">See also</a></li></ol></details>
+    <div class="kb-prose">
+<p>Use the Browser to open web pages and search over the network you choose, and learn what it renders, what it keeps and where it stops.</p>
+<h2 id="open-the-browser" class="kb-h">Open the Browser<a class="kb-anchor" href="#open-the-browser" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Click the <code>Browser</code> tile on the dock, choose <code>Go</code> then <code>Browser</code> on the menu bar, or pick <code>Browser</code> in the Launchpad. The window is titled <code>NONOS Browser</code>.</li>
+<li>It opens on its home page with the caret in the address bar. The home page has a search field, <code>Search or enter a URL</code>, and four shortcuts to plain http sites: <code>neverssl.com</code>, <code>example.com</code>, <code>info.cern.ch</code> and <code>httpforever.com</code>.</li>
+<li>The Browser is one of the eight optional apps first-boot setup can turn off. A dock click then says the app was <code>turned off at setup</code>.</li>
+<li>Init keeps it off on the Safe Mode, Air-Gapped and Recovery <a href="/docs/kernel/overview/glossary/#boot-profile">boot profiles</a>.</li>
+<li>An image built with the <code>airgapped</code> <a href="/docs/kernel/overview/glossary/#build-profile">build profile</a> does not carry it at all: that profile drops <code>nonos-capsule-browser</code> with every other network feature.</li>
+</ul>
+<p>The toolbar holds, from the left, Back, Forward, Reload (a Stop cross while a page loads), Home, the address bar, and at the right end the menu button that opens the Browser's own Settings panel. The right end of the address bar always names the network the next request leaves through, for example <code>Network: Nym mixnet</code>.</p>
+<h2 id="open-a-page-or-search" class="kb-h">Open a page or search<a class="kb-anchor" href="#open-a-page-or-search" aria-label="Link to this section">#</a></h2>
+<p>Type in the address bar and press <code>Enter</code>. What you typed decides what happens:</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>You type</th>
+<th>The Browser</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>An address that starts <code>http://</code> or <code>https://</code></td>
+<td>opens it as typed</td>
+</tr>
+<tr>
+<td>A host name with a real top-level name, such as <code>example.org/news</code></td>
+<td>opens it over <code>https://</code></td>
+</tr>
+<tr>
+<td><code>localhost</code> or a name ending in <code>.localhost</code>, an IPv4 address, or a name ending in <code>.anyone</code></td>
+<td>opens it over plain <code>http://</code></td>
+</tr>
+<tr>
+<td><code>about:loads</code>, <code>about:engine</code> or any other <code>about:</code> name</td>
+<td>shows a page the Browser serves itself</td>
+</tr>
+<tr>
+<td><code>proxy socks5://host:port</code> or <code>proxy off</code></td>
+<td>sets or clears your own SOCKS5 proxy, see below</td>
+</tr>
+<tr>
+<td>Anything else, words with spaces included</td>
+<td>searches for it</td>
+</tr>
+</tbody>
+</table></div>
+<p>Searches go to <code>https://html.duckduckgo.com/html/?q=%s</code>, the version of DuckDuckGo that works without scripts. The Settings panel shows it as <code>Search: html.duckduckgo.com</code>, and nothing changes it. Another scheme typed in the bar, such as <code>ftp:</code> or <code>file:</code>, is searched for, not opened.</p>
+<p>An <code>.anyone</code> name opens over plain http because the onion circuit already encrypts the stream end to end and proves the service's key, and no certificate authority signs <code>.anyone</code> names.</p>
+<p>While a page loads, Reload turns into a Stop cross, and the page on screen, or the home page, stays until the new page arrives to replace it. The stage a load has reached and its host, <code>Connecting to</code>, <code>Securing</code>, <code>Requesting</code>, <code>Downloading</code> or <code>Rendering</code>, go to the window's status line, which the page area shows only while it has no page to draw. Short messages, such as the notice when you change network, also show for six seconds in a bubble at the foot of the page, when a page is on screen.</p>
+<h2 id="keys" class="kb-h">Keys<a class="kb-anchor" href="#keys" aria-label="Link to this section">#</a></h2>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Where</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ctrl+L</code>, <code>Alt+D</code>, <code>F6</code></td>
+<td>anywhere</td>
+<td>puts the caret in the address bar</td>
+</tr>
+<tr>
+<td><code>Enter</code></td>
+<td>address bar</td>
+<td>opens the address or searches</td>
+</tr>
+<tr>
+<td><code>Esc</code></td>
+<td>address bar</td>
+<td>puts back the address of the page on screen and hands the keyboard to the page</td>
+</tr>
+<tr>
+<td><code>Ctrl+A</code>, <code>Ctrl+C</code>, <code>Ctrl+X</code>, <code>Ctrl+V</code></td>
+<td>address bar</td>
+<td>select all, copy, cut and paste, through the desktop clipboard</td>
+</tr>
+<tr>
+<td><code>Ctrl+Left</code>, <code>Ctrl+Right</code>, <code>Ctrl+Backspace</code>, <code>Ctrl+Delete</code></td>
+<td>address bar</td>
+<td>move or delete by word; <code>Shift</code> extends the selection</td>
+</tr>
+<tr>
+<td><code>Up</code>, <code>Down</code>, <code>Page Up</code>, <code>Page Down</code>, <code>Space</code>, <code>Shift+Space</code>, <code>Home</code>, <code>End</code></td>
+<td>page</td>
+<td>scroll</td>
+</tr>
+<tr>
+<td><code>Tab</code>, <code>Shift+Tab</code></td>
+<td>page</td>
+<td>move between form fields</td>
+</tr>
+<tr>
+<td><code>Esc</code></td>
+<td>page</td>
+<td>leaves a form field, or stops a page that is loading</td>
+</tr>
+</tbody>
+</table></div>
+<p>While the page has the keyboard, its scripts hear each key first, and a script that cancels a key keeps it. The wheel scrolls the page. There are no keys for Back, Forward, Reload, zoom or find in page: in the address bar, <code>Ctrl</code> with any letter but <code>A</code>, <code>C</code>, <code>X</code>, <code>V</code> and <code>L</code> does nothing.</p>
+<h2 id="links-forms-and-windows" class="kb-h">Links, forms and windows<a class="kb-anchor" href="#links-forms-and-windows" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>A click on a link opens it in the same window, and a link to another part of the page scrolls there. Links to <code>javascript:</code>, <code>mailto:</code>, <code>tel:</code> or any scheme other than http and https do nothing. Pointing at a link shows its address at the bottom of the page.</li>
+<li>Text fields, text areas, check boxes, radio buttons, lists and buttons work. A form is sent as a GET or a urlencoded POST. A file field is left out, so nothing can be uploaded, and a form with more than 512 fields is not sent.</li>
+<li>There are no tabs. Each window is a process of its own, with its own cookies, history and network choice.</li>
+<li>One process, <code>app.browser</code>, starts at boot with the other apps and waits without a window. A window you open is normally a new process, <code>app.browser.1</code>, <code>app.browser.2</code> or <code>app.browser.3</code>, each an <a href="/docs/kernel/overview/glossary/#endpoint">endpoint</a> declared in the Browser's signed <a href="/docs/kernel/overview/glossary/#manifest">manifest</a>. With all three open, a request for another raises one of them instead.</li>
+<li>The dock tile and <code>Go</code> then <code>Browser</code> raise a Browser window that is already open, and open a new one only when there is none. <code>Browser</code> in the Launchpad asks for a new window each time.</li>
+<li>Closing a window ends its process, and what the process held in memory goes with it. The boot-time <code>app.browser</code> process draws a window only when the kernel will not queue a new one; it then goes back to waiting when that window closes, and keeps what it holds in memory.</li>
+</ul>
+<h2 id="the-about-pages" class="kb-h">The about: pages<a class="kb-anchor" href="#the-about-pages" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><code>about:loads</code> lists how this window's page loads ended, newest last: the stage each stopped in and why, how long it took, how much arrived, and the network it went over. It keeps the last 60. Open it when a page will not load.</li>
+<li>The same lines go to the <a href="/docs/kernel/overview/glossary/#serial-console">serial console</a> as <code>[BROWSER]</code> lines, but only in an image built with <code>capsule-serial-debug</code>, which gives the Browser its optional Debug <a href="/docs/kernel/overview/glossary/#capability">capability</a>. The <code>hardened</code> and <code>airgapped</code> build profiles leave it out.</li>
+<li><code>about:engine</code> is a demo page for the layout and script engines, and every other <code>about:</code> name shows it too.</li>
+<li>Both are served from memory and never touch the network.</li>
+</ul>
+<h2 id="which-network-a-page-leaves-through" class="kb-h">Which network a page leaves through<a class="kb-anchor" href="#which-network-a-page-leaves-through" aria-label="Link to this section">#</a></h2>
+<p>The Browser uses the same three networks as the rest of NONOS: the <a href="/docs/kernel/overview/glossary/#nym-mixnet">Nym mixnet</a>, the <a href="/docs/kernel/overview/glossary/#anyone-network">Anyone network</a> and Direct. The panel calls them <code>Nym mixnet</code>, <code>Anyone network</code> and <code>Direct, not anonymised</code>.</p>
+<figure class="kb-mmd"><div class="kb-mmd-in"><svg style="--w:994.98046875px" aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 994.98046875 454" height="454" class="flowchart" xmlns="http://www.w3.org/2000/svg" id="m33a67aadf7"><style>#m33a67aadf7{font-family:Geist,system-ui,sans-serif;font-size:14px;fill:#0a0b0d;}#m33a67aadf7 .error-icon{fill:#fafbfc;}#m33a67aadf7 .error-text{fill:#050403;stroke:#050403;}#m33a67aadf7 .edge-thickness-normal{stroke-width:1px;}#m33a67aadf7 .edge-thickness-thick{stroke-width:3.5px;}#m33a67aadf7 .edge-pattern-solid{stroke-dasharray:0;}#m33a67aadf7 .edge-thickness-invisible{stroke-width:0;fill:none;}#m33a67aadf7 .edge-pattern-dashed{stroke-dasharray:3;}#m33a67aadf7 .edge-pattern-dotted{stroke-dasharray:2;}#m33a67aadf7 .marker{fill:#7a808a;stroke:#7a808a;}#m33a67aadf7 .marker.cross{stroke:#7a808a;}#m33a67aadf7 svg{font-family:Geist,system-ui,sans-serif;font-size:14px;}#m33a67aadf7 p{margin:0;}#m33a67aadf7 .label{font-family:Geist,system-ui,sans-serif;color:#0a0b0d;}#m33a67aadf7 .cluster-label text{fill:#050403;}#m33a67aadf7 .cluster-label span{color:#050403;}#m33a67aadf7 .cluster-label span p{background-color:transparent;}#m33a67aadf7 .label text,#m33a67aadf7 span{fill:#0a0b0d;color:#0a0b0d;}#m33a67aadf7 .node rect,#m33a67aadf7 .node circle,#m33a67aadf7 .node ellipse,#m33a67aadf7 .node polygon,#m33a67aadf7 .node path{fill:#f7f8fa;stroke:#a3a9b3;stroke-width:1px;}#m33a67aadf7 .rough-node .label text,#m33a67aadf7 .node .label text,#m33a67aadf7 .image-shape .label,#m33a67aadf7 .icon-shape .label{text-anchor:middle;}#m33a67aadf7 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#m33a67aadf7 .rough-node .label,#m33a67aadf7 .node .label,#m33a67aadf7 .image-shape .label,#m33a67aadf7 .icon-shape .label{text-align:center;}#m33a67aadf7 .node.clickable{cursor:pointer;}#m33a67aadf7 .root .anchor path{fill:#7a808a!important;stroke-width:0;stroke:#7a808a;}#m33a67aadf7 .arrowheadPath{fill:#000000;}#m33a67aadf7 .edgePath .path{stroke:#7a808a;stroke-width:2.0px;}#m33a67aadf7 .flowchart-link{stroke:#7a808a;fill:none;}#m33a67aadf7 .edgeLabel{background-color:#ffffff;text-align:center;}#m33a67aadf7 .edgeLabel p{background-color:#ffffff;}#m33a67aadf7 .edgeLabel rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#m33a67aadf7 .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#m33a67aadf7 .cluster rect{fill:#fafbfc;stroke:#d4d8df;stroke-width:1px;}#m33a67aadf7 .cluster text{fill:#050403;}#m33a67aadf7 .cluster span{color:#050403;}#m33a67aadf7 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Geist,system-ui,sans-serif;font-size:12px;background:#fafbfc;border:1px solid hsl(210, 0%, 88.431372549%);border-radius:2px;pointer-events:none;z-index:100;}#m33a67aadf7 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#0a0b0d;}#m33a67aadf7 rect.text{fill:none;stroke-width:0;}#m33a67aadf7 .icon-shape,#m33a67aadf7 .image-shape{background-color:#ffffff;text-align:center;}#m33a67aadf7 .icon-shape p,#m33a67aadf7 .image-shape p{background-color:#ffffff;padding:2px;}#m33a67aadf7 .icon-shape rect,#m33a67aadf7 .image-shape rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#m33a67aadf7 :root{--mermaid-font-family:Geist,system-ui,sans-serif;}</style><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="m33a67aadf7_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="m33a67aadf7_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="m33a67aadf7_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="m33a67aadf7_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="m33a67aadf7_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="m33a67aadf7_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#m33a67aadf7_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_bar_about_0" d="M211.695,57.732L199.413,62.11C187.13,66.488,162.565,75.244,150.283,83.122C138,91,138,98,138,101.5L138,105"></path><path marker-end="url(#m33a67aadf7_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_bar_host_1" d="M347.664,57.732L359.947,62.11C372.229,66.488,396.794,75.244,409.077,84.872C421.359,94.5,421.359,105,421.359,110.25L421.359,115.5"></path><path marker-end="url(#m33a67aadf7_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_host_anon_2" d="M318,169.033L283.976,176.944C249.952,184.855,181.904,200.678,162.4,215.954C142.896,231.23,171.936,245.96,186.456,253.325L200.976,260.691"></path><path marker-end="url(#m33a67aadf7_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_host_socks_3" d="M423.643,170.5L424.329,178.167C425.016,185.833,426.389,201.167,427.075,215.833C427.762,230.5,427.762,244.5,427.762,251.5L427.762,258.5"></path><path marker-end="url(#m33a67aadf7_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_host_anon_4" d="M361.963,170.5L344.105,178.167C326.247,185.833,290.532,201.167,272.674,215.833C254.816,230.5,254.816,244.5,254.816,251.5L254.816,258.5"></path><path marker-end="url(#m33a67aadf7_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_host_sockets_5" d="M488.608,170.5L508.826,178.167C529.044,185.833,569.481,201.167,589.7,215.833C609.918,230.5,609.918,244.5,609.918,251.5L609.918,258.5"></path><path marker-end="url(#m33a67aadf7_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_sockets_proxy_6" d="M609.918,313.5L609.918,321.167C609.918,328.833,609.918,344.167,609.918,357.083C609.918,370,609.918,380.5,609.918,385.75L609.918,391"></path><path marker-end="url(#m33a67aadf7_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_host_refused_7" d="M524.719,161.965L580.096,171.054C635.473,180.143,746.227,198.322,801.604,212.661C856.98,227,856.98,237.5,856.98,242.75L856.98,248"></path></g><g class="edgeLabels"><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g transform="translate(113.85546875, 216.5)" class="edgeLabel"><g transform="translate(-44.0546875, -10.5)" class="label"><foreignObject height="21" width="88.109375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>.anyone name</p></span></div></foreignObject></g></g><g transform="translate(427.76171875, 216.5)" class="edgeLabel"><g transform="translate(-63.234375, -10.5)" class="label"><foreignObject height="21" width="126.46875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Nym mixnet chosen</p></span></div></foreignObject></g></g><g transform="translate(254.81640625, 216.5)" class="edgeLabel"><g transform="translate(-76.90625, -10.5)" class="label"><foreignObject height="21" width="153.8125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Anyone network chosen</p></span></div></foreignObject></g></g><g transform="translate(609.91796875, 216.5)" class="edgeLabel"><g transform="translate(-44.203125, -10.5)" class="label"><foreignObject height="21" width="88.40625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>Direct chosen</p></span></div></foreignObject></g></g><g transform="translate(609.91796875, 359.5)" class="edgeLabel"><g transform="translate(-29.28125, -10.5)" class="label"><foreignObject height="21" width="58.5625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>proxy set</p></span></div></foreignObject></g></g><g transform="translate(856.98046875, 216.5)" class="edgeLabel"><g transform="translate(-61.3203125, -10.5)" class="label"><foreignObject height="21" width="122.640625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"><p>service not running</p></span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(279.6796875, 33.5)" id="flowchart-bar-1341" class="node default"><rect height="51" width="135.96875" y="-25.5" x="-67.984375" style="" class="basic label-container"></rect><g transform="translate(-37.984375, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="75.96875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>address bar</p></span></div></foreignObject></g></g><g transform="translate(138, 145)" id="flowchart-about-1342" class="node default"><rect height="72" width="260" y="-36" x="-130" style="" class="basic label-container"></rect><g transform="translate(-100, -21)" style="" class="label"><rect></rect><foreignObject height="42" width="200"><div style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>about: page, served from memory</p></span></div></foreignObject></g></g><g transform="translate(421.359375, 145)" id="flowchart-host-1344" class="node default"><rect height="51" width="206.71875" y="-25.5" x="-103.359375" style="" class="basic label-container"></rect><g transform="translate(-73.359375, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="146.71875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>each connection's host</p></span></div></foreignObject></g></g><g transform="translate(254.81640625, 288)" id="flowchart-anon-1346" class="node default"><rect height="51" width="115.703125" y="-25.5" x="-57.8515625" style="" class="basic label-container"></rect><g transform="translate(-27.8515625, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="55.703125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>net.anon</p></span></div></foreignObject></g></g><g transform="translate(427.76171875, 288)" id="flowchart-socks-1348" class="node default"><rect height="51" width="130.1875" y="-25.5" x="-65.09375" style="" class="basic label-container"></rect><g transform="translate(-35.09375, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="70.1875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>net.socks5</p></span></div></foreignObject></g></g><g transform="translate(609.91796875, 288)" id="flowchart-sockets-1352" class="node default"><rect height="51" width="134.125" y="-25.5" x="-67.0625" style="" class="basic label-container"></rect><g transform="translate(-37.0625, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="74.125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>net.sockets</p></span></div></foreignObject></g></g><g transform="translate(609.91796875, 420.5)" id="flowchart-proxy-1354" class="node default"><rect height="51" width="215.953125" y="-25.5" x="-107.9765625" style="" class="basic label-container"></rect><g transform="translate(-77.9765625, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="155.953125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>your own SOCKS5 proxy</p></span></div></foreignObject></g></g><g transform="translate(856.98046875, 288)" id="flowchart-refused-1356" class="node default"><rect height="72" width="260" y="-36" x="-130" style="" class="basic label-container"></rect><g transform="translate(-100, -21)" style="" class="label"><rect></rect><foreignObject height="42" width="200"><div style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Navigation failed: nothing is sent</p></span></div></foreignObject></g></g></g></g></g></svg></div><button class="kb-zoom" type="button" aria-label="Open the diagram full size"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></figure>
+<h3 id="the-network-a-window-starts-on" class="kb-h">The network a window starts on<a class="kb-anchor" href="#the-network-a-window-starts-on" aria-label="Link to this section">#</a></h3>
+<p>A Browser process reads the system's <code>Default network</code> once, when it starts, from the <a href="/docs/kernel/overview/glossary/#policy-store">policy store</a>. With no value, a value it does not know, or no answer, it starts on Nym. Each new window is a new process, so a window opened after you change <code>Default network</code> in <a href="/docs/kernel/using/settings/">Settings</a> starts on the new network, and a window already open keeps the one it has.</p>
+<h3 id="switch-the-network-for-this-window" class="kb-h">Switch the network for this window<a class="kb-anchor" href="#switch-the-network-for-this-window" aria-label="Link to this section">#</a></h3>
+<ol type="1">
+<li>Open the menu at the right end of the toolbar. The Settings panel lists the three networks with the chosen one marked, then the proxy row and the search engine.</li>
+<li>Click a network. The panel closes and a notice says, for example, <code>Anyone network from the next request.</code></li>
+</ol>
+<p>A page already loading keeps the network it started on, with one exception: once you leave Direct, nothing more of it leaves directly (see No fallback below). While the panel is open, keys do nothing, and a click outside it closes it. The choice lasts as long as the window's process, is written nowhere, and leaves the system default as it was.</p>
+<h3 id="how-each-connection-leaves" class="kb-h">How each connection leaves<a class="kb-anchor" href="#how-each-connection-leaves" aria-label="Link to this section">#</a></h3>
+<p>Every connection takes its way from its own host when it opens:</p>
+<ul>
+<li>Nym mixnet chosen: through <code>net.socks5</code>, the SOCKS5 front of the mixnet. The exit looks the name up.</li>
+<li>Anyone network chosen: through <code>net.anon</code>. The exit looks the name up.</li>
+<li>Direct chosen: through <code>net.sockets</code>, with names looked up in the clear by <code>net.dns</code>.</li>
+<li>An <code>.anyone</code> name always goes through <code>net.anon</code>, whatever you chose, and is refused when <code>net.anon</code> is not running.</li>
+<li>A page reached at an <code>.anyone</code> address is a page of the Anyone network: everything it loads leaves through Anyone, its images on ordinary hosts too.</li>
+</ul>
+<h3 id="no-fallback" class="kb-h">No fallback<a class="kb-anchor" href="#no-fallback" aria-label="Link to this section">#</a></h3>
+<p>When the chosen network's service is not running, the page fails and nothing is sent: <code>The Nym mixnet is chosen, but its service net.socks5 is not running, so nothing was sent.</code> Nothing is tried over another network. Nothing leaves directly unless the page's network is Direct and Direct is still your choice.</p>
+<p>The Browser offers one switch of its own. When Nym exits stop answering, or the mixnet does not connect within its wait, the error page carries a link, <code>Switch to the Anyone network and load this page again</code>. The switch lasts until you choose another network in the panel. A page cannot make it for you: the link works only on that error page.</p>
+<h3 id="short-anyone-names" class="kb-h">Short .anyone names<a class="kb-anchor" href="#short-anyone-names" aria-label="Link to this section">#</a></h3>
+<p>A full <code>.anyone</code> address has 56 characters before <code>.anyone</code>. A shorter one is looked up in a list the Anyone DNS services sign. While such a page is on screen, a band under the toolbar says: <code>Reached by a short .anyone name from the list the Anyone DNS services sign. A short name is weaker than the full address: the list decides where it points. NONOS refuses a name that changes service within a boot.</code> Type the full address when you have it.</p>
+<h2 id="your-own-socks5-proxy" class="kb-h">Your own SOCKS5 proxy<a class="kb-anchor" href="#your-own-socks5-proxy" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Type <code>proxy socks5://host:port</code> in the address bar and press <code>Enter</code>, or click <code>Set proxy (type host:port)</code> in the Settings panel, which fills in <code>proxy socks5://</code> for you. Type <code>proxy off</code>, or click <code>Turn proxy off</code>, to clear it.</li>
+<li>It carries traffic only on Direct: with a proxy set and Direct chosen, connections go to your proxy instead of straight to the site, and the address bar reads <code>Network: direct, SOCKS5 proxy host:port</code>. With Nym or Anyone chosen it is kept for Direct and carries nothing: a network's own proxy is never stacked on yours.</li>
+<li>The proxy must take connections without a password: the Browser offers only the no-authentication method. One that asks gets <code>The SOCKS proxy you set asks for a password, which this browser cannot give.</code></li>
+<li>The host may not hold <code>/</code>, <code>@</code> or spaces, and the port must be 1 to 65535.</li>
+<li>The site's name travels to the proxy inside the SOCKS5 request, so the proxy looks it up.</li>
+<li>Each window opens without a proxy, and the proxy is forgotten when its window closes.</li>
+</ul>
+<h2 id="how-long-a-page-may-wait" class="kb-h">How long a page may wait<a class="kb-anchor" href="#how-long-a-page-may-wait" aria-label="Link to this section">#</a></h2>
+<p>A mixnet holds every packet at every hop on purpose, so its waits are the longest:</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Network</th>
+<th>With nothing arriving</th>
+<th>Whole fetch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Direct</td>
+<td>12 seconds, and 8 seconds to connect</td>
+<td>2 minutes</td>
+</tr>
+<tr>
+<td>Nym mixnet</td>
+<td>3 minutes</td>
+<td>15 minutes</td>
+</tr>
+<tr>
+<td>Anyone network</td>
+<td>30 seconds</td>
+<td>5 minutes</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>A response whose headers have arrived when time runs out is shown as far as it got.</li>
+<li>While Nym or Anyone is still coming up, or its service has no room, the fetch asks again every second for up to 3 minutes.</li>
+<li>A failure that might not happen again (no connection, a send that broke, no answer, a proxy that restarted, silent Nym exits) is tried up to twice more before the error page shows. A certificate or TLS failure is never tried again, nor a form sent with POST once its request may have left.</li>
+</ul>
+<h2 id="secure-connections" class="kb-h">Secure connections<a class="kb-anchor" href="#secure-connections" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>HTTPS is TLS 1.3 only, through the shared <code>nonos_tls</code> client, with ChaCha20-Poly1305 or AES-128-GCM and an X25519 or P-256 key exchange. A site that speaks only TLS 1.2 fails with <code>This site only speaks TLS 1.2, which this browser does not support yet.</code></li>
+<li>The Browser accepts a server's certificates only when the first names the host among the DNS names of its subjectAltName (a <code>*.</code> name covers one label), every certificate is inside its validity window by this machine's clock, each is signed by the next, each issuer is a CA, there are at most ten, and the top one is a trusted root or was signed by one.</li>
+<li>The roots are fixed at build: 145 root certificates, Mozilla's root set as last updated by Mozilla on 11 February 2026, compiled into <code>nonos_tls</code>. Nothing adds a root, removes one, or lets you go past a refused certificate.</li>
+<li>There is no revocation check, no OCSP and no CRL. A revoked certificate still inside its validity window is accepted.</li>
+<li>A wrong clock makes good certificates look expired or not yet valid. The message then shows the time the check used, as <code>it reads 2026-10-06 12:00 UTC</code> or <code>the clock could not be read</code>.</li>
+</ul>
+<h2 id="what-a-site-learns" class="kb-h">What a site learns<a class="kb-anchor" href="#what-a-site-learns" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Every request carries <code>Host</code>, <code>User-Agent</code>, <code>Accept</code>, <code>Accept-Language: en-US,en;q=0.5</code>, <code>Accept-Encoding: gzip, deflate</code> and <code>Connection</code>, plus <code>Cookie</code> when the jar holds one and the form headers on a POST. It carries no <code>Referer</code> and nothing else.</li>
+<li>The <code>User-Agent</code> is the Firefox 128 ESR on Windows string that Tor Browser sends from every platform, so a site sees a common string, not one only NONOS sends. A page's <code>navigator.userAgent</code> says the same.</li>
+<li>Over Direct with no proxy of your own, every site sees this machine's address and your local network sees each name looked up. Over Nym or Anyone, the exit sees the host name and the content of a plain http page. An <code>.anyone</code> service is reached inside the Anyone network, with no exit.</li>
+</ul>
+<h2 id="what-renders" class="kb-h">What renders<a class="kb-anchor" href="#what-renders" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>HTML goes through a tokenizer and a tree builder with the standard's insertion modes, tables and SVG content. Text is converted to UTF-8 from the encoding its header, a <code>meta</code> tag or its bytes declare.</li>
+<li>CSS: selectors with hover, focus and target states, custom properties with <code>var()</code>, <code>calc()</code> and <code>clamp()</code>, nesting and <code>@media</code> queries.</li>
+<li>Layout: block and inline flow with bidirectional text, flexbox, grid with named areas, tables, floats, positioned boxes and transforms.</li>
+<li>Images: PNG, JPEG, GIF (its first frame only), BMP, WebP lossy and lossless, SVG, ICO and <code>data:</code> images.</li>
+<li>Web fonts: TrueType, OpenType, WOFF and WOFF2. EOT and SVG fonts are passed over.</li>
+<li><code>text/html</code> and XHTML show as pages, other <code>text/</code> types and JSON as plain text, and a response with no <code>Content-Type</code> as a page. Anything else, an image address opened on its own included, shows <code>Unsupported content:</code> with its status and size, and cannot be saved.</li>
+<li>Pages get no video or audio playback, no <code>canvas</code> drawing and no frames: nothing in the Browser's fetch code loads the source of a <code>video</code>, <code>audio</code> or <code>iframe</code> element, and scripts get no <code>canvas</code> context.</li>
+</ul>
+<h2 id="what-page-scripts-can-do" class="kb-h">What page scripts can do<a class="kb-anchor" href="#what-page-scripts-can-do" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Scripts run in QuickJS-ng through <code>nonos_qjs</code>, in document order, with module scripts and <code>defer</code> scripts that have a <code>src</code> after the rest.</li>
+<li>Every script is evaluated as a classic script, so a module that uses <code>import</code> or <code>export</code> fails.</li>
+<li>They get the document and its elements, events for clicks, input, submits and keys, timers, <code>location</code>, <code>history</code>, <code>matchMedia</code>, scrolling, and cookies through <code>document.cookie</code>, never the HttpOnly ones.</li>
+<li>When the script engine cannot start, most likely for want of memory, the page shows without its scripts and a notice says so.</li>
+<li>A script cannot open a connection of its own: there is no <code>fetch</code>, <code>XMLHttpRequest</code> or <code>WebSocket</code>. It can still send the window to another address through <code>location</code>, and that page loads under the same network rules as any other.</li>
+<li><code>localStorage</code> and <code>sessionStorage</code> last only as long as the page. There is no WebAssembly, WebGL or worker.</li>
+<li><code>alert</code>, <code>confirm</code> and <code>prompt</code> open no dialog. The page is answered at once, <code>confirm</code> with No and <code>prompt</code> with no text, and a notice says what it asked, for example <code>This page says:</code> followed by its message.</li>
+<li>A page's scripts share 32 MiB of heap. Each script may run 10 seconds as the page loads, and each later call, an event or a timer, 2 seconds.</li>
+<li>A script past either limit is stopped, the page stays as it left it, and a notice says <code>A script on this page ran too long and was stopped.</code> or <code>A script on this page ran out of memory and was stopped.</code></li>
+<li>A page runs at most 24 external scripts.</li>
+</ul>
+<h2 id="what-the-browser-keeps" class="kb-h">What the Browser keeps<a class="kb-anchor" href="#what-the-browser-keeps" aria-label="Link to this section">#</a></h2>
+<p>Nothing is written to disk. The Browser is a <a href="/docs/kernel/overview/glossary/#capsule">capsule</a> whose manifest requires <code>0x183d</code>: CoreExec, Network, IPC, Memory, Crypto, GraphicsDisplayQuery and GraphicsSurfaceCreate, with no FileSystem. Its only optional bit is Debug, so its <a href="/docs/kernel/overview/glossary/#capability-word">capability word</a> is <code>0x183d</code>, or <code>0x193d</code> in an image built with <code>capsule-serial-debug</code>. There are no downloads, bookmarks or saved history, and nothing is cached on disk. To fetch a URL outside the Browser, the Terminal's <code>curl</code> uses the network chosen in Settings; see <a href="/docs/kernel/using/terminal/">Terminal</a>.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>What</th>
+<th>Held</th>
+<th>Gone</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cookies</td>
+<td>in memory, one jar per network</td>
+<td>when the window's process ends, which is when you close it</td>
+</tr>
+<tr>
+<td>History, for Back and Forward</td>
+<td>in memory, up to 100 entries a window</td>
+<td>when the window closes</td>
+</tr>
+<tr>
+<td><code>localStorage</code>, <code>sessionStorage</code></td>
+<td>in memory</td>
+<td>when the page is left</td>
+</tr>
+<tr>
+<td>Network choice, <code>about:loads</code></td>
+<td>in memory, per process</td>
+<td>when the process ends</td>
+</tr>
+<tr>
+<td>Your SOCKS5 proxy</td>
+<td>in memory</td>
+<td>when the window closes</td>
+</tr>
+<tr>
+<td>Name lookups on Direct</td>
+<td>in memory, up to 64 names</td>
+<td>after 5 minutes each</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>The jar keeps at most 300 cookies, and 50 for one domain, the oldest going first. That is below the 3000 RFC 6265 asks for, since nothing is kept past the process. A script cannot replace an HttpOnly cookie, and a plain http page cannot replace a Secure one.</li>
+<li>Each network has its own jar, so a cookie set over Nym is never sent over Direct or Anyone.</li>
+<li>The boot-time <code>app.browser</code> process, when it does draw a window, outlives that window, so what it holds stays until the process ends, at the latest at restart.</li>
+</ul>
+<h2 id="limits" class="kb-h">Limits<a class="kb-anchor" href="#limits" aria-label="Link to this section">#</a></h2>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Limit</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Browser heap</td>
+<td>96 MiB</td>
+</tr>
+<tr>
+<td>One response, as received</td>
+<td>4 MiB</td>
+</tr>
+<tr>
+<td>A body after gzip or deflate</td>
+<td>4 MiB, a page cut there shows what arrived</td>
+</tr>
+<tr>
+<td>A server's TLS handshake</td>
+<td>512 KiB</td>
+</tr>
+<tr>
+<td>Redirects</td>
+<td>five followed, then <code>too many redirects</code></td>
+</tr>
+<tr>
+<td>Connections</td>
+<td>eight in all, six to one host</td>
+</tr>
+<tr>
+<td>Connections through Nym or Anyone</td>
+<td>four</td>
+</tr>
+<tr>
+<td>A kept connection</td>
+<td>closed after 20 seconds unused</td>
+</tr>
+<tr>
+<td>One document</td>
+<td>60,000 nodes, past which the address bar shows <code>page truncated</code></td>
+</tr>
+<tr>
+<td>A PNG, GIF or BMP image</td>
+<td>4,000,000 pixels</td>
+</tr>
+<tr>
+<td>Back and Forward history</td>
+<td>100 entries a window</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="when-a-page-does-not-load" class="kb-h">When a page does not load<a class="kb-anchor" href="#when-a-page-does-not-load" aria-label="Link to this section">#</a></h2>
+<p>The error page reads <code>Navigation failed</code>, then the reason, then <code>The browser stopped before rendering untrusted or incomplete content.</code> The address bar keeps the address that failed, Reload tries it again, and <code>about:loads</code> has the detail.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>The page says</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>The Nym mixnet is chosen, but its service net.socks5 is not running, so nothing was sent.</code></td>
+<td>The mixnet's service is down. Choose another network in the panel, or wait. Anyone says the same of <code>net.anon</code>.</td>
+</tr>
+<tr>
+<td><code>An .anyone address is reached only inside the Anyone network, which is not running.</code></td>
+<td><code>net.anon</code> is down, and an <code>.anyone</code> page goes no other way.</td>
+</tr>
+<tr>
+<td><code>The Nym mixnet did not finish connecting in 3 minutes, so nothing was sent.</code></td>
+<td>The mixnet never came up. The page offers the switch to Anyone.</td>
+</tr>
+<tr>
+<td><code>Nym exits are not answering right now; try Anyone.</code></td>
+<td><code>net.socks5</code> gave up on exits that stayed silent. The page offers the switch to Anyone.</td>
+</tr>
+<tr>
+<td><code>No answer came back through the Nym mixnet in 3 minutes.</code></td>
+<td>Nothing arrived within the wait. Through Anyone the wait is 30 seconds.</td>
+</tr>
+<tr>
+<td><code>example.org did not answer in 12 seconds.</code></td>
+<td>Direct: the site is down or overloaded.</td>
+</tr>
+<tr>
+<td><code>No address was found for example.org.</code></td>
+<td>The name does not exist. Check the spelling.</td>
+</tr>
+<tr>
+<td><code>Name lookup is not answering: no DNS server is reachable</code></td>
+<td>Direct: no DNS server answered. Check the network, or choose Nym or Anyone, whose exits look names up.</td>
+</tr>
+<tr>
+<td><code>certificate not trusted: it was issued by an authority this browser does not trust</code></td>
+<td>The chain ends at a root that is not compiled in.</td>
+</tr>
+<tr>
+<td><code>certificate name mismatch: the certificate is for a different name, not example.org</code></td>
+<td>The certificate belongs to another host.</td>
+</tr>
+<tr>
+<td><code>certificate expired: the site's certificate has expired, or this machine's clock is wrong</code></td>
+<td>Check the clock the message shows.</td>
+</tr>
+<tr>
+<td><code>This site only speaks TLS 1.2, which this browser does not support yet.</code></td>
+<td>The site offers no TLS 1.3.</td>
+</tr>
+<tr>
+<td><code>The page is larger than 4 MB, the most this browser reads.</code></td>
+<td>The response passed the size limit.</td>
+</tr>
+<tr>
+<td><code>The SOCKS proxy you set did not take the request.</code></td>
+<td>Your own proxy is not running or refused. Type <code>proxy off</code> to clear it.</td>
+</tr>
+<tr>
+<td><code>The page was cut short:</code> and how many bytes arrived</td>
+<td>The connection closed before the whole page came. Reload.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-is-tested" class="kb-h">What is tested<a class="kb-anchor" href="#what-is-tested" aria-label="Link to this section">#</a></h2>
+<p>The <a href="/docs/kernel/overview/glossary/#proof-crate">proof crates</a> that compile the Browser's own modules on the host pass on this commit: <code>capsule_browser_proofs</code> (612 tests), <code>capsule_browser_html_proofs</code> (43) and <code>browser_http_proofs</code> (32), with <code>tls_proofs</code> (129) for the TLS client, <code>route_link_proofs</code> (73) for the route rules, and the <code>qjs-prelude</code> check of the script bindings. They hold, among other rules, the way each connection takes and the sentence each failure gets. A booted image loading pages through a live Nym gateway or a live Anyone circuit is not tested in this release.</p>
+<p>The real-hardware report for this path covers browser traffic over Wi-Fi on the Realtek RTL8821CE, PCI <code>10ec:c821</code>: Works on an x86_64 laptop (Intel Gemini Lake, 8 GB), maintainer hardware report, 6 October 2026; the image commit was not recorded. See <a href="/docs/kernel/using/wifi-and-networking/">Wi-Fi and networking</a>.</p>
+<h2 id="where-this-comes-from" class="kb-h">Where this comes from<a class="kb-anchor" href="#where-this-comes-from" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Open the Browser
+<ul>
+<li>Launcher entries: <code>LAUNCHER_APPS</code> in <code>userland/capsule_desktop_shell/src/state/apps.rs</code>; home page shortcuts: <code>SHORTCUTS</code> in <code>userland/capsule_browser/src/browser/paint/home_page/shortcut_data.rs</code>.</li>
+<li>Optional at setup: <code>OPTIONAL</code> in <code>userland/policy_proto/src/apps/table.rs</code>; off on three boot profiles: <code>withheld</code> in <code>src/userspace/init/app_choice/profile.rs:37-43</code>.</li>
+<li>Left out of airgapped images: <code>networkFeatures</code> in <code>tools/nix/config.nix:50-58</code>; the toolbar: <code>on_toolbar</code> in <code>userland/capsule_browser/src/browser/event/on_toolbar.rs</code>.</li>
+</ul></li>
+<li>Open a page or search
+<ul>
+<li>A <code>proxy</code> command is read first and the rest is sorted by kind: <code>commit</code> in <code>userland/capsule_browser/src/browser/event/omnibox_commit.rs:25-43</code>, <code>classify</code> in <code>userland/capsule_browser/src/browser/omnibox/classify.rs:41-73</code>.</li>
+<li>The search address: <code>SEARCH_TEMPLATE</code> in <code>userland/capsule_browser/src/browser/settings/search.rs:20</code>; plain http for <code>.anyone</code> names: <code>HostKind</code> in <code>userland/capsule_browser/src/browser/omnibox/classify_host.rs:19-28</code>.</li>
+<li>The page on screen stays until the new one arrives: <code>commit_doc</code> in <code>userland/capsule_browser/src/browser/fetch/commit_doc.rs:25</code>; load stages: <code>phase_label</code> in <code>userland/capsule_browser/src/browser/fetch/progress.rs:24-35</code>.</li>
+<li>The status line shows only without a page: <code>paint</code> in <code>userland/capsule_browser/src/browser/paint/document.rs:25-30</code>; six-second notices: <code>tell</code> in <code>userland/capsule_browser/src/browser/state/tell.rs:31-35</code>.</li>
+</ul></li>
+<li>Keys
+<ul>
+<li>The keys: <code>edit_key</code> in <code>userland/capsule_browser/src/browser/omnibox/edit_key_map.rs</code> and <code>on_page_key</code> in <code>userland/capsule_browser/src/browser/event/on_page_key.rs</code>; scripts hear keys first: <code>on_keydown</code> in <code>userland/capsule_browser/src/browser/event/on_keydown.rs</code>; no other <code>Ctrl</code> letters: <code>shortcut</code> in <code>userland/capsule_browser/src/browser/omnibox/edit_key_map.rs:57-66</code>.</li>
+</ul></li>
+<li>Links, forms and windows
+<ul>
+<li>Link schemes: <code>link_action</code> in <code>userland/capsule_browser/src/browser/omnibox/link_action.rs</code>; the 512-field cap: <code>MAX_FIELDS</code> in <code>userland/capsule_browser/src/browser/event/form_fields.rs:27</code>.</li>
+<li>Three window endpoints: <code>CAPSULE_INSTANCE_ENDPOINTS</code> in <code>userland/capsule_browser/Capsule.mk:13-16</code>; a fourth request raises one: <code>spawn_next</code> in <code>src/kernel_core/process_spawn/capsule_spawn/instance/mod.rs:67-88</code>.</li>
+<li>Dock and menu bar raise an open window: <code>handle</code> in <code>userland/capsule_desktop_shell/src/server/handlers/launcher_focus.rs:26-47</code>, <code>launch</code> in <code>userland/capsule_desktop_shell/src/server/handlers/menubar_action.rs:47-55</code>; the Launchpad opens a new one: <code>open</code> in <code>userland/capsule_desktop_shell/src/apps_off/open.rs:42-60</code>.</li>
+<li>A closed window's memory goes with it: <code>ephemeral</code> in <code>userland/app_skeleton/src/runner/entry.rs:70-74</code>; when the boot-time process draws a window: <code>request_service</code> in <code>userland/capsule_desktop_shell/src/server/handlers/launcher_request.rs:59-71</code>.</li>
+</ul></li>
+<li>The about: pages
+<ul>
+<li>The last 60 loads: <code>KEPT</code> in <code>userland/capsule_browser/src/browser/fetch/load_log.rs:32</code>; the optional Debug capability: <code>CAPSULE_OPTIONAL_CAPS</code> in <code>userland/capsule_browser/Capsule.mk:19-21</code>.</li>
+<li>Left out of hardened and airgapped images: <code>debugFeatures</code> in <code>tools/nix/config.nix:62</code>; every other <code>about:</code> name: <code>about_page</code> in <code>userland/capsule_browser/src/browser/fetch/about_page.rs:30-41</code>.</li>
+</ul></li>
+<li>Which network a page leaves through
+<ul>
+<li>The panel's labels: <code>label</code> in <code>userland/capsule_browser/src/browser/net/mixnet/choice.rs:38-44</code>; the starting network: <code>from_system_default</code> in <code>userland/capsule_browser/src/browser/net/mixnet/system_default.rs:24-33</code>.</li>
+<li>The switch notice: <code>on_click</code> in <code>userland/capsule_browser/src/browser/settings/click.rs:32-40</code>; each connection's way: <code>way</code> in <code>userland/capsule_browser/src/browser/net/mixnet/way.rs:104-117</code>.</li>
+<li>The <code>.anyone</code> names: <code>for_host</code> in <code>userland/nonos_route_link/src/pick.rs:117-123</code>; everything an <code>.anyone</code> page loads: <code>for_page</code> in <code>userland/capsule_browser/src/browser/net/mixnet/way.rs:98-101</code>.</li>
+<li>No fallback: <code>absent</code> in <code>userland/capsule_browser/src/browser/net/mixnet/refusal.rs:58-72</code>, <code>direct</code> in <code>userland/capsule_browser/src/browser/net/mixnet/way.rs:123-125</code>; the switch to Anyone: <code>switch_to_anyone</code> in <code>userland/capsule_browser/src/browser/fetch/exits/offer.rs:53-63</code>.</li>
+<li>Short names: <code>ONION_LEN</code> in <code>userland/nonos_route_link/src/pick.rs:80</code>, <code>SHORT_NOTICE</code> in <code>userland/nonos_route_link/src/pick.rs:106-108</code>.</li>
+</ul></li>
+<li>Your own SOCKS5 proxy
+<ul>
+<li>The address bar line: <code>network_line</code> in <code>userland/capsule_browser/src/browser/settings/panel.rs:30-37</code>; no password: <code>hello</code> in <code>userland/capsule_browser/src/browser/fetch/socks/hello.rs:20-26</code>.</li>
+<li>Host and port rules: <code>parse_socks5</code> in <code>userland/capsule_browser/src/browser/proxy/parse_socks5.rs:21-34</code>; the name sent to the proxy: <code>request</code> in <code>userland/capsule_browser/src/browser/fetch/socks/request.rs</code>.</li>
+</ul></li>
+<li>How long a page may wait
+<ul>
+<li>The waits: <code>budget</code> in <code>userland/capsule_browser/src/browser/fetch/budget.rs:67-73</code>; a response shown as far as it got: <code>expire</code> in <code>userland/capsule_browser/src/browser/fetch/expire.rs:24-37</code>; asking again every second: <code>HOLD_MS</code> in <code>userland/capsule_browser/src/browser/fetch/socks/hold.rs:38</code>.</li>
+<li>Two more tries: <code>MAX_RETRIES</code> in <code>userland/capsule_browser/src/browser/fetch/constants.rs:20</code>; failures never tried again: <code>retry_nav</code> in <code>userland/capsule_browser/src/browser/fetch/retryable_error.rs:39-43</code>.</li>
+</ul></li>
+<li>Secure connections
+<ul>
+<li>TLS 1.3 and its ciphers: <code>TLS13</code> in <code>userland/nonos_tls/src/constants.rs:21-25</code>; the certificate rules: <code>verify_chain</code> in <code>userland/nonos_tls/src/chain_walk.rs:29-67</code>.</li>
+<li>The 145 roots: <code>nonos-data/cacert.pem</code>, compiled under <code>userland/nonos_tls/src/roots/</code>; the clock in the message: <code>clock</code> in <code>userland/capsule_browser/src/browser/fetch/tls_reason.rs:79-92</code>.</li>
+</ul></li>
+<li>What a site learns
+<ul>
+<li>The headers: <code>request</code> in <code>userland/capsule_browser/src/browser/http/request.rs:46-76</code>; the user agent: <code>USER_AGENT</code> in <code>userland/capsule_browser/src/browser/http/request.rs:30</code>.</li>
+</ul></li>
+<li>What renders
+<ul>
+<li>HTML: <code>userland/capsule_browser/src/browser/html/tokenizer/</code> and <code>userland/capsule_browser/src/browser/dom/builder/</code>; character sets: <code>userland/capsule_browser/src/browser/http/response/charset/</code>; CSS: <code>userland/capsule_browser/src/browser/css/</code>; layout: <code>userland/capsule_browser/src/browser/layout/boxmodel/</code>; image formats: <code>userland/capsule_browser/src/browser/image/decode.rs</code>.</li>
+<li>Font formats: <code>pick_src</code> in <code>userland/capsule_browser/src/browser/fonts/pick_src.rs:28-42</code>; content types: <code>content_kind</code> in <code>userland/capsule_browser/src/browser/http/response/parse.rs:51-64</code>.</li>
+</ul></li>
+<li>What page scripts can do
+<ul>
+<li>Script order: <code>plan</code> in <code>userland/capsule_browser/src/browser/js/script_plan.rs:59-92</code>; 24 external scripts: <code>MAX_EXTERNAL</code> in <code>userland/capsule_browser/src/browser/js/script_plan.rs:26</code>.</li>
+<li>Every script classic: <code>JS_EVAL_TYPE_GLOBAL</code> in <code>userland/nonos_qjs/vendor/eval_shim.c:166</code>; the bindings: <code>userland/nonos_qjs/vendor/</code>, such as <code>dom_prelude_2.inc</code> and <code>dom_cookie.inc</code>.</li>
+<li>The notice when scripts cannot run: <code>SCRIPTS_NOT_RUN</code> in <code>userland/capsule_browser/src/browser/fetch/commit_html.rs:75-77</code>; navigation from a script: <code>take_script_nav</code> in <code>userland/capsule_browser/src/browser/event/script_nav.rs:32-57</code>.</li>
+<li>Dialogs: <code>dialog_line</code> in <code>userland/capsule_browser/src/browser/event/dialog_line.rs:45-63</code>; heap and time: <code>SCRIPT_HEAP</code> in <code>userland/capsule_browser/src/browser/qjs_run.rs:33</code>, <code>PAGE_SCRIPT_BUDGET_MS</code> in <code>userland/capsule_browser/src/browser/qjs_run.rs:61</code>.</li>
+</ul></li>
+<li>What the Browser keeps
+<ul>
+<li>Required capabilities: <code>CAPSULE_REQUIRED_CAPS</code> in <code>userland/capsule_browser/Capsule.mk:17-18</code>; the capability word: <code>browser_caps</code> in <code>src/userspace/capsule_browser/spawn.rs:39-48</code>.</li>
+<li>Cookie limits: <code>MAX_COOKIES</code> in <code>userland/capsule_browser/src/browser/cookie/jar.rs:26</code>; one jar per network: <code>Jars</code> in <code>userland/capsule_browser/src/browser/cookie/jars.rs:29-33</code>.</li>
+</ul></li>
+<li>Limits
+<ul>
+<li>Heap: <code>BROWSER_HEAP</code> in <code>userland/capsule_browser/src/main.rs:33</code>; after gzip or deflate: <code>MAX_OUT</code> in <code>userland/inflate/src/tables.rs:21</code>.</li>
+<li>Response, handshake and redirects: <code>MAX_BODY</code> in <code>userland/capsule_browser/src/browser/fetch/constants.rs:17</code>, <code>MAX_TLS_FLIGHT</code> in <code>userland/capsule_browser/src/browser/fetch/constants.rs:18</code>, <code>MAX_REDIRECTS</code> in <code>userland/capsule_browser/src/browser/fetch/constants.rs:19</code>.</li>
+<li>Connections: <code>IN_ALL</code> in <code>userland/capsule_browser/src/browser/fetch/pool/limits.rs:24-25</code>, <code>PROXIED_IN_ALL</code> in <code>userland/capsule_browser/src/browser/fetch/pool/limits.rs:31-32</code>; kept connections: <code>IDLE_MAX_MS</code> in <code>userland/capsule_browser/src/browser/fetch/pool/kept.rs:26</code>.</li>
+<li>Nodes, pixels and history: <code>MAX_NODES</code> in <code>userland/capsule_browser/src/browser/dom/limits.rs:17</code>, <code>MAX_PIXELS</code> in <code>userland/capsule_browser/src/browser/image/decode_full.rs:27</code>, <code>HISTORY_CAP</code> in <code>userland/capsule_browser/src/browser/omnibox/history.rs:21</code>.</li>
+</ul></li>
+<li>When a page does not load
+<ul>
+<li>The error page: <code>render_error</code> in <code>userland/capsule_browser/src/browser/fetch/render_error.rs:26-41</code>; the reasons: <code>words</code> in <code>userland/capsule_browser/src/browser/fetch/words.rs</code> and <code>reason</code> in <code>userland/capsule_browser/src/browser/fetch/tls_reason.rs</code>.</li>
+</ul></li>
+<li>What is tested
+<ul>
+<li>The Wi-Fi chip's PCI ID: <code>PCI_DEVICE_RTL8821CE</code> in <code>userland/capsule_driver_rtl8821ce/src/constants/mod.rs:25-26</code>.</li>
+</ul></li>
+</ul>
+<h2 id="see-also" class="kb-h">See also<a class="kb-anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="/docs/kernel/using/privacy-network/">Privacy networks</a></li>
+<li><a href="/docs/kernel/using/desktop/">The desktop</a></li>
+<li><a href="/docs/kernel/using/settings/">Settings</a></li>
+<li><a href="/docs/kernel/using/wifi-and-networking/">Wi-Fi and networking</a></li>
+<li><a href="/docs/kernel/using/terminal/">Terminal</a></li>
+<li><a href="/docs/kernel/install/boot-modes/">Boot modes</a></li>
+<li><a href="/docs/kernel/userland/manifests-and-capabilities/">Manifests and capabilities</a></li>
+<li><a href="/docs/kernel/security/protections-and-limits/">What NONOS protects against</a></li>
+</ul>
+    </div>
+    <nav class="kb-pager" aria-label="Previous and next page"><a class="kb-pg prev" href="/docs/kernel/using/settings/" rel="prev"><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Previous</small><b>Settings</b></a><a class="kb-pg next" href="/docs/kernel/using/terminal/" rel="next"><small>Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small><b>Terminal</b></a></nav>
+    <footer class="kb-foot">
+      <p>Documentation for NØNOS 0.9.3.5. Rendered from <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/using/browser.md" target="_blank" rel="noopener">docs/using/browser.md</a> in NON-OS/microkernel at commit
+      <code>637b04b</code>, 2026-11-08. Where a page and the code disagree, the code is what runs.</p>
+    </footer>
+  </article>
+  <aside class="kb-toc" aria-label="On this page"><div class="kb-toc-in"><p>On this page</p><ol><li class="l2"><a href="#open-the-browser">Open the Browser</a></li><li class="l2"><a href="#open-a-page-or-search">Open a page or search</a></li><li class="l2"><a href="#keys">Keys</a></li><li class="l2"><a href="#links-forms-and-windows">Links, forms and windows</a></li><li class="l2"><a href="#the-about-pages">The about: pages</a></li><li class="l2"><a href="#which-network-a-page-leaves-through">Which network a page leaves through</a></li><li class="l3"><a href="#the-network-a-window-starts-on">The network a window starts on</a></li><li class="l3"><a href="#switch-the-network-for-this-window">Switch the network for this window</a></li><li class="l3"><a href="#how-each-connection-leaves">How each connection leaves</a></li><li class="l3"><a href="#no-fallback">No fallback</a></li><li class="l3"><a href="#short-anyone-names">Short .anyone names</a></li><li class="l2"><a href="#your-own-socks5-proxy">Your own SOCKS5 proxy</a></li><li class="l2"><a href="#how-long-a-page-may-wait">How long a page may wait</a></li><li class="l2"><a href="#secure-connections">Secure connections</a></li><li class="l2"><a href="#what-a-site-learns">What a site learns</a></li><li class="l2"><a href="#what-renders">What renders</a></li><li class="l2"><a href="#what-page-scripts-can-do">What page scripts can do</a></li><li class="l2"><a href="#what-the-browser-keeps">What the Browser keeps</a></li><li class="l2"><a href="#limits">Limits</a></li><li class="l2"><a href="#when-a-page-does-not-load">When a page does not load</a></li><li class="l2"><a href="#what-is-tested">What is tested</a></li><li class="l2"><a href="#where-this-comes-from">Where this comes from</a></li><li class="l2"><a href="#see-also">See also</a></li></ol><div class="kb-toc-acts"><a href="https://github.com/NON-OS/microkernel/edit/main/docs/using/browser.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a><a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Back to top</a></div></div></aside>
+</main>
+</div>
+<div class="kb-search" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="kb-search-box">
+    <label class="kb-search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" placeholder="Search every page" autocomplete="off" spellcheck="false" aria-label="Search every page"><kbd>esc</kbd></label>
+    <div class="kb-results" role="listbox"></div>
+    <p class="kb-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></p>
+  </div>
+</div>
+<div class="kb-lightbox" hidden><button class="kb-icon kb-lb-close" type="button" aria-label="Close">×</button><div class="kb-lb-in"></div></div>
+</body>
+</html>

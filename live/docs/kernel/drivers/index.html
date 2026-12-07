@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en" data-v="202610102033">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Drivers · NØNOS documentation</title>
+<meta name="description" content="How a device is found, how its driver starts, and how it is confined.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/img/favicon.svg?v=202610102033" type="image/svg+xml">
+<link rel="canonical" href="https://nonos.software/docs/kernel/drivers/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NØNOS">
+<meta property="og:title" content="Drivers">
+<meta property="og:description" content="How a device is found, how its driver starts, and how it is confined.">
+<meta property="og:url" content="https://nonos.software/docs/kernel/drivers/">
+<meta property="og:image" content="https://nonos.software/assets/art/nonos-racks-og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/GeistVariable.woff2?v=202610102033" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/kdocs.css?v=202610102033">
+<script type="module" src="/js/app/kdocs.js?v=202610102033"></script>
+</head>
+<body class="kb">
+<a class="kb-skip" href="#kb-content">Skip to the page</a>
+<div class="kb-progress" aria-hidden="true"><i></i></div>
+<header class="kb-top">
+  <button class="kb-icon kb-menu" type="button" aria-label="Open the contents" aria-controls="kb-nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="kb-brand" href="/" aria-label="NØNOS home"><svg class="kb-mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></a>
+  <span class="kb-slash" aria-hidden="true">/</span>
+  <a class="kb-set" href="/docs/">Documentation</a>
+  <nav class="kb-sets" aria-label="Documentation sets">
+    <a href="/docs/" class="on">Kernel</a>
+    <a href="/docs/zkolang/">zKølang</a>
+    <a href="/papers/">Papers</a>
+  </nav>
+  <button class="kb-find" type="button" aria-label="Search the documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Search the docs</span><kbd>⌘K</kbd></button>
+  <a class="kb-icon kb-gh" href="https://github.com/NON-OS/microkernel/tree/main/docs" target="_blank" rel="noopener" aria-label="The documentation on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+  <a class="kb-get" href="/download/">Get 0.9.3.5</a>
+</header>
+<div class="kb-shell">
+  <aside class="kb-nav" id="kb-nav" aria-label="Every page">
+    <div class="kb-nav-in">
+      <a class="kb-home" href="/docs/">Where to start</a>
+      <section class="kb-group"><h2>Start here</h2><ul><li><a href="/docs/kernel/readme-where-to-start/">Where to start</a></li><li><a href="/docs/kernel/readme-a-security-reviewer/">A security reviewer</a></li><li><a href="/docs/kernel/readme-what-nonos-is/">What NONOS is</a></li><li><a href="/docs/kernel/readme-using-nonos/">Using NONOS</a></li><li><a href="/docs/kernel/readme-kernel/">Kernel</a></li><li><a href="/docs/kernel/readme-drivers/">Drivers</a></li><li><a href="/docs/kernel/readme-userland/">Userland</a></li><li><a href="/docs/kernel/readme-architectures/">Architectures</a></li></ul></section>
+      <section class="kb-group"><h2>What NONOS is</h2><ul><li><a href="/docs/kernel/overview/">The NONOS overview</a></li><li><a href="/docs/kernel/overview/glossary/">Glossary</a></li><li><a href="/docs/kernel/overview/mission/">Mission</a></li><li><a href="/docs/kernel/overview/architecture/">Architecture</a></li><li><a href="/docs/kernel/overview/design-principles/">Design principles</a></li><li><a href="/docs/kernel/overview/threat-model/">Threat model</a></li><li><a href="/docs/kernel/overview/faq/">FAQ</a></li><li><a href="/docs/kernel/overview/proving-the-kernel/">Proving the NØNOS kernel core in Lean</a></li><li><a href="/docs/kernel/overview/decisions/">Design decisions</a></li><li><a href="/docs/kernel/overview/diagrams/">Diagrams</a></li></ul></section>
+      <section class="kb-group"><h2>Install</h2><ul><li><a href="/docs/kernel/install/">Installing NONOS</a></li><li><a href="/docs/kernel/install/requirements/">Requirements</a></li><li><a href="/docs/kernel/install/get-an-image/">Get an image</a></li><li><a href="/docs/kernel/install/usb-stick/">Write a USB stick</a></li><li><a href="/docs/kernel/install/boot-modes/">Boot modes</a></li><li><a href="/docs/kernel/install/first-boot/">First boot</a></li><li><a href="/docs/kernel/install/install-to-disk/">Install to disk</a></li><li><a href="/docs/kernel/install/troubleshooting/">Troubleshooting</a></li><li><a href="/docs/kernel/install/update/">Update</a></li><li><a href="/docs/kernel/install/recovery/">Recovery</a></li></ul></section>
+      <section class="kb-group"><h2>Using NONOS</h2><ul><li><a href="/docs/kernel/using/">Using NONOS</a></li><li><a href="/docs/kernel/using/privacy-network/">Privacy networks</a></li><li><a href="/docs/kernel/using/wifi-and-networking/">Wi-Fi and networking</a></li><li><a href="/docs/kernel/using/desktop/">The desktop</a></li><li><a href="/docs/kernel/using/files/">Files</a></li><li><a href="/docs/kernel/using/apps/">Everyday apps</a></li><li><a href="/docs/kernel/using/settings/">Settings</a></li><li><a href="/docs/kernel/using/browser/">The Browser</a></li><li><a href="/docs/kernel/using/terminal/">Terminal</a></li><li><a href="/docs/kernel/using/command-line-tools/">Command-line tools</a></li><li><a href="/docs/kernel/using/linux-programs/">Linux programs</a></li><li><a href="/docs/kernel/using/local-ai/">Local model</a></li><li><a href="/docs/kernel/using/wallet/">Wallet</a></li><li><a href="/docs/kernel/using/marketplace/">Marketplace</a></li><li><a href="/docs/kernel/using/audio/">Sound and media</a></li><li><a href="/docs/kernel/using/keyboard-layouts/">Keyboard layouts</a></li><li><a href="/docs/kernel/using/audit/">The exposure map</a></li><li><a href="/docs/kernel/using/linux-box/">Run a program in a box</a></li><li><a href="/docs/kernel/using/privacy-apps/">Privacy apps</a></li><li><a href="/docs/kernel/using/monero/">Monero wallet</a></li><li><a href="/docs/kernel/using/simplex/">SimpleX Chat</a></li><li><a href="/docs/kernel/using/darkfi/">DarkFi</a></li></ul></section>
+      <section class="kb-group"><h2>Hardware</h2><ul><li><a href="/docs/kernel/hardware/matrix/">Hardware support matrix</a></li><li><a href="/docs/kernel/hardware/report/">Reporting a machine</a></li><li><a href="/docs/kernel/hardware/coverage/">Hardware coverage map</a></li><li><a href="/docs/kernel/hardware/real-hardware-kit/">The real-hardware kit</a></li><li><a href="/docs/kernel/hardware/mainstream/">Mainstream hardware</a></li><li><a href="/docs/kernel/hardware/real-hardware-checklist/">The real-hardware checklist</a></li><li><a href="/docs/kernel/hardware/gpu/">GPUs: what NONOS drives today, and what comes next</a></li><li><a href="/docs/kernel/hardware/coverage-storage/">Coverage: Storage</a></li><li><a href="/docs/kernel/hardware/coverage-net/">Coverage: Wired Ethernet</a></li><li><a href="/docs/kernel/hardware/coverage-gpu/">Coverage: Graphics</a></li><li><a href="/docs/kernel/hardware/coverage-platform/">Coverage: Platform and IOMMU</a></li><li><a href="/docs/kernel/hardware/bring-up/">Bring-up plans</a></li><li><a href="/docs/kernel/hardware/booted/">Hardware support by class, and the gaps in order (2026-10-24)</a></li><li><a href="/docs/kernel/hardware/coverage-wifi/">Coverage: Wi-Fi</a></li><li><a href="/docs/kernel/hardware/coverage-usb/">Coverage: USB</a></li><li><a href="/docs/kernel/hardware/coverage-audio/">Coverage: Audio</a></li><li><a href="/docs/kernel/hardware/coverage-input/">Coverage: Input, EC and battery</a></li><li><a href="/docs/kernel/hardware/platform-ids/">Platform controller ids</a></li><li><a href="/docs/kernel/hardware/procedure-gop/">Procedure: the firmware framebuffer (GOP) on a real machine</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel</h2><ul><li><a href="/docs/kernel/kernel/">The kernel</a></li><li><a href="/docs/kernel/kernel/boot-handoff/">Boot handoff</a></li><li><a href="/docs/kernel/kernel/memory-and-paging/">Memory and paging</a></li><li><a href="/docs/kernel/kernel/scheduler-and-smp/">Scheduler and SMP</a></li><li><a href="/docs/kernel/kernel/syscalls/">System calls</a></li><li><a href="/docs/kernel/kernel/capabilities/">Capabilities</a></li><li><a href="/docs/kernel/kernel/ipc/">IPC</a></li><li><a href="/docs/kernel/kernel/processes-and-spawn/">Processes and capsule spawn</a></li><li><a href="/docs/kernel/kernel/iommu/">IOMMU</a></li><li><a href="/docs/kernel/kernel/hardware-broker/">The hardware broker</a></li><li><a href="/docs/kernel/kernel/frame-allocator/">Frame allocator</a></li><li><a href="/docs/kernel/kernel/futex/">Futex</a></li><li><a href="/docs/kernel/kernel/timers/">Timers and clocks</a></li><li><a href="/docs/kernel/kernel/logging/">Kernel logging</a></li><li><a href="/docs/kernel/kernel/panic-and-boot-stop/">Panic and boot stop</a></li><li><a href="/docs/kernel/kernel/pci-and-acpi/">PCI and ACPI</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel internals</h2><ul><li><a href="/docs/kernel/internals/">Kernel internals: the source map</a></li><li><a href="/docs/kernel/internals/crypto/">crypto</a></li><li><a href="/docs/kernel/internals/security/">security</a></li><li><a href="/docs/kernel/internals/capabilities/">capabilities</a></li><li><a href="/docs/kernel/internals/fs/">fs</a></li><li><a href="/docs/kernel/internals/ipc/">ipc</a></li><li><a href="/docs/kernel/internals/arch/">arch</a></li><li><a href="/docs/kernel/internals/hardware/">hardware, bus and drivers</a></li><li><a href="/docs/kernel/internals/memory/">memory</a></li><li><a href="/docs/kernel/internals/boot/">boot and entry</a></li><li><a href="/docs/kernel/internals/kernel-core/">kernel_core</a></li><li><a href="/docs/kernel/internals/process/">process, sched, smp and context</a></li><li><a href="/docs/kernel/internals/interrupts/">interrupts</a></li><li><a href="/docs/kernel/internals/syscall/">syscall and usercopy</a></li><li><a href="/docs/kernel/internals/elf/">elf</a></li><li><a href="/docs/kernel/internals/services/">services</a></li><li><a href="/docs/kernel/internals/userspace/">userspace</a></li><li><a href="/docs/kernel/internals/support/">sys, time and log</a></li></ul></section>
+      <section class="kb-group"><h2>Security</h2><ul><li><a href="/docs/kernel/security/">Security</a></li><li><a href="/docs/kernel/security/protections-and-limits/">Protections and limits</a></li><li><a href="/docs/kernel/security/boot-chain-and-signatures/">Boot chain and signatures</a></li><li><a href="/docs/kernel/security/stark-attestation/">STARK attestation</a></li><li><a href="/docs/kernel/security/rollback-protection/">Rollback protection</a></li><li><a href="/docs/kernel/security/measured-boot-and-tpm/">Measured boot and the TPM</a></li><li><a href="/docs/kernel/security/capsule-isolation/">Capsule isolation</a></li><li><a href="/docs/kernel/security/device-secrets-and-keys/">Device secrets and keys</a></li><li><a href="/docs/kernel/security/randomness-and-cryptography/">Randomness and cryptography</a></li><li><a href="/docs/kernel/security/tls-and-certificates/">TLS and certificate trust</a></li><li><a href="/docs/kernel/security/anonymity-transports/">How the Nym and Anyone transports are built</a></li><li><a href="/docs/kernel/security/checking-the-claims/">Checking the security claims yourself</a></li><li><a href="/docs/kernel/security/reporting-a-vulnerability/">Reporting a vulnerability</a></li><li><a href="/docs/kernel/security/privacy-guarantees/">Privacy guarantees</a></li><li><a href="/docs/kernel/security/checking-the-claims-attestation-proofs/">Attestation proofs verify, and altered ones are refused</a></li><li><a href="/docs/kernel/security/privacy/">Privacy: every way off the machine</a></li><li><a href="/docs/kernel/security/service-names/">Service names</a></li><li><a href="/docs/kernel/security/audits/drivers/">Driver audit, 2026-10-11</a></li></ul></section>
+      <section class="kb-group"><h2>nsh: the attested shell</h2><ul><li><a href="/docs/kernel/nsh/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire/">nsh/1 wire format</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire-session/">nsh/1 session frames</a></li><li><a href="/docs/kernel/nsh/nsh-v1-attest/">nsh/1 host attestation</a></li><li><a href="/docs/kernel/nsh/nonosatt-v5/">NONOSATT version 5</a></li><li><a href="/docs/kernel/nsh/nsh-v1-roles/">nsh/1 roles and grants</a></li><li><a href="/docs/kernel/nsh/nsh-v1-record/">nsh/1 session record</a></li><li><a href="/docs/kernel/nsh/nsh-v1-refusals/">nsh/1 refusals</a></li><li><a href="/docs/kernel/nsh/nsh-server-runbook/">nsh in the server profile: the runbook</a></li><li><a href="/docs/kernel/nsh/nsh-front-devkit/">nsh.front / nsh.attest: the in-guest nsh/1 host</a></li><li><a href="/docs/kernel/nsh/nsh-vps-runbook/">nsh on a NØNOS guest: the runbook</a></li></ul></section>
+      <section class="kb-group"><h2>Drivers</h2><ul><li><a href="/docs/kernel/drivers/" aria-current="page">Drivers</a></li><li><a href="/docs/kernel/drivers/storage/">Storage drivers</a></li><li><a href="/docs/kernel/drivers/broker-api/">Broker API</a></li><li><a href="/docs/kernel/drivers/writing-a-driver/">Writing a driver</a></li><li><a href="/docs/kernel/drivers/platform/">Platform</a></li><li><a href="/docs/kernel/drivers/display/">Display</a></li><li><a href="/docs/kernel/drivers/audio/">Audio: Intel HD Audio</a></li><li><a href="/docs/kernel/drivers/input/">Input drivers</a></li><li><a href="/docs/kernel/drivers/usb/">USB and the xHCI host controller</a></li><li><a href="/docs/kernel/drivers/wifi/">Wi-Fi drivers</a></li><li><a href="/docs/kernel/drivers/ethernet/">Ethernet drivers</a></li></ul></section>
+      <section class="kb-group"><h2>Userland</h2><ul><li><a href="/docs/kernel/userland/">Userland</a></li><li><a href="/docs/kernel/userland/manifests-and-capabilities/">Manifests and capabilities</a></li><li><a href="/docs/kernel/userland/libc/">libc and the Rust runtimes</a></li><li><a href="/docs/kernel/userland/writing-an-app/">Writing an app</a></li><li><a href="/docs/kernel/userland/shipping-an-app/">Shipping an app</a></li><li><a href="/docs/kernel/userland/signing-and-publisher-keys/">Signing and publisher keys</a></li><li><a href="/docs/kernel/userland/ipc-services/">IPC services</a></li><li><a href="/docs/kernel/userland/prove-job/">The prover job</a></li><li><a href="/docs/kernel/userland/linux-personality/">The Linux personality</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue/">The marketplace catalogue</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue-authentication/">Catalogue authentication</a></li></ul></section>
+      <section class="kb-group"><h2>ABI</h2><ul><li><a href="/docs/kernel/abi/">The ABI</a></li><li><a href="/docs/kernel/abi/capabilities/">Capabilities ABI</a></li><li><a href="/docs/kernel/abi/broker/">Broker</a></li><li><a href="/docs/kernel/abi/syscalls/">Syscalls</a></li><li><a href="/docs/kernel/abi/errors/">Errors</a></li><li><a href="/docs/kernel/abi/ipc/">IPC</a></li><li><a href="/docs/kernel/abi/driver_broker_abi/">Driver Broker ABI</a></li></ul></section>
+      <section class="kb-group"><h2>AgentProof</h2><ul><li><a href="/docs/kernel/agentproof/policy-format/">AgentProof box policies: the nonos-box 1 file</a></li><li><a href="/docs/kernel/agentproof/receipt/">AgentProof receipt v0: the format and the offline verifier</a></li><li><a href="/docs/kernel/agentproof/quickstart/">AgentProof quickstart: run an agent in a box and read what it tried</a></li><li><a href="/docs/kernel/agentproof/gauntlet/">The AgentProof Gauntlet: run an agent in a box on every change</a></li><li><a href="/docs/kernel/agentproof/receipt-verify/">The AgentProof receipt verifier</a></li></ul></section>
+      <section class="kb-group"><h2>Marketplace</h2><ul><li><a href="/docs/kernel/market/app-images/">App images: building and re-pinning one</a></li><li><a href="/docs/kernel/market/catalogue-boot-plan/">05: the boot plan for the 17 catalogue apps (0.9.3)</a></li></ul></section>
+      <section class="kb-group"><h2>Build</h2><ul><li><a href="/docs/kernel/build/">Build NONOS</a></li><li><a href="/docs/kernel/build/profiles/">Profiles</a></li><li><a href="/docs/kernel/build/reproducible-builds/">Reproducible builds</a></li><li><a href="/docs/kernel/build/sbom/">SBOM</a></li><li><a href="/docs/kernel/build/toolchain/">Toolchain</a></li><li><a href="/docs/kernel/build/host-tools/">Host tools</a></li><li><a href="/docs/kernel/build/ci/">CI</a></li><li><a href="/docs/kernel/build/nix-flake/">The Nix flake</a></li><li><a href="/docs/kernel/build/make-targets/">Make targets</a></li><li><a href="/docs/kernel/build/seal/">The seal</a></li><li><a href="/docs/kernel/build/reproduce-the-proofs/">Reproduce the proofs</a></li><li><a href="/docs/kernel/build/dev-mirror/">The development mirror</a></li><li><a href="/docs/kernel/build/feature-inventory/">Features: what the default image carries, and what it does not</a></li></ul></section>
+      <section class="kb-group"><h2>Release notes</h2><ul><li><a href="/docs/kernel/release/0.9.3/">NONOS 0.9.3 release notes</a></li><li><a href="/docs/kernel/release/0.9.2/">NONOS 0.9.2 release notes</a></li><li><a href="/docs/kernel/release/0.9.3.5/">NØNOS 0.9.3.5 (development state, BETA)</a></li><li><a href="/docs/kernel/release/nonos-harden/">nonos-harden: one GO or NO-GO before an image touches a machine</a></li></ul></section>
+      <section class="kb-group"><h2>Contributing</h2><ul><li><a href="/docs/kernel/contributing/">Contributing to NONOS</a></li><li><a href="/docs/kernel/contributing/tests-and-proofs/">Tests and proofs</a></li><li><a href="/docs/kernel/contributing/code-style/">Code style</a></li><li><a href="/docs/kernel/contributing/commits/">Commits</a></li><li><a href="/docs/kernel/contributing/review/">Review</a></li><li><a href="/docs/kernel/contributing/code-style-ui-copy/">Code style: UI copy</a></li></ul></section>
+      <section class="kb-group"><h2>Architectures</h2><ul><li><a href="/docs/kernel/architectures/">Architectures</a></li><li><a href="/docs/kernel/architectures/x86_64/">x86_64</a></li><li><a href="/docs/kernel/architectures/aarch64/">aarch64</a></li><li><a href="/docs/kernel/architectures/riscv64/">riscv64</a></li><li><a href="/docs/kernel/architectures/platform-state/">Platform state: CPU architectures, many cores, GPU</a></li></ul></section>
+    </div>
+  </aside>
+  <div class="kb-scrim" aria-hidden="true"></div>
+  <main class="kb-main" id="kb-content">
+  <article class="kb-article" id="top">
+    <nav class="kb-crumbs" aria-label="Where this page is"><a href="/docs/">Documentation</a><i>/</i><span>Drivers</span></nav>
+    <h1 class="kb-title">Drivers</h1>
+    <p class="kb-lede">How a device is found, how its driver starts, and how it is confined.</p>
+    <div class="kb-meta">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>12 min read</span>
+      <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/drivers/README.md" target="_blank" rel="noopener" title="The page as committed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M2 12h6.5M15.5 12H22"/></svg>637b04b</a>
+      <a href="https://github.com/NON-OS/microkernel/edit/main/docs/drivers/README.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a>
+    </div>
+    <details class="kb-toc-m"><summary>On this page</summary><ol><li class="l2"><a href="#pages-in-this-section">Pages in this section</a></li><li class="l2"><a href="#the-model">The model</a></li><li class="l2"><a href="#how-a-device-is-found">How a device is found</a></li><li class="l2"><a href="#the-hardware-inventory">The hardware inventory</a></li><li class="l2"><a href="#how-a-driver-starts">How a driver starts</a></li><li class="l2"><a href="#who-may-talk-to-a-driver">Who may talk to a driver</a></li><li class="l2"><a href="#which-drivers-an-image-carries">Which drivers an image carries</a></li><li class="l2"><a href="#every-driver-capsule">Every driver capsule</a></li><li class="l2"><a href="#drivers-inside-the-kernel">Drivers inside the kernel</a></li><li class="l2"><a href="#what-is-not-supported">What is not supported</a></li><li class="l2"><a href="#see-also">See also</a></li></ol></details>
+    <div class="kb-prose">
+<p>Which page covers each kind of device, how NONOS finds a device and starts and confines its driver, and every driver capsule in the tree.</p>
+<h2 id="pages-in-this-section" class="kb-h">Pages in this section<a class="kb-anchor" href="#pages-in-this-section" aria-label="Link to this section">#</a></h2>
+<p>To check one machine's devices, look them up in the <a href="/docs/kernel/hardware/matrix/">support matrix</a> first. These pages explain the drivers behind each row.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Page</th>
+<th>What it covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="/docs/kernel/drivers/broker-api/">Broker API</a></td>
+<td>every call a driver makes to the kernel, and what the kernel checks</td>
+</tr>
+<tr>
+<td><a href="/docs/kernel/drivers/writing-a-driver/">Writing a driver</a></td>
+<td>the virtio-rng driver built step by step, from manifest to proof crate</td>
+</tr>
+<tr>
+<td><a href="/docs/kernel/drivers/platform/">Platform</a></td>
+<td>processor cores, VT-d and AMD-Vi, the TPM, the power button and volume keys, GPIO</td>
+</tr>
+<tr>
+<td><a href="/docs/kernel/drivers/display/">Display</a></td>
+<td>the firmware framebuffer, virtio-gpu, and the GPUs NONOS cannot drive</td>
+</tr>
+<tr>
+<td><a href="/docs/kernel/drivers/audio/">Audio: Intel HD Audio</a></td>
+<td>the HD Audio driver, the audio server, and the machines that cannot play</td>
+</tr>
+<tr>
+<td><a href="/docs/kernel/drivers/input/">Input drivers</a></td>
+<td>how a key press or a touch reaches an app, and keyboard layouts</td>
+</tr>
+<tr>
+<td><a href="/docs/kernel/drivers/input/ps2/">PS/2 keyboard and mouse</a></td>
+<td>the i8042 keyboard, mouse and aux-port touchpad</td>
+</tr>
+<tr>
+<td><a href="/docs/kernel/drivers/input/i2c-hid/">I2C-HID touchpads</a></td>
+<td>touchpads on Intel LPSS and AMD I2C controllers, and their gestures</td>
+</tr>
+<tr>
+<td><a href="/docs/kernel/drivers/usb/">USB and the xHCI host controller</a></td>
+<td>the xHCI driver and the USB class drivers above it</td>
+</tr>
+<tr>
+<td><a href="/docs/kernel/drivers/usb/hid/">USB keyboards and mice</a></td>
+<td><code>driver.usb_hid0</code> and the devices it binds</td>
+</tr>
+<tr>
+<td><a href="/docs/kernel/drivers/usb/hubs/">USB hubs</a></td>
+<td>why a device behind a hub is not reached yet</td>
+</tr>
+<tr>
+<td><a href="/docs/kernel/drivers/storage/">Storage drivers</a></td>
+<td>every disk driver, and how one disk becomes the NONOS disk</td>
+</tr>
+<tr>
+<td><a href="/docs/kernel/drivers/storage/nvme/">NVMe</a></td>
+<td><code>driver.nvme0</code> and its limits</td>
+</tr>
+<tr>
+<td><a href="/docs/kernel/drivers/storage/ahci-and-rst/">AHCI SATA and Intel RST</a></td>
+<td><code>driver.ahci0</code>, and Intel controllers in RAID mode</td>
+</tr>
+<tr>
+<td><a href="/docs/kernel/drivers/storage/vmd/">Intel VMD</a></td>
+<td>NVMe drives the firmware hides behind a VMD</td>
+</tr>
+<tr>
+<td><a href="/docs/kernel/drivers/storage/sd-and-emmc/">SD cards and eMMC</a></td>
+<td>soldered eMMC, and the SD card readers NONOS does not drive</td>
+</tr>
+<tr>
+<td><a href="/docs/kernel/drivers/storage/usb-mass-storage/">USB mass storage</a></td>
+<td>USB sticks and disks through <code>driver.usb_msc0</code></td>
+</tr>
+<tr>
+<td><a href="/docs/kernel/drivers/wifi/">Wi-Fi drivers</a></td>
+<td>the two Wi-Fi drivers, and a scan and a join from Settings to the radio</td>
+</tr>
+<tr>
+<td><a href="/docs/kernel/drivers/wifi/rtl8821ce/">Realtek RTL8821CE</a></td>
+<td>the Wi-Fi driver with a real-hardware report</td>
+</tr>
+<tr>
+<td><a href="/docs/kernel/drivers/wifi/iwlwifi/">Intel Wi-Fi (iwlwifi)</a></td>
+<td>which Intel cards boot, which are refused, and why</td>
+</tr>
+<tr>
+<td><a href="/docs/kernel/drivers/wifi/not-supported/">Wi-Fi chips with no driver</a></td>
+<td>how to tell whether your chip has a driver, and what to use instead</td>
+</tr>
+<tr>
+<td><a href="/docs/kernel/drivers/ethernet/">Ethernet drivers</a></td>
+<td>every wired driver, and the receive fault in 0.9.2</td>
+</tr>
+<tr>
+<td><a href="/docs/kernel/drivers/ethernet/intel/">Intel Ethernet</a></td>
+<td>e1000 in the image, e1000e and igc not built</td>
+</tr>
+<tr>
+<td><a href="/docs/kernel/drivers/ethernet/realtek/">Realtek Ethernet</a></td>
+<td>the RTL8139 and RTL8169 family drivers</td>
+</tr>
+<tr>
+<td><a href="/docs/kernel/drivers/ethernet/usb-net/">USB networking</a></td>
+<td>the five USB network drivers, none of them in the image</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-model" class="kb-h">The model<a class="kb-anchor" href="#the-model" aria-label="Link to this section">#</a></h2>
+<p>A device driver in NONOS is a <a href="/docs/kernel/overview/glossary/#driver-capsule">driver capsule</a>: a signed, unprivileged program under <code>userland/capsule_driver_&lt;name&gt;</code>, started by the kernel like any other <a href="/docs/kernel/overview/glossary/#capsule">capsule</a>. The few platform pieces that stay in the kernel are listed under <a href="#drivers-inside-the-kernel">Drivers inside the kernel</a>. A driver capsule never maps physical memory and never runs <code>in</code> or <code>out</code> itself. It asks the <a href="/docs/kernel/overview/glossary/#hardware-broker">hardware broker</a> in <code>src/hardware/broker</code> for each window it needs, and the broker records every <a href="/docs/kernel/overview/glossary/#grant">grant</a> so it can take it back.</p>
+<p>A driver's life has five steps. It lists the devices the broker knows, claims one, takes MMIO, DMA, IRQ and PIO grants for its registers, buffers, interrupts and ports, serves the device to its clients over IPC on a named service <a href="/docs/kernel/overview/glossary/#endpoint">endpoint</a>, and releases everything when it stops or exits.</p>
+<figure class="kb-mmd"><div class="kb-mmd-in"><svg style="--w:276px" aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 276 896" height="896" class="flowchart" xmlns="http://www.w3.org/2000/svg" id="m962a4a24e0"><style>#m962a4a24e0{font-family:Geist,system-ui,sans-serif;font-size:14px;fill:#0a0b0d;}#m962a4a24e0 .error-icon{fill:#fafbfc;}#m962a4a24e0 .error-text{fill:#050403;stroke:#050403;}#m962a4a24e0 .edge-thickness-normal{stroke-width:1px;}#m962a4a24e0 .edge-thickness-thick{stroke-width:3.5px;}#m962a4a24e0 .edge-pattern-solid{stroke-dasharray:0;}#m962a4a24e0 .edge-thickness-invisible{stroke-width:0;fill:none;}#m962a4a24e0 .edge-pattern-dashed{stroke-dasharray:3;}#m962a4a24e0 .edge-pattern-dotted{stroke-dasharray:2;}#m962a4a24e0 .marker{fill:#7a808a;stroke:#7a808a;}#m962a4a24e0 .marker.cross{stroke:#7a808a;}#m962a4a24e0 svg{font-family:Geist,system-ui,sans-serif;font-size:14px;}#m962a4a24e0 p{margin:0;}#m962a4a24e0 .label{font-family:Geist,system-ui,sans-serif;color:#0a0b0d;}#m962a4a24e0 .cluster-label text{fill:#050403;}#m962a4a24e0 .cluster-label span{color:#050403;}#m962a4a24e0 .cluster-label span p{background-color:transparent;}#m962a4a24e0 .label text,#m962a4a24e0 span{fill:#0a0b0d;color:#0a0b0d;}#m962a4a24e0 .node rect,#m962a4a24e0 .node circle,#m962a4a24e0 .node ellipse,#m962a4a24e0 .node polygon,#m962a4a24e0 .node path{fill:#f7f8fa;stroke:#a3a9b3;stroke-width:1px;}#m962a4a24e0 .rough-node .label text,#m962a4a24e0 .node .label text,#m962a4a24e0 .image-shape .label,#m962a4a24e0 .icon-shape .label{text-anchor:middle;}#m962a4a24e0 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#m962a4a24e0 .rough-node .label,#m962a4a24e0 .node .label,#m962a4a24e0 .image-shape .label,#m962a4a24e0 .icon-shape .label{text-align:center;}#m962a4a24e0 .node.clickable{cursor:pointer;}#m962a4a24e0 .root .anchor path{fill:#7a808a!important;stroke-width:0;stroke:#7a808a;}#m962a4a24e0 .arrowheadPath{fill:#000000;}#m962a4a24e0 .edgePath .path{stroke:#7a808a;stroke-width:2.0px;}#m962a4a24e0 .flowchart-link{stroke:#7a808a;fill:none;}#m962a4a24e0 .edgeLabel{background-color:#ffffff;text-align:center;}#m962a4a24e0 .edgeLabel p{background-color:#ffffff;}#m962a4a24e0 .edgeLabel rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#m962a4a24e0 .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#m962a4a24e0 .cluster rect{fill:#fafbfc;stroke:#d4d8df;stroke-width:1px;}#m962a4a24e0 .cluster text{fill:#050403;}#m962a4a24e0 .cluster span{color:#050403;}#m962a4a24e0 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Geist,system-ui,sans-serif;font-size:12px;background:#fafbfc;border:1px solid hsl(210, 0%, 88.431372549%);border-radius:2px;pointer-events:none;z-index:100;}#m962a4a24e0 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#0a0b0d;}#m962a4a24e0 rect.text{fill:none;stroke-width:0;}#m962a4a24e0 .icon-shape,#m962a4a24e0 .image-shape{background-color:#ffffff;text-align:center;}#m962a4a24e0 .icon-shape p,#m962a4a24e0 .image-shape p{background-color:#ffffff;padding:2px;}#m962a4a24e0 .icon-shape rect,#m962a4a24e0 .image-shape rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#m962a4a24e0 :root{--mermaid-font-family:Geist,system-ui,sans-serif;}</style><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="m962a4a24e0_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="m962a4a24e0_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="m962a4a24e0_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="m962a4a24e0_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="m962a4a24e0_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="m962a4a24e0_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#m962a4a24e0_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_A_B_0" d="M138,59L138,63.167C138,67.333,138,75.667,138,83.333C138,91,138,98,138,101.5L138,105"></path><path marker-end="url(#m962a4a24e0_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_B_C_1" d="M138,160L138,164.167C138,168.333,138,176.667,138,184.333C138,192,138,199,138,202.5L138,206"></path><path marker-end="url(#m962a4a24e0_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_C_D_2" d="M138,261L138,265.167C138,269.333,138,277.667,138,285.333C138,293,138,300,138,303.5L138,307"></path><path marker-end="url(#m962a4a24e0_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_D_E_3" d="M138,362L138,366.167C138,370.333,138,378.667,138,386.333C138,394,138,401,138,404.5L138,408"></path><path marker-end="url(#m962a4a24e0_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_E_F_4" d="M138,463L138,467.167C138,471.333,138,479.667,138,487.333C138,495,138,502,138,505.5L138,509"></path><path marker-end="url(#m962a4a24e0_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_F_G_5" d="M138,564L138,568.167C138,572.333,138,580.667,138,588.333C138,596,138,603,138,606.5L138,610"></path><path marker-end="url(#m962a4a24e0_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_G_H_6" d="M138,665L138,669.167C138,673.333,138,681.667,138,689.333C138,697,138,704,138,707.5L138,711"></path><path marker-end="url(#m962a4a24e0_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_H_I_7" d="M138,787L138,791.167C138,795.333,138,803.667,138,811.333C138,819,138,826,138,829.5L138,833"></path></g><g class="edgeLabels"><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(138, 33.5)" id="flowchart-A-148" class="node default"><rect height="51" width="207.90625" y="-25.5" x="-103.953125" style="" class="basic label-container"></rect><g transform="translate(-73.953125, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="147.90625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>seed_hardware_broker</p></span></div></foreignObject></g></g><g transform="translate(138, 134.5)" id="flowchart-B-149" class="node default"><rect height="51" width="137.625" y="-25.5" x="-68.8125" style="" class="basic label-container"></rect><g transform="translate(-38.8125, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="77.625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>broker table</p></span></div></foreignObject></g></g><g transform="translate(138, 235.5)" id="flowchart-C-151" class="node default"><rect height="51" width="108.578125" y="-25.5" x="-54.2890625" style="" class="basic label-container"></rect><g transform="translate(-24.2890625, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="48.578125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>present</p></span></div></foreignObject></g></g><g transform="translate(138, 336.5)" id="flowchart-D-153" class="node default"><rect height="51" width="156.765625" y="-25.5" x="-78.3828125" style="" class="basic label-container"></rect><g transform="translate(-48.3828125, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="96.765625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>spawn_verified</p></span></div></foreignObject></g></g><g transform="translate(138, 437.5)" id="flowchart-E-155" class="node default"><rect height="51" width="150.484375" y="-25.5" x="-75.2421875" style="" class="basic label-container"></rect><g transform="translate(-45.2421875, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="90.484375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>driver capsule</p></span></div></foreignObject></g></g><g transform="translate(138, 538.5)" id="flowchart-F-157" class="node default"><rect height="51" width="146.03125" y="-25.5" x="-73.015625" style="" class="basic label-container"></rect><g transform="translate(-43.015625, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="86.03125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>MkDeviceList</p></span></div></foreignObject></g></g><g transform="translate(138, 639.5)" id="flowchart-G-159" class="node default"><rect height="51" width="159.796875" y="-25.5" x="-79.8984375" style="" class="basic label-container"></rect><g transform="translate(-49.8984375, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="99.796875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>MkDeviceClaim</p></span></div></foreignObject></g></g><g transform="translate(138, 751)" id="flowchart-H-161" class="node default"><rect height="72" width="260" y="-36" x="-130" style="" class="basic label-container"></rect><g transform="translate(-100, -21)" style="" class="label"><rect></rect><foreignObject height="42" width="200"><div style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>MMIO, DMA, IRQ and PIO grants</p></span></div></foreignObject></g></g><g transform="translate(138, 862.5)" id="flowchart-I-163" class="node default"><rect height="51" width="166.046875" y="-25.5" x="-83.0234375" style="" class="basic label-container"></rect><g transform="translate(-53.0234375, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="106.046875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>service endpoint</p></span></div></foreignObject></g></g></g></g></g></svg></div><button class="kb-zoom" type="button" aria-label="Open the diagram full size"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></figure>
+<p>The kernel fills the broker table at boot, the spawn plan asks <code>present</code> whether the machine has the device, <code>spawn_verified</code> starts the capsule, and the capsule makes the calls in <a href="/docs/kernel/drivers/broker-api/">Broker API</a>, from <code>MkDeviceList</code> and <code>MkDeviceClaim</code> onward. <a href="/docs/kernel/drivers/writing-a-driver/">Writing a driver</a> walks through one real driver end to end.</p>
+<h2 id="how-a-device-is-found" class="kb-h">How a device is found<a class="kb-anchor" href="#how-a-device-is-found" aria-label="Link to this section">#</a></h2>
+<p><code>seed_hardware_broker</code> scans PCI, hands the functions to <code>init_from_pci</code>, adds the PS/2 records with <code>register_legacy_platform_devices</code>, and on x86_64 registers the I2C controllers, I2C-HID touchpads and GPIO controllers that only ACPI describes (<code>src/kernel_core/init/platform/hardware_broker.rs:19-38</code>). A PCI function's <code>device_id</code> is its index in the scan (<code>src/hardware/broker/table/init.rs:28-43</code>). <code>register_platform_device</code> gives a platform record the next id above the largest one, or <code>0x1_0000_0000</code> when the table is empty (<code>src/hardware/broker/table/init.rs:45-51</code>).</p>
+<p>The i8042 keyboard controller cannot be enumerated, so <code>register_legacy</code> always writes a keyboard record on ports 0x60 to 0x64 with IRQ 1 and a mouse record on IRQ 12 (<code>src/hardware/broker/platform.rs:40-74</code>). The PS/2 driver claims the record, asks with <code>controller_answers</code> whether an i8042 is behind it, and leaves when none is (<code>userland/capsule_driver_ps2_input/src/setup/probe.rs:22-42</code>).</p>
+<p>A record that comes from ACPI or from <code>register_legacy</code> has no PCI address. The broker does not move such a device into an <a href="/docs/kernel/overview/glossary/#iommu-domain">IOMMU domain</a>, and <code>attach</code> lets its claim through as it is (<code>src/hardware/broker/confine/attach.rs:30-33</code>).</p>
+<p>Each entry is a 176-byte <code>DeviceRecord</code> (<code>src/hardware/broker/device/record.rs:21-61</code>). <a href="/docs/kernel/drivers/broker-api-capabilities/#the-device-record">Broker API</a> lists its fields.</p>
+<h2 id="the-hardware-inventory" class="kb-h">The hardware inventory<a class="kb-anchor" href="#the-hardware-inventory" aria-label="Link to this section">#</a></h2>
+<p><code>src/hardware/inventory</code> sorts every broker record into a <code>HardwareFamily</code> (<code>src/hardware/inventory/family.rs:18-54</code>) through <code>classify_device</code> (<code>src/hardware/inventory/classify.rs:54-61</code>). Three questions are answered from it:</p>
+<ul>
+<li><code>present</code> says whether any listed device belongs to a family (<code>src/hardware/inventory/present.rs:26-28</code>). The spawn plan asks it before starting a driver.</li>
+<li><code>family_driver</code> names the driver binary for a family (<code>src/hardware/inventory/driver.rs:19-45</code>). <code>DisplayBga</code> has none on purpose: the Bochs capsule re-modes the adapter and would destroy the firmware scanout.</li>
+<li><code>support_state</code> rates each family from <code>EnumerateOnly</code> to <code>DataPath</code> (<code>src/hardware/inventory/support.rs:20-33</code>), and <code>missing_path</code> names what a family still lacks (<code>src/hardware/inventory/missing.rs:19-34</code>).</li>
+</ul>
+<h2 id="how-a-driver-starts" class="kb-h">How a driver starts<a class="kb-anchor" href="#how-a-driver-starts" aria-label="Link to this section">#</a></h2>
+<p><code>spawn_drivers</code> runs the driver spawns in this order: the virtio drivers, the bus drivers (Wi-Fi, the I2C controller, I2C-HID), PS/2 input, the wired NICs, USB, storage and HD Audio, then the audio server (<code>src/userspace/init/spawn_plan/orchestrator.rs:33-41</code>).</p>
+<p>Some spawns are gated on hardware. <code>present</code> in the spawn plan refuses a driver whose device family the boot scan did not find and logs <code>no controller present, not spawned</code> (<code>src/userspace/init/spawn_plan/device_present.rs:29-35</code>). The gated drivers are virtio-blk, virtio-net, iwlwifi, RTL8821CE, NVMe, AHCI, SDHCI and USB mass storage; the SDHCI capsule starts for an Intel eMMC host, which the AHCI capsule no longer serves, and <code>spawn_usb_msc</code> needs only an xHCI controller (<code>src/userspace/init/spawn_plan/drivers_storage.rs</code>, <code>src/userspace/init/spawn_plan/drivers_sdhci.rs:22-34</code>, <code>src/userspace/init/spawn_plan/drivers_usb.rs:57-70</code>). The others always start and leave on their own when the device is missing. Every spawn passes through <code>capsule</code>, which skips a program the person turned off in first-boot setup (<code>src/userspace/init/spawn_plan/boot.rs:20-32</code>), but <code>capsule_off</code> names only apps, so no driver is skipped that way (<code>src/userspace/init/app_choice/names.rs:24-36</code>).</p>
+<p>The <a href="/docs/kernel/install/boot-modes/">boot mode</a>, which the kernel reads as the <a href="/docs/kernel/overview/glossary/#boot-profile">boot profile</a>, can refuse a driver at spawn. On an Air-Gapped, Safe Mode or Recovery boot, <code>refused</code> turns away the six drivers in <code>NETWORK_DRIVERS</code>: e1000, RTL8139, RTL8169, virtio-net, iwlwifi and RTL8821CE. Safe Mode also refuses <code>driver.hda0</code> and <code>audio.server</code> through <code>NOT_SAFE</code> (<code>src/kernel_core/process_spawn/capsule_spawn/runner/profile_refuse.rs:21-40</code>). The boot profile's <code>network</code> and <code>minimal</code> say which modes those are (<code>src/boot/handoff/api/profile.rs:44-52</code>). <code>check</code> logs each refusal as <code>[PROFILE] &lt;mode&gt;: not started: &lt;name&gt;</code> (<code>src/kernel_core/process_spawn/capsule_spawn/runner/profile_gate.rs:31-44</code>).</p>
+<p>The kernel side of a driver is a small <a href="/docs/kernel/overview/glossary/#kernel-mirror">kernel mirror</a> under <code>src/hardware/&lt;name&gt;_capsule</code>, or under <code>src/userspace/capsule_driver_&lt;name&gt;</code> for I2C-HID, USB HID and USB mass storage. It embeds the capsule ELF, <code>DRIVER_VIRTIO_RNG_ELF</code> in the virtio-rng mirror, with its certificate, <a href="/docs/kernel/overview/glossary/#manifest">manifest</a> and <a href="/docs/kernel/overview/glossary/#attestation-trailer">attestation trailer</a> when the Cargo feature is on, and empty slices when it is off (<code>src/hardware/virtio_rng_capsule/embed.rs:23-52</code>). Its spawn function fills a <code>CapsuleSpecVerified</code> and calls <code>spawn_verified</code> (<code>src/hardware/virtio_rng_capsule/spawn.rs:37-63</code>).</p>
+<p>Thirteen of the 27 driver capsules that predate <code>capsule_driver_sdhci</code> start through <code>start_driver</code> in <code>nonos_libc</code>, which returns <code>EXIT_ABSENT</code> (2) at once when discovery found nothing, and the capsule exits with that code. Otherwise <code>bring_up</code> tries the device up to <code>BRINGUP_ATTEMPTS</code> (7) times, sleeping from <code>BRINGUP_FIRST_DELAY_MS</code> (100 ms) and doubling up to <code>BRINGUP_MAX_DELAY_MS</code> (3200 ms), and the capsule exits with <code>EXIT_GAVE_UP</code> (6) after the last failure (<code>userland/libc/src/bringup/policy.rs:31-41</code>, <code>userland/libc/src/bringup/run.rs:29-62</code>).</p>
+<h2 id="who-may-talk-to-a-driver" class="kb-h">Who may talk to a driver<a class="kb-anchor" href="#who-may-talk-to-a-driver" aria-label="Link to this section">#</a></h2>
+<p>A driver serves its device raw, so the kernel makes most driver endpoints <a href="/docs/kernel/overview/glossary/#held-endpoint">held endpoints</a>, open only to the services that drive them. <code>HELD</code> lists them (<code>src/services/registry/held_table.rs:20-36</code>):</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Who may send</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>driver.virtio_net0</code>, <code>driver.e1000_0</code>, <code>driver.rtl8169_0</code>, <code>driver.rtl8139_0</code></td>
+<td><code>net.core</code>, <code>net.l2</code></td>
+</tr>
+<tr>
+<td><code>driver.iwlwifi0</code>, <code>driver.rtl8821ce0</code></td>
+<td><code>net.core</code>, <code>app.settings</code> and its two later windows, <code>app.setup_wizard</code></td>
+</tr>
+<tr>
+<td><code>driver.ps2_kbd0</code>, <code>driver.usb_hid0</code>, <code>driver.i2c_hid0</code>, <code>driver.usb_msc0</code>, <code>driver.virtio_rng</code></td>
+<td>no capsule; only the kernel's own sends</td>
+</tr>
+<tr>
+<td><code>driver.xhci0</code></td>
+<td><code>driver.usb_hid0</code>, <code>driver.usb_msc0</code></td>
+</tr>
+<tr>
+<td><code>driver.i2c_pci0</code></td>
+<td><code>driver.i2c_hid0</code></td>
+</tr>
+<tr>
+<td><code>driver.virtio_gpu0</code></td>
+<td><code>compositor</code></td>
+</tr>
+<tr>
+<td><code>driver.hda0</code></td>
+<td><code>audio.server</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The three PCI storage drivers are not in the table. They check each sender themselves with <code>mk_cap_check</code> for <code>StoreWrite</code> (<code>userland/capsule_driver_nvme/src/server/medium.rs:26-29</code>, <code>userland/capsule_driver_virtio_blk/src/server/acl.rs:33-39</code>). The host test <code>every_driver_the_kernel_spawns_is_classified</code> fails when a spawned <code>driver.</code> endpoint is neither in <code>HELD</code> nor one of the three its <code>GATED_IN_DRIVER</code> list names (<code>userland/kernel_proofs/src/ipc_held_tests/classified.rs:26-57</code>).</p>
+<h2 id="which-drivers-an-image-carries" class="kb-h">Which drivers an image carries<a class="kb-anchor" href="#which-drivers-an-image-carries" aria-label="Link to this section">#</a></h2>
+<p>Eighteen driver capsules have a Cargo feature (<code>Cargo.toml:150-168</code>) and a <code>Capsule.mk</code> that the build includes (<code>mk/20-build.mk:528-547</code>). The feature profiles decide which of them a kernel embeds:</p>
+<ul>
+<li><code>microkernel-desktop-offline</code> (<code>Cargo.toml:538</code>) carries virtio-rng, virtio-blk, NVMe, AHCI, SDHCI, virtio-gpu, PS/2, xHCI, USB HID, USB mass storage and HD Audio.</li>
+<li><code>microkernel-desktop-base</code> (<code>Cargo.toml:591</code>) adds virtio-net.</li>
+<li><code>microkernel-full-gui</code> (<code>Cargo.toml:632</code>) adds e1000, RTL8139, RTL8169, iwlwifi, RTL8821CE, the I2C controller and I2C-HID.</li>
+</ul>
+<p>The <code>profiles</code> table picks the set for each image (<code>tools/nix/config.nix:69-117</code>). The Standard and Hardened images build <code>microkernel-full-gui</code>. The Air-Gapped image builds it too and drops every feature in <code>networkFeatures</code>, which holds all six network drivers (<code>tools/nix/config.nix:50-58</code>). The qemu and dev images build <code>microkernel-desktop-gui</code>, without the seven drivers <code>microkernel-full-gui</code> adds. The core image builds <code>microkernel-capsules</code>, which carries no driver capsule. <a href="/docs/kernel/build/profiles/">Profiles</a> covers each image.</p>
+<h2 id="every-driver-capsule" class="kb-h">Every driver capsule<a class="kb-anchor" href="#every-driver-capsule" aria-label="Link to this section">#</a></h2>
+<p>Nine of the 28 directories are in the tree with their proofs but are not built into any image: they have no Cargo feature and no kernel spawn, and their <code>Capsule.mk</code>, where there is one, is not included by <code>mk/20-build.mk</code>.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Capsule</th>
+<th>Device class</th>
+<th>Service</th>
+<th>Built in</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>capsule_driver_ahci</code></td>
+<td>SATA AHCI, Intel RST</td>
+<td><code>driver.ahci0</code></td>
+<td>desktop-offline</td>
+<td>SATA disks behind an AHCI controller or Intel RST in RAID mode</td>
+</tr>
+<tr>
+<td><code>capsule_driver_ax88179</code></td>
+<td>USB Ethernet</td>
+<td><code>driver.ax88179_0</code></td>
+<td>its own profile, held</td>
+<td>ASIX AX88179 and AX88178A Gigabit adapters on the USB hosts; host-proven, not booted</td>
+</tr>
+<tr>
+<td><code>capsule_driver_bga</code></td>
+<td>Display</td>
+<td>none</td>
+<td>no</td>
+<td>Bochs Graphics Adapter mode set; parked, see <a href="/docs/kernel/drivers/display/#bochs-bga">Display</a></td>
+</tr>
+<tr>
+<td><code>capsule_driver_cdc_ecm</code></td>
+<td>USB Ethernet</td>
+<td><code>driver.cdc_ecm0</code></td>
+<td>no</td>
+<td>USB CDC Ethernet Control Model functions</td>
+</tr>
+<tr>
+<td><code>capsule_driver_cdc_ncm</code></td>
+<td>USB Ethernet</td>
+<td><code>driver.cdc_ncm0</code></td>
+<td>no</td>
+<td>USB CDC Network Control Model functions</td>
+</tr>
+<tr>
+<td><code>capsule_driver_e1000</code></td>
+<td>Ethernet</td>
+<td><code>driver.e1000_0</code></td>
+<td>full-gui</td>
+<td>Intel 8254x, polled</td>
+</tr>
+<tr>
+<td><code>capsule_driver_e1000e</code></td>
+<td>Ethernet</td>
+<td><code>driver.e1000e_0</code></td>
+<td>no</td>
+<td>Intel 82574, 82583 and the I217, I218 and I219 PHYs</td>
+</tr>
+<tr>
+<td><code>capsule_driver_hda</code></td>
+<td>Audio</td>
+<td><code>driver.hda0</code></td>
+<td>desktop-offline</td>
+<td>HD Audio controllers of any vendor, one output stream for <code>audio.server</code>, see <a href="/docs/kernel/drivers/audio/">Audio</a></td>
+</tr>
+<tr>
+<td><code>capsule_driver_i2c_hid</code></td>
+<td>Input</td>
+<td><code>driver.i2c_hid0</code></td>
+<td>full-gui</td>
+<td>HID over I2C touchpads, through <code>driver.i2c_pci0</code>, see <a href="/docs/kernel/drivers/input/i2c-hid/">I2C-HID touchpads</a></td>
+</tr>
+<tr>
+<td><code>capsule_driver_i2c_pci</code></td>
+<td>I2C bus</td>
+<td><code>driver.i2c_pci0</code></td>
+<td>full-gui</td>
+<td>DesignWare I2C controllers, Intel LPSS on PCI and the Intel and AMD ones ACPI declares, and the touchpad's GPIO line</td>
+</tr>
+<tr>
+<td><code>capsule_driver_igc</code></td>
+<td>Ethernet</td>
+<td><code>driver.igc_0</code></td>
+<td>no</td>
+<td>Intel I225 and I226 2.5 GbE</td>
+</tr>
+<tr>
+<td><code>capsule_driver_iwlwifi</code></td>
+<td>Wi-Fi</td>
+<td><code>driver.iwlwifi0</code></td>
+<td>full-gui</td>
+<td>Intel Wi-Fi cards, see <a href="/docs/kernel/drivers/wifi/iwlwifi/">Intel Wi-Fi</a></td>
+</tr>
+<tr>
+<td><code>capsule_driver_nvme</code></td>
+<td>Storage</td>
+<td><code>driver.nvme0</code></td>
+<td>desktop-offline</td>
+<td>NVMe, the admin queue and one I/O queue pair</td>
+</tr>
+<tr>
+<td><code>capsule_driver_ps2_input</code></td>
+<td>Input</td>
+<td><code>driver.ps2_kbd0</code></td>
+<td>desktop-offline</td>
+<td>i8042 keyboard and mouse, with keyboard layouts, see <a href="/docs/kernel/drivers/input/ps2/">PS/2 keyboard and mouse</a></td>
+</tr>
+<tr>
+<td><code>capsule_driver_rndis</code></td>
+<td>USB Ethernet</td>
+<td><code>driver.rndis0</code></td>
+<td>no</td>
+<td>USB RNDIS functions, as phones use for tethering</td>
+</tr>
+<tr>
+<td><code>capsule_driver_rtl8139</code></td>
+<td>Ethernet</td>
+<td><code>driver.rtl8139_0</code></td>
+<td>full-gui</td>
+<td>Realtek RTL8139 Fast Ethernet over port I/O</td>
+</tr>
+<tr>
+<td><code>capsule_driver_rtl8153</code></td>
+<td>USB Ethernet</td>
+<td><code>driver.rtl8153_0</code></td>
+<td>no</td>
+<td>Realtek RTL8153 and RTL8153B USB 3.0 Gigabit</td>
+</tr>
+<tr>
+<td><code>capsule_driver_rtl8169</code></td>
+<td>Ethernet</td>
+<td><code>driver.rtl8169_0</code></td>
+<td>full-gui</td>
+<td>Realtek RTL8169, RTL8168, RTL8111, RTL810x and RTL8125, polled</td>
+</tr>
+<tr>
+<td><code>capsule_driver_rtl8821ce</code></td>
+<td>Wi-Fi</td>
+<td><code>driver.rtl8821ce0</code></td>
+<td>full-gui</td>
+<td>Realtek RTL8821CE, see <a href="/docs/kernel/drivers/wifi/rtl8821ce/">Realtek RTL8821CE</a></td>
+</tr>
+<tr>
+<td><code>capsule_driver_rtsx</code></td>
+<td>SD card reader</td>
+<td><code>driver.rtsx0</code></td>
+<td>no</td>
+<td>Realtek RTS5227 and RTS522A PCIe card readers</td>
+</tr>
+<tr>
+<td><code>capsule_driver_sdhci</code></td>
+<td>SD host controller, Intel eMMC host</td>
+<td><code>driver.sdhci0</code></td>
+<td>desktop-offline</td>
+<td>Intel eMMC on the block wire (moved unchanged from the AHCI capsule); SD cards are next. Not yet booted, and the installer cannot list its disk until <code>nonos_blk_client</code> speaks the block wire</td>
+</tr>
+<tr>
+<td><code>capsule_driver_usb_hid</code></td>
+<td>Input</td>
+<td><code>driver.usb_hid0</code></td>
+<td>desktop-offline</td>
+<td>USB boot keyboards and mice, other HID interfaces as a tablet, and hubs, whose devices it does not reach yet</td>
+</tr>
+<tr>
+<td><code>capsule_driver_usb_msc</code></td>
+<td>Storage</td>
+<td><code>driver.usb_msc0</code></td>
+<td>desktop-offline</td>
+<td>USB mass storage, bulk-only SCSI, through <code>driver.xhci0</code></td>
+</tr>
+<tr>
+<td><code>capsule_driver_virtio_blk</code></td>
+<td>Storage</td>
+<td><code>driver.virtio_blk0</code></td>
+<td>desktop-offline</td>
+<td>virtio block devices</td>
+</tr>
+<tr>
+<td><code>capsule_driver_virtio_gpu</code></td>
+<td>Display</td>
+<td><code>driver.virtio_gpu0</code></td>
+<td>desktop-offline</td>
+<td>virtio GPU 2D scanout, see <a href="/docs/kernel/drivers/display/#virtio-gpu">Display</a></td>
+</tr>
+<tr>
+<td><code>capsule_driver_virtio_net</code></td>
+<td>Ethernet</td>
+<td><code>driver.virtio_net0</code></td>
+<td>desktop-base</td>
+<td>virtio network devices</td>
+</tr>
+<tr>
+<td><code>capsule_driver_virtio_rng</code></td>
+<td>Entropy</td>
+<td><code>driver.virtio_rng</code></td>
+<td>desktop-offline</td>
+<td>virtio entropy device; the worked example in <a href="/docs/kernel/drivers/writing-a-driver/">Writing a driver</a></td>
+</tr>
+<tr>
+<td><code>capsule_driver_xhci</code></td>
+<td>USB host</td>
+<td><code>driver.xhci0</code></td>
+<td>desktop-offline</td>
+<td>USB 3 xHCI host controller for the USB class drivers</td>
+</tr>
+</tbody>
+</table></div>
+<p>"desktop-offline" and the others name the <code>microkernel-</code> feature profile that first carries the driver; each later profile keeps it.</p>
+<h2 id="drivers-inside-the-kernel" class="kb-h">Drivers inside the kernel<a class="kb-anchor" href="#drivers-inside-the-kernel" aria-label="Link to this section">#</a></h2>
+<p>Three driver modules stay in the kernel: PCI enumeration, the validators in <code>security</code> such as <code>validate_dma_buffer</code>, and a small virtio-rng entropy driver, <code>init_virtio_rng</code> (<code>src/drivers/mod.rs:25-35</code>). <code>init_entropy</code> brings that driver up at boot and falls back to the software RNG without it (<code>src/kernel_core/init/platform/entropy.rs:19-25</code>). It drives the same PCI function that <code>capsule_driver_virtio_rng</code> later claims through the broker, and in this release nothing in the kernel calls the capsule's client. The static checks fail if anything else appears under <code>src/drivers/</code>, through the <code>unexpected_drivers</code> test (<code>nonos-ci/run-static-checks.sh:179-190</code>).</p>
+<p>The other hardware code the <a href="/docs/kernel/hardware/matrix/">support matrix</a> marks as kernel lives outside <code>src/drivers/</code>: the processor bring-up, the IOMMU, the TPM transport and the ACPI power button, which <a href="/docs/kernel/drivers/platform/">Platform</a> covers, and the firmware framebuffer, which <a href="/docs/kernel/drivers/display/">Display</a> covers. The Intel VMD bring-up is part of the PCI code in <code>src/drivers/pci</code> (<a href="/docs/kernel/drivers/storage/vmd/">Intel VMD</a>).</p>
+<h2 id="what-is-not-supported" class="kb-h">What is not supported<a class="kb-anchor" href="#what-is-not-supported" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>No native AMD or NVIDIA display driver. <code>classify_display</code> sorts display functions by vendor (<code>src/hardware/inventory/classify_display.rs</code>); those two families are enumerate-only, and for them <code>missing_path</code> says <code>native modeset and scanout driver</code> (<code>src/hardware/inventory/missing.rs</code>). The desktop draws through the firmware framebuffer instead. Intel graphics is dispatched to <code>driver_intel_display</code> (<code>src/hardware/inventory/driver.rs</code>), written and tested on the host and not yet signed.</li>
+<li>No EHCI, OHCI or UHCI USB host driver and no SPI controller driver: for <code>UsbEhci</code> the inventory lists an <code>EHCI host controller driver</code> as missing, and the same for the other three (<code>src/hardware/inventory/missing.rs:28-31</code>).</li>
+<li>An Intel VMD function, <code>StorageVmd</code>, is listed and never spawned for (<code>src/hardware/inventory/family.rs:23-25</code>). The kernel's PCI layer brings up the drives behind it instead, untested on a machine with a VMD; <a href="/docs/kernel/drivers/storage/vmd/">Intel VMD</a> has the details.</li>
+<li>The nine capsules marked "no" above run on no machine in this release.</li>
+<li>No wired network on real hardware. Read from the code, <code>net.core</code> drops every frame received through the e1000, RTL8139 and RTL8169 drivers, so DHCP gets no lease through them; only virtio-net receives (<code>userland/capsule_net_core/src/device/rx_batch.rs:65-67</code>, <code>batch_frames</code>). <a href="/docs/kernel/drivers/ethernet/#the-receive-fault">Ethernet drivers</a> has the cause.</li>
+</ul>
+<h2 id="see-also" class="kb-h">See also<a class="kb-anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="/docs/kernel/hardware/matrix/">Support matrix</a></li>
+<li><a href="/docs/kernel/hardware/report/">Reporting a machine</a></li>
+<li><a href="/docs/kernel/kernel/hardware-broker/">The hardware broker</a></li>
+<li><a href="/docs/kernel/kernel/iommu/">IOMMU</a></li>
+<li><a href="/docs/kernel/abi/broker/">Broker ABI</a></li>
+<li><a href="/docs/kernel/build/profiles/">Profiles</a></li>
+<li><a href="/docs/kernel/install/boot-modes/">Boot modes</a></li>
+</ul>
+    </div>
+    <nav class="kb-pager" aria-label="Previous and next page"><a class="kb-pg prev" href="/docs/kernel/nsh/nsh-vps-runbook/" rel="prev"><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Previous</small><b>nsh on a NØNOS guest: the runbook</b></a><a class="kb-pg next" href="/docs/kernel/drivers/storage/" rel="next"><small>Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small><b>Storage drivers</b></a></nav>
+    <footer class="kb-foot">
+      <p>Documentation for NØNOS 0.9.3.5. Rendered from <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/drivers/README.md" target="_blank" rel="noopener">docs/drivers/README.md</a> in NON-OS/microkernel at commit
+      <code>637b04b</code>, 2026-11-08. Where a page and the code disagree, the code is what runs.</p>
+    </footer>
+  </article>
+  <aside class="kb-toc" aria-label="On this page"><div class="kb-toc-in"><p>On this page</p><ol><li class="l2"><a href="#pages-in-this-section">Pages in this section</a></li><li class="l2"><a href="#the-model">The model</a></li><li class="l2"><a href="#how-a-device-is-found">How a device is found</a></li><li class="l2"><a href="#the-hardware-inventory">The hardware inventory</a></li><li class="l2"><a href="#how-a-driver-starts">How a driver starts</a></li><li class="l2"><a href="#who-may-talk-to-a-driver">Who may talk to a driver</a></li><li class="l2"><a href="#which-drivers-an-image-carries">Which drivers an image carries</a></li><li class="l2"><a href="#every-driver-capsule">Every driver capsule</a></li><li class="l2"><a href="#drivers-inside-the-kernel">Drivers inside the kernel</a></li><li class="l2"><a href="#what-is-not-supported">What is not supported</a></li><li class="l2"><a href="#see-also">See also</a></li></ol><div class="kb-toc-acts"><a href="https://github.com/NON-OS/microkernel/edit/main/docs/drivers/README.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a><a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Back to top</a></div></div></aside>
+</main>
+</div>
+<div class="kb-search" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="kb-search-box">
+    <label class="kb-search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" placeholder="Search every page" autocomplete="off" spellcheck="false" aria-label="Search every page"><kbd>esc</kbd></label>
+    <div class="kb-results" role="listbox"></div>
+    <p class="kb-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></p>
+  </div>
+</div>
+<div class="kb-lightbox" hidden><button class="kb-icon kb-lb-close" type="button" aria-label="Close">×</button><div class="kb-lb-in"></div></div>
+</body>
+</html>

@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en" data-v="202610102033">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Troubleshooting · NØNOS documentation</title>
+<meta name="description" content="What each stop and error message means, and what to do.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/img/favicon.svg?v=202610102033" type="image/svg+xml">
+<link rel="canonical" href="https://nonos.software/docs/kernel/install/troubleshooting/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NØNOS">
+<meta property="og:title" content="Troubleshooting">
+<meta property="og:description" content="What each stop and error message means, and what to do.">
+<meta property="og:url" content="https://nonos.software/docs/kernel/install/troubleshooting/">
+<meta property="og:image" content="https://nonos.software/assets/art/nonos-racks-og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/GeistVariable.woff2?v=202610102033" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/kdocs.css?v=202610102033">
+<script type="module" src="/js/app/kdocs.js?v=202610102033"></script>
+</head>
+<body class="kb">
+<a class="kb-skip" href="#kb-content">Skip to the page</a>
+<div class="kb-progress" aria-hidden="true"><i></i></div>
+<header class="kb-top">
+  <button class="kb-icon kb-menu" type="button" aria-label="Open the contents" aria-controls="kb-nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="kb-brand" href="/" aria-label="NØNOS home"><svg class="kb-mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></a>
+  <span class="kb-slash" aria-hidden="true">/</span>
+  <a class="kb-set" href="/docs/">Documentation</a>
+  <nav class="kb-sets" aria-label="Documentation sets">
+    <a href="/docs/" class="on">Kernel</a>
+    <a href="/docs/zkolang/">zKølang</a>
+    <a href="/papers/">Papers</a>
+  </nav>
+  <button class="kb-find" type="button" aria-label="Search the documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Search the docs</span><kbd>⌘K</kbd></button>
+  <a class="kb-icon kb-gh" href="https://github.com/NON-OS/microkernel/tree/main/docs" target="_blank" rel="noopener" aria-label="The documentation on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+  <a class="kb-get" href="/download/">Get 0.9.3.5</a>
+</header>
+<div class="kb-shell">
+  <aside class="kb-nav" id="kb-nav" aria-label="Every page">
+    <div class="kb-nav-in">
+      <a class="kb-home" href="/docs/">Where to start</a>
+      <section class="kb-group"><h2>Start here</h2><ul><li><a href="/docs/kernel/readme-where-to-start/">Where to start</a></li><li><a href="/docs/kernel/readme-a-security-reviewer/">A security reviewer</a></li><li><a href="/docs/kernel/readme-what-nonos-is/">What NONOS is</a></li><li><a href="/docs/kernel/readme-using-nonos/">Using NONOS</a></li><li><a href="/docs/kernel/readme-kernel/">Kernel</a></li><li><a href="/docs/kernel/readme-drivers/">Drivers</a></li><li><a href="/docs/kernel/readme-userland/">Userland</a></li><li><a href="/docs/kernel/readme-architectures/">Architectures</a></li></ul></section>
+      <section class="kb-group"><h2>What NONOS is</h2><ul><li><a href="/docs/kernel/overview/">The NONOS overview</a></li><li><a href="/docs/kernel/overview/glossary/">Glossary</a></li><li><a href="/docs/kernel/overview/mission/">Mission</a></li><li><a href="/docs/kernel/overview/architecture/">Architecture</a></li><li><a href="/docs/kernel/overview/design-principles/">Design principles</a></li><li><a href="/docs/kernel/overview/threat-model/">Threat model</a></li><li><a href="/docs/kernel/overview/faq/">FAQ</a></li><li><a href="/docs/kernel/overview/proving-the-kernel/">Proving the NØNOS kernel core in Lean</a></li><li><a href="/docs/kernel/overview/decisions/">Design decisions</a></li><li><a href="/docs/kernel/overview/diagrams/">Diagrams</a></li></ul></section>
+      <section class="kb-group"><h2>Install</h2><ul><li><a href="/docs/kernel/install/">Installing NONOS</a></li><li><a href="/docs/kernel/install/requirements/">Requirements</a></li><li><a href="/docs/kernel/install/get-an-image/">Get an image</a></li><li><a href="/docs/kernel/install/usb-stick/">Write a USB stick</a></li><li><a href="/docs/kernel/install/boot-modes/">Boot modes</a></li><li><a href="/docs/kernel/install/first-boot/">First boot</a></li><li><a href="/docs/kernel/install/install-to-disk/">Install to disk</a></li><li><a href="/docs/kernel/install/troubleshooting/" aria-current="page">Troubleshooting</a></li><li><a href="/docs/kernel/install/update/">Update</a></li><li><a href="/docs/kernel/install/recovery/">Recovery</a></li></ul></section>
+      <section class="kb-group"><h2>Using NONOS</h2><ul><li><a href="/docs/kernel/using/">Using NONOS</a></li><li><a href="/docs/kernel/using/privacy-network/">Privacy networks</a></li><li><a href="/docs/kernel/using/wifi-and-networking/">Wi-Fi and networking</a></li><li><a href="/docs/kernel/using/desktop/">The desktop</a></li><li><a href="/docs/kernel/using/files/">Files</a></li><li><a href="/docs/kernel/using/apps/">Everyday apps</a></li><li><a href="/docs/kernel/using/settings/">Settings</a></li><li><a href="/docs/kernel/using/browser/">The Browser</a></li><li><a href="/docs/kernel/using/terminal/">Terminal</a></li><li><a href="/docs/kernel/using/command-line-tools/">Command-line tools</a></li><li><a href="/docs/kernel/using/linux-programs/">Linux programs</a></li><li><a href="/docs/kernel/using/local-ai/">Local model</a></li><li><a href="/docs/kernel/using/wallet/">Wallet</a></li><li><a href="/docs/kernel/using/marketplace/">Marketplace</a></li><li><a href="/docs/kernel/using/audio/">Sound and media</a></li><li><a href="/docs/kernel/using/keyboard-layouts/">Keyboard layouts</a></li><li><a href="/docs/kernel/using/audit/">The exposure map</a></li><li><a href="/docs/kernel/using/linux-box/">Run a program in a box</a></li><li><a href="/docs/kernel/using/privacy-apps/">Privacy apps</a></li><li><a href="/docs/kernel/using/monero/">Monero wallet</a></li><li><a href="/docs/kernel/using/simplex/">SimpleX Chat</a></li><li><a href="/docs/kernel/using/darkfi/">DarkFi</a></li></ul></section>
+      <section class="kb-group"><h2>Hardware</h2><ul><li><a href="/docs/kernel/hardware/matrix/">Hardware support matrix</a></li><li><a href="/docs/kernel/hardware/report/">Reporting a machine</a></li><li><a href="/docs/kernel/hardware/coverage/">Hardware coverage map</a></li><li><a href="/docs/kernel/hardware/real-hardware-kit/">The real-hardware kit</a></li><li><a href="/docs/kernel/hardware/mainstream/">Mainstream hardware</a></li><li><a href="/docs/kernel/hardware/real-hardware-checklist/">The real-hardware checklist</a></li><li><a href="/docs/kernel/hardware/gpu/">GPUs: what NONOS drives today, and what comes next</a></li><li><a href="/docs/kernel/hardware/coverage-storage/">Coverage: Storage</a></li><li><a href="/docs/kernel/hardware/coverage-net/">Coverage: Wired Ethernet</a></li><li><a href="/docs/kernel/hardware/coverage-gpu/">Coverage: Graphics</a></li><li><a href="/docs/kernel/hardware/coverage-platform/">Coverage: Platform and IOMMU</a></li><li><a href="/docs/kernel/hardware/bring-up/">Bring-up plans</a></li><li><a href="/docs/kernel/hardware/booted/">Hardware support by class, and the gaps in order (2026-10-24)</a></li><li><a href="/docs/kernel/hardware/coverage-wifi/">Coverage: Wi-Fi</a></li><li><a href="/docs/kernel/hardware/coverage-usb/">Coverage: USB</a></li><li><a href="/docs/kernel/hardware/coverage-audio/">Coverage: Audio</a></li><li><a href="/docs/kernel/hardware/coverage-input/">Coverage: Input, EC and battery</a></li><li><a href="/docs/kernel/hardware/platform-ids/">Platform controller ids</a></li><li><a href="/docs/kernel/hardware/procedure-gop/">Procedure: the firmware framebuffer (GOP) on a real machine</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel</h2><ul><li><a href="/docs/kernel/kernel/">The kernel</a></li><li><a href="/docs/kernel/kernel/boot-handoff/">Boot handoff</a></li><li><a href="/docs/kernel/kernel/memory-and-paging/">Memory and paging</a></li><li><a href="/docs/kernel/kernel/scheduler-and-smp/">Scheduler and SMP</a></li><li><a href="/docs/kernel/kernel/syscalls/">System calls</a></li><li><a href="/docs/kernel/kernel/capabilities/">Capabilities</a></li><li><a href="/docs/kernel/kernel/ipc/">IPC</a></li><li><a href="/docs/kernel/kernel/processes-and-spawn/">Processes and capsule spawn</a></li><li><a href="/docs/kernel/kernel/iommu/">IOMMU</a></li><li><a href="/docs/kernel/kernel/hardware-broker/">The hardware broker</a></li><li><a href="/docs/kernel/kernel/frame-allocator/">Frame allocator</a></li><li><a href="/docs/kernel/kernel/futex/">Futex</a></li><li><a href="/docs/kernel/kernel/timers/">Timers and clocks</a></li><li><a href="/docs/kernel/kernel/logging/">Kernel logging</a></li><li><a href="/docs/kernel/kernel/panic-and-boot-stop/">Panic and boot stop</a></li><li><a href="/docs/kernel/kernel/pci-and-acpi/">PCI and ACPI</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel internals</h2><ul><li><a href="/docs/kernel/internals/">Kernel internals: the source map</a></li><li><a href="/docs/kernel/internals/crypto/">crypto</a></li><li><a href="/docs/kernel/internals/security/">security</a></li><li><a href="/docs/kernel/internals/capabilities/">capabilities</a></li><li><a href="/docs/kernel/internals/fs/">fs</a></li><li><a href="/docs/kernel/internals/ipc/">ipc</a></li><li><a href="/docs/kernel/internals/arch/">arch</a></li><li><a href="/docs/kernel/internals/hardware/">hardware, bus and drivers</a></li><li><a href="/docs/kernel/internals/memory/">memory</a></li><li><a href="/docs/kernel/internals/boot/">boot and entry</a></li><li><a href="/docs/kernel/internals/kernel-core/">kernel_core</a></li><li><a href="/docs/kernel/internals/process/">process, sched, smp and context</a></li><li><a href="/docs/kernel/internals/interrupts/">interrupts</a></li><li><a href="/docs/kernel/internals/syscall/">syscall and usercopy</a></li><li><a href="/docs/kernel/internals/elf/">elf</a></li><li><a href="/docs/kernel/internals/services/">services</a></li><li><a href="/docs/kernel/internals/userspace/">userspace</a></li><li><a href="/docs/kernel/internals/support/">sys, time and log</a></li></ul></section>
+      <section class="kb-group"><h2>Security</h2><ul><li><a href="/docs/kernel/security/">Security</a></li><li><a href="/docs/kernel/security/protections-and-limits/">Protections and limits</a></li><li><a href="/docs/kernel/security/boot-chain-and-signatures/">Boot chain and signatures</a></li><li><a href="/docs/kernel/security/stark-attestation/">STARK attestation</a></li><li><a href="/docs/kernel/security/rollback-protection/">Rollback protection</a></li><li><a href="/docs/kernel/security/measured-boot-and-tpm/">Measured boot and the TPM</a></li><li><a href="/docs/kernel/security/capsule-isolation/">Capsule isolation</a></li><li><a href="/docs/kernel/security/device-secrets-and-keys/">Device secrets and keys</a></li><li><a href="/docs/kernel/security/randomness-and-cryptography/">Randomness and cryptography</a></li><li><a href="/docs/kernel/security/tls-and-certificates/">TLS and certificate trust</a></li><li><a href="/docs/kernel/security/anonymity-transports/">How the Nym and Anyone transports are built</a></li><li><a href="/docs/kernel/security/checking-the-claims/">Checking the security claims yourself</a></li><li><a href="/docs/kernel/security/reporting-a-vulnerability/">Reporting a vulnerability</a></li><li><a href="/docs/kernel/security/privacy-guarantees/">Privacy guarantees</a></li><li><a href="/docs/kernel/security/checking-the-claims-attestation-proofs/">Attestation proofs verify, and altered ones are refused</a></li><li><a href="/docs/kernel/security/privacy/">Privacy: every way off the machine</a></li><li><a href="/docs/kernel/security/service-names/">Service names</a></li><li><a href="/docs/kernel/security/audits/drivers/">Driver audit, 2026-10-11</a></li></ul></section>
+      <section class="kb-group"><h2>nsh: the attested shell</h2><ul><li><a href="/docs/kernel/nsh/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire/">nsh/1 wire format</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire-session/">nsh/1 session frames</a></li><li><a href="/docs/kernel/nsh/nsh-v1-attest/">nsh/1 host attestation</a></li><li><a href="/docs/kernel/nsh/nonosatt-v5/">NONOSATT version 5</a></li><li><a href="/docs/kernel/nsh/nsh-v1-roles/">nsh/1 roles and grants</a></li><li><a href="/docs/kernel/nsh/nsh-v1-record/">nsh/1 session record</a></li><li><a href="/docs/kernel/nsh/nsh-v1-refusals/">nsh/1 refusals</a></li><li><a href="/docs/kernel/nsh/nsh-server-runbook/">nsh in the server profile: the runbook</a></li><li><a href="/docs/kernel/nsh/nsh-front-devkit/">nsh.front / nsh.attest: the in-guest nsh/1 host</a></li><li><a href="/docs/kernel/nsh/nsh-vps-runbook/">nsh on a NØNOS guest: the runbook</a></li></ul></section>
+      <section class="kb-group"><h2>Drivers</h2><ul><li><a href="/docs/kernel/drivers/">Drivers</a></li><li><a href="/docs/kernel/drivers/storage/">Storage drivers</a></li><li><a href="/docs/kernel/drivers/broker-api/">Broker API</a></li><li><a href="/docs/kernel/drivers/writing-a-driver/">Writing a driver</a></li><li><a href="/docs/kernel/drivers/platform/">Platform</a></li><li><a href="/docs/kernel/drivers/display/">Display</a></li><li><a href="/docs/kernel/drivers/audio/">Audio: Intel HD Audio</a></li><li><a href="/docs/kernel/drivers/input/">Input drivers</a></li><li><a href="/docs/kernel/drivers/usb/">USB and the xHCI host controller</a></li><li><a href="/docs/kernel/drivers/wifi/">Wi-Fi drivers</a></li><li><a href="/docs/kernel/drivers/ethernet/">Ethernet drivers</a></li></ul></section>
+      <section class="kb-group"><h2>Userland</h2><ul><li><a href="/docs/kernel/userland/">Userland</a></li><li><a href="/docs/kernel/userland/manifests-and-capabilities/">Manifests and capabilities</a></li><li><a href="/docs/kernel/userland/libc/">libc and the Rust runtimes</a></li><li><a href="/docs/kernel/userland/writing-an-app/">Writing an app</a></li><li><a href="/docs/kernel/userland/shipping-an-app/">Shipping an app</a></li><li><a href="/docs/kernel/userland/signing-and-publisher-keys/">Signing and publisher keys</a></li><li><a href="/docs/kernel/userland/ipc-services/">IPC services</a></li><li><a href="/docs/kernel/userland/prove-job/">The prover job</a></li><li><a href="/docs/kernel/userland/linux-personality/">The Linux personality</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue/">The marketplace catalogue</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue-authentication/">Catalogue authentication</a></li></ul></section>
+      <section class="kb-group"><h2>ABI</h2><ul><li><a href="/docs/kernel/abi/">The ABI</a></li><li><a href="/docs/kernel/abi/capabilities/">Capabilities ABI</a></li><li><a href="/docs/kernel/abi/broker/">Broker</a></li><li><a href="/docs/kernel/abi/syscalls/">Syscalls</a></li><li><a href="/docs/kernel/abi/errors/">Errors</a></li><li><a href="/docs/kernel/abi/ipc/">IPC</a></li><li><a href="/docs/kernel/abi/driver_broker_abi/">Driver Broker ABI</a></li></ul></section>
+      <section class="kb-group"><h2>AgentProof</h2><ul><li><a href="/docs/kernel/agentproof/policy-format/">AgentProof box policies: the nonos-box 1 file</a></li><li><a href="/docs/kernel/agentproof/receipt/">AgentProof receipt v0: the format and the offline verifier</a></li><li><a href="/docs/kernel/agentproof/quickstart/">AgentProof quickstart: run an agent in a box and read what it tried</a></li><li><a href="/docs/kernel/agentproof/gauntlet/">The AgentProof Gauntlet: run an agent in a box on every change</a></li><li><a href="/docs/kernel/agentproof/receipt-verify/">The AgentProof receipt verifier</a></li></ul></section>
+      <section class="kb-group"><h2>Marketplace</h2><ul><li><a href="/docs/kernel/market/app-images/">App images: building and re-pinning one</a></li><li><a href="/docs/kernel/market/catalogue-boot-plan/">05: the boot plan for the 17 catalogue apps (0.9.3)</a></li></ul></section>
+      <section class="kb-group"><h2>Build</h2><ul><li><a href="/docs/kernel/build/">Build NONOS</a></li><li><a href="/docs/kernel/build/profiles/">Profiles</a></li><li><a href="/docs/kernel/build/reproducible-builds/">Reproducible builds</a></li><li><a href="/docs/kernel/build/sbom/">SBOM</a></li><li><a href="/docs/kernel/build/toolchain/">Toolchain</a></li><li><a href="/docs/kernel/build/host-tools/">Host tools</a></li><li><a href="/docs/kernel/build/ci/">CI</a></li><li><a href="/docs/kernel/build/nix-flake/">The Nix flake</a></li><li><a href="/docs/kernel/build/make-targets/">Make targets</a></li><li><a href="/docs/kernel/build/seal/">The seal</a></li><li><a href="/docs/kernel/build/reproduce-the-proofs/">Reproduce the proofs</a></li><li><a href="/docs/kernel/build/dev-mirror/">The development mirror</a></li><li><a href="/docs/kernel/build/feature-inventory/">Features: what the default image carries, and what it does not</a></li></ul></section>
+      <section class="kb-group"><h2>Release notes</h2><ul><li><a href="/docs/kernel/release/0.9.3/">NONOS 0.9.3 release notes</a></li><li><a href="/docs/kernel/release/0.9.2/">NONOS 0.9.2 release notes</a></li><li><a href="/docs/kernel/release/0.9.3.5/">NØNOS 0.9.3.5 (development state, BETA)</a></li><li><a href="/docs/kernel/release/nonos-harden/">nonos-harden: one GO or NO-GO before an image touches a machine</a></li></ul></section>
+      <section class="kb-group"><h2>Contributing</h2><ul><li><a href="/docs/kernel/contributing/">Contributing to NONOS</a></li><li><a href="/docs/kernel/contributing/tests-and-proofs/">Tests and proofs</a></li><li><a href="/docs/kernel/contributing/code-style/">Code style</a></li><li><a href="/docs/kernel/contributing/commits/">Commits</a></li><li><a href="/docs/kernel/contributing/review/">Review</a></li><li><a href="/docs/kernel/contributing/code-style-ui-copy/">Code style: UI copy</a></li></ul></section>
+      <section class="kb-group"><h2>Architectures</h2><ul><li><a href="/docs/kernel/architectures/">Architectures</a></li><li><a href="/docs/kernel/architectures/x86_64/">x86_64</a></li><li><a href="/docs/kernel/architectures/aarch64/">aarch64</a></li><li><a href="/docs/kernel/architectures/riscv64/">riscv64</a></li><li><a href="/docs/kernel/architectures/platform-state/">Platform state: CPU architectures, many cores, GPU</a></li></ul></section>
+    </div>
+  </aside>
+  <div class="kb-scrim" aria-hidden="true"></div>
+  <main class="kb-main" id="kb-content">
+  <article class="kb-article" id="top">
+    <nav class="kb-crumbs" aria-label="Where this page is"><a href="/docs/">Documentation</a><i>/</i><span>Install</span></nav>
+    <h1 class="kb-title">Troubleshooting</h1>
+    <p class="kb-lede">What each stop and error message means, and what to do.</p>
+    <div class="kb-meta">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>13 min read</span>
+      <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/install/troubleshooting.md" target="_blank" rel="noopener" title="The page as committed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M2 12h6.5M15.5 12H22"/></svg>637b04b</a>
+      <a href="https://github.com/NON-OS/microkernel/edit/main/docs/install/troubleshooting.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a>
+    </div>
+    <details class="kb-toc-m"><summary>On this page</summary><ol><li class="l2"><a href="#where-it-stopped">Where it stopped</a></li><li class="l2"><a href="#collect-what-nonos-says">Collect what NONOS says</a></li><li class="l2"><a href="#the-firmware-does-not-start-the-stick">The firmware does not start the stick</a></li><li class="l2"><a href="#the-boot-menu-says-refused-here">The boot menu says REFUSED HERE</a></li><li class="l2"><a href="#the-loader-stops">The loader stops</a></li><li class="l2"><a href="#the-kernel-stops">The kernel stops</a></li><li class="l2"><a href="#programs-that-do-not-start">Programs that do not start</a></li><li class="l2"><a href="#setup-and-wi-fi">Setup and Wi-Fi</a></li><li class="l2"><a href="#the-installer">The installer</a></li><li class="l2"><a href="#after-installing">After installing</a></li><li class="l2"><a href="#where-this-comes-from">Where this comes from</a></li><li class="l2"><a href="#see-also">See also</a></li></ol></details>
+    <div class="kb-prose">
+<p>The messages NONOS shows when a boot, setup or an install stops, what each one means, and what to do about it.</p>
+<h2 id="where-it-stopped" class="kb-h">Where it stopped<a class="kb-anchor" href="#where-it-stopped" aria-label="Link to this section">#</a></h2>
+<p>Find the last thing the machine showed, then read its section.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Last thing you saw</th>
+<th>Read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>no NONOS screen at all</td>
+<td><a href="#the-firmware-does-not-start-the-stick">The firmware does not start the stick</a></td>
+</tr>
+<tr>
+<td><code>REFUSED HERE: NO</code> under a boot menu entry</td>
+<td><a href="#the-boot-menu-says-refused-here">The boot menu says REFUSED HERE</a></td>
+</tr>
+<tr>
+<td><code>BOOT REFUSED</code> and a title</td>
+<td><a href="#the-loader-stops">The loader stops</a></td>
+</tr>
+<tr>
+<td>a notice band, such as <code>NONOS BOOT STOPPED</code></td>
+<td><a href="#the-kernel-stops">The kernel stops</a></td>
+</tr>
+<tr>
+<td>the boot menu or the loader's proofs panel, then a screen that never changes</td>
+<td><a href="#the-kernel-stops">The kernel stops</a></td>
+</tr>
+<tr>
+<td>a <code>[PROFILE]</code> line, or an app that does not open</td>
+<td><a href="#programs-that-do-not-start">Programs that do not start</a></td>
+</tr>
+<tr>
+<td>a message in setup, or a Wi-Fi join that fails</td>
+<td><a href="#setup-and-wi-fi">Setup and Wi-Fi</a></td>
+</tr>
+<tr>
+<td>a message in the installer</td>
+<td><a href="#the-installer">The installer</a></td>
+</tr>
+<tr>
+<td>a <code>[DATA]</code> or <code>[VFS]</code> line after installing</td>
+<td><a href="#after-installing">After installing</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="collect-what-nonos-says" class="kb-h">Collect what NONOS says<a class="kb-anchor" href="#collect-what-nonos-says" aria-label="Link to this section">#</a></h2>
+<p>Before you change anything, keep what the machine told you:</p>
+<ul>
+<li>The screen. A refusal from the loader stays up for 30 seconds or until you press a key, then the machine restarts. Write down its title and the text under <code>THE LOADER'S REASON</code>.</li>
+<li>The kernel log, from the Terminal, once the desktop is up. <code>log</code> shows the newest 200 lines, <code>log</code> with words shows only the lines that name one of them, and <code>log &gt;</code> with a file name keeps them. The kernel keeps the first 64 KiB of the boot and the last 64 KiB after it.</li>
+<li>The <a href="/docs/kernel/overview/glossary/#serial-console">serial console</a>, if the machine has a serial port. Under QEMU it is the terminal <code>make boot</code> runs in, and with <code>--headless</code> the boot tool writes it to <code>target/qemu/serial.log</code>.</li>
+</ul>
+<div class="kb-code"><div class="kb-code-bar"><span>text</span><button class="kb-copy" type="button">Copy</button></div><pre><code>log
+log rtl wifi
+log &gt; boot-log.txt</code></pre></div>
+<p>Not tested in this release.</p>
+<p>The kernel keeps that log on <code>standard</code>, <code>qemu</code> and development images. On a <code>standard</code> image it holds the kernel's own lines only, since no capsule writes to the console there. A <code>hardened</code> or <code>airgapped</code> image keeps nothing, and <code>log</code> prints <code>log: no line matches</code>. If <code>log</code> prints <code>log: the kernel would not hand over its log (this terminal needs AttestRead)</code>, this Terminal was not granted the log.</p>
+<p>To report a machine, follow <a href="/docs/kernel/hardware/report/">Reporting a machine</a>.</p>
+<h2 id="the-firmware-does-not-start-the-stick" class="kb-h">The firmware does not start the stick<a class="kb-anchor" href="#the-firmware-does-not-start-the-stick" aria-label="Link to this section">#</a></h2>
+<p>If no NONOS screen appears at all, either the firmware did not start the loader, or it gave the loader no graphics display, which the boot menu and the refusal screens need.</p>
+<ul>
+<li>Set the firmware to boot in UEFI mode. The stick has no legacy BIOS path (<a href="/docs/kernel/install/requirements/#processor-and-firmware">Requirements</a>).</li>
+<li>With <a href="/docs/kernel/overview/glossary/#secure-boot">Secure Boot</a> on, the firmware starts the loader only if it trusts the NONOS db certificate, because the seal signs the loader with that key alone. Turn Secure Boot off and boot Standard (<a href="/docs/kernel/install/requirements/#secure-boot-and-the-tpm">Requirements</a>). Not tested in this release.</li>
+<li>Write the stick again and compare it with the image (<a href="/docs/kernel/install/usb-stick/#check-the-write">Check the write</a>).</li>
+</ul>
+<h2 id="the-boot-menu-says-refused-here" class="kb-h">The boot menu says REFUSED HERE<a class="kb-anchor" href="#the-boot-menu-says-refused-here" aria-label="Link to this section">#</a></h2>
+<p>Under each entry the menu says whether this machine meets what that entry needs. After <code>REFUSED HERE: NO</code> it names what is missing:</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CRYPTO SELF-TEST</code></td>
+<td>the loader's own BLAKE3 or Ed25519 gave a wrong answer; write the stick again</td>
+</tr>
+<tr>
+<td><code>SIGNING KEYS</code></td>
+<td>this loader carries no key to check the kernel with; use a sealed image</td>
+</tr>
+<tr>
+<td><code>HARDWARE RNG</code></td>
+<td>turn on RDRAND or the TPM in the firmware; a virtual machine needs virtio-rng</td>
+</tr>
+<tr>
+<td><code>SECURE BOOT</code>, <code>PK</code>, <code>DB</code></td>
+<td>Hardened, or any entry on a <code>hardened</code> or <code>airgapped</code> image: turn Secure Boot on, with its keys enrolled, or pick Standard on a <code>standard</code> image</td>
+</tr>
+<tr>
+<td><code>TPM 2.0</code></td>
+<td>Hardened, or any entry on a <code>hardened</code> or <code>airgapped</code> image: turn the TPM on in the firmware, or pick Standard on a <code>standard</code> image</td>
+</tr>
+</tbody>
+</table></div>
+<p>Air-Gapped also needs a TPM, though the menu does not list it there (<a href="/docs/kernel/install/boot-modes/">Boot modes</a>).</p>
+<h2 id="the-loader-stops" class="kb-h">The loader stops<a class="kb-anchor" href="#the-loader-stops" aria-label="Link to this section">#</a></h2>
+<p>A loader refusal shows <code>BOOT REFUSED</code>, a title, then three numbered parts: <code>WHAT HAPPENED</code>, <code>WHAT TO DO</code> and <code>THE LOADER'S REASON</code>. The title comes from the start of the reason. The titles this release shows:</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Title</th>
+<th>Meaning</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No kernel on this disk</td>
+<td>no <code>EFI/nonos/kernel.bin</code> on the EFI partition</td>
+<td>boot the stick you made, or write it again</td>
+</tr>
+<tr>
+<td>The kernel is not signed</td>
+<td>the kernel carries no release signature</td>
+<td>boot a sealed image</td>
+</tr>
+<tr>
+<td>The kernel signature does not match</td>
+<td>Ed25519 and ML-DSA-65 did not both verify</td>
+<td>write the stick again from one release: loader and kernel must match</td>
+</tr>
+<tr>
+<td>The kernel's STARK attestation failed</td>
+<td>the proof did not verify against the root this loader enrolled</td>
+<td>use the loader and kernel of one release together</td>
+</tr>
+<tr>
+<td>The kernel has no STARK attestation</td>
+<td>this loader boots only an enrolled kernel</td>
+<td>the same</td>
+</tr>
+<tr>
+<td>The kernel could not be read</td>
+<td>its program headers did not load</td>
+<td>the media may be damaged; write it again</td>
+</tr>
+<tr>
+<td>This kernel is older than allowed</td>
+<td>its <a href="/docs/kernel/overview/glossary/#rollback-index">rollback index</a> is below this machine's <a href="/docs/kernel/overview/glossary/#rollback-floor">TPM floor</a>; the reason reads <code>Rollback: tpm floor</code> and the two numbers</td>
+<td>boot a release at least as new as the last one used here (<a href="/docs/kernel/install/update/">Update</a>)</td>
+</tr>
+<tr>
+<td>This machine lacks what the entry requires</td>
+<td>the entry's policy check failed; the reason reads <code>Security policy enforcement failed</code>, and the menu's <code>REFUSED HERE</code> line names what is missing</td>
+<td>pick an entry the menu shows as ready, or turn on Secure Boot, the TPM and RDRAND</td>
+</tr>
+<tr>
+<td>Not enough randomness</td>
+<td>the hardware gave too little randomness for the boot's keys</td>
+<td>turn on RDRAND or the TPM</td>
+</tr>
+<tr>
+<td>Boot stopped</td>
+<td>any other reason; the reason itself says what stopped</td>
+<td>keep the reason and report it</td>
+</tr>
+</tbody>
+</table></div>
+<p>Three reasons, as the screen gives them:</p>
+<ul>
+<li><code>This CPU has no NX bit</code> or <code>This CPU addresses under 36 bits of physical memory</code>, under <code>Boot stopped</code>. The processor lacks a feature NONOS needs. If the firmware can turn NX off, check that it is on.</li>
+<li><code>Air-Gapped needs a TPM: its rollback floor keeps an older signed kernel from booting</code>, under <code>Boot stopped</code>, and the same for Hardened. Turn the TPM on, or pick another entry.</li>
+<li><code>Rollback floor could not be raised to index</code> and a number, on Hardened and Air-Gapped. The TPM did not take the new floor. Because the reason starts with <code>Rollback</code>, the screen's title reads <code>This kernel is older than allowed</code>, though the kernel was not refused for its age. On other entries the loader only warns <code>Rollback floor not raised: an older kernel may still boot</code>.</li>
+</ul>
+<p>The loader also has titles for each missing Secure Boot key, the TPM and the random source, but in this release every policy refusal reaches the screen as <code>Security policy enforcement failed</code>, so those titles are not shown.</p>
+<h2 id="the-kernel-stops" class="kb-h">The kernel stops<a class="kb-anchor" href="#the-kernel-stops" aria-label="Link to this section">#</a></h2>
+<p>The kernel draws a notice band when it cannot go on, and halts:</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>On screen</th>
+<th>Meaning</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NONOS BOOT STOPPED</code>, with a step and a detail</td>
+<td>an early kernel step failed</td>
+<td>keep the step and detail and report them</td>
+</tr>
+<tr>
+<td><code>The bootloader failed the kernel's check</code></td>
+<td>the loader's measurement, <a href="/docs/kernel/overview/glossary/#boot-root-record">boot-root record</a> or <a href="/docs/kernel/overview/glossary/#stark-proof">STARK proof</a> did not verify</td>
+<td>boot an image whose loader is enrolled, written from one release</td>
+</tr>
+<tr>
+<td><code>The bootloader could not be checked</code></td>
+<td>the boot carried no boot-root record or no loader trailer</td>
+<td>boot a sealed image</td>
+</tr>
+<tr>
+<td><code>Install NONOS: this image has no installer</code></td>
+<td>the image was built without setup or the installer</td>
+<td>restart and pick another entry; nothing was written</td>
+</tr>
+</tbody>
+</table></div>
+<p>Some stops draw nothing new and leave the last screen up: a CPU exception in the kernel, and a stop before the kernel can write to the framebuffer. Only a serial port shows why. Restart and try Safe Mode, which starts no network driver, no audio and no optional app; if it boots, report which entry worked. <a href="/docs/kernel/kernel/panic-and-boot-stop/">Panic and boot stop</a> explains the kernel side.</p>
+<h2 id="programs-that-do-not-start" class="kb-h">Programs that do not start<a class="kb-anchor" href="#programs-that-do-not-start" aria-label="Link to this section">#</a></h2>
+<p>On Safe Mode, Air-Gapped and Recovery boots the kernel refuses network drivers and services, and on Safe Mode also the audio driver and server, Snake and the hello demo. It logs each one as <code>[PROFILE] Safe Mode: not started: driver.hda0</code> and the like. That is the mode doing its job: boot Standard to have them (<a href="/docs/kernel/install/boot-modes/">Boot modes</a>).</p>
+<h2 id="setup-and-wi-fi" class="kb-h">Setup and Wi-Fi<a class="kb-anchor" href="#setup-and-wi-fi" aria-label="Link to this section">#</a></h2>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Meaning and what to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>No Wi-Fi driver is running: none for this chip yet, or it did not start.</code></td>
+<td>no driver answers for this card; Settings names the chip. The screen also suggests a USB Wi-Fi adapter, but NONOS 0.9.2 has no USB Wi-Fi driver. Read from the code, a wired card on real hardware gets no address in this release either (<a href="/docs/kernel/drivers/ethernet/#the-receive-fault">the receive fault</a>)</td>
+</tr>
+<tr>
+<td><code>card not supported yet; use Ethernet or USB Wi-Fi</code></td>
+<td>the iwlwifi driver took the card but has no air path for it. A wired card does not help on real hardware in this release, for the reason in the row above</td>
+</tr>
+<tr>
+<td><code>firmware stopped:</code> and a step</td>
+<td>the RTL8821CE firmware load stopped at that step; report it with the log</td>
+</tr>
+<tr>
+<td><code>This boot runs no network: the boot menu chose it.</code></td>
+<td>Safe Mode or Air-Gapped; boot Standard for a network</td>
+</tr>
+<tr>
+<td><code>[SETUP] not started:</code> and a reason</td>
+<td>setup could not draw; the desktop starts without it</td>
+</tr>
+<tr>
+<td><code>Not applied to this session:</code> and names</td>
+<td>the settings service refused those answers; set them again in Settings</td>
+</tr>
+<tr>
+<td><code>Nothing was applied to this session: there is no settings service</code></td>
+<td>no answer took effect this boot</td>
+</tr>
+</tbody>
+</table></div>
+<p>A Wi-Fi join ends with one of these lines:</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Line</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>The network was not heard on any channel</code></td>
+<td>move closer and scan again: <code>s</code> in setup, Enter on the Settings Wi-Fi page</td>
+</tr>
+<tr>
+<td><code>The access point refused the association</code></td>
+<td>the access point said no; try again</td>
+</tr>
+<tr>
+<td><code>The handshake did not finish; check the passphrase</code></td>
+<td>a wrong passphrase ends here; type it again</td>
+</tr>
+<tr>
+<td><code>A passphrase is 8 to 63 characters, or 64 hex digits</code></td>
+<td>the passphrase has the wrong length</td>
+</tr>
+<tr>
+<td><code>The network's security is not supported (open, TKIP or Enterprise)</code></td>
+<td>NONOS cannot join this network</td>
+</tr>
+<tr>
+<td><code>WPA3: the access point did not accept the password</code></td>
+<td>type the password again</td>
+</tr>
+<tr>
+<td><code>This driver cannot join networks yet</code></td>
+<td>the iwlwifi driver cannot join on this card</td>
+</tr>
+<tr>
+<td><code>The driver did not answer</code></td>
+<td>the driver stopped answering; collect the log</td>
+</tr>
+</tbody>
+</table></div>
+<p>Remembering a network can fail with <code>No NONOS store on this boot's disk</code>, <code>This boot keeps nothing across reboots</code> (Amnesic chosen), <code>No TPM to seal the passphrase with</code>, or, after a firmware or kernel change, <code>Sealed before a kernel, firmware or Secure Boot change</code>.</p>
+<h2 id="the-installer" class="kb-h">The installer<a class="kb-anchor" href="#the-installer" aria-label="Link to this section">#</a></h2>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Message</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Welcome</td>
+<td><code>the bootloader did not record the running image</code></td>
+<td>boot from a stick written from a sealed image</td>
+</tr>
+<tr>
+<td>Welcome</td>
+<td><code>the bootloader handed over no trailer or boot-root record, and a disk without them would not boot</code></td>
+<td>the same</td>
+</tr>
+<tr>
+<td>Disks</td>
+<td><code>No driver is serving a disk yet, so there is nowhere to install for now.</code></td>
+<td>wait for the next look, press <code>r</code>, and check the disk is enabled in the firmware</td>
+</tr>
+<tr>
+<td>Disks</td>
+<td><code>Intel RST/VMD is on: set the BIOS storage mode to AHCI (or turn VMD off), then boot this stick again.</code></td>
+<td>change the storage mode in the firmware</td>
+</tr>
+<tr>
+<td>Disks</td>
+<td><code>holds the loader this boot ran, so it may be the boot disk: not offered</code></td>
+<td>the disk carries this same build and the firmware gave no record of the boot partition</td>
+</tr>
+<tr>
+<td>Confirm</td>
+<td><code>NONOS needs a disk of at least</code></td>
+<td>use a disk of 2177 MiB or more</td>
+</tr>
+<tr>
+<td>Confirm</td>
+<td><code>this disk uses 4096-byte blocks</code></td>
+<td>use a disk with 512-byte blocks</td>
+</tr>
+<tr>
+<td>Confirm</td>
+<td><code>this boot's store is still loading; choose the disk again</code></td>
+<td>press Escape, wait, choose the disk again</td>
+</tr>
+<tr>
+<td>Stopped</td>
+<td><code>the disk refused a transfer (status</code> and a number</td>
+<td>the drive failed a write; the next lines name the request</td>
+</tr>
+<tr>
+<td>Stopped</td>
+<td><code>sector</code> and a number, <code>read back different from what was written</code></td>
+<td>install again; if the read-back fails twice, the disk is failing</td>
+</tr>
+<tr>
+<td>Stopped</td>
+<td><code>stopped by you before the table was written</code></td>
+<td>you pressed Escape; the disk has no partition table now</td>
+</tr>
+</tbody>
+</table></div>
+<p>When a write stops, the Stopped screen says whether the disk has a complete table and tells you not to boot it, names the request the driver refused, and says what to do next.</p>
+<h2 id="after-installing" class="kb-h">After installing<a class="kb-anchor" href="#after-installing" aria-label="Link to this section">#</a></h2>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Log line or message</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[DATA] refused with EIO: MachineKey(...)</code></td>
+<td>no TPM key, so the <a href="/docs/kernel/overview/glossary/#data-volume">data volume</a> stays closed</td>
+</tr>
+<tr>
+<td><code>[DATA] refused with EIO: Unopenable</code></td>
+<td>the boot state changed since the volume was made, and the kernel will not format over it (<a href="/docs/kernel/install/update/">Update</a>)</td>
+</tr>
+<tr>
+<td><code>[DATA] live boot:</code> and <code>no volume in memory</code></td>
+<td>a boot from the stick with too little free memory for the data volume in RAM</td>
+</tr>
+<tr>
+<td><code>[VFS] refused persist: amnesic boot</code></td>
+<td>the Mode step chose Amnesic, so nothing is kept</td>
+</tr>
+</tbody>
+</table></div>
+<p>The two <code>refused with EIO</code> lines print when a program, such as the model fetcher, asks for the volume. The kernel's own lines for the first two, <code>[DATA] no machine key</code> and <code>[DATA] the volume holds data this key cannot open</code>, go to its structured log, which nothing installs in this release, so they never print (<a href="/docs/kernel/kernel/logging/#the-structured-log-and-the-debug-ring">Logging</a>). <code>[DATA] formatted a volume of</code> goes straight to the console and does print.</p>
+<h2 id="where-this-comes-from" class="kb-h">Where this comes from<a class="kb-anchor" href="#where-this-comes-from" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Collect what NONOS says
+<ul>
+<li>30 seconds or a key: <code>HOLD_S</code> in <code>nonos-bootloader/src/display/boot/refusal/hold.rs:17-31</code>.</li>
+<li>The refusal's title and its three parts: <code>draw_card</code> in <code>nonos-bootloader/src/display/boot/refusal/draw.rs:29-48</code>.</li>
+<li><code>log</code>, its words and <code>&gt;</code>: <code>NEWEST</code> in <code>userland/capsule_terminal/src/command/builtin/log.rs:17-31</code>, and its two refusals in <code>run</code> at <code>userland/capsule_terminal/src/command/builtin/log.rs:33-50</code>.</li>
+<li>The first and the last 64 KiB: <code>HEAD</code> and <code>CAPACITY</code> in <code>src/sys/serial/tail.rs:27-32</code>, kept with <code>nonos-log-tail</code> or capsule serial output by <code>keep</code> in <code>src/sys/serial/tail.rs:51-52</code>; <code>hardened</code> and <code>airgapped</code> drop both, <code>standard</code> only the second: <code>tailFeatures</code> and each profile's <code>drop</code> in <code>tools/nix/config.nix:81-118</code>.</li>
+<li>The serial log of a headless boot: <code>serial</code> in <code>tools/nonos_qemu/__main__.py:68-69</code>.</li>
+</ul></li>
+<li>The firmware does not start the stick
+<ul>
+<li>The menu needs a graphics display: <code>run</code> in <code>nonos-bootloader/src/bootmenu/run.rs:35-38</code>.</li>
+<li>So does a refusal screen: <code>show_error_screen</code> in <code>nonos-bootloader/src/display/boot/error.rs:22-25</code>.</li>
+<li>The loader signed with the db key alone: <code>secure_boot</code> in <code>tools/nonos_seal/chain.py:97-104</code>.</li>
+</ul></li>
+<li>The boot menu says REFUSED HERE
+<ul>
+<li>The names under each entry: <code>missing</code> in <code>nonos-bootloader/src/bootmenu/ready.rs:51-66</code>.</li>
+</ul></li>
+<li>The loader stops
+<ul>
+<li>The title from the start of the reason, or <code>Boot stopped</code>: <code>advice</code> in <code>nonos-bootloader/src/display/boot/refusal/advice.rs:28-41</code>.</li>
+<li>The kernel titles: <code>KERNEL</code> in <code>nonos-bootloader/src/display/boot/refusal/kernel.rs:22-49</code>.</li>
+<li>The rollback, policy and randomness titles: <code>PLATFORM</code> in <code>nonos-bootloader/src/display/boot/refusal/platform.rs:21-36</code>.</li>
+<li>The <code>Rollback: tpm floor</code> reason: <code>enforce_floor</code> in <code>nonos-bootloader/src/boot/crypto/rollback/floor.rs:28-39</code>.</li>
+<li>The NX and 36-bit reasons: <code>verify_hardware_requirements</code> in <code>nonos-bootloader/src/boot/security/hardware.rs:27-35</code>.</li>
+<li>A TPM needed for Hardened and Air-Gapped: <code>Floor::Refuse</code> in <code>nonos-bootloader/src/boot/crypto/rollback/floor.rs:41-51</code>.</li>
+<li>The floor not raised: <code>raise_failed</code> in <code>nonos-bootloader/src/boot/crypto/rollback/raise.rs:33-45</code>.</li>
+<li>The per-key titles, never reached: <code>POLICY</code> in <code>nonos-bootloader/src/display/boot/refusal/policy.rs:28</code>, against <code>enforce_policy</code> in <code>nonos-bootloader/src/boot/security/policy.rs:28-39</code>.</li>
+</ul></li>
+<li>The kernel stops
+<ul>
+<li><code>NONOS BOOT STOPPED</code>, a step and a detail: <code>stop</code> in <code>src/boot/stop.rs:25-41</code>.</li>
+<li>The two loader checks: <code>refuse_unchecked_loader</code> in <code>src/kernel_core/init/entry/loader_refusal.rs:27-45</code>.</li>
+<li>No installer in the image: <code>refuse_install_without_installer</code> in <code>src/kernel_core/init/entry/install_refusal.rs:34-47</code>.</li>
+</ul></li>
+<li>Programs that do not start
+<ul>
+<li>What each mode refuses: <code>refused</code> in <code>src/kernel_core/process_spawn/capsule_spawn/runner/profile_refuse.rs:21-39</code>.</li>
+<li>The <code>[PROFILE]</code> line: <code>check</code> in <code>src/kernel_core/process_spawn/capsule_spawn/runner/profile_gate.rs:31-44</code>.</li>
+</ul></li>
+<li>Setup and Wi-Fi
+<ul>
+<li><code>card not supported yet</code>: <code>NoAirPath</code> in <code>userland/nonos_wifi_client/src/driver/stage.rs:60</code>.</li>
+<li>The join lines: <code>join_text</code> in <code>userland/nonos_wifi_client/src/driver/join_text.rs:15-34</code>.</li>
+<li>Why a network was not remembered: <code>text</code> in <code>userland/nonos_wifi_client/src/saved/error.rs:31-36</code>.</li>
+</ul></li>
+<li>The installer
+<ul>
+<li>The Welcome messages: <code>load</code> in <code>userland/capsule_install/src/install/source/load.rs:51-64</code>.</li>
+<li>No disk, and RST or VMD: <code>NO_DISK</code> and <code>RAID</code> in <code>userland/capsule_install/src/install/ui/screens/disks.rs:34-36</code>.</li>
+<li>The boot disk not offered: <code>withheld</code> in <code>userland/nonos_blk_client/src/disks/rows.rs:45-59</code>.</li>
+<li>Too small, a refused transfer, a failed read-back: <code>WriteError</code> in <code>userland/nonos_disk/src/writer/error_text.rs:26-41</code>.</li>
+<li>4096-byte blocks: <code>refusal</code> in <code>userland/nonos_blk_client/src/disks/describe.rs:48-56</code>.</li>
+<li>The store still loading: <code>store_settled</code> in <code>userland/capsule_install/src/install/job/plan.rs:45-47</code>.</li>
+<li>Stopped by you: <code>Outcome</code> in <code>userland/capsule_install/src/install/event/cancel.rs:39-50</code>.</li>
+<li>The Stopped screen: <code>paint</code> in <code>userland/capsule_install/src/install/ui/screens/failed.rs:39-77</code>.</li>
+</ul></li>
+<li>After installing
+<ul>
+<li><code>[DATA] no machine key</code> and <code>MachineKey</code>: <code>open_machine_volume</code> in <code>src/fs/blockfs_volume/open_machine.rs:73-77</code>.</li>
+<li><code>Unopenable</code>, and <code>[DATA] formatted a volume of</code> on the console: <code>mount_or_format</code> in <code>src/fs/blockfs_volume/mount_or_format.rs:64-76</code>.</li>
+<li>The live boot line: <code>LEAST</code> in <code>src/fs/blockfs_volume/session.rs:34-44</code>.</li>
+<li>The <code>refused with EIO</code> lines on the console: <code>ERRNO_IO</code> in <code>src/syscall/microkernel/data/errno.rs:47-53</code>.</li>
+<li>The amnesic refusal: <code>require_persistent</code> in <code>userland/capsule_vfs/src/server/handlers/persist_gate.rs:40-47</code>.</li>
+</ul></li>
+</ul>
+<h2 id="see-also" class="kb-h">See also<a class="kb-anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="/docs/kernel/hardware/report/">Reporting a machine</a></li>
+<li><a href="/docs/kernel/install/recovery/">Recovery</a></li>
+<li><a href="/docs/kernel/install/boot-modes/">Boot modes</a></li>
+<li><a href="/docs/kernel/install/install-to-disk/">Install to disk</a></li>
+<li><a href="/docs/kernel/kernel/panic-and-boot-stop/">Panic and boot stop</a></li>
+<li><a href="/docs/kernel/kernel/logging/">Logging</a></li>
+</ul>
+    </div>
+    <nav class="kb-pager" aria-label="Previous and next page"><a class="kb-pg prev" href="/docs/kernel/install/install-to-disk/" rel="prev"><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Previous</small><b>Install to disk</b></a><a class="kb-pg next" href="/docs/kernel/install/update/" rel="next"><small>Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small><b>Update</b></a></nav>
+    <footer class="kb-foot">
+      <p>Documentation for NØNOS 0.9.3.5. Rendered from <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/install/troubleshooting.md" target="_blank" rel="noopener">docs/install/troubleshooting.md</a> in NON-OS/microkernel at commit
+      <code>637b04b</code>, 2026-11-08. Where a page and the code disagree, the code is what runs.</p>
+    </footer>
+  </article>
+  <aside class="kb-toc" aria-label="On this page"><div class="kb-toc-in"><p>On this page</p><ol><li class="l2"><a href="#where-it-stopped">Where it stopped</a></li><li class="l2"><a href="#collect-what-nonos-says">Collect what NONOS says</a></li><li class="l2"><a href="#the-firmware-does-not-start-the-stick">The firmware does not start the stick</a></li><li class="l2"><a href="#the-boot-menu-says-refused-here">The boot menu says REFUSED HERE</a></li><li class="l2"><a href="#the-loader-stops">The loader stops</a></li><li class="l2"><a href="#the-kernel-stops">The kernel stops</a></li><li class="l2"><a href="#programs-that-do-not-start">Programs that do not start</a></li><li class="l2"><a href="#setup-and-wi-fi">Setup and Wi-Fi</a></li><li class="l2"><a href="#the-installer">The installer</a></li><li class="l2"><a href="#after-installing">After installing</a></li><li class="l2"><a href="#where-this-comes-from">Where this comes from</a></li><li class="l2"><a href="#see-also">See also</a></li></ol><div class="kb-toc-acts"><a href="https://github.com/NON-OS/microkernel/edit/main/docs/install/troubleshooting.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a><a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Back to top</a></div></div></aside>
+</main>
+</div>
+<div class="kb-search" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="kb-search-box">
+    <label class="kb-search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" placeholder="Search every page" autocomplete="off" spellcheck="false" aria-label="Search every page"><kbd>esc</kbd></label>
+    <div class="kb-results" role="listbox"></div>
+    <p class="kb-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></p>
+  </div>
+</div>
+<div class="kb-lightbox" hidden><button class="kb-icon kb-lb-close" type="button" aria-label="Close">×</button><div class="kb-lb-in"></div></div>
+</body>
+</html>

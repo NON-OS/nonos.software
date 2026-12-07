@@ -1,0 +1,39 @@
+/* The NØNOS art set. Each scene is laid in as a <picture> under its header,
+   band or card. The image is shown as it is: no tint, filter or blend. The
+   only thing over it is the dark gradient that carries the text. */
+.art-bg { position: absolute; inset: 0; z-index: -1; display: block; margin: 0; }
+.art-bg img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+.pg-plate > .art-bg, .dl-hero > .art-bg, .ev-card > .art-bg, .pg-feature-a > .art-bg { position: absolute; inset: 0; z-index: -1; }
+.pg-plate:has(> .art-bg), .dl-hero:has(> .art-bg), .ev-card:has(> .art-bg), .pg-feature-a:has(> .art-bg) { background: #0a0b0d; }
+
+/* Text sits in the left 40% or the bottom 30%, on this gradient. */
+.pg-plate:has(> .art-bg):after { display: none; }
+.pg-plate:has(> .art-bg):before,
+.pg-feature-a:has(> .art-bg):before,
+.ev-card:has(> .art-bg):before {
+  background: linear-gradient(90deg, rgba(10,11,13,.85) 0%, rgba(10,11,13,.35) 45%, rgba(10,11,13,0) 70%),
+              linear-gradient(to top, rgba(10,11,13,.85) 0%, rgba(10,11,13,0) 30%);
+}
+.dl-hero > .art-bg { z-index: -2; }
+.dl-hero:has(> .art-bg):before {
+  background: linear-gradient(90deg, rgba(10,11,13,.85) 0%, rgba(10,11,13,.35) 45%, rgba(10,11,13,0) 70%),
+              linear-gradient(to top, var(--bg), transparent 30%);
+}
+@media (max-width: 760px) {
+  .pg-plate:has(> .art-bg):before, .pg-feature-a:has(> .art-bg):before, .ev-card:has(> .art-bg):before,
+  .dl-hero:has(> .art-bg):before { background: linear-gradient(to top, rgba(10,11,13,.9) 0%, rgba(10,11,13,.6) 45%, rgba(10,11,13,.1) 80%); }
+  /* Cards whose text fills the whole frame on a phone: one even shade under all of it. */
+  .ev-card:has(> .art-bg):before { background: rgba(10,11,13,.8); }
+}
+
+/* Card images */
+.pg-card-img:has(> .art-bg) { position: relative; overflow: hidden; background: #0a0b0d; isolation: isolate; }
+
+/* Credit for the Etna photograph */
+.art-credit { margin: 10px 0 0; font-size: .75rem; line-height: 1.5; color: var(--ink-2, #9aa3ad); }
+.pg-plate .art-credit { position: absolute; right: var(--pad, 24px); bottom: 12px; margin: 0; z-index: 1; color: #ffffffb3; }
+
+/* Small labels on the light pages at 4.5:1 or better, as on Research. */
+.foot .foot-k, .foot .foot-meta span, .foot .foot-legal, .pg-hero .n, .uc-say .n a, .uc-say .pp-by,
+.pp-toc .n, .pp-toc-a, .pp-toc-a span, .dx-jump span, .ix-meta { color: var(--ink-2); }
+:root:not(.night) { --ink-3: rgba(10, 11, 13, .62); }

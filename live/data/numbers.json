@@ -1,0 +1,15 @@
+{
+  "release": "0.9.3.5",
+  "source": "FACTS-0935.md of the 0.9.3.5 website work; each figure names the file in NON-OS/microkernel it is counted from",
+  "numbers": [
+    {"value": "44", "label": "capability bits", "source": "abi/caps.toml"},
+    {"value": "196", "label": "native system calls", "source": "abi/syscalls.toml"},
+    {"value": "226", "label": "of 373 Linux calls answered", "source": "docs/userland/linux-personality.md"},
+    {"value": "1,604", "label": "theorems and lemmas", "source": "verification/evidence/EVIDENCE.json"},
+    {"value": "1,174", "label": "kernel functions extracted to Lean, every one with a proof", "source": "verification/evidence/EVIDENCE.json"},
+    {"value": "115", "label": "Kani harnesses", "source": "verification/evidence/EVIDENCE.json"},
+    {"value": "232", "label": "proof crates", "source": "verification/evidence/EVIDENCE.json"},
+    {"value": "64", "label": "driver capsules in the image", "source": "nonos-data/trust/capsules"},
+    {"value": "31", "label": "Marketplace programs", "source": "userland/capsule_market/linux-catalogue.json"}
+  ]
+}

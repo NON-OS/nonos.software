@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en" data-v="202610102033">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Command-line tools · NØNOS documentation</title>
+<meta name="description" content="Command-line tools, Linux programs and Local model.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/img/favicon.svg?v=202610102033" type="image/svg+xml">
+<link rel="canonical" href="https://nonos.software/docs/kernel/using/command-line-tools/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NØNOS">
+<meta property="og:title" content="Command-line tools">
+<meta property="og:description" content="Command-line tools, Linux programs and Local model.">
+<meta property="og:url" content="https://nonos.software/docs/kernel/using/command-line-tools/">
+<meta property="og:image" content="https://nonos.software/assets/art/nonos-racks-og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/GeistVariable.woff2?v=202610102033" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/kdocs.css?v=202610102033">
+<script type="module" src="/js/app/kdocs.js?v=202610102033"></script>
+</head>
+<body class="kb">
+<a class="kb-skip" href="#kb-content">Skip to the page</a>
+<div class="kb-progress" aria-hidden="true"><i></i></div>
+<header class="kb-top">
+  <button class="kb-icon kb-menu" type="button" aria-label="Open the contents" aria-controls="kb-nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="kb-brand" href="/" aria-label="NØNOS home"><svg class="kb-mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></a>
+  <span class="kb-slash" aria-hidden="true">/</span>
+  <a class="kb-set" href="/docs/">Documentation</a>
+  <nav class="kb-sets" aria-label="Documentation sets">
+    <a href="/docs/" class="on">Kernel</a>
+    <a href="/docs/zkolang/">zKølang</a>
+    <a href="/papers/">Papers</a>
+  </nav>
+  <button class="kb-find" type="button" aria-label="Search the documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Search the docs</span><kbd>⌘K</kbd></button>
+  <a class="kb-icon kb-gh" href="https://github.com/NON-OS/microkernel/tree/main/docs" target="_blank" rel="noopener" aria-label="The documentation on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+  <a class="kb-get" href="/download/">Get 0.9.3.5</a>
+</header>
+<div class="kb-shell">
+  <aside class="kb-nav" id="kb-nav" aria-label="Every page">
+    <div class="kb-nav-in">
+      <a class="kb-home" href="/docs/">Where to start</a>
+      <section class="kb-group"><h2>Start here</h2><ul><li><a href="/docs/kernel/readme-where-to-start/">Where to start</a></li><li><a href="/docs/kernel/readme-a-security-reviewer/">A security reviewer</a></li><li><a href="/docs/kernel/readme-what-nonos-is/">What NONOS is</a></li><li><a href="/docs/kernel/readme-using-nonos/">Using NONOS</a></li><li><a href="/docs/kernel/readme-kernel/">Kernel</a></li><li><a href="/docs/kernel/readme-drivers/">Drivers</a></li><li><a href="/docs/kernel/readme-userland/">Userland</a></li><li><a href="/docs/kernel/readme-architectures/">Architectures</a></li></ul></section>
+      <section class="kb-group"><h2>What NONOS is</h2><ul><li><a href="/docs/kernel/overview/">The NONOS overview</a></li><li><a href="/docs/kernel/overview/glossary/">Glossary</a></li><li><a href="/docs/kernel/overview/mission/">Mission</a></li><li><a href="/docs/kernel/overview/architecture/">Architecture</a></li><li><a href="/docs/kernel/overview/design-principles/">Design principles</a></li><li><a href="/docs/kernel/overview/threat-model/">Threat model</a></li><li><a href="/docs/kernel/overview/faq/">FAQ</a></li><li><a href="/docs/kernel/overview/proving-the-kernel/">Proving the NØNOS kernel core in Lean</a></li><li><a href="/docs/kernel/overview/decisions/">Design decisions</a></li><li><a href="/docs/kernel/overview/diagrams/">Diagrams</a></li></ul></section>
+      <section class="kb-group"><h2>Install</h2><ul><li><a href="/docs/kernel/install/">Installing NONOS</a></li><li><a href="/docs/kernel/install/requirements/">Requirements</a></li><li><a href="/docs/kernel/install/get-an-image/">Get an image</a></li><li><a href="/docs/kernel/install/usb-stick/">Write a USB stick</a></li><li><a href="/docs/kernel/install/boot-modes/">Boot modes</a></li><li><a href="/docs/kernel/install/first-boot/">First boot</a></li><li><a href="/docs/kernel/install/install-to-disk/">Install to disk</a></li><li><a href="/docs/kernel/install/troubleshooting/">Troubleshooting</a></li><li><a href="/docs/kernel/install/update/">Update</a></li><li><a href="/docs/kernel/install/recovery/">Recovery</a></li></ul></section>
+      <section class="kb-group"><h2>Using NONOS</h2><ul><li><a href="/docs/kernel/using/">Using NONOS</a></li><li><a href="/docs/kernel/using/privacy-network/">Privacy networks</a></li><li><a href="/docs/kernel/using/wifi-and-networking/">Wi-Fi and networking</a></li><li><a href="/docs/kernel/using/desktop/">The desktop</a></li><li><a href="/docs/kernel/using/files/">Files</a></li><li><a href="/docs/kernel/using/apps/">Everyday apps</a></li><li><a href="/docs/kernel/using/settings/">Settings</a></li><li><a href="/docs/kernel/using/browser/">The Browser</a></li><li><a href="/docs/kernel/using/terminal/">Terminal</a></li><li><a href="/docs/kernel/using/command-line-tools/" aria-current="page">Command-line tools</a></li><li><a href="/docs/kernel/using/linux-programs/">Linux programs</a></li><li><a href="/docs/kernel/using/local-ai/">Local model</a></li><li><a href="/docs/kernel/using/wallet/">Wallet</a></li><li><a href="/docs/kernel/using/marketplace/">Marketplace</a></li><li><a href="/docs/kernel/using/audio/">Sound and media</a></li><li><a href="/docs/kernel/using/keyboard-layouts/">Keyboard layouts</a></li><li><a href="/docs/kernel/using/audit/">The exposure map</a></li><li><a href="/docs/kernel/using/linux-box/">Run a program in a box</a></li><li><a href="/docs/kernel/using/privacy-apps/">Privacy apps</a></li><li><a href="/docs/kernel/using/monero/">Monero wallet</a></li><li><a href="/docs/kernel/using/simplex/">SimpleX Chat</a></li><li><a href="/docs/kernel/using/darkfi/">DarkFi</a></li></ul></section>
+      <section class="kb-group"><h2>Hardware</h2><ul><li><a href="/docs/kernel/hardware/matrix/">Hardware support matrix</a></li><li><a href="/docs/kernel/hardware/report/">Reporting a machine</a></li><li><a href="/docs/kernel/hardware/coverage/">Hardware coverage map</a></li><li><a href="/docs/kernel/hardware/real-hardware-kit/">The real-hardware kit</a></li><li><a href="/docs/kernel/hardware/mainstream/">Mainstream hardware</a></li><li><a href="/docs/kernel/hardware/real-hardware-checklist/">The real-hardware checklist</a></li><li><a href="/docs/kernel/hardware/gpu/">GPUs: what NONOS drives today, and what comes next</a></li><li><a href="/docs/kernel/hardware/coverage-storage/">Coverage: Storage</a></li><li><a href="/docs/kernel/hardware/coverage-net/">Coverage: Wired Ethernet</a></li><li><a href="/docs/kernel/hardware/coverage-gpu/">Coverage: Graphics</a></li><li><a href="/docs/kernel/hardware/coverage-platform/">Coverage: Platform and IOMMU</a></li><li><a href="/docs/kernel/hardware/bring-up/">Bring-up plans</a></li><li><a href="/docs/kernel/hardware/booted/">Hardware support by class, and the gaps in order (2026-10-24)</a></li><li><a href="/docs/kernel/hardware/coverage-wifi/">Coverage: Wi-Fi</a></li><li><a href="/docs/kernel/hardware/coverage-usb/">Coverage: USB</a></li><li><a href="/docs/kernel/hardware/coverage-audio/">Coverage: Audio</a></li><li><a href="/docs/kernel/hardware/coverage-input/">Coverage: Input, EC and battery</a></li><li><a href="/docs/kernel/hardware/platform-ids/">Platform controller ids</a></li><li><a href="/docs/kernel/hardware/procedure-gop/">Procedure: the firmware framebuffer (GOP) on a real machine</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel</h2><ul><li><a href="/docs/kernel/kernel/">The kernel</a></li><li><a href="/docs/kernel/kernel/boot-handoff/">Boot handoff</a></li><li><a href="/docs/kernel/kernel/memory-and-paging/">Memory and paging</a></li><li><a href="/docs/kernel/kernel/scheduler-and-smp/">Scheduler and SMP</a></li><li><a href="/docs/kernel/kernel/syscalls/">System calls</a></li><li><a href="/docs/kernel/kernel/capabilities/">Capabilities</a></li><li><a href="/docs/kernel/kernel/ipc/">IPC</a></li><li><a href="/docs/kernel/kernel/processes-and-spawn/">Processes and capsule spawn</a></li><li><a href="/docs/kernel/kernel/iommu/">IOMMU</a></li><li><a href="/docs/kernel/kernel/hardware-broker/">The hardware broker</a></li><li><a href="/docs/kernel/kernel/frame-allocator/">Frame allocator</a></li><li><a href="/docs/kernel/kernel/futex/">Futex</a></li><li><a href="/docs/kernel/kernel/timers/">Timers and clocks</a></li><li><a href="/docs/kernel/kernel/logging/">Kernel logging</a></li><li><a href="/docs/kernel/kernel/panic-and-boot-stop/">Panic and boot stop</a></li><li><a href="/docs/kernel/kernel/pci-and-acpi/">PCI and ACPI</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel internals</h2><ul><li><a href="/docs/kernel/internals/">Kernel internals: the source map</a></li><li><a href="/docs/kernel/internals/crypto/">crypto</a></li><li><a href="/docs/kernel/internals/security/">security</a></li><li><a href="/docs/kernel/internals/capabilities/">capabilities</a></li><li><a href="/docs/kernel/internals/fs/">fs</a></li><li><a href="/docs/kernel/internals/ipc/">ipc</a></li><li><a href="/docs/kernel/internals/arch/">arch</a></li><li><a href="/docs/kernel/internals/hardware/">hardware, bus and drivers</a></li><li><a href="/docs/kernel/internals/memory/">memory</a></li><li><a href="/docs/kernel/internals/boot/">boot and entry</a></li><li><a href="/docs/kernel/internals/kernel-core/">kernel_core</a></li><li><a href="/docs/kernel/internals/process/">process, sched, smp and context</a></li><li><a href="/docs/kernel/internals/interrupts/">interrupts</a></li><li><a href="/docs/kernel/internals/syscall/">syscall and usercopy</a></li><li><a href="/docs/kernel/internals/elf/">elf</a></li><li><a href="/docs/kernel/internals/services/">services</a></li><li><a href="/docs/kernel/internals/userspace/">userspace</a></li><li><a href="/docs/kernel/internals/support/">sys, time and log</a></li></ul></section>
+      <section class="kb-group"><h2>Security</h2><ul><li><a href="/docs/kernel/security/">Security</a></li><li><a href="/docs/kernel/security/protections-and-limits/">Protections and limits</a></li><li><a href="/docs/kernel/security/boot-chain-and-signatures/">Boot chain and signatures</a></li><li><a href="/docs/kernel/security/stark-attestation/">STARK attestation</a></li><li><a href="/docs/kernel/security/rollback-protection/">Rollback protection</a></li><li><a href="/docs/kernel/security/measured-boot-and-tpm/">Measured boot and the TPM</a></li><li><a href="/docs/kernel/security/capsule-isolation/">Capsule isolation</a></li><li><a href="/docs/kernel/security/device-secrets-and-keys/">Device secrets and keys</a></li><li><a href="/docs/kernel/security/randomness-and-cryptography/">Randomness and cryptography</a></li><li><a href="/docs/kernel/security/tls-and-certificates/">TLS and certificate trust</a></li><li><a href="/docs/kernel/security/anonymity-transports/">How the Nym and Anyone transports are built</a></li><li><a href="/docs/kernel/security/checking-the-claims/">Checking the security claims yourself</a></li><li><a href="/docs/kernel/security/reporting-a-vulnerability/">Reporting a vulnerability</a></li><li><a href="/docs/kernel/security/privacy-guarantees/">Privacy guarantees</a></li><li><a href="/docs/kernel/security/checking-the-claims-attestation-proofs/">Attestation proofs verify, and altered ones are refused</a></li><li><a href="/docs/kernel/security/privacy/">Privacy: every way off the machine</a></li><li><a href="/docs/kernel/security/service-names/">Service names</a></li><li><a href="/docs/kernel/security/audits/drivers/">Driver audit, 2026-10-11</a></li></ul></section>
+      <section class="kb-group"><h2>nsh: the attested shell</h2><ul><li><a href="/docs/kernel/nsh/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire/">nsh/1 wire format</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire-session/">nsh/1 session frames</a></li><li><a href="/docs/kernel/nsh/nsh-v1-attest/">nsh/1 host attestation</a></li><li><a href="/docs/kernel/nsh/nonosatt-v5/">NONOSATT version 5</a></li><li><a href="/docs/kernel/nsh/nsh-v1-roles/">nsh/1 roles and grants</a></li><li><a href="/docs/kernel/nsh/nsh-v1-record/">nsh/1 session record</a></li><li><a href="/docs/kernel/nsh/nsh-v1-refusals/">nsh/1 refusals</a></li><li><a href="/docs/kernel/nsh/nsh-server-runbook/">nsh in the server profile: the runbook</a></li><li><a href="/docs/kernel/nsh/nsh-front-devkit/">nsh.front / nsh.attest: the in-guest nsh/1 host</a></li><li><a href="/docs/kernel/nsh/nsh-vps-runbook/">nsh on a NØNOS guest: the runbook</a></li></ul></section>
+      <section class="kb-group"><h2>Drivers</h2><ul><li><a href="/docs/kernel/drivers/">Drivers</a></li><li><a href="/docs/kernel/drivers/storage/">Storage drivers</a></li><li><a href="/docs/kernel/drivers/broker-api/">Broker API</a></li><li><a href="/docs/kernel/drivers/writing-a-driver/">Writing a driver</a></li><li><a href="/docs/kernel/drivers/platform/">Platform</a></li><li><a href="/docs/kernel/drivers/display/">Display</a></li><li><a href="/docs/kernel/drivers/audio/">Audio: Intel HD Audio</a></li><li><a href="/docs/kernel/drivers/input/">Input drivers</a></li><li><a href="/docs/kernel/drivers/usb/">USB and the xHCI host controller</a></li><li><a href="/docs/kernel/drivers/wifi/">Wi-Fi drivers</a></li><li><a href="/docs/kernel/drivers/ethernet/">Ethernet drivers</a></li></ul></section>
+      <section class="kb-group"><h2>Userland</h2><ul><li><a href="/docs/kernel/userland/">Userland</a></li><li><a href="/docs/kernel/userland/manifests-and-capabilities/">Manifests and capabilities</a></li><li><a href="/docs/kernel/userland/libc/">libc and the Rust runtimes</a></li><li><a href="/docs/kernel/userland/writing-an-app/">Writing an app</a></li><li><a href="/docs/kernel/userland/shipping-an-app/">Shipping an app</a></li><li><a href="/docs/kernel/userland/signing-and-publisher-keys/">Signing and publisher keys</a></li><li><a href="/docs/kernel/userland/ipc-services/">IPC services</a></li><li><a href="/docs/kernel/userland/prove-job/">The prover job</a></li><li><a href="/docs/kernel/userland/linux-personality/">The Linux personality</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue/">The marketplace catalogue</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue-authentication/">Catalogue authentication</a></li></ul></section>
+      <section class="kb-group"><h2>ABI</h2><ul><li><a href="/docs/kernel/abi/">The ABI</a></li><li><a href="/docs/kernel/abi/capabilities/">Capabilities ABI</a></li><li><a href="/docs/kernel/abi/broker/">Broker</a></li><li><a href="/docs/kernel/abi/syscalls/">Syscalls</a></li><li><a href="/docs/kernel/abi/errors/">Errors</a></li><li><a href="/docs/kernel/abi/ipc/">IPC</a></li><li><a href="/docs/kernel/abi/driver_broker_abi/">Driver Broker ABI</a></li></ul></section>
+      <section class="kb-group"><h2>AgentProof</h2><ul><li><a href="/docs/kernel/agentproof/policy-format/">AgentProof box policies: the nonos-box 1 file</a></li><li><a href="/docs/kernel/agentproof/receipt/">AgentProof receipt v0: the format and the offline verifier</a></li><li><a href="/docs/kernel/agentproof/quickstart/">AgentProof quickstart: run an agent in a box and read what it tried</a></li><li><a href="/docs/kernel/agentproof/gauntlet/">The AgentProof Gauntlet: run an agent in a box on every change</a></li><li><a href="/docs/kernel/agentproof/receipt-verify/">The AgentProof receipt verifier</a></li></ul></section>
+      <section class="kb-group"><h2>Marketplace</h2><ul><li><a href="/docs/kernel/market/app-images/">App images: building and re-pinning one</a></li><li><a href="/docs/kernel/market/catalogue-boot-plan/">05: the boot plan for the 17 catalogue apps (0.9.3)</a></li></ul></section>
+      <section class="kb-group"><h2>Build</h2><ul><li><a href="/docs/kernel/build/">Build NONOS</a></li><li><a href="/docs/kernel/build/profiles/">Profiles</a></li><li><a href="/docs/kernel/build/reproducible-builds/">Reproducible builds</a></li><li><a href="/docs/kernel/build/sbom/">SBOM</a></li><li><a href="/docs/kernel/build/toolchain/">Toolchain</a></li><li><a href="/docs/kernel/build/host-tools/">Host tools</a></li><li><a href="/docs/kernel/build/ci/">CI</a></li><li><a href="/docs/kernel/build/nix-flake/">The Nix flake</a></li><li><a href="/docs/kernel/build/make-targets/">Make targets</a></li><li><a href="/docs/kernel/build/seal/">The seal</a></li><li><a href="/docs/kernel/build/reproduce-the-proofs/">Reproduce the proofs</a></li><li><a href="/docs/kernel/build/dev-mirror/">The development mirror</a></li><li><a href="/docs/kernel/build/feature-inventory/">Features: what the default image carries, and what it does not</a></li></ul></section>
+      <section class="kb-group"><h2>Release notes</h2><ul><li><a href="/docs/kernel/release/0.9.3/">NONOS 0.9.3 release notes</a></li><li><a href="/docs/kernel/release/0.9.2/">NONOS 0.9.2 release notes</a></li><li><a href="/docs/kernel/release/0.9.3.5/">NØNOS 0.9.3.5 (development state, BETA)</a></li><li><a href="/docs/kernel/release/nonos-harden/">nonos-harden: one GO or NO-GO before an image touches a machine</a></li></ul></section>
+      <section class="kb-group"><h2>Contributing</h2><ul><li><a href="/docs/kernel/contributing/">Contributing to NONOS</a></li><li><a href="/docs/kernel/contributing/tests-and-proofs/">Tests and proofs</a></li><li><a href="/docs/kernel/contributing/code-style/">Code style</a></li><li><a href="/docs/kernel/contributing/commits/">Commits</a></li><li><a href="/docs/kernel/contributing/review/">Review</a></li><li><a href="/docs/kernel/contributing/code-style-ui-copy/">Code style: UI copy</a></li></ul></section>
+      <section class="kb-group"><h2>Architectures</h2><ul><li><a href="/docs/kernel/architectures/">Architectures</a></li><li><a href="/docs/kernel/architectures/x86_64/">x86_64</a></li><li><a href="/docs/kernel/architectures/aarch64/">aarch64</a></li><li><a href="/docs/kernel/architectures/riscv64/">riscv64</a></li><li><a href="/docs/kernel/architectures/platform-state/">Platform state: CPU architectures, many cores, GPU</a></li></ul></section>
+    </div>
+  </aside>
+  <div class="kb-scrim" aria-hidden="true"></div>
+  <main class="kb-main" id="kb-content">
+  <article class="kb-article" id="top">
+    <nav class="kb-crumbs" aria-label="Where this page is"><a href="/docs/">Documentation</a><i>/</i><span>Using NONOS</span></nav>
+    <h1 class="kb-title">Command-line tools</h1>
+    <p class="kb-lede">Command-line tools, Linux programs and Local model.</p>
+    <div class="kb-meta">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>14 min read</span>
+      <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/using/command-line-tools.md" target="_blank" rel="noopener" title="The page as committed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M2 12h6.5M15.5 12H22"/></svg>637b04b</a>
+      <a href="https://github.com/NON-OS/microkernel/edit/main/docs/using/command-line-tools.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a>
+    </div>
+    <details class="kb-toc-m"><summary>On this page</summary><ol><li class="l2"><a href="#the-seven-tools">The seven tools</a></li><li class="l2"><a href="#start-a-tool">Start a tool</a></li><li class="l3"><a href="#from-the-terminal">From the Terminal</a></li><li class="l3"><a href="#from-the-launchpad">From the Launchpad</a></li><li class="l3"><a href="#when-a-tool-does-not-start">When a tool does not start</a></li><li class="l2"><a href="#how-a-tool-runs">How a tool runs</a></li><li class="l2"><a href="#give-a-tool-a-file">Give a tool a file</a></li><li class="l2"><a href="#input-output-and-pipes">Input, output and pipes</a></li><li class="l3"><a href="#the-keyboard">The keyboard</a></li><li class="l3"><a href="#redirects">Redirects</a></li><li class="l3"><a href="#pipes">Pipes</a></li><li class="l3"><a href="#stopping-a-tool">Stopping a tool</a></li><li class="l3"><a href="#eight-words-per-command">Eight words per command</a></li><li class="l2"><a href="#each-tool-with-an-example">Each tool, with an example</a></li><li class="l3"><a href="#grex">grex</a></li><li class="l3"><a href="#dotenv-linter">dotenv-linter</a></li><li class="l3"><a href="#pastel">pastel</a></li><li class="l3"><a href="#jsonxf">jsonxf</a></li><li class="l3"><a href="#tokei">tokei</a></li><li class="l3"><a href="#huniq">huniq</a></li><li class="l3"><a href="#csview">csview</a></li><li class="l2"><a href="#how-far-this-is-tested">How far this is tested</a></li><li class="l2"><a href="#where-this-comes-from">Where this comes from</a></li><li class="l2"><a href="#see-also">See also</a></li></ol></details>
+    <div class="kb-prose">
+<p>Run the seven command-line programs that ship with the NONOS desktop: what each one does, how to start it, how to give it a file, and where each one stops.</p>
+<h2 id="the-seven-tools" class="kb-h">The seven tools<a class="kb-anchor" href="#the-seven-tools" aria-label="Link to this section">#</a></h2>
+<p>Each tool is a program from crates.io, built for NONOS from source kept in the NONOS source tree and shipped as its own signed <a href="/docs/kernel/overview/glossary/#capsule">capsule</a>. One line per tool in the list of apps registers it.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Version</th>
+<th>What it does</th>
+<th>How it takes a file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>grex</code></td>
+<td>1.4.6</td>
+<td>Writes a regular expression that matches the example strings you give it.</td>
+<td><code>-f &lt;file&gt;</code>, one example per line</td>
+</tr>
+<tr>
+<td><code>dotenv-linter</code></td>
+<td>4.0.0</td>
+<td>Checks <code>.env</code> files for mistakes such as a duplicated key.</td>
+<td><code>check &lt;file&gt;</code></td>
+</tr>
+<tr>
+<td><code>pastel</code></td>
+<td>0.12.0</td>
+<td>Shows, converts and mixes colours.</td>
+<td>It takes colours, not files</td>
+</tr>
+<tr>
+<td><code>jsonxf</code></td>
+<td>1.1.1</td>
+<td>Pretty-prints or minimises JSON.</td>
+<td><code>-i &lt;file&gt;</code> to read, <code>-o &lt;file&gt;</code> to write</td>
+</tr>
+<tr>
+<td><code>tokei</code></td>
+<td>14.0.0</td>
+<td>Counts lines of code, comments and blank lines per language.</td>
+<td>A file or a folder</td>
+</tr>
+<tr>
+<td><code>huniq</code></td>
+<td>2.7.0</td>
+<td>Prints each line once and drops the repeats.</td>
+<td>None: it reads only the keyboard</td>
+</tr>
+<tr>
+<td><code>csview</code></td>
+<td>1.3.4</td>
+<td>Draws a CSV file as an aligned table.</td>
+<td>The file name</td>
+</tr>
+</tbody>
+</table></div>
+<p>The tools are baked into the kernel image by the <code>nonos-tool-capsules</code> feature. <code>microkernel-desktop-gui</code> and <code>microkernel-setup-wizard</code> both turn it on, and every <a href="/docs/kernel/overview/glossary/#build-profile">build profile</a> except <code>core</code> builds on one of them. In a build without the feature the Terminal answers <code>grex: not installed in this build</code>.</p>
+<h2 id="start-a-tool" class="kb-h">Start a tool<a class="kb-anchor" href="#start-a-tool" aria-label="Link to this section">#</a></h2>
+<h3 id="from-the-terminal" class="kb-h">From the Terminal<a class="kb-anchor" href="#from-the-terminal" aria-label="Link to this section">#</a></h3>
+<p>Type the tool's name and its arguments, as in any shell. The Terminal looks the name up in its table of tools and asks the kernel to start the capsule <code>tool.&lt;name&gt;</code>.</p>
+<ul>
+<li><code>help</code> shows a <code>tools</code> row that names every installed tool.</li>
+<li><code>help jsonxf</code> prints <code>an installed tool; run it with --help for its own options</code>.</li>
+<li><code>type jsonxf</code> prints <code>jsonxf is an installed tool, spawned as capsule tool.jsonxf</code>.</li>
+<li><code>--help</code> after any tool's name prints all of its options.</li>
+<li><code>Tab</code> completes a tool's name as it completes a command.</li>
+</ul>
+<p>The same table holds <code>linux</code>, which runs a Linux program through the <a href="/docs/kernel/overview/glossary/#linux-personality">Linux personality</a>. It is described on <a href="/docs/kernel/using/linux-programs/">Linux programs</a>.</p>
+<h3 id="from-the-launchpad" class="kb-h">From the Launchpad<a class="kb-anchor" href="#from-the-launchpad" aria-label="Link to this section">#</a></h3>
+<p>Each tool has a tile in the Launchpad, labelled with its name. See <a href="/docs/kernel/using/desktop/">The desktop</a> for the Launchpad itself.</p>
+<ol type="1">
+<li>Open the Launchpad from the dock.</li>
+<li>Type a few letters of the tool's name, such as <code>jso</code>.</li>
+<li>Click the tile, or press <code>Enter</code> to open the first match.</li>
+</ol>
+<p>A tile opens the Terminal and hands it the tool's command line:</p>
+<ul>
+<li><code>pastel</code> runs at once. With nothing after its name it prints its help.</li>
+<li>Every other tile types the tool's name on the prompt, followed by a space, and runs nothing. Add the arguments and press <code>Enter</code>.</li>
+</ul>
+<p>The other six are typed, not run, because none of them does anything useful with no arguments. <code>jsonxf</code> and <code>huniq</code>, run bare, would read the keyboard until <code>Ctrl+C</code>.</p>
+<p>When the Terminal is already open, the command goes into the current tab if nothing has run there yet and its prompt is empty, and into a new tab otherwise. With all nine tabs open, it goes into the current tab only when that tab's prompt is empty and nothing runs in it. Otherwise the Terminal prints the command followed by <code>: every tab is busy, close one and click the tile again</code>. A tile's command waits at most 10 seconds for a Terminal window to take it, then is dropped.</p>
+<h3 id="when-a-tool-does-not-start" class="kb-h">When a tool does not start<a class="kb-anchor" href="#when-a-tool-does-not-start" aria-label="Link to this section">#</a></h3>
+<p>The Terminal prints the tool's name and one reason:</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Message</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>not installed in this build</code></td>
+<td>The kernel has no tool by that name.</td>
+</tr>
+<tr>
+<td><code>one is already running</code></td>
+<td>Another copy of the same tool is running.</td>
+</tr>
+<tr>
+<td><code>the kernel refused to start it</code></td>
+<td>Any other refusal, such as a capsule the spawn gate did not accept.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each tool owns two fixed <a href="/docs/kernel/overview/glossary/#endpoint">endpoints</a>, a service port and a reply port, so one copy of a tool runs at a time. A second <code>jsonxf</code>, in another tab or in the background, is refused with <code>jsonxf: one is already running</code>. The kernel frees a tool's endpoints a little after it ends, and the Terminal asks again only for <code>linux</code>, so a tool started straight after its last run ended can get the same answer for a moment. Run it again.</p>
+<h2 id="how-a-tool-runs" class="kb-h">How a tool runs<a class="kb-anchor" href="#how-a-tool-runs" aria-label="Link to this section">#</a></h2>
+<figure class="kb-mmd"><div class="kb-mmd-in"><svg style="--w:887.15625px" aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 887.15625 304" height="304" class="flowchart" xmlns="http://www.w3.org/2000/svg" id="m384c03b935"><style>#m384c03b935{font-family:Geist,system-ui,sans-serif;font-size:14px;fill:#0a0b0d;}#m384c03b935 .error-icon{fill:#fafbfc;}#m384c03b935 .error-text{fill:#050403;stroke:#050403;}#m384c03b935 .edge-thickness-normal{stroke-width:1px;}#m384c03b935 .edge-thickness-thick{stroke-width:3.5px;}#m384c03b935 .edge-pattern-solid{stroke-dasharray:0;}#m384c03b935 .edge-thickness-invisible{stroke-width:0;fill:none;}#m384c03b935 .edge-pattern-dashed{stroke-dasharray:3;}#m384c03b935 .edge-pattern-dotted{stroke-dasharray:2;}#m384c03b935 .marker{fill:#7a808a;stroke:#7a808a;}#m384c03b935 .marker.cross{stroke:#7a808a;}#m384c03b935 svg{font-family:Geist,system-ui,sans-serif;font-size:14px;}#m384c03b935 p{margin:0;}#m384c03b935 .label{font-family:Geist,system-ui,sans-serif;color:#0a0b0d;}#m384c03b935 .cluster-label text{fill:#050403;}#m384c03b935 .cluster-label span{color:#050403;}#m384c03b935 .cluster-label span p{background-color:transparent;}#m384c03b935 .label text,#m384c03b935 span{fill:#0a0b0d;color:#0a0b0d;}#m384c03b935 .node rect,#m384c03b935 .node circle,#m384c03b935 .node ellipse,#m384c03b935 .node polygon,#m384c03b935 .node path{fill:#f7f8fa;stroke:#a3a9b3;stroke-width:1px;}#m384c03b935 .rough-node .label text,#m384c03b935 .node .label text,#m384c03b935 .image-shape .label,#m384c03b935 .icon-shape .label{text-anchor:middle;}#m384c03b935 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#m384c03b935 .rough-node .label,#m384c03b935 .node .label,#m384c03b935 .image-shape .label,#m384c03b935 .icon-shape .label{text-align:center;}#m384c03b935 .node.clickable{cursor:pointer;}#m384c03b935 .root .anchor path{fill:#7a808a!important;stroke-width:0;stroke:#7a808a;}#m384c03b935 .arrowheadPath{fill:#000000;}#m384c03b935 .edgePath .path{stroke:#7a808a;stroke-width:2.0px;}#m384c03b935 .flowchart-link{stroke:#7a808a;fill:none;}#m384c03b935 .edgeLabel{background-color:#ffffff;text-align:center;}#m384c03b935 .edgeLabel p{background-color:#ffffff;}#m384c03b935 .edgeLabel rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#m384c03b935 .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#m384c03b935 .cluster rect{fill:#fafbfc;stroke:#d4d8df;stroke-width:1px;}#m384c03b935 .cluster text{fill:#050403;}#m384c03b935 .cluster span{color:#050403;}#m384c03b935 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Geist,system-ui,sans-serif;font-size:12px;background:#fafbfc;border:1px solid hsl(210, 0%, 88.431372549%);border-radius:2px;pointer-events:none;z-index:100;}#m384c03b935 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#0a0b0d;}#m384c03b935 rect.text{fill:none;stroke-width:0;}#m384c03b935 .icon-shape,#m384c03b935 .image-shape{background-color:#ffffff;text-align:center;}#m384c03b935 .icon-shape p,#m384c03b935 .image-shape p{background-color:#ffffff;padding:2px;}#m384c03b935 .icon-shape rect,#m384c03b935 .image-shape rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#m384c03b935 :root{--mermaid-font-family:Geist,system-ui,sans-serif;}</style><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="m384c03b935_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="m384c03b935_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="m384c03b935_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="m384c03b935_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="m384c03b935_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="m384c03b935_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#m384c03b935_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_tile_term_0" d="M167.359,134.5L172.258,134.5C177.156,134.5,186.953,134.5,198.053,138.317C209.152,142.134,221.555,149.769,227.756,153.586L233.957,157.403"></path><path marker-end="url(#m384c03b935_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_typed_term_1" d="M171.75,235.5L175.917,235.5C180.083,235.5,188.417,235.5,198.785,231.683C209.152,227.866,221.555,220.231,227.756,216.414L233.957,212.597"></path><path marker-end="url(#m384c03b935_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_term_gate_2" d="M292.598,159.5L303.969,138.5C315.341,117.5,338.085,75.5,353.351,54.5C368.617,33.5,376.406,33.5,380.301,33.5L384.195,33.5"></path><path marker-end="url(#m384c03b935_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_gate_tool_3" d="M522.32,33.5L526.882,33.5C531.443,33.5,540.565,33.5,557.4,50.584C574.235,67.667,598.782,101.834,611.056,118.918L623.33,136.001"></path><path marker-end="url(#m384c03b935_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_tool_store_4" d="M713.281,164.75L717.448,164.75C721.615,164.75,729.948,164.75,737.615,164.75C745.281,164.75,752.281,164.75,755.781,164.75L759.281,164.75"></path><path marker-end="url(#m384c03b935_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_tool_term_5" d="M625.664,190.25L613.001,207.875C600.338,225.5,575.013,260.75,546.612,278.375C518.211,296,486.734,296,455.258,296C423.781,296,392.305,296,366.431,282.286C340.557,268.572,320.285,241.145,310.149,227.431L300.013,213.717"></path><path marker-end="url(#m384c03b935_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_term_tab_6" d="M320.215,159.5L326.984,155.333C333.753,151.167,347.29,142.833,357.559,138.667C367.828,134.5,374.828,134.5,378.328,134.5L381.828,134.5"></path><path marker-end="url(#m384c03b935_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_term_redirect_7" d="M320.215,210.5L326.984,214.667C333.753,218.833,347.29,227.167,358.094,231.333C368.898,235.5,376.969,235.5,381.004,235.5L385.039,235.5"></path></g><g class="edgeLabels"><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" class="labelBkg" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(89.875, 134.5)" id="flowchart-tile-1357" class="node default"><rect height="51" width="154.96875" y="-25.5" x="-77.484375" style="" class="basic label-container"></rect><g transform="translate(-47.484375, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="94.96875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Launchpad tile</p></span></div></foreignObject></g></g><g transform="translate(278.7890625, 185)" id="flowchart-term-1358" class="node default"><rect height="51" width="114.078125" y="-25.5" x="-57.0390625" style="" class="basic label-container"></rect><g transform="translate(-27.0390625, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="54.078125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Terminal</p></span></div></foreignObject></g></g><g transform="translate(89.875, 235.5)" id="flowchart-typed-1359" class="node default"><rect height="51" width="163.75" y="-25.5" x="-81.875" style="" class="basic label-container"></rect><g transform="translate(-51.875, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="103.75"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>typed command</p></span></div></foreignObject></g></g><g transform="translate(455.2578125, 33.5)" id="flowchart-gate-1362" class="node default"><rect height="51" width="134.125" y="-25.5" x="-67.0625" style="" class="basic label-container"></rect><g transform="translate(-37.0625, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="74.125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>spawn gate</p></span></div></foreignObject></g></g><g transform="translate(643.984375, 164.75)" id="flowchart-tool-1364" class="node default"><rect height="51" width="138.59375" y="-25.5" x="-69.296875" style="" class="basic label-container"></rect><g transform="translate(-39.296875, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="78.59375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>tool capsule</p></span></div></foreignObject></g></g><g transform="translate(821.21875, 164.75)" id="flowchart-store-1366" class="node default"><rect height="51" width="115.875" y="-25.5" x="-57.9375" style="" class="basic label-container"></rect><g transform="translate(-27.9375, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="55.875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>file store</p></span></div></foreignObject></g></g><g transform="translate(455.2578125, 134.5)" id="flowchart-tab-1370" class="node default"><rect height="51" width="138.859375" y="-25.5" x="-69.4296875" style="" class="basic label-container"></rect><g transform="translate(-39.4296875, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="78.859375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>Terminal tab</p></span></div></foreignObject></g></g><g transform="translate(455.2578125, 235.5)" id="flowchart-redirect-1372" class="node default"><rect height="51" width="132.4375" y="-25.5" x="-66.21875" style="" class="basic label-container"></rect><g transform="translate(-36.21875, -10.5)" style="" class="label"><rect></rect><foreignObject height="21" width="72.4375"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>redirect file</p></span></div></foreignObject></g></g></g></g></g></svg></div><button class="kb-zoom" type="button" aria-label="Open the diagram full size"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></figure>
+<p>A typed command, or a Launchpad tile, reaches the Terminal. The Terminal asks the kernel to run <code>tool.&lt;name&gt;</code>, with the words you typed as the tool's arguments. The kernel's <a href="/docs/kernel/overview/glossary/#spawn-gate">spawn gate</a> checks the tool capsule's <a href="/docs/kernel/overview/glossary/#nonos-id-certificate">NONOS ID certificate</a>, its <a href="/docs/kernel/overview/glossary/#manifest">manifest</a> and its <a href="/docs/kernel/overview/glossary/#attestation-trailer">attestation trailer</a> under the trust anchor baked into the kernel, then starts it as a child of the Terminal. The tool opens files through the <a href="/docs/kernel/overview/glossary/#file-store">file store</a>. What it prints comes back to the Terminal, which shows it in the Terminal tab or, after <code>&gt;</code>, writes it to the redirect file.</p>
+<p>Every tool runs with the same four <a href="/docs/kernel/overview/glossary/#capability">capabilities</a>, <code>0x59</code> in all:</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Bit</th>
+<th>Capability</th>
+<th>What it is for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0x01</code></td>
+<td><code>CoreExec</code></td>
+<td>Running at all.</td>
+</tr>
+<tr>
+<td><code>0x08</code></td>
+<td><code>IPC</code></td>
+<td>Reaching the file store.</td>
+</tr>
+<tr>
+<td><code>0x10</code></td>
+<td><code>Memory</code></td>
+<td>The program's heap.</td>
+</tr>
+<tr>
+<td><code>0x40</code></td>
+<td><code>FileSystem</code></td>
+<td>Opening files. The file store serves only a holder of this bit.</td>
+</tr>
+</tbody>
+</table></div>
+<p>No tool holds <code>Network</code> (<code>0x04</code>). The kernel refuses a send to any of the eleven network services, <code>net.tcp</code>, <code>net.dns</code> and <code>net.sockets</code> among them, from a process without it, so a tool cannot talk to the network stack. It holds no device or graphics bit either.</p>
+<p>Each run is a new process that ends when the program does. The tool keeps nothing between runs; only the files it wrote remain.</p>
+<h2 id="give-a-tool-a-file" class="kb-h">Give a tool a file<a class="kb-anchor" href="#give-a-tool-a-file" aria-label="Link to this section">#</a></h2>
+<p>Name every file by its full path, starting with <code>/</code>. <code>cd</code> moves only the Terminal. A tool reports <code>/</code> as its working directory, and a name without a leading <code>/</code> is not looked up in the Terminal's directory.</p>
+<ul>
+<li>Files live in the file store, in memory, and are gone at power off unless kept. <a href="/docs/kernel/using/files/">Files</a> says what survives and when <code>keep</code> works.</li>
+<li>Only the process that created a file may keep it. A file the Terminal wrote for you with <code>&gt;</code> is the Terminal's, so <code>keep</code> can take it. A file the tool wrote itself, as with <code>jsonxf -o</code>, is the tool's, and <code>keep</code> refuses it. Copy it with <code>cp</code> to a new name first: the copy is the Terminal's.</li>
+<li>Writes under <code>/capsules</code> are refused.</li>
+<li>A path may be at most 255 bytes long, or the tool gets <code>bad path</code>.</li>
+</ul>
+<h2 id="input-output-and-pipes" class="kb-h">Input, output and pipes<a class="kb-anchor" href="#input-output-and-pipes" aria-label="Link to this section">#</a></h2>
+<h3 id="the-keyboard" class="kb-h">The keyboard<a class="kb-anchor" href="#the-keyboard" aria-label="Link to this section">#</a></h3>
+<p>A tool that reads its input reads the keyboard. The Terminal edits the line and sends it on <code>Enter</code>. <code>Backspace</code> deletes a character, <code>Ctrl+U</code> clears the line and <code>Ctrl+W</code> deletes a word.</p>
+<p>A tool's keyboard input has no end in this release. <code>Ctrl+D</code> on an empty line prints <code>^D (end of input is not delivered to this program)</code>. A program that waits for the end of its input waits until you press <code>Ctrl+C</code>, so give it a file instead.</p>
+<h3 id="redirects" class="kb-h">Redirects<a class="kb-anchor" href="#redirects" aria-label="Link to this section">#</a></h3>
+<p><code>&gt;</code> and <code>&gt;&gt;</code> work. The Terminal holds what the tool prints, puts it in the file when the tool ends, and then prints <code>wrote to &lt;path&gt;</code>. The path after <code>&gt;</code> belongs to the Terminal, so a short name lands in the Terminal's current directory.</p>
+<ul>
+<li><code>&gt;</code> empties the file before the tool starts.</li>
+<li><code>&gt; /dev/null</code> runs the tool and keeps nothing.</li>
+<li>A redirect keeps at most 1 MiB. Past that the Terminal prints <code>&lt;path&gt;: the output past 1 MiB was not kept</code>. A <code>&gt;&gt;</code> that would grow the file past 1 MiB writes nothing.</li>
+<li>Error messages go into the file too. A NONOS program's error stream is its output stream, so a failed run shows only <code>wrote to</code> on screen. Run <code>echo $?</code> afterwards: <code>0</code> means the tool succeeded.</li>
+<li><code>2&gt;</code> and <code>2&gt;&amp;1</code> are refused with <code>redirect: a numbered stream (2&gt;, 2&gt;&amp;1) is not taken; only &lt;, &gt; and &gt;&gt; are</code>.</li>
+<li>A tool whose output goes to a file is told its output is not a terminal, so a tool that checks before it colours its text writes plain text there.</li>
+</ul>
+<p><code>&lt;</code> is refused for these seven tools, before the tool starts:</p>
+<div class="kb-code"><div class="kb-code-bar"><span>text</span><button class="kb-copy" type="button">Copy</button></div><pre><code>jsonxf: &lt; is not taken: this program has no end of input to be given after a file</code></pre></div>
+<p>The Terminal could only hand the file over as keyboard input, and a tool's input has no end to follow it. <code>&lt; /dev/null</code> is refused the same way. Use the tool's own file option from the table at the top of this page.</p>
+<h3 id="pipes" class="kb-h">Pipes<a class="kb-anchor" href="#pipes" aria-label="Link to this section">#</a></h3>
+<p>A tool cannot stand on either side of a <code>|</code>.</p>
+<ul>
+<li>After a <code>|</code>, only ten built-ins read the piped lines: <code>grep</code>, <code>sort</code>, <code>uniq</code>, <code>cut</code>, <code>nl</code>, <code>wc</code>, <code>head</code>, <code>tail</code>, <code>tac</code> and <code>rev</code>. In <code>cat /home/nonos/tools.json | jsonxf</code>, <code>cat</code> runs and the line stops at <code>jsonxf</code> with <code>pipe: jsonxf does not read from a pipe; these do: grep sort uniq cut nl wc head tail tac rev</code>.</li>
+<li>Before a <code>|</code>, a tool is refused: <code>tokei /home/nonos | head</code> prints <code>tokei: a tool's output does not feed a pipe; use &gt; file, then the filter on the file</code>.</li>
+</ul>
+<p>Do it in two steps instead:</p>
+<div class="kb-code"><div class="kb-code-bar"><span>shell</span><button class="kb-copy" type="button">Copy</button></div><pre><code><span class="hf">tokei</span> /home/nonos/workspace &gt; /home/nonos/lines.txt
+<span class="hf">grep</span> Rust /home/nonos/lines.txt</code></pre></div>
+<p>Not tested in this release.</p>
+<h3 id="stopping-a-tool" class="kb-h">Stopping a tool<a class="kb-anchor" href="#stopping-a-tool" aria-label="Link to this section">#</a></h3>
+<p><code>Ctrl+C</code> sends SIGINT (2) to the tool in front and ends its job. The kernel ends a child its parent signals this way. The Terminal prints <code>^C</code> and <code>interrupted</code>, and <code>$?</code> becomes 130. With a redirect, nothing is written: the Terminal prints <code>&lt;path&gt;: not written: the program was interrupted</code>, and the file stays as it was before the command, empty after <code>&gt;</code> and unchanged after <code>&gt;&gt;</code>.</p>
+<h3 id="eight-words-per-command" class="kb-h">Eight words per command<a class="kb-anchor" href="#eight-words-per-command" aria-label="Link to this section">#</a></h3>
+<p>The Terminal reads at most eight words per command, counting the tool's name, its options, <code>&gt;</code> and the file name. Words past the eighth are dropped without a message. Put a long list in a file instead. Quote a word that holds a space, or a <code>&lt;</code>, <code>&gt;</code>, <code>|</code> or <code>;</code>, with <code>'</code> or <code>"</code>. An empty word such as <code>''</code> never reaches the tool: the kernel drops empty arguments.</p>
+<h2 id="each-tool-with-an-example" class="kb-h">Each tool, with an example<a class="kb-anchor" href="#each-tool-with-an-example" aria-label="Link to this section">#</a></h2>
+<p>Every example below writes its own small file in <code>/home/nonos</code> with the built-in <code>echo</code> first, so it works on a fresh boot.</p>
+<h3 id="grex" class="kb-h">grex<a class="kb-anchor" href="#grex" aria-label="Link to this section">#</a></h3>
+<p><code>grex</code> writes one regular expression, anchored with <code>^</code> and <code>$</code>, that matches every example string it is given.</p>
+<div class="kb-code"><div class="kb-code-bar"><span>shell</span><button class="kb-copy" type="button">Copy</button></div><pre><code><span class="hf">echo</span> 2026-10-05 &gt; /home/nonos/dates.txt
+<span class="hf">echo</span> 2026-10-06 &gt;&gt; /home/nonos/dates.txt
+<span class="hf">echo</span> 2026-11-01 &gt;&gt; /home/nonos/dates.txt
+<span class="hf">grex</span> <span class="ha">-f</span> /home/nonos/dates.txt</code></pre></div>
+<p>Not tested in this release.</p>
+<p><code>-d</code> turns digits into <code>\d</code>, <code>-r</code> folds repeated parts into quantifiers, and <code>-i</code> ignores case. A few examples fit on the line itself, as in <code>grex cat car cart</code>.</p>
+<h3 id="dotenv-linter" class="kb-h">dotenv-linter<a class="kb-anchor" href="#dotenv-linter" aria-label="Link to this section">#</a></h3>
+<p><code>dotenv-linter check</code> reads <code>.env</code> files and prints one line for each problem: the file, the line number, the name of the check and a message, then a count of the problems found. Upstream's checks include <code>DuplicatedKey</code> and <code>LowercaseKey</code>.</p>
+<div class="kb-code"><div class="kb-code-bar"><span>shell</span><button class="kb-copy" type="button">Copy</button></div><pre><code><span class="hf">echo</span> DB_HOST=localhost &gt; /home/nonos/workspace/.env
+<span class="hf">echo</span> db_port=5432 &gt;&gt; /home/nonos/workspace/.env
+<span class="hf">echo</span> DB_HOST=example.org &gt;&gt; /home/nonos/workspace/.env
+<span class="hf">dotenv-linter</span> check /home/nonos/workspace/.env</code></pre></div>
+<p>Not tested in this release.</p>
+<p><code>fix</code> rewrites the files and makes a backup first unless you add <code>--no-backup</code>. <code>fix --dry-run</code> prints the fixed text and saves nothing. <code>diff</code> compares the keys of the files you name, and <code>--plain</code> turns colours off. The upstream check for newer versions is not built in, since the tools are built without their default features.</p>
+<h3 id="pastel" class="kb-h">pastel<a class="kb-anchor" href="#pastel" aria-label="Link to this section">#</a></h3>
+<p><code>pastel</code> shows, converts and mixes colours. A colour can be a name such as <code>lightslategray</code>, a hex code such as <code>#778899</code>, or <code>'rgb(119, 136, 153)'</code>; quote a colour that holds spaces.</p>
+<div class="kb-code"><div class="kb-code-bar"><span>shell</span><button class="kb-copy" type="button">Copy</button></div><pre><code><span class="hf">pastel</span> color lightslategray
+<span class="hf">pastel</span> format hsl lightslategray
+<span class="hf">pastel</span> format hex lightslategray &gt; /home/nonos/colour.txt</code></pre></div>
+<p>Not tested in this release.</p>
+<p><code>pastel color</code> describes a colour, <code>pastel format</code> converts it, and <code>pastel mix red blue</code> blends two. <code>pastel list</code> shows the named colours. Always name the colour on the line: with no colour, and the keyboard as its input, <code>pastel</code> stops and says that a colour argument needs to be provided.</p>
+<h3 id="jsonxf" class="kb-h">jsonxf<a class="kb-anchor" href="#jsonxf" aria-label="Link to this section">#</a></h3>
+<p><code>jsonxf</code> pretty-prints JSON with a two-space indent, or minimises it with <code>-m</code>.</p>
+<div class="kb-code"><div class="kb-code-bar"><span>shell</span><button class="kb-copy" type="button">Copy</button></div><pre><code><span class="hf">echo</span> <span class="hs">'{"name":"nonos","tools":["grex","tokei"]}'</span> &gt; /home/nonos/tools.json
+<span class="hf">jsonxf</span> <span class="ha">-i</span> /home/nonos/tools.json
+<span class="hf">jsonxf</span> <span class="ha">-m</span> <span class="ha">-i</span> /home/nonos/tools.json <span class="ha">-o</span> /home/nonos/tools.min.json</code></pre></div>
+<p>Not tested in this release.</p>
+<p>The second line prints the object over several indented lines. The third writes it back on one line to <code>/home/nonos/tools.min.json</code>. <code>-t</code> sets another indent, and <code>-s</code> takes the JSON from the line instead of a file, as in <code>jsonxf -s '{"a":1}'</code>. With neither <code>-i</code> nor <code>-s</code>, <code>jsonxf</code> reads the keyboard.</p>
+<h3 id="tokei" class="kb-h">tokei<a class="kb-anchor" href="#tokei" aria-label="Link to this section">#</a></h3>
+<p><code>tokei</code> counts the lines of code, comments and blank lines in a folder, per language.</p>
+<div class="kb-code"><div class="kb-code-bar"><span>shell</span><button class="kb-copy" type="button">Copy</button></div><pre><code><span class="hf">tokei</span> /home/nonos/workspace
+<span class="hf">tokei</span> <span class="ha">-o</span> json /home/nonos/workspace &gt; /home/nonos/lines.json
+<span class="hf">jsonxf</span> <span class="ha">-i</span> /home/nonos/lines.json</code></pre></div>
+<p>Not tested in this release.</p>
+<p>Always give a path: with none, <code>tokei</code> does not count the Terminal's directory. <code>--files</code> lists each file, <code>-s code</code> sorts by a column (<code>files</code>, <code>lines</code>, <code>blanks</code>, <code>code</code> or <code>comments</code>), <code>-t Rust</code> keeps one language, and <code>-l</code> lists the languages <code>tokei</code> knows. <code>-o</code> writes JSON only. The YAML and CBOR outputs are not built in.</p>
+<h3 id="huniq" class="kb-h">huniq<a class="kb-anchor" href="#huniq" aria-label="Link to this section">#</a></h3>
+<p><code>huniq</code> prints each line of its input once, the first time it sees it. It reads only the keyboard: it takes no file name, <code>&lt;</code> is refused, and it cannot follow a <code>|</code>. In this release it works on lines you type.</p>
+<div class="kb-code"><div class="kb-code-bar"><span>shell</span><button class="kb-copy" type="button">Copy</button></div><pre><code><span class="hf">huniq</span></code></pre></div>
+<p>Not tested in this release.</p>
+<p>Type a line and press <code>Enter</code>. A line it has not seen before is printed back, and a repeat is not. Press <code>Ctrl+C</code> when you are done. <code>-c</code>, <code>-s</code> and <code>-S</code> count and sort, and print only when the input ends, which keyboard input to a tool never does in this release.</p>
+<p>For a file, use the built-ins: <code>sort -u /home/nonos/names.txt</code> prints each line once, sorted, and <code>uniq -c /home/nonos/names.txt</code> counts runs of the same line.</p>
+<h3 id="csview" class="kb-h">csview<a class="kb-anchor" href="#csview" aria-label="Link to this section">#</a></h3>
+<p><code>csview</code> draws a CSV file as a table with aligned columns. The first row is the header.</p>
+<div class="kb-code"><div class="kb-code-bar"><span>shell</span><button class="kb-copy" type="button">Copy</button></div><pre><code><span class="hf">echo</span> tool,version &gt; /home/nonos/tools.csv
+<span class="hf">echo</span> grex,1.4.6 &gt;&gt; /home/nonos/tools.csv
+<span class="hf">echo</span> csview,1.3.4 &gt;&gt; /home/nonos/tools.csv
+<span class="hf">csview</span> /home/nonos/tools.csv
+<span class="hf">csview</span> <span class="ha">-s</span> markdown /home/nonos/tools.csv &gt; /home/nonos/tools.md</code></pre></div>
+<p>Not tested in this release.</p>
+<p><code>-H</code> says there is no header row, <code>-t</code> reads tab-separated files, <code>-d ';'</code> sets another separator, and <code>-n</code> numbers the rows. <code>-s</code> picks the border: <code>none</code>, <code>ascii</code>, <code>ascii2</code>, <code>sharp</code> (the default), <code>rounded</code>, <code>reinforced</code>, <code>markdown</code> or <code>grid</code>. The last line above writes a Markdown table, which Files opens in Editor. There is no pager in this build, so a long table scrolls in the Terminal.</p>
+<h2 id="how-far-this-is-tested" class="kb-h">How far this is tested<a class="kb-anchor" href="#how-far-this-is-tested" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>The Terminal's tool table, its refusals of <code>&lt;</code> and <code>|</code> for tools, and the Launchpad tiles' command lines are covered by the <code>terminal_line_proofs</code> and <code>desktop_proofs</code> <a href="/docs/kernel/overview/glossary/#proof-crate">proof crates</a>, which pass on this commit.</li>
+<li>The kernel can run each tool once at boot with <code>--version</code>, or <code>-h</code> for <code>jsonxf</code>, under the <code>nonos-tool-selftest</code> feature. No build in this tree turns that feature on.</li>
+<li>No test runs the examples on this page. They follow the code and each tool's own options, and are not tested in this release.</li>
+</ul>
+<h2 id="where-this-comes-from" class="kb-h">Where this comes from<a class="kb-anchor" href="#where-this-comes-from" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>The seven tools: upstream source in <code>userland/upstream-src</code>, and each version in the tool's <code>Cargo.toml</code>, for example <code>userland/upstream-src/jsonxf/Cargo.toml</code>. One line per tool, with its service and reply ports, in <a href="https://github.com/NON-OS/microkernel/blob/main/userland/apps.list" class="ext" target="_blank" rel="noopener"><code>userland/apps.list</code></a>. The <code>nonos-tool-capsules</code> feature: <code>Cargo.toml</code>, with the profiles in <code>tools/nix/config.nix</code>.</li>
+<li>From the Terminal: the tool table, <code>TOOLS</code> at <code>userland/capsule_terminal/src/command/builtin/tool.rs:25-35</code>. The <code>tools</code> row of <code>help</code>: <code>userland/capsule_terminal/src/command/builtin/help_tools.rs</code>. Help for a tool name: <code>userland/capsule_terminal/src/command/builtin/help_unknown.rs</code>. Completion: <code>command_candidates</code> at <code>userland/capsule_terminal/src/event/complete.rs:143-145</code>.</li>
+<li>From the Launchpad: tiles, <code>TOOL_APPS</code> in <code>userland/capsule_desktop_shell/src/state/tool_apps.rs</code>. Command line per tile: <code>tool_command</code> at <code>userland/capsule_desktop_shell/src/state/open_arg.rs:80-96</code>. Which tile runs at once: <code>RUNS_BARE</code> at <code>userland/capsule_desktop_shell/src/state/open_arg.rs:50-58</code>. Busy tabs: <code>BUSY</code> at <code>userland/capsule_terminal/src/term/terminal/take_handed.rs:31</code>. The 10 second wait: <code>COMMAND_TTL_MS</code> at <code>userland/capsule_desktop_shell/src/state/open_arg.rs:48</code>.</li>
+<li>When a tool does not start: the reasons, <code>refused</code> at <code>userland/capsule_terminal/src/command/builtin/tool_refused.rs:26-32</code>. Asking again only for <code>linux</code>: <code>may_be_ending</code> at <code>userland/capsule_terminal/src/command/builtin/tool_busy.rs:36-38</code>.</li>
+<li>How a tool runs: started as a child of the Terminal, <code>spawn_with_args</code> in <code>src/userspace/tool_capsules/spec.rs</code>. The four capabilities: <code>SANDBOX_CAPS</code> at <code>src/userspace/tool_capsules/spec.rs:42-45</code>. Network services need <code>Network</code>: <code>required_caps</code> at <code>src/services/registry/policy.rs:40-44</code>.</li>
+<li>Give a tool a file: working directory, <code>getcwd</code> at <code>toolchain/nonos-std/sys/pal/nonos/os.rs:19-21</code>. Names without a leading slash: <code>path_bytes</code> at <code>toolchain/nonos-std/sys/fs/nonos/transport/path.rs:42-61</code>. Creator only: <code>persistable</code> in <code>userland/capsule_vfs/src/store/fdtable/persist.rs</code>. Read-only <code>/capsules</code>: <code>userland/capsule_vfs/src/server/handlers/path/is_read_only.rs</code>.</li>
+<li>The keyboard: line editing in <code>userland/capsule_terminal/src/event/fg_cooked.rs</code>. No end of input: <code>end_input</code> at <code>userland/capsule_terminal/src/event/fg_cooked.rs:36-46</code>.</li>
+<li>Redirects: emptied first, <code>userland/capsule_terminal/src/jobs/tool_redirect.rs</code>. The 1 MiB cap: <code>REDIRECT_MAX</code> at <code>userland/capsule_terminal/src/command/dispatch/write_redirect.rs:25</code>. Error stream as output: <code>Stderr</code> at <code>toolchain/nonos-std/sys/stdio/nonos.rs:66</code>. Numbered streams refused: <code>plan</code> at <code>userland/capsule_terminal/src/command/dispatch/redirect.rs:53-66</code>. Not a terminal: <code>streams</code> at <code>userland/capsule_terminal/src/jobs/tty.rs:47-56</code>. Input redirect refused for tools: <code>admit</code> at <code>userland/capsule_terminal/src/command/dispatch/tool_admit.rs:32-52</code>.</li>
+<li>Pipes: the ten filters, <code>FILTERS</code> at <code>userland/capsule_terminal/src/command/dispatch/filter/input.rs:29-30</code>.</li>
+<li>Stopping a tool: <code>interrupt</code> in <code>userland/capsule_terminal/src/event/interrupt.rs</code>. A parent ends its child: <code>sys_kill</code> in <code>src/syscall/microkernel/kill.rs</code>. Exit status 130: <code>step</code> at <code>userland/capsule_terminal/src/jobs/work.rs:59-77</code>.</li>
+<li>Eight words per command: <code>MAX_ARGS</code> at <code>userland/capsule_terminal/src/command/parse/types.rs:17</code>. Empty arguments dropped: <code>spawn_with_args</code> at <code>src/userspace/tool_capsules/spec.rs:54-78</code>.</li>
+<li>Each tool, with an example: the dotenv-linter report in <code>userland/upstream-src/dotenv-linter/src/output/check.rs</code>. Default features off: <code>NONOS_TOOL_FEATURES_DEFAULT</code> at <code>mk/20-build.mk:347</code>. The colour message of <code>pastel</code>: <code>userland/upstream-src/pastel/src/cli/commands/io.rs</code>. No YAML or CBOR in <code>tokei</code>: <code>tokei_CARGO_FEATURES</code> at <code>mk/20-build.mk:349</code>.</li>
+<li>How far this is tested: the boot self-test, <code>run_tool_selftest</code> at <code>src/userspace/init/entry.rs:131-141</code>. No build turns it on: <code>scripts/baselines/dark-features.txt</code>.</li>
+</ul>
+<h2 id="see-also" class="kb-h">See also<a class="kb-anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="/docs/kernel/using/terminal/">Terminal</a></li>
+<li><a href="/docs/kernel/using/desktop/">The desktop</a></li>
+<li><a href="/docs/kernel/using/files/">Files</a></li>
+<li><a href="/docs/kernel/using/linux-programs/">Linux programs</a></li>
+<li><a href="/docs/kernel/userland/">The capsule model</a></li>
+<li><a href="/docs/kernel/userland/manifests-and-capabilities/">Manifests and capabilities</a></li>
+<li><a href="/docs/kernel/security/capsule-isolation/">Capsule isolation</a></li>
+</ul>
+    </div>
+    <nav class="kb-pager" aria-label="Previous and next page"><a class="kb-pg prev" href="/docs/kernel/using/terminal/" rel="prev"><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Previous</small><b>Terminal</b></a><a class="kb-pg next" href="/docs/kernel/using/linux-programs/" rel="next"><small>Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small><b>Linux programs</b></a></nav>
+    <footer class="kb-foot">
+      <p>Documentation for NØNOS 0.9.3.5. Rendered from <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/using/command-line-tools.md" target="_blank" rel="noopener">docs/using/command-line-tools.md</a> in NON-OS/microkernel at commit
+      <code>637b04b</code>, 2026-11-08. Where a page and the code disagree, the code is what runs.</p>
+    </footer>
+  </article>
+  <aside class="kb-toc" aria-label="On this page"><div class="kb-toc-in"><p>On this page</p><ol><li class="l2"><a href="#the-seven-tools">The seven tools</a></li><li class="l2"><a href="#start-a-tool">Start a tool</a></li><li class="l3"><a href="#from-the-terminal">From the Terminal</a></li><li class="l3"><a href="#from-the-launchpad">From the Launchpad</a></li><li class="l3"><a href="#when-a-tool-does-not-start">When a tool does not start</a></li><li class="l2"><a href="#how-a-tool-runs">How a tool runs</a></li><li class="l2"><a href="#give-a-tool-a-file">Give a tool a file</a></li><li class="l2"><a href="#input-output-and-pipes">Input, output and pipes</a></li><li class="l3"><a href="#the-keyboard">The keyboard</a></li><li class="l3"><a href="#redirects">Redirects</a></li><li class="l3"><a href="#pipes">Pipes</a></li><li class="l3"><a href="#stopping-a-tool">Stopping a tool</a></li><li class="l3"><a href="#eight-words-per-command">Eight words per command</a></li><li class="l2"><a href="#each-tool-with-an-example">Each tool, with an example</a></li><li class="l3"><a href="#grex">grex</a></li><li class="l3"><a href="#dotenv-linter">dotenv-linter</a></li><li class="l3"><a href="#pastel">pastel</a></li><li class="l3"><a href="#jsonxf">jsonxf</a></li><li class="l3"><a href="#tokei">tokei</a></li><li class="l3"><a href="#huniq">huniq</a></li><li class="l3"><a href="#csview">csview</a></li><li class="l2"><a href="#how-far-this-is-tested">How far this is tested</a></li><li class="l2"><a href="#where-this-comes-from">Where this comes from</a></li><li class="l2"><a href="#see-also">See also</a></li></ol><div class="kb-toc-acts"><a href="https://github.com/NON-OS/microkernel/edit/main/docs/using/command-line-tools.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a><a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Back to top</a></div></div></aside>
+</main>
+</div>
+<div class="kb-search" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="kb-search-box">
+    <label class="kb-search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" placeholder="Search every page" autocomplete="off" spellcheck="false" aria-label="Search every page"><kbd>esc</kbd></label>
+    <div class="kb-results" role="listbox"></div>
+    <p class="kb-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></p>
+  </div>
+</div>
+<div class="kb-lightbox" hidden><button class="kb-icon kb-lb-close" type="button" aria-label="Close">×</button><div class="kb-lb-in"></div></div>
+</body>
+</html>

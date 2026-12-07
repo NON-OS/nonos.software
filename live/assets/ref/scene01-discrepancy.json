@@ -1,0 +1,107 @@
+{
+ "atmosphere day": {
+  "live_rgb": [
+   180.2,
+   185.3,
+   188.6
+  ],
+  "cycles_rgb": [
+   139.2,
+   140.6,
+   139.4
+  ],
+  "live_lum": 184.4,
+  "cycles_lum": 140.3,
+  "delta_lum": 44.2
+ },
+ "atmosphere night": {
+  "live_rgb": [
+   21.6,
+   28.7,
+   42.2
+  ],
+  "cycles_rgb": [
+   34.5,
+   36.0,
+   36.8
+  ],
+  "live_lum": 28.1,
+  "cycles_lum": 35.8,
+  "delta_lum": -7.6
+ },
+ "mark region": {
+  "live_rgb": [
+   137.5,
+   146.7,
+   154.1
+  ],
+  "cycles_rgb": [
+   143.4,
+   146.0,
+   146.2
+  ],
+  "live_lum": 145.2,
+  "cycles_lum": 145.5,
+  "delta_lum": -0.2
+ },
+ "near lander region": {
+  "live_rgb": [
+   11.5,
+   17.3,
+   29.5
+  ],
+  "cycles_rgb": [
+   16.2,
+   17.6,
+   19.7
+  ],
+  "live_lum": 16.9,
+  "cycles_lum": 17.4,
+  "delta_lum": -0.5
+ },
+ "space left 40%": {
+  "live_rgb": [
+   19.2,
+   22.9,
+   31.4
+  ],
+  "cycles_rgb": [
+   3.9,
+   4.7,
+   6.9
+  ],
+  "live_lum": 22.8,
+  "cycles_lum": 4.7,
+  "delta_lum": 18.1
+ },
+ "ring over disc": {
+  "live_rgb": [
+   136.0,
+   142.1,
+   148.5
+  ],
+  "cycles_rgb": [
+   116.6,
+   118.3,
+   117.6
+  ],
+  "live_lum": 141.3,
+  "cycles_lum": 117.9,
+  "delta_lum": 23.4
+ },
+ "ring over space": {
+  "live_rgb": [
+   39.1,
+   42.7,
+   51.7
+  ],
+  "cycles_rgb": [
+   42.3,
+   42.3,
+   42.3
+  ],
+  "live_lum": 42.6,
+  "cycles_lum": 42.3,
+  "delta_lum": 0.3
+ }
+}

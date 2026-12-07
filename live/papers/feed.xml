@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>NØNOS research</title>
+  <subtitle>Papers the NØNOS implementation is held to, each with the evidence behind its numbers.</subtitle>
+  <id>https://nonos.software/papers/</id>
+  <link rel="alternate" type="text/html" href="https://nonos.software/papers/"/>
+  <link rel="self" type="application/atom+xml" href="https://nonos.software/papers/feed.xml"/>
+  <updated>2026-10-22T09:00:00Z</updated>
+  <author><name>NØNOS</name><uri>https://nonos.software/</uri></author>
+  <icon>https://nonos.software/assets/img/favicon.svg</icon>
+  <entry>
+    <title>NØNOS: A Computer That Can Prove What It Runs (whitepaper on release 0.9.2)</title>
+    <id>https://nonos.software/assets/papers/nonos-whitepaper/0.9.2/nonos-whitepaper-0.9.2.pdf</id>
+    <link rel="alternate" type="application/pdf" href="https://nonos.software/assets/papers/nonos-whitepaper/0.9.2/nonos-whitepaper-0.9.2.pdf"/>
+    <link rel="related" type="text/html" href="https://nonos.software/papers/#whitepaper"/>
+    <published>2026-10-21T00:00:00Z</published>
+    <updated>2026-10-22T00:00:00Z</updated>
+    <category term="whitepaper"/>
+    <summary>An operating system for x86_64 computers whose software state can be checked before it is trusted with keys, money or traffic: the kernel, its trust chain, the evidence so far, and a direction for verifiable Ethereum endpoints. Built and held by host test suites; one maintainer hardware report; no external audit.</summary>
+  </entry>
+  <entry>
+    <title>NØNOS Shield: Private Transfers on Ethereum L1, Proved on the Device and Verified by a Direct STARK (whitepaper, version 1.0)</title>
+    <id>https://nonos.software/assets/papers/shield-whitepaper/v1.0/nonos-shield-whitepaper.pdf</id>
+    <link rel="alternate" type="application/pdf" href="https://nonos.software/assets/papers/shield-whitepaper/v1.0/nonos-shield-whitepaper.pdf"/>
+    <link rel="related" type="text/html" href="https://nonos.software/papers/#shield"/>
+    <published>2026-10-21T00:00:00Z</published>
+    <updated>2026-10-21T00:00:00Z</updated>
+    <category term="whitepaper"/>
+    <summary>A shielded pool for ETH and ERC-20 tokens on Ethereum L1, where every settlement is one STARK that a Solidity verifier checks in a single transaction. Live on Sepolia since 30 September 2026; no external audit yet and no mainnet deployment.</summary>
+  </entry>
+  <entry>
+    <title>zKølang: Programs Whose Runs Are Proven (Edition 2026)</title>
+    <id>https://nonos.software/assets/papers/zkolang/edition-2026/zkolang-2026.pdf</id>
+    <link rel="alternate" type="application/pdf" href="https://nonos.software/assets/papers/zkolang/edition-2026/zkolang-2026.pdf"/>
+    <link rel="related" type="text/html" href="https://nonos.software/papers/#papers"/>
+    <published>2026-10-04T00:00:00Z</published>
+    <updated>2026-10-04T00:00:00Z</updated>
+    <category term="language paper"/>
+    <summary>One algebraic representation of 51 columns and 62 transition constraints proves a step of any program, and a 143 KB WebAssembly verifier checks a run in about 5 ms. There is no on-chain verifier for zKølang yet.</summary>
+  </entry>
+  <entry>
+    <title>Private Transfers on the Launch Pool (milestone note)</title>
+    <id>https://nonos.software/assets/papers/private-transfers/private-transfers.pdf</id>
+    <link rel="alternate" type="application/pdf" href="https://nonos.software/assets/papers/private-transfers/private-transfers.pdf"/>
+    <link rel="related" type="text/html" href="https://nonos.software/papers/#challenge"/>
+    <published>2026-09-24T00:00:00Z</published>
+    <updated>2026-09-24T00:00:00Z</updated>
+    <category term="milestone note"/>
+    <summary>41 private transfers settled on Sepolia on 24 September 2026, each one STARK verified in one transaction, at 7,066,977 to 7,882,382 gas under EIP-7623. 40 of them are an open challenge to link a sender to its receiver.</summary>
+  </entry>
+</feed>

@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en" data-v="202610102033">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Syscalls: Foreign processes · NØNOS documentation</title>
+<meta name="description" content="A supervising capsule that holds ForeignExec, such as the Linux personality, uses these to host programs the kernel has not verified.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/img/favicon.svg?v=202610102033" type="image/svg+xml">
+<link rel="canonical" href="https://nonos.software/docs/kernel/abi/syscalls-foreign-processes/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NØNOS">
+<meta property="og:title" content="Syscalls: Foreign processes">
+<meta property="og:description" content="A supervising capsule that holds ForeignExec, such as the Linux personality, uses these to host programs the kernel has not verified.">
+<meta property="og:url" content="https://nonos.software/docs/kernel/abi/syscalls-foreign-processes/">
+<meta property="og:image" content="https://nonos.software/assets/art/nonos-racks-og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/GeistVariable.woff2?v=202610102033" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/kdocs.css?v=202610102033">
+<script type="module" src="/js/app/kdocs.js?v=202610102033"></script>
+</head>
+<body class="kb">
+<a class="kb-skip" href="#kb-content">Skip to the page</a>
+<div class="kb-progress" aria-hidden="true"><i></i></div>
+<header class="kb-top">
+  <button class="kb-icon kb-menu" type="button" aria-label="Open the contents" aria-controls="kb-nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="kb-brand" href="/" aria-label="NØNOS home"><svg class="kb-mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></a>
+  <span class="kb-slash" aria-hidden="true">/</span>
+  <a class="kb-set" href="/docs/">Documentation</a>
+  <nav class="kb-sets" aria-label="Documentation sets">
+    <a href="/docs/" class="on">Kernel</a>
+    <a href="/docs/zkolang/">zKølang</a>
+    <a href="/papers/">Papers</a>
+  </nav>
+  <button class="kb-find" type="button" aria-label="Search the documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Search the docs</span><kbd>⌘K</kbd></button>
+  <a class="kb-icon kb-gh" href="https://github.com/NON-OS/microkernel/tree/main/docs" target="_blank" rel="noopener" aria-label="The documentation on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+  <a class="kb-get" href="/download/">Get 0.9.3.5</a>
+</header>
+<div class="kb-shell">
+  <aside class="kb-nav" id="kb-nav" aria-label="Every page">
+    <div class="kb-nav-in">
+      <a class="kb-home" href="/docs/">Where to start</a>
+      <section class="kb-group"><h2>Start here</h2><ul><li><a href="/docs/kernel/readme-where-to-start/">Where to start</a></li><li><a href="/docs/kernel/readme-a-security-reviewer/">A security reviewer</a></li><li><a href="/docs/kernel/readme-what-nonos-is/">What NONOS is</a></li><li><a href="/docs/kernel/readme-using-nonos/">Using NONOS</a></li><li><a href="/docs/kernel/readme-kernel/">Kernel</a></li><li><a href="/docs/kernel/readme-drivers/">Drivers</a></li><li><a href="/docs/kernel/readme-userland/">Userland</a></li><li><a href="/docs/kernel/readme-architectures/">Architectures</a></li></ul></section>
+      <section class="kb-group"><h2>What NONOS is</h2><ul><li><a href="/docs/kernel/overview/">The NONOS overview</a></li><li><a href="/docs/kernel/overview/glossary/">Glossary</a></li><li><a href="/docs/kernel/overview/mission/">Mission</a></li><li><a href="/docs/kernel/overview/architecture/">Architecture</a></li><li><a href="/docs/kernel/overview/design-principles/">Design principles</a></li><li><a href="/docs/kernel/overview/threat-model/">Threat model</a></li><li><a href="/docs/kernel/overview/faq/">FAQ</a></li><li><a href="/docs/kernel/overview/proving-the-kernel/">Proving the NØNOS kernel core in Lean</a></li><li><a href="/docs/kernel/overview/decisions/">Design decisions</a></li><li><a href="/docs/kernel/overview/diagrams/">Diagrams</a></li></ul></section>
+      <section class="kb-group"><h2>Install</h2><ul><li><a href="/docs/kernel/install/">Installing NONOS</a></li><li><a href="/docs/kernel/install/requirements/">Requirements</a></li><li><a href="/docs/kernel/install/get-an-image/">Get an image</a></li><li><a href="/docs/kernel/install/usb-stick/">Write a USB stick</a></li><li><a href="/docs/kernel/install/boot-modes/">Boot modes</a></li><li><a href="/docs/kernel/install/first-boot/">First boot</a></li><li><a href="/docs/kernel/install/install-to-disk/">Install to disk</a></li><li><a href="/docs/kernel/install/troubleshooting/">Troubleshooting</a></li><li><a href="/docs/kernel/install/update/">Update</a></li><li><a href="/docs/kernel/install/recovery/">Recovery</a></li></ul></section>
+      <section class="kb-group"><h2>Using NONOS</h2><ul><li><a href="/docs/kernel/using/">Using NONOS</a></li><li><a href="/docs/kernel/using/privacy-network/">Privacy networks</a></li><li><a href="/docs/kernel/using/wifi-and-networking/">Wi-Fi and networking</a></li><li><a href="/docs/kernel/using/desktop/">The desktop</a></li><li><a href="/docs/kernel/using/files/">Files</a></li><li><a href="/docs/kernel/using/apps/">Everyday apps</a></li><li><a href="/docs/kernel/using/settings/">Settings</a></li><li><a href="/docs/kernel/using/browser/">The Browser</a></li><li><a href="/docs/kernel/using/terminal/">Terminal</a></li><li><a href="/docs/kernel/using/command-line-tools/">Command-line tools</a></li><li><a href="/docs/kernel/using/linux-programs/">Linux programs</a></li><li><a href="/docs/kernel/using/local-ai/">Local model</a></li><li><a href="/docs/kernel/using/wallet/">Wallet</a></li><li><a href="/docs/kernel/using/marketplace/">Marketplace</a></li><li><a href="/docs/kernel/using/audio/">Sound and media</a></li><li><a href="/docs/kernel/using/keyboard-layouts/">Keyboard layouts</a></li><li><a href="/docs/kernel/using/audit/">The exposure map</a></li><li><a href="/docs/kernel/using/linux-box/">Run a program in a box</a></li><li><a href="/docs/kernel/using/privacy-apps/">Privacy apps</a></li><li><a href="/docs/kernel/using/monero/">Monero wallet</a></li><li><a href="/docs/kernel/using/simplex/">SimpleX Chat</a></li><li><a href="/docs/kernel/using/darkfi/">DarkFi</a></li></ul></section>
+      <section class="kb-group"><h2>Hardware</h2><ul><li><a href="/docs/kernel/hardware/matrix/">Hardware support matrix</a></li><li><a href="/docs/kernel/hardware/report/">Reporting a machine</a></li><li><a href="/docs/kernel/hardware/coverage/">Hardware coverage map</a></li><li><a href="/docs/kernel/hardware/real-hardware-kit/">The real-hardware kit</a></li><li><a href="/docs/kernel/hardware/mainstream/">Mainstream hardware</a></li><li><a href="/docs/kernel/hardware/real-hardware-checklist/">The real-hardware checklist</a></li><li><a href="/docs/kernel/hardware/gpu/">GPUs: what NONOS drives today, and what comes next</a></li><li><a href="/docs/kernel/hardware/coverage-storage/">Coverage: Storage</a></li><li><a href="/docs/kernel/hardware/coverage-net/">Coverage: Wired Ethernet</a></li><li><a href="/docs/kernel/hardware/coverage-gpu/">Coverage: Graphics</a></li><li><a href="/docs/kernel/hardware/coverage-platform/">Coverage: Platform and IOMMU</a></li><li><a href="/docs/kernel/hardware/bring-up/">Bring-up plans</a></li><li><a href="/docs/kernel/hardware/booted/">Hardware support by class, and the gaps in order (2026-10-24)</a></li><li><a href="/docs/kernel/hardware/coverage-wifi/">Coverage: Wi-Fi</a></li><li><a href="/docs/kernel/hardware/coverage-usb/">Coverage: USB</a></li><li><a href="/docs/kernel/hardware/coverage-audio/">Coverage: Audio</a></li><li><a href="/docs/kernel/hardware/coverage-input/">Coverage: Input, EC and battery</a></li><li><a href="/docs/kernel/hardware/platform-ids/">Platform controller ids</a></li><li><a href="/docs/kernel/hardware/procedure-gop/">Procedure: the firmware framebuffer (GOP) on a real machine</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel</h2><ul><li><a href="/docs/kernel/kernel/">The kernel</a></li><li><a href="/docs/kernel/kernel/boot-handoff/">Boot handoff</a></li><li><a href="/docs/kernel/kernel/memory-and-paging/">Memory and paging</a></li><li><a href="/docs/kernel/kernel/scheduler-and-smp/">Scheduler and SMP</a></li><li><a href="/docs/kernel/kernel/syscalls/">System calls</a></li><li><a href="/docs/kernel/kernel/capabilities/">Capabilities</a></li><li><a href="/docs/kernel/kernel/ipc/">IPC</a></li><li><a href="/docs/kernel/kernel/processes-and-spawn/">Processes and capsule spawn</a></li><li><a href="/docs/kernel/kernel/iommu/">IOMMU</a></li><li><a href="/docs/kernel/kernel/hardware-broker/">The hardware broker</a></li><li><a href="/docs/kernel/kernel/frame-allocator/">Frame allocator</a></li><li><a href="/docs/kernel/kernel/futex/">Futex</a></li><li><a href="/docs/kernel/kernel/timers/">Timers and clocks</a></li><li><a href="/docs/kernel/kernel/logging/">Kernel logging</a></li><li><a href="/docs/kernel/kernel/panic-and-boot-stop/">Panic and boot stop</a></li><li><a href="/docs/kernel/kernel/pci-and-acpi/">PCI and ACPI</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel internals</h2><ul><li><a href="/docs/kernel/internals/">Kernel internals: the source map</a></li><li><a href="/docs/kernel/internals/crypto/">crypto</a></li><li><a href="/docs/kernel/internals/security/">security</a></li><li><a href="/docs/kernel/internals/capabilities/">capabilities</a></li><li><a href="/docs/kernel/internals/fs/">fs</a></li><li><a href="/docs/kernel/internals/ipc/">ipc</a></li><li><a href="/docs/kernel/internals/arch/">arch</a></li><li><a href="/docs/kernel/internals/hardware/">hardware, bus and drivers</a></li><li><a href="/docs/kernel/internals/memory/">memory</a></li><li><a href="/docs/kernel/internals/boot/">boot and entry</a></li><li><a href="/docs/kernel/internals/kernel-core/">kernel_core</a></li><li><a href="/docs/kernel/internals/process/">process, sched, smp and context</a></li><li><a href="/docs/kernel/internals/interrupts/">interrupts</a></li><li><a href="/docs/kernel/internals/syscall/">syscall and usercopy</a></li><li><a href="/docs/kernel/internals/elf/">elf</a></li><li><a href="/docs/kernel/internals/services/">services</a></li><li><a href="/docs/kernel/internals/userspace/">userspace</a></li><li><a href="/docs/kernel/internals/support/">sys, time and log</a></li></ul></section>
+      <section class="kb-group"><h2>Security</h2><ul><li><a href="/docs/kernel/security/">Security</a></li><li><a href="/docs/kernel/security/protections-and-limits/">Protections and limits</a></li><li><a href="/docs/kernel/security/boot-chain-and-signatures/">Boot chain and signatures</a></li><li><a href="/docs/kernel/security/stark-attestation/">STARK attestation</a></li><li><a href="/docs/kernel/security/rollback-protection/">Rollback protection</a></li><li><a href="/docs/kernel/security/measured-boot-and-tpm/">Measured boot and the TPM</a></li><li><a href="/docs/kernel/security/capsule-isolation/">Capsule isolation</a></li><li><a href="/docs/kernel/security/device-secrets-and-keys/">Device secrets and keys</a></li><li><a href="/docs/kernel/security/randomness-and-cryptography/">Randomness and cryptography</a></li><li><a href="/docs/kernel/security/tls-and-certificates/">TLS and certificate trust</a></li><li><a href="/docs/kernel/security/anonymity-transports/">How the Nym and Anyone transports are built</a></li><li><a href="/docs/kernel/security/checking-the-claims/">Checking the security claims yourself</a></li><li><a href="/docs/kernel/security/reporting-a-vulnerability/">Reporting a vulnerability</a></li><li><a href="/docs/kernel/security/privacy-guarantees/">Privacy guarantees</a></li><li><a href="/docs/kernel/security/checking-the-claims-attestation-proofs/">Attestation proofs verify, and altered ones are refused</a></li><li><a href="/docs/kernel/security/privacy/">Privacy: every way off the machine</a></li><li><a href="/docs/kernel/security/service-names/">Service names</a></li><li><a href="/docs/kernel/security/audits/drivers/">Driver audit, 2026-10-11</a></li></ul></section>
+      <section class="kb-group"><h2>nsh: the attested shell</h2><ul><li><a href="/docs/kernel/nsh/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire/">nsh/1 wire format</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire-session/">nsh/1 session frames</a></li><li><a href="/docs/kernel/nsh/nsh-v1-attest/">nsh/1 host attestation</a></li><li><a href="/docs/kernel/nsh/nonosatt-v5/">NONOSATT version 5</a></li><li><a href="/docs/kernel/nsh/nsh-v1-roles/">nsh/1 roles and grants</a></li><li><a href="/docs/kernel/nsh/nsh-v1-record/">nsh/1 session record</a></li><li><a href="/docs/kernel/nsh/nsh-v1-refusals/">nsh/1 refusals</a></li><li><a href="/docs/kernel/nsh/nsh-server-runbook/">nsh in the server profile: the runbook</a></li><li><a href="/docs/kernel/nsh/nsh-front-devkit/">nsh.front / nsh.attest: the in-guest nsh/1 host</a></li><li><a href="/docs/kernel/nsh/nsh-vps-runbook/">nsh on a NØNOS guest: the runbook</a></li></ul></section>
+      <section class="kb-group"><h2>Drivers</h2><ul><li><a href="/docs/kernel/drivers/">Drivers</a></li><li><a href="/docs/kernel/drivers/storage/">Storage drivers</a></li><li><a href="/docs/kernel/drivers/broker-api/">Broker API</a></li><li><a href="/docs/kernel/drivers/writing-a-driver/">Writing a driver</a></li><li><a href="/docs/kernel/drivers/platform/">Platform</a></li><li><a href="/docs/kernel/drivers/display/">Display</a></li><li><a href="/docs/kernel/drivers/audio/">Audio: Intel HD Audio</a></li><li><a href="/docs/kernel/drivers/input/">Input drivers</a></li><li><a href="/docs/kernel/drivers/usb/">USB and the xHCI host controller</a></li><li><a href="/docs/kernel/drivers/wifi/">Wi-Fi drivers</a></li><li><a href="/docs/kernel/drivers/ethernet/">Ethernet drivers</a></li></ul></section>
+      <section class="kb-group"><h2>Userland</h2><ul><li><a href="/docs/kernel/userland/">Userland</a></li><li><a href="/docs/kernel/userland/manifests-and-capabilities/">Manifests and capabilities</a></li><li><a href="/docs/kernel/userland/libc/">libc and the Rust runtimes</a></li><li><a href="/docs/kernel/userland/writing-an-app/">Writing an app</a></li><li><a href="/docs/kernel/userland/shipping-an-app/">Shipping an app</a></li><li><a href="/docs/kernel/userland/signing-and-publisher-keys/">Signing and publisher keys</a></li><li><a href="/docs/kernel/userland/ipc-services/">IPC services</a></li><li><a href="/docs/kernel/userland/prove-job/">The prover job</a></li><li><a href="/docs/kernel/userland/linux-personality/">The Linux personality</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue/">The marketplace catalogue</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue-authentication/">Catalogue authentication</a></li></ul></section>
+      <section class="kb-group"><h2>ABI</h2><ul><li><a href="/docs/kernel/abi/">The ABI</a></li><li><a href="/docs/kernel/abi/capabilities/">Capabilities ABI</a></li><li><a href="/docs/kernel/abi/broker/">Broker</a></li><li><a href="/docs/kernel/abi/syscalls/">Syscalls</a><ul style="padding-left:12px"><li><a href="/docs/kernel/abi/syscalls-numbers/">Numbers</a></li><li><a href="/docs/kernel/abi/syscalls-the-capability-check/">The capability check</a></li><li><a href="/docs/kernel/abi/syscalls-ipc-and-services/">IPC and services</a></li><li><a href="/docs/kernel/abi/syscalls-storage-and-the/">Storage and the data volume</a></li><li><a href="/docs/kernel/abi/syscalls-device-broker/">Device broker</a></li><li><a href="/docs/kernel/abi/syscalls-foreign-processes/" aria-current="page">Foreign processes</a></li><li><a href="/docs/kernel/abi/syscalls-graphics-and-input/">Graphics and input structures</a></li></ul></li><li><a href="/docs/kernel/abi/errors/">Errors</a></li><li><a href="/docs/kernel/abi/ipc/">IPC</a></li><li><a href="/docs/kernel/abi/driver_broker_abi/">Driver Broker ABI</a></li></ul></section>
+      <section class="kb-group"><h2>AgentProof</h2><ul><li><a href="/docs/kernel/agentproof/policy-format/">AgentProof box policies: the nonos-box 1 file</a></li><li><a href="/docs/kernel/agentproof/receipt/">AgentProof receipt v0: the format and the offline verifier</a></li><li><a href="/docs/kernel/agentproof/quickstart/">AgentProof quickstart: run an agent in a box and read what it tried</a></li><li><a href="/docs/kernel/agentproof/gauntlet/">The AgentProof Gauntlet: run an agent in a box on every change</a></li><li><a href="/docs/kernel/agentproof/receipt-verify/">The AgentProof receipt verifier</a></li></ul></section>
+      <section class="kb-group"><h2>Marketplace</h2><ul><li><a href="/docs/kernel/market/app-images/">App images: building and re-pinning one</a></li><li><a href="/docs/kernel/market/catalogue-boot-plan/">05: the boot plan for the 17 catalogue apps (0.9.3)</a></li></ul></section>
+      <section class="kb-group"><h2>Build</h2><ul><li><a href="/docs/kernel/build/">Build NONOS</a></li><li><a href="/docs/kernel/build/profiles/">Profiles</a></li><li><a href="/docs/kernel/build/reproducible-builds/">Reproducible builds</a></li><li><a href="/docs/kernel/build/sbom/">SBOM</a></li><li><a href="/docs/kernel/build/toolchain/">Toolchain</a></li><li><a href="/docs/kernel/build/host-tools/">Host tools</a></li><li><a href="/docs/kernel/build/ci/">CI</a></li><li><a href="/docs/kernel/build/nix-flake/">The Nix flake</a></li><li><a href="/docs/kernel/build/make-targets/">Make targets</a></li><li><a href="/docs/kernel/build/seal/">The seal</a></li><li><a href="/docs/kernel/build/reproduce-the-proofs/">Reproduce the proofs</a></li><li><a href="/docs/kernel/build/dev-mirror/">The development mirror</a></li><li><a href="/docs/kernel/build/feature-inventory/">Features: what the default image carries, and what it does not</a></li></ul></section>
+      <section class="kb-group"><h2>Release notes</h2><ul><li><a href="/docs/kernel/release/0.9.3/">NONOS 0.9.3 release notes</a></li><li><a href="/docs/kernel/release/0.9.2/">NONOS 0.9.2 release notes</a></li><li><a href="/docs/kernel/release/0.9.3.5/">NØNOS 0.9.3.5 (development state, BETA)</a></li><li><a href="/docs/kernel/release/nonos-harden/">nonos-harden: one GO or NO-GO before an image touches a machine</a></li></ul></section>
+      <section class="kb-group"><h2>Contributing</h2><ul><li><a href="/docs/kernel/contributing/">Contributing to NONOS</a></li><li><a href="/docs/kernel/contributing/tests-and-proofs/">Tests and proofs</a></li><li><a href="/docs/kernel/contributing/code-style/">Code style</a></li><li><a href="/docs/kernel/contributing/commits/">Commits</a></li><li><a href="/docs/kernel/contributing/review/">Review</a></li><li><a href="/docs/kernel/contributing/code-style-ui-copy/">Code style: UI copy</a></li></ul></section>
+      <section class="kb-group"><h2>Architectures</h2><ul><li><a href="/docs/kernel/architectures/">Architectures</a></li><li><a href="/docs/kernel/architectures/x86_64/">x86_64</a></li><li><a href="/docs/kernel/architectures/aarch64/">aarch64</a></li><li><a href="/docs/kernel/architectures/riscv64/">riscv64</a></li><li><a href="/docs/kernel/architectures/platform-state/">Platform state: CPU architectures, many cores, GPU</a></li></ul></section>
+    </div>
+  </aside>
+  <div class="kb-scrim" aria-hidden="true"></div>
+  <main class="kb-main" id="kb-content">
+  <article class="kb-article" id="top">
+    <nav class="kb-crumbs" aria-label="Where this page is"><a href="/docs/">Documentation</a><i>/</i><span>ABI</span></nav>
+    <h1 class="kb-title">Syscalls: Foreign processes</h1>
+    <p class="kb-lede">A supervising capsule that holds ForeignExec, such as the Linux personality, uses these to host programs the kernel has not verified.</p>
+    <div class="kb-meta">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>4 min read</span>
+      <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/abi/syscalls-foreign-processes.md" target="_blank" rel="noopener" title="The page as committed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M2 12h6.5M15.5 12H22"/></svg>637b04b</a>
+      <a href="https://github.com/NON-OS/microkernel/edit/main/docs/abi/syscalls-foreign-processes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a>
+    </div>
+    <details class="kb-toc-m"><summary>On this page</summary><ol><li class="l3"><a href="#foreign-processes">Foreign processes</a></li><li class="l3"><a href="#crypto">Crypto</a></li></ol></details>
+    <div class="kb-prose">
+<p>Part of <a href="/docs/kernel/abi/syscalls/">Syscalls</a>.</p>
+<h3 id="foreign-processes" class="kb-h">Foreign processes<a class="kb-anchor" href="#foreign-processes" aria-label="Link to this section">#</a></h3>
+<p>A supervising capsule that holds <code>ForeignExec</code>, such as the <a href="/docs/kernel/overview/glossary/#linux-personality">Linux personality</a>, uses these to host programs the kernel has not verified. They exist on x86_64 only. On aarch64 and riscv64 the <code>foreign</code> module is built from <code>foreign_absent.rs</code> instead (<code>src/process/mod.rs:26-30</code>), and every call in it returns <code>ERRNO_NOSYS</code>, -38 (<code>src/process/foreign_absent.rs:26-33</code>).</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Number</th>
+<th>Name</th>
+<th>Capability</th>
+<th>Gate</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MFSP</code></td>
+<td><code>0x5053464D</code></td>
+<td><code>MkForeignSpawn</code></td>
+<td>ForeignExec</td>
+<td><code>can_foreign_exec</code> <code>src/syscall/contract/cap_table/mk_device.rs:80</code></td>
+<td>Create a process with no capabilities, supervised by the caller.</td>
+</tr>
+<tr>
+<td><code>MFST</code></td>
+<td><code>0x5453464D</code></td>
+<td><code>MkForeignStart</code></td>
+<td>ForeignExec</td>
+<td><code>can_foreign_exec</code> <code>src/syscall/contract/cap_table/mk_device.rs:80</code></td>
+<td>Give such a process an entry point and make it runnable.</td>
+</tr>
+<tr>
+<td><code>MFWT</code></td>
+<td><code>0x5457464D</code></td>
+<td><code>MkForeignWait</code></td>
+<td>ForeignExec</td>
+<td><code>can_foreign_exec</code> <code>src/syscall/contract/cap_table/mk_device.rs:80</code></td>
+<td>Wait for a guest to make a refused syscall; take its registers. Returns the frame's size; 0, with nothing written, once a message comes to the caller's own inbox (<code>proc.&lt;pid&gt;</code>), told once a count so one left unread does not wake it again (<code>src/process/foreign/wait/wake_rule.rs</code>); ETIMEDOUT after the timeout.</td>
+</tr>
+<tr>
+<td><code>MFRP</code></td>
+<td><code>0x5052464D</code></td>
+<td><code>MkForeignReply</code></td>
+<td>ForeignExec</td>
+<td><code>can_foreign_exec</code> <code>src/syscall/contract/cap_table/mk_device.rs:80</code></td>
+<td>Answer one parked guest with the value its <code>rax</code> receives.</td>
+</tr>
+<tr>
+<td><code>MFCX</code></td>
+<td><code>0x5843464D</code></td>
+<td><code>MkForeignContext</code></td>
+<td>ForeignExec</td>
+<td><code>can_foreign_exec</code> <code>src/syscall/contract/cap_table/mk_device.rs:80</code></td>
+<td>Copy a parked guest's registers out, in <code>struct sigcontext</code> order.</td>
+</tr>
+<tr>
+<td><code>MFSG</code></td>
+<td><code>0x4753464D</code></td>
+<td><code>MkForeignSignal</code></td>
+<td>ForeignExec</td>
+<td><code>can_foreign_exec</code> <code>src/syscall/contract/cap_table/mk_device.rs:80</code></td>
+<td>Answer a parked guest with a context: a signal handler, or its return.</td>
+</tr>
+<tr>
+<td><code>MFIN</code></td>
+<td><code>0x4E49464D</code></td>
+<td><code>MkForeignInterrupt</code></td>
+<td>ForeignExec</td>
+<td><code>can_foreign_exec</code> <code>src/syscall/contract/cap_table/mk_device.rs:80</code></td>
+<td>Stop a running guest thread at its next timer tick and hand it over parked.</td>
+</tr>
+<tr>
+<td><code>MPMP</code></td>
+<td><code>0x504D504D</code></td>
+<td><code>MkPeerMap</code></td>
+<td>ForeignExec</td>
+<td><code>can_foreign_exec</code> <code>src/syscall/contract/cap_table/mk_device.rs:80</code></td>
+<td>Back a span of a guest's address space with fresh frames.</td>
+</tr>
+<tr>
+<td><code>MPCP</code></td>
+<td><code>0x5043504D</code></td>
+<td><code>MkPeerCopy</code></td>
+<td>ForeignExec</td>
+<td><code>can_foreign_exec</code> <code>src/syscall/contract/cap_table/mk_device.rs:80</code></td>
+<td>Copy bytes between the caller and a guest it supervises.</td>
+</tr>
+<tr>
+<td><code>MPPT</code></td>
+<td><code>0x5450504D</code></td>
+<td><code>MkPeerProtect</code></td>
+<td>ForeignExec</td>
+<td><code>can_foreign_exec</code> <code>src/syscall/contract/cap_table/mk_device.rs:80</code></td>
+<td>Set the protection of pages a guest already has.</td>
+</tr>
+<tr>
+<td><code>MPRR</code></td>
+<td><code>0x5252504D</code></td>
+<td><code>MkPeerReadRows</code></td>
+<td>ForeignExec</td>
+<td><code>can_foreign_exec</code> <code>src/syscall/contract/cap_table/mk_device.rs:80</code></td>
+<td>Read rows of a guest's bytes at a stride in one call, each to the same offset in the caller's buffer; the bytes between rows are not touched. At most 4096 rows and 1 MiB a call.</td>
+</tr>
+<tr>
+<td><code>MPPN</code></td>
+<td><code>0x4E50504D</code></td>
+<td><code>MkPeerPin</code></td>
+<td>ForeignExec and GraphicsSurfaceCreate</td>
+<td><code>can_foreign_exec</code> and <code>can_surface_create</code> <code>src/syscall/contract/cap_table/mk_device.rs:86</code></td>
+<td>Pin a guest's pages, a whole run from a page boundary, as a surface the guest's group owns, shared read-only with the compositor and, optionally, a display driver to scan it out; returns its handle. Refused (EPERM) for a reader that serves no <code>compositor</code> endpoint or a scanout reader that serves no display driver's, a page the guest may run, or a frame another surface or a device holds; EINVAL for a page the guest has no mapping of; ENOMEM when the caller's guests hold 16 surfaces already.</td>
+</tr>
+<tr>
+<td><code>MPUP</code></td>
+<td><code>0x5055504D</code></td>
+<td><code>MkPeerUnpin</code></td>
+<td>ForeignExec and GraphicsSurfaceCreate</td>
+<td><code>can_foreign_exec</code> and <code>can_surface_create</code> <code>src/syscall/contract/cap_table/mk_device.rs:86</code></td>
+<td>Give up a pinned surface: no process attaches it again; a view already mapped keeps its frames until that reader lets go. <code>MkPeerUnmap</code> and <code>MkPeerProtect</code> over a pinned span unpin it first.</td>
+</tr>
+<tr>
+<td><code>MFTH</code></td>
+<td><code>0x4854464D</code></td>
+<td><code>MkForeignThread</code></td>
+<td>ForeignExec</td>
+<td><code>can_foreign_exec</code> <code>src/syscall/contract/cap_table/mk_device.rs:80</code></td>
+<td>Start a thread inside a guest, sharing its address space.</td>
+</tr>
+<tr>
+<td><code>MPTL</code></td>
+<td><code>0x4C54504D</code></td>
+<td><code>MkPeerTls</code></td>
+<td>ForeignExec</td>
+<td><code>can_foreign_exec</code> <code>src/syscall/contract/cap_table/mk_device.rs:80</code></td>
+<td>Set the thread pointer a guest thread wakes with.</td>
+</tr>
+<tr>
+<td><code>MFFK</code></td>
+<td><code>0x4B46464D</code></td>
+<td><code>MkForeignFork</code></td>
+<td>ForeignExec</td>
+<td><code>can_foreign_exec</code> <code>src/syscall/contract/cap_table/mk_device.rs:80</code></td>
+<td>Make a second process holding a guest's register state.</td>
+</tr>
+<tr>
+<td><code>MPUN</code></td>
+<td><code>0x4E55504D</code></td>
+<td><code>MkPeerUnmap</code></td>
+<td>ForeignExec</td>
+<td><code>can_foreign_exec</code> <code>src/syscall/contract/cap_table/mk_device.rs:80</code></td>
+<td>Take pages back from a guest.</td>
+</tr>
+<tr>
+<td><code>MFEX</code></td>
+<td><code>0x5845464D</code></td>
+<td><code>MkForeignExec</code></td>
+<td>ForeignExec</td>
+<td><code>can_foreign_exec</code> <code>src/syscall/contract/cap_table/mk_device.rs:80</code></td>
+<td>Replace the program a parked guest is running.</td>
+</tr>
+<tr>
+<td><code>MLRN</code></td>
+<td><code>0x4E524C4D</code></td>
+<td><code>MkLinuxRunNet</code></td>
+<td>ForeignExec</td>
+<td><code>can_foreign_exec</code> <code>src/syscall/contract/cap_table/mk_device.rs:82</code></td>
+<td>Ask init to start this Linux run again with Network; only the run role, for its own pid.</td>
+</tr>
+<tr>
+<td><code>MSRV</code></td>
+<td><code>0x5652534D</code></td>
+<td><code>MkServeOne</code></td>
+<td>ForeignExec</td>
+<td><code>can_foreign_exec</code> <code>src/syscall/contract/cap_table/mk_device.rs:82</code></td>
+<td>Serve this Linux run's guest listener to one capsule: <code>linux.serve.&lt;capsule&gt;</code>, held to that capsule; only the run role, for a capsule and listing key <code>SERVES</code> pairs (<code>src/services/registry/serves.rs</code>). Returns the port.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="crypto" class="kb-h">Crypto<a class="kb-anchor" href="#crypto" aria-label="Link to this section">#</a></h3>
+<p><code>handle_crypto_random</code> serves <code>CRND</code> in the kernel, at most 4096 bytes a call, from the generator the entropy capsule seeds, and falls back to the hardware generator (<code>src/syscall/dispatch/crypto/random.rs:33-47</code>). <code>CKEC</code> and <code>CMKY</code> also run in the kernel. The hash, AEAD, X25519, HMAC and HKDF calls go to the crypto capsule, and <code>map_capsule_error</code> turns its failures into errnos (<code>src/syscall/dispatch/crypto/error.rs:26-43</code>). <a href="/docs/kernel/security/randomness-and-cryptography/#the-crypto-system-calls">Randomness and cryptography</a> follows each call to the code that serves it.</p>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Number</th>
+<th>Name</th>
+<th>Capability</th>
+<th>Gate</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CRND</code></td>
+<td><code>0x444E5243</code></td>
+<td><code>CryptoRandom</code></td>
+<td>none</td>
+<td><code>true</code> <code>src/syscall/contract/cap_table/crypto.rs:25</code></td>
+<td>Up to 4096 random bytes. Every process's, as getrandom is on every OS (a project decision, 2026-11-02).</td>
+</tr>
+<tr>
+<td><code>CHSH</code></td>
+<td><code>0x48534843</code></td>
+<td><code>CryptoHash</code></td>
+<td>Crypto</td>
+<td><code>can_crypto</code> <code>src/syscall/contract/cap_table/crypto.rs:36</code></td>
+<td>Hash a buffer of up to 1 MiB with BLAKE3, SHA-256, SHA-512 or SHA3-256.</td>
+</tr>
+<tr>
+<td><code>CENC</code></td>
+<td><code>0x434E4543</code></td>
+<td><code>CryptoEncrypt</code></td>
+<td>Crypto</td>
+<td><code>can_crypto</code> <code>src/syscall/contract/cap_table/crypto.rs:36</code></td>
+<td>Encrypt with ChaCha20-Poly1305 or AES-256-GCM.</td>
+</tr>
+<tr>
+<td><code>CDEC</code></td>
+<td><code>0x43454443</code></td>
+<td><code>CryptoDecrypt</code></td>
+<td>Crypto</td>
+<td><code>can_crypto</code> <code>src/syscall/contract/cap_table/crypto.rs:36</code></td>
+<td>Decrypt with ChaCha20-Poly1305 or AES-256-GCM.</td>
+</tr>
+<tr>
+<td><code>CEAD</code></td>
+<td><code>0x44414543</code></td>
+<td><code>CryptoEncryptAad</code></td>
+<td>Crypto</td>
+<td><code>can_crypto</code> <code>src/syscall/contract/cap_table/crypto.rs:36</code></td>
+<td>AEAD encrypt with additional data, from a frame.</td>
+</tr>
+<tr>
+<td><code>CDAD</code></td>
+<td><code>0x44414443</code></td>
+<td><code>CryptoDecryptAad</code></td>
+<td>Crypto</td>
+<td><code>can_crypto</code> <code>src/syscall/contract/cap_table/crypto.rs:36</code></td>
+<td>AEAD decrypt with additional data, from a frame.</td>
+</tr>
+<tr>
+<td><code>CXPK</code></td>
+<td><code>0x4B505843</code></td>
+<td><code>CryptoX25519Public</code></td>
+<td>Crypto</td>
+<td><code>can_crypto</code> <code>src/syscall/contract/cap_table/crypto.rs:36</code></td>
+<td>The X25519 public key for a private key.</td>
+</tr>
+<tr>
+<td><code>CXSH</code></td>
+<td><code>0x48535843</code></td>
+<td><code>CryptoX25519Shared</code></td>
+<td>Crypto</td>
+<td><code>can_crypto</code> <code>src/syscall/contract/cap_table/crypto.rs:36</code></td>
+<td>An X25519 shared secret.</td>
+</tr>
+<tr>
+<td><code>CHMC</code></td>
+<td><code>0x434D4843</code></td>
+<td><code>CryptoHmacSha256</code></td>
+<td>Crypto</td>
+<td><code>can_crypto</code> <code>src/syscall/contract/cap_table/crypto.rs:36</code></td>
+<td>HMAC-SHA256.</td>
+</tr>
+<tr>
+<td><code>CHKF</code></td>
+<td><code>0x464B4843</code></td>
+<td><code>CryptoHkdfSha256</code></td>
+<td>Crypto</td>
+<td><code>can_crypto</code> <code>src/syscall/contract/cap_table/crypto.rs:36</code></td>
+<td>HKDF-SHA256.</td>
+</tr>
+<tr>
+<td><code>CKEC</code></td>
+<td><code>0x43454B43</code></td>
+<td><code>CryptoKeccak256</code></td>
+<td>Crypto</td>
+<td><code>can_crypto</code> <code>src/syscall/contract/cap_table/crypto.rs:36</code></td>
+<td>Keccak-256.</td>
+</tr>
+<tr>
+<td><code>CMKY</code></td>
+<td><code>0x594B4D43</code></td>
+<td><code>CryptoMachineKey</code></td>
+<td>Crypto</td>
+<td><code>can_crypto</code> <code>src/syscall/contract/cap_table/crypto.rs:36</code></td>
+<td>A 32-byte key bound to this TPM and boot state, named by a label.</td>
+</tr>
+</tbody>
+</table></div>
+    </div>
+    <nav class="kb-pager" aria-label="Previous and next page"><a class="kb-pg prev" href="/docs/kernel/abi/syscalls-device-broker/" rel="prev"><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Previous</small><b>Syscalls: Device broker</b></a><a class="kb-pg next" href="/docs/kernel/abi/syscalls-graphics-and-input/" rel="next"><small>Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small><b>Syscalls: Graphics and input structures</b></a></nav>
+    <footer class="kb-foot">
+      <p>Documentation for NØNOS 0.9.3.5. Rendered from <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/abi/syscalls-foreign-processes.md" target="_blank" rel="noopener">docs/abi/syscalls-foreign-processes.md</a> in NON-OS/microkernel at commit
+      <code>637b04b</code>, 2026-11-08. Where a page and the code disagree, the code is what runs.</p>
+    </footer>
+  </article>
+  <aside class="kb-toc" aria-label="On this page"><div class="kb-toc-in"><p>On this page</p><ol><li class="l3"><a href="#foreign-processes">Foreign processes</a></li><li class="l3"><a href="#crypto">Crypto</a></li></ol><div class="kb-toc-acts"><a href="https://github.com/NON-OS/microkernel/edit/main/docs/abi/syscalls-foreign-processes.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a><a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Back to top</a></div></div></aside>
+</main>
+</div>
+<div class="kb-search" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="kb-search-box">
+    <label class="kb-search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" placeholder="Search every page" autocomplete="off" spellcheck="false" aria-label="Search every page"><kbd>esc</kbd></label>
+    <div class="kb-results" role="listbox"></div>
+    <p class="kb-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></p>
+  </div>
+</div>
+<div class="kb-lightbox" hidden><button class="kb-icon kb-lb-close" type="button" aria-label="Close">×</button><div class="kb-lb-in"></div></div>
+</body>
+</html>

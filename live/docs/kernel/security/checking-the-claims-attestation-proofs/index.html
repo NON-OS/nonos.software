@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en" data-v="202610102033">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Attestation proofs verify, and altered ones are refused · NØNOS documentation</title>
+<meta name="description" content="Nonos-proof-verify repeats, off the machine, the decision the gates make at boot and at spawn.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/img/favicon.svg?v=202610102033" type="image/svg+xml">
+<link rel="canonical" href="https://nonos.software/docs/kernel/security/checking-the-claims-attestation-proofs/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NØNOS">
+<meta property="og:title" content="Attestation proofs verify, and altered ones are refused">
+<meta property="og:description" content="Nonos-proof-verify repeats, off the machine, the decision the gates make at boot and at spawn.">
+<meta property="og:url" content="https://nonos.software/docs/kernel/security/checking-the-claims-attestation-proofs/">
+<meta property="og:image" content="https://nonos.software/assets/art/nonos-racks-og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/GeistVariable.woff2?v=202610102033" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/kdocs.css?v=202610102033">
+<script type="module" src="/js/app/kdocs.js?v=202610102033"></script>
+</head>
+<body class="kb">
+<a class="kb-skip" href="#kb-content">Skip to the page</a>
+<div class="kb-progress" aria-hidden="true"><i></i></div>
+<header class="kb-top">
+  <button class="kb-icon kb-menu" type="button" aria-label="Open the contents" aria-controls="kb-nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="kb-brand" href="/" aria-label="NØNOS home"><svg class="kb-mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></a>
+  <span class="kb-slash" aria-hidden="true">/</span>
+  <a class="kb-set" href="/docs/">Documentation</a>
+  <nav class="kb-sets" aria-label="Documentation sets">
+    <a href="/docs/" class="on">Kernel</a>
+    <a href="/docs/zkolang/">zKølang</a>
+    <a href="/papers/">Papers</a>
+  </nav>
+  <button class="kb-find" type="button" aria-label="Search the documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>Search the docs</span><kbd>⌘K</kbd></button>
+  <a class="kb-icon kb-gh" href="https://github.com/NON-OS/microkernel/tree/main/docs" target="_blank" rel="noopener" aria-label="The documentation on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+  <a class="kb-get" href="/download/">Get 0.9.3.5</a>
+</header>
+<div class="kb-shell">
+  <aside class="kb-nav" id="kb-nav" aria-label="Every page">
+    <div class="kb-nav-in">
+      <a class="kb-home" href="/docs/">Where to start</a>
+      <section class="kb-group"><h2>Start here</h2><ul><li><a href="/docs/kernel/readme-where-to-start/">Where to start</a></li><li><a href="/docs/kernel/readme-a-security-reviewer/">A security reviewer</a></li><li><a href="/docs/kernel/readme-what-nonos-is/">What NONOS is</a></li><li><a href="/docs/kernel/readme-using-nonos/">Using NONOS</a></li><li><a href="/docs/kernel/readme-kernel/">Kernel</a></li><li><a href="/docs/kernel/readme-drivers/">Drivers</a></li><li><a href="/docs/kernel/readme-userland/">Userland</a></li><li><a href="/docs/kernel/readme-architectures/">Architectures</a></li></ul></section>
+      <section class="kb-group"><h2>What NONOS is</h2><ul><li><a href="/docs/kernel/overview/">The NONOS overview</a></li><li><a href="/docs/kernel/overview/glossary/">Glossary</a></li><li><a href="/docs/kernel/overview/mission/">Mission</a></li><li><a href="/docs/kernel/overview/architecture/">Architecture</a></li><li><a href="/docs/kernel/overview/design-principles/">Design principles</a></li><li><a href="/docs/kernel/overview/threat-model/">Threat model</a></li><li><a href="/docs/kernel/overview/faq/">FAQ</a></li><li><a href="/docs/kernel/overview/proving-the-kernel/">Proving the NØNOS kernel core in Lean</a></li><li><a href="/docs/kernel/overview/decisions/">Design decisions</a></li><li><a href="/docs/kernel/overview/diagrams/">Diagrams</a></li></ul></section>
+      <section class="kb-group"><h2>Install</h2><ul><li><a href="/docs/kernel/install/">Installing NONOS</a></li><li><a href="/docs/kernel/install/requirements/">Requirements</a></li><li><a href="/docs/kernel/install/get-an-image/">Get an image</a></li><li><a href="/docs/kernel/install/usb-stick/">Write a USB stick</a></li><li><a href="/docs/kernel/install/boot-modes/">Boot modes</a></li><li><a href="/docs/kernel/install/first-boot/">First boot</a></li><li><a href="/docs/kernel/install/install-to-disk/">Install to disk</a></li><li><a href="/docs/kernel/install/troubleshooting/">Troubleshooting</a></li><li><a href="/docs/kernel/install/update/">Update</a></li><li><a href="/docs/kernel/install/recovery/">Recovery</a></li></ul></section>
+      <section class="kb-group"><h2>Using NONOS</h2><ul><li><a href="/docs/kernel/using/">Using NONOS</a></li><li><a href="/docs/kernel/using/privacy-network/">Privacy networks</a></li><li><a href="/docs/kernel/using/wifi-and-networking/">Wi-Fi and networking</a></li><li><a href="/docs/kernel/using/desktop/">The desktop</a></li><li><a href="/docs/kernel/using/files/">Files</a></li><li><a href="/docs/kernel/using/apps/">Everyday apps</a></li><li><a href="/docs/kernel/using/settings/">Settings</a></li><li><a href="/docs/kernel/using/browser/">The Browser</a></li><li><a href="/docs/kernel/using/terminal/">Terminal</a></li><li><a href="/docs/kernel/using/command-line-tools/">Command-line tools</a></li><li><a href="/docs/kernel/using/linux-programs/">Linux programs</a></li><li><a href="/docs/kernel/using/local-ai/">Local model</a></li><li><a href="/docs/kernel/using/wallet/">Wallet</a></li><li><a href="/docs/kernel/using/marketplace/">Marketplace</a></li><li><a href="/docs/kernel/using/audio/">Sound and media</a></li><li><a href="/docs/kernel/using/keyboard-layouts/">Keyboard layouts</a></li><li><a href="/docs/kernel/using/audit/">The exposure map</a></li><li><a href="/docs/kernel/using/linux-box/">Run a program in a box</a></li><li><a href="/docs/kernel/using/privacy-apps/">Privacy apps</a></li><li><a href="/docs/kernel/using/monero/">Monero wallet</a></li><li><a href="/docs/kernel/using/simplex/">SimpleX Chat</a></li><li><a href="/docs/kernel/using/darkfi/">DarkFi</a></li></ul></section>
+      <section class="kb-group"><h2>Hardware</h2><ul><li><a href="/docs/kernel/hardware/matrix/">Hardware support matrix</a></li><li><a href="/docs/kernel/hardware/report/">Reporting a machine</a></li><li><a href="/docs/kernel/hardware/coverage/">Hardware coverage map</a></li><li><a href="/docs/kernel/hardware/real-hardware-kit/">The real-hardware kit</a></li><li><a href="/docs/kernel/hardware/mainstream/">Mainstream hardware</a></li><li><a href="/docs/kernel/hardware/real-hardware-checklist/">The real-hardware checklist</a></li><li><a href="/docs/kernel/hardware/gpu/">GPUs: what NONOS drives today, and what comes next</a></li><li><a href="/docs/kernel/hardware/coverage-storage/">Coverage: Storage</a></li><li><a href="/docs/kernel/hardware/coverage-net/">Coverage: Wired Ethernet</a></li><li><a href="/docs/kernel/hardware/coverage-gpu/">Coverage: Graphics</a></li><li><a href="/docs/kernel/hardware/coverage-platform/">Coverage: Platform and IOMMU</a></li><li><a href="/docs/kernel/hardware/bring-up/">Bring-up plans</a></li><li><a href="/docs/kernel/hardware/booted/">Hardware support by class, and the gaps in order (2026-10-24)</a></li><li><a href="/docs/kernel/hardware/coverage-wifi/">Coverage: Wi-Fi</a></li><li><a href="/docs/kernel/hardware/coverage-usb/">Coverage: USB</a></li><li><a href="/docs/kernel/hardware/coverage-audio/">Coverage: Audio</a></li><li><a href="/docs/kernel/hardware/coverage-input/">Coverage: Input, EC and battery</a></li><li><a href="/docs/kernel/hardware/platform-ids/">Platform controller ids</a></li><li><a href="/docs/kernel/hardware/procedure-gop/">Procedure: the firmware framebuffer (GOP) on a real machine</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel</h2><ul><li><a href="/docs/kernel/kernel/">The kernel</a></li><li><a href="/docs/kernel/kernel/boot-handoff/">Boot handoff</a></li><li><a href="/docs/kernel/kernel/memory-and-paging/">Memory and paging</a></li><li><a href="/docs/kernel/kernel/scheduler-and-smp/">Scheduler and SMP</a></li><li><a href="/docs/kernel/kernel/syscalls/">System calls</a></li><li><a href="/docs/kernel/kernel/capabilities/">Capabilities</a></li><li><a href="/docs/kernel/kernel/ipc/">IPC</a></li><li><a href="/docs/kernel/kernel/processes-and-spawn/">Processes and capsule spawn</a></li><li><a href="/docs/kernel/kernel/iommu/">IOMMU</a></li><li><a href="/docs/kernel/kernel/hardware-broker/">The hardware broker</a></li><li><a href="/docs/kernel/kernel/frame-allocator/">Frame allocator</a></li><li><a href="/docs/kernel/kernel/futex/">Futex</a></li><li><a href="/docs/kernel/kernel/timers/">Timers and clocks</a></li><li><a href="/docs/kernel/kernel/logging/">Kernel logging</a></li><li><a href="/docs/kernel/kernel/panic-and-boot-stop/">Panic and boot stop</a></li><li><a href="/docs/kernel/kernel/pci-and-acpi/">PCI and ACPI</a></li></ul></section>
+      <section class="kb-group"><h2>Kernel internals</h2><ul><li><a href="/docs/kernel/internals/">Kernel internals: the source map</a></li><li><a href="/docs/kernel/internals/crypto/">crypto</a></li><li><a href="/docs/kernel/internals/security/">security</a></li><li><a href="/docs/kernel/internals/capabilities/">capabilities</a></li><li><a href="/docs/kernel/internals/fs/">fs</a></li><li><a href="/docs/kernel/internals/ipc/">ipc</a></li><li><a href="/docs/kernel/internals/arch/">arch</a></li><li><a href="/docs/kernel/internals/hardware/">hardware, bus and drivers</a></li><li><a href="/docs/kernel/internals/memory/">memory</a></li><li><a href="/docs/kernel/internals/boot/">boot and entry</a></li><li><a href="/docs/kernel/internals/kernel-core/">kernel_core</a></li><li><a href="/docs/kernel/internals/process/">process, sched, smp and context</a></li><li><a href="/docs/kernel/internals/interrupts/">interrupts</a></li><li><a href="/docs/kernel/internals/syscall/">syscall and usercopy</a></li><li><a href="/docs/kernel/internals/elf/">elf</a></li><li><a href="/docs/kernel/internals/services/">services</a></li><li><a href="/docs/kernel/internals/userspace/">userspace</a></li><li><a href="/docs/kernel/internals/support/">sys, time and log</a></li></ul></section>
+      <section class="kb-group"><h2>Security</h2><ul><li><a href="/docs/kernel/security/">Security</a></li><li><a href="/docs/kernel/security/protections-and-limits/">Protections and limits</a></li><li><a href="/docs/kernel/security/boot-chain-and-signatures/">Boot chain and signatures</a></li><li><a href="/docs/kernel/security/stark-attestation/">STARK attestation</a></li><li><a href="/docs/kernel/security/rollback-protection/">Rollback protection</a></li><li><a href="/docs/kernel/security/measured-boot-and-tpm/">Measured boot and the TPM</a></li><li><a href="/docs/kernel/security/capsule-isolation/">Capsule isolation</a></li><li><a href="/docs/kernel/security/device-secrets-and-keys/">Device secrets and keys</a></li><li><a href="/docs/kernel/security/randomness-and-cryptography/">Randomness and cryptography</a></li><li><a href="/docs/kernel/security/tls-and-certificates/">TLS and certificate trust</a></li><li><a href="/docs/kernel/security/anonymity-transports/">How the Nym and Anyone transports are built</a></li><li><a href="/docs/kernel/security/checking-the-claims/">Checking the security claims yourself</a></li><li><a href="/docs/kernel/security/reporting-a-vulnerability/">Reporting a vulnerability</a></li><li><a href="/docs/kernel/security/privacy-guarantees/">Privacy guarantees</a></li><li><a href="/docs/kernel/security/checking-the-claims-attestation-proofs/" aria-current="page">Attestation proofs verify, and altered ones are refused</a></li><li><a href="/docs/kernel/security/privacy/">Privacy: every way off the machine</a></li><li><a href="/docs/kernel/security/service-names/">Service names</a></li><li><a href="/docs/kernel/security/audits/drivers/">Driver audit, 2026-10-11</a></li></ul></section>
+      <section class="kb-group"><h2>nsh: the attested shell</h2><ul><li><a href="/docs/kernel/nsh/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1/">nsh/1</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire/">nsh/1 wire format</a></li><li><a href="/docs/kernel/nsh/nsh-v1-wire-session/">nsh/1 session frames</a></li><li><a href="/docs/kernel/nsh/nsh-v1-attest/">nsh/1 host attestation</a></li><li><a href="/docs/kernel/nsh/nonosatt-v5/">NONOSATT version 5</a></li><li><a href="/docs/kernel/nsh/nsh-v1-roles/">nsh/1 roles and grants</a></li><li><a href="/docs/kernel/nsh/nsh-v1-record/">nsh/1 session record</a></li><li><a href="/docs/kernel/nsh/nsh-v1-refusals/">nsh/1 refusals</a></li><li><a href="/docs/kernel/nsh/nsh-server-runbook/">nsh in the server profile: the runbook</a></li><li><a href="/docs/kernel/nsh/nsh-front-devkit/">nsh.front / nsh.attest: the in-guest nsh/1 host</a></li><li><a href="/docs/kernel/nsh/nsh-vps-runbook/">nsh on a NØNOS guest: the runbook</a></li></ul></section>
+      <section class="kb-group"><h2>Drivers</h2><ul><li><a href="/docs/kernel/drivers/">Drivers</a></li><li><a href="/docs/kernel/drivers/storage/">Storage drivers</a></li><li><a href="/docs/kernel/drivers/broker-api/">Broker API</a></li><li><a href="/docs/kernel/drivers/writing-a-driver/">Writing a driver</a></li><li><a href="/docs/kernel/drivers/platform/">Platform</a></li><li><a href="/docs/kernel/drivers/display/">Display</a></li><li><a href="/docs/kernel/drivers/audio/">Audio: Intel HD Audio</a></li><li><a href="/docs/kernel/drivers/input/">Input drivers</a></li><li><a href="/docs/kernel/drivers/usb/">USB and the xHCI host controller</a></li><li><a href="/docs/kernel/drivers/wifi/">Wi-Fi drivers</a></li><li><a href="/docs/kernel/drivers/ethernet/">Ethernet drivers</a></li></ul></section>
+      <section class="kb-group"><h2>Userland</h2><ul><li><a href="/docs/kernel/userland/">Userland</a></li><li><a href="/docs/kernel/userland/manifests-and-capabilities/">Manifests and capabilities</a></li><li><a href="/docs/kernel/userland/libc/">libc and the Rust runtimes</a></li><li><a href="/docs/kernel/userland/writing-an-app/">Writing an app</a></li><li><a href="/docs/kernel/userland/shipping-an-app/">Shipping an app</a></li><li><a href="/docs/kernel/userland/signing-and-publisher-keys/">Signing and publisher keys</a></li><li><a href="/docs/kernel/userland/ipc-services/">IPC services</a></li><li><a href="/docs/kernel/userland/prove-job/">The prover job</a></li><li><a href="/docs/kernel/userland/linux-personality/">The Linux personality</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue/">The marketplace catalogue</a></li><li><a href="/docs/kernel/userland/marketplace-catalogue-authentication/">Catalogue authentication</a></li></ul></section>
+      <section class="kb-group"><h2>ABI</h2><ul><li><a href="/docs/kernel/abi/">The ABI</a></li><li><a href="/docs/kernel/abi/capabilities/">Capabilities ABI</a></li><li><a href="/docs/kernel/abi/broker/">Broker</a></li><li><a href="/docs/kernel/abi/syscalls/">Syscalls</a></li><li><a href="/docs/kernel/abi/errors/">Errors</a></li><li><a href="/docs/kernel/abi/ipc/">IPC</a></li><li><a href="/docs/kernel/abi/driver_broker_abi/">Driver Broker ABI</a></li></ul></section>
+      <section class="kb-group"><h2>AgentProof</h2><ul><li><a href="/docs/kernel/agentproof/policy-format/">AgentProof box policies: the nonos-box 1 file</a></li><li><a href="/docs/kernel/agentproof/receipt/">AgentProof receipt v0: the format and the offline verifier</a></li><li><a href="/docs/kernel/agentproof/quickstart/">AgentProof quickstart: run an agent in a box and read what it tried</a></li><li><a href="/docs/kernel/agentproof/gauntlet/">The AgentProof Gauntlet: run an agent in a box on every change</a></li><li><a href="/docs/kernel/agentproof/receipt-verify/">The AgentProof receipt verifier</a></li></ul></section>
+      <section class="kb-group"><h2>Marketplace</h2><ul><li><a href="/docs/kernel/market/app-images/">App images: building and re-pinning one</a></li><li><a href="/docs/kernel/market/catalogue-boot-plan/">05: the boot plan for the 17 catalogue apps (0.9.3)</a></li></ul></section>
+      <section class="kb-group"><h2>Build</h2><ul><li><a href="/docs/kernel/build/">Build NONOS</a></li><li><a href="/docs/kernel/build/profiles/">Profiles</a></li><li><a href="/docs/kernel/build/reproducible-builds/">Reproducible builds</a></li><li><a href="/docs/kernel/build/sbom/">SBOM</a></li><li><a href="/docs/kernel/build/toolchain/">Toolchain</a></li><li><a href="/docs/kernel/build/host-tools/">Host tools</a></li><li><a href="/docs/kernel/build/ci/">CI</a></li><li><a href="/docs/kernel/build/nix-flake/">The Nix flake</a></li><li><a href="/docs/kernel/build/make-targets/">Make targets</a></li><li><a href="/docs/kernel/build/seal/">The seal</a></li><li><a href="/docs/kernel/build/reproduce-the-proofs/">Reproduce the proofs</a></li><li><a href="/docs/kernel/build/dev-mirror/">The development mirror</a></li><li><a href="/docs/kernel/build/feature-inventory/">Features: what the default image carries, and what it does not</a></li></ul></section>
+      <section class="kb-group"><h2>Release notes</h2><ul><li><a href="/docs/kernel/release/0.9.3/">NONOS 0.9.3 release notes</a></li><li><a href="/docs/kernel/release/0.9.2/">NONOS 0.9.2 release notes</a></li><li><a href="/docs/kernel/release/0.9.3.5/">NØNOS 0.9.3.5 (development state, BETA)</a></li><li><a href="/docs/kernel/release/nonos-harden/">nonos-harden: one GO or NO-GO before an image touches a machine</a></li></ul></section>
+      <section class="kb-group"><h2>Contributing</h2><ul><li><a href="/docs/kernel/contributing/">Contributing to NONOS</a></li><li><a href="/docs/kernel/contributing/tests-and-proofs/">Tests and proofs</a></li><li><a href="/docs/kernel/contributing/code-style/">Code style</a></li><li><a href="/docs/kernel/contributing/commits/">Commits</a></li><li><a href="/docs/kernel/contributing/review/">Review</a></li><li><a href="/docs/kernel/contributing/code-style-ui-copy/">Code style: UI copy</a></li></ul></section>
+      <section class="kb-group"><h2>Architectures</h2><ul><li><a href="/docs/kernel/architectures/">Architectures</a></li><li><a href="/docs/kernel/architectures/x86_64/">x86_64</a></li><li><a href="/docs/kernel/architectures/aarch64/">aarch64</a></li><li><a href="/docs/kernel/architectures/riscv64/">riscv64</a></li><li><a href="/docs/kernel/architectures/platform-state/">Platform state: CPU architectures, many cores, GPU</a></li></ul></section>
+    </div>
+  </aside>
+  <div class="kb-scrim" aria-hidden="true"></div>
+  <main class="kb-main" id="kb-content">
+  <article class="kb-article" id="top">
+    <nav class="kb-crumbs" aria-label="Where this page is"><a href="/docs/">Documentation</a><i>/</i><span>Security</span></nav>
+    <h1 class="kb-title">Attestation proofs verify, and altered ones are refused</h1>
+    <p class="kb-lede">Nonos-proof-verify repeats, off the machine, the decision the gates make at boot and at spawn.</p>
+    <div class="kb-meta">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>5 min read</span>
+      <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/security/checking-the-claims-attestation-proofs.md" target="_blank" rel="noopener" title="The page as committed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M2 12h6.5M15.5 12H22"/></svg>637b04b</a>
+      <a href="https://github.com/NON-OS/microkernel/edit/main/docs/security/checking-the-claims-attestation-proofs.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a>
+    </div>
+    <details class="kb-toc-m"><summary>On this page</summary><ol><li class="l2"><a href="#build">Build</a></li><li class="l2"><a href="#commands">Commands</a></li><li class="l2"><a href="#what-a-pass-and-a-failure-print">What a pass and a failure print</a></li><li class="l2"><a href="#exit-status">Exit status</a></li><li class="l2"><a href="#the-json-report-v1">The JSON report (v1)</a></li><li class="l2"><a href="#what-it-does-not-check">What it does not check</a></li><li class="l2"><a href="#evidence">Evidence</a></li></ol></details>
+    <div class="kb-prose">
+<p><code>nonos-proof-verify</code> repeats, off the machine, the decision the gates make at boot and at spawn: is this kernel, loader or capsule a slot of the policy tree whose root the gate holds? It checks a v4 trailer the way the gates do, with the same two crates: <code>nonos-attest-path</code> folds the Merkle path, and <code>nox_verify</code> checks the STARK proof of the same slot. It builds the context itself from the image, so a trailer passes only for the bytes, capabilities and epoch it was enrolled for. <code>nonos-stark-enroll</code> re-checks every trailer it writes with this same check, so enrolling and verifying are one implementation.</p>
+<h2 id="build" class="kb-h">Build<a class="kb-anchor" href="#build" aria-label="Link to this section">#</a></h2>
+<div class="kb-code"><div class="kb-code-bar"><span>shell</span><button class="kb-copy" type="button">Copy</button></div><pre><code><span class="hf">cd</span> nonos-proof-verify &amp;&amp; <span class="hf">cargo</span> build <span class="ha">--release</span>
+<span class="hc"># target/release/nonos-proof-verify</span></code></pre></div>
+<p>The same verifier runs in a browser: <code>nix build .#proof-verify-web</code> gives the page and the module (<code>nonos-proof-verify/web</code>). The module runs the command line's own code over the files the page is handed, and the page shows its report. Nothing leaves the tab.</p>
+<h2 id="commands" class="kb-h">Commands<a class="kb-anchor" href="#commands" aria-label="Link to this section">#</a></h2>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>The gate it repeats</th>
+<th>Measurement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>capsule --root R --image ELF --caps HEX TRAILER...</code></td>
+<td>the capsule spawn gate</td>
+<td>BLAKE3 of the ELF, the capability word granted, policy epoch 1</td>
+</tr>
+<tr>
+<td><code>kernel --root R --image IMAGE TRAILER...</code></td>
+<td>the loader's check of the kernel</td>
+<td>BLAKE3 of the image, boot epoch 1</td>
+</tr>
+<tr>
+<td><code>bootloader --root R --image EFI TRAILER...</code></td>
+<td>the kernel's check of its loader</td>
+<td>the PE Authenticode SHA-256 the firmware logs, boot epoch 1</td>
+</tr>
+<tr>
+<td><code>transcript FILE [--root R] TRAILER...</code></td>
+<td>the same checks, slot by slot</td>
+<td>taken from the transcript; no image needed</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>transcript</code> reads a <code>nonos-policy-transcript v2</code> file (the <code>.transcript</code> the enroll tool writes beside every root). It rebuilds the root from the slots and the pad seed, refuses a transcript whose slots do not give the root it records, then checks each trailer against the slot its path opens. With <code>--root</code>, the transcript must be for that root.</p>
+<p>To check every capsule trailer committed in the tree against the release capsule policy root:</p>
+<div class="kb-code"><div class="kb-code-bar"><span>shell</span><button class="kb-copy" type="button">Copy</button></div><pre><code><span class="hf">nonos-proof-verify</span> transcript \
+  nonos-data/trust/policy/zk_capsule_policy_root.bin.transcript \
+  nonos-data/trust/capsules/*.zk_trailer.bin</code></pre></div>
+<h2 id="what-a-pass-and-a-failure-print" class="kb-h">What a pass and a failure print<a class="kb-anchor" href="#what-a-pass-and-a-failure-print" aria-label="Link to this section">#</a></h2>
+<div class="kb-code"><div class="kb-code-bar"><span>text</span><button class="kb-copy" type="button">Copy</button></div><pre><code>nonos-proof-verify 1.0.0
+root a3189f36...b1a8  the release capsule policy root (nonos-data/trust/policy/zk_capsule_policy_root.bin)
+transcript ...zk_capsule_policy_root.bin.transcript: 115 slots, root reproduced
+VERIFIED      capsule slot 30  nonos-data/trust/capsules/about.zk_trailer.bin  (path and STARK)
+...
+verdict: VERIFIED, 115 of 115, release root, STARK proofs</code></pre></div>
+<p>For any root other than the three committed in <code>nonos-data/trust/policy</code>, the root line reads <code>development root, not a release</code>, and so does the verdict. A refusal names the stage and a stable code:</p>
+<div class="kb-code"><div class="kb-code-bar"><span>text</span><button class="kb-copy" type="button">Copy</button></div><pre><code>FAILED        capsule slot 0  a.trailer  path: the path does not fold to the root for this measurement [302]
+verdict: FAILED, 1 of 1 refused</code></pre></div>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Stage</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>300</td>
+<td>parse</td>
+<td>not a v4 trailer of this kind</td>
+</tr>
+<tr>
+<td>301</td>
+<td>development</td>
+<td>a path-only trailer, and <code>--allow-dev</code> was not given</td>
+</tr>
+<tr>
+<td>302</td>
+<td>path</td>
+<td>the path does not fold to the root for this measurement</td>
+</tr>
+<tr>
+<td>303</td>
+<td>root</td>
+<td>the root is not four canonical field words</td>
+</tr>
+<tr>
+<td>304</td>
+<td>publics</td>
+<td>the statement has no public words for this kind</td>
+</tr>
+<tr>
+<td>305, 306</td>
+<td>slot</td>
+<td>(transcript) the slot is padding, or of another kind</td>
+</tr>
+<tr>
+<td>401 to 407</td>
+<td>stark</td>
+<td><code>nox_verify</code> refused the proof (400 plus its refusal code)</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>--allow-dev</code> accepts a development image's trailers (the path alone, no STARK). Each is reported as <code>path only ... never a release</code>, and the report is never a release's.</p>
+<h2 id="exit-status" class="kb-h">Exit status<a class="kb-anchor" href="#exit-status" aria-label="Link to this section">#</a></h2>
+<div class="kb-table"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Verdict</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>verified</code></td>
+<td>every trailer passed</td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>failed</code></td>
+<td>a trailer, or the transcript, was refused</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>could-not-check</code></td>
+<td>a file could not be read, an image could not be measured, a root is not 32 canonical bytes, or the command line was wrong</td>
+</tr>
+</tbody>
+</table></div>
+<p>A run that could not check something never exits 0 and never prints <code>VERIFIED</code>, even when its other trailers passed. A refusal outranks it: one refused trailer makes the run <code>failed</code>.</p>
+<h2 id="the-json-report-v1" class="kb-h">The JSON report (v1)<a class="kb-anchor" href="#the-json-report-v1" aria-label="Link to this section">#</a></h2>
+<p><code>--json</code> prints one document instead of the text:</p>
+<div class="kb-code"><div class="kb-code-bar"><span>json</span><button class="kb-copy" type="button">Copy</button></div><pre><code>{<span class="ha">"format"</span>:<span class="hs">"nonos-proof-verify"</span>,<span class="ha">"version"</span>:<span class="hn">1</span>,<span class="ha">"tool_version"</span>:<span class="hs">"1.0.0"</span>,
+ <span class="ha">"verdict"</span>:<span class="hs">"verified"</span>,<span class="ha">"exit_code"</span>:<span class="hn">0</span>,<span class="ha">"release"</span>:<span class="hk">true</span>,
+ <span class="ha">"root"</span>:{<span class="ha">"hex"</span>:<span class="hs">"a318..."</span>,<span class="ha">"release"</span>:<span class="hk">true</span>,<span class="ha">"name"</span>:<span class="hs">"capsule policy root"</span>,
+         <span class="ha">"file"</span>:<span class="hs">"nonos-data/trust/policy/zk_capsule_policy_root.bin"</span>},
+ <span class="ha">"transcript"</span>:{<span class="ha">"file"</span>:<span class="hs">"..."</span>,<span class="ha">"slots"</span>:<span class="hn">115</span>,<span class="ha">"root_reproduced"</span>:<span class="hk">true</span>},
+ <span class="ha">"refusal"</span>:<span class="hk">null</span>,
+ <span class="ha">"results"</span>:[{<span class="ha">"trailer"</span>:<span class="hs">"..."</span>,<span class="ha">"image"</span>:<span class="hk">null</span>,<span class="ha">"kind"</span>:<span class="hs">"capsule"</span>,<span class="ha">"slot"</span>:<span class="hn">30</span>,
+             <span class="ha">"measurement"</span>:<span class="hs">"..."</span>,<span class="ha">"caps"</span>:<span class="hs">"0x0000000000000059"</span>,
+             <span class="ha">"verdict"</span>:<span class="hs">"verified"</span>,<span class="ha">"proof"</span>:<span class="hs">"stark"</span>,
+             <span class="ha">"stage"</span>:<span class="hk">null</span>,<span class="ha">"code"</span>:<span class="hk">null</span>,<span class="ha">"reason"</span>:<span class="hk">null</span>}]}</code></pre></div>
+<ul>
+<li><code>release</code> is true only for a verified run under a committed release root where every trailer is a STARK.</li>
+<li>A development root has <code>"release":false</code> and <code>"note":"development root, not a release"</code>.</li>
+<li><code>refusal</code> is a reason that covers the whole run (an unreadable root, a transcript that does not reproduce its root), else null.</li>
+<li>A field that does not apply is null, never missing.</li>
+<li>A later format that changes a field's meaning will carry another <code>version</code>.</li>
+</ul>
+<h2 id="what-it-does-not-check" class="kb-h">What it does not check<a class="kb-anchor" href="#what-it-does-not-check" aria-label="Link to this section">#</a></h2>
+<p>It checks enrollment, the path and the STARK, and nothing else:</p>
+<ul>
+<li>not a capsule's signature or manifest (<code>nonos-verify trust-chain</code>);</li>
+<li>not the TCG log or the boot-root approval record (<code>nonos-boot-measure</code>);</li>
+<li>not whether a release root was approved: it only names the root.</li>
+</ul>
+<h2 id="evidence" class="kb-h">Evidence<a class="kb-anchor" href="#evidence" aria-label="Link to this section">#</a></h2>
+<p><code>cargo test --release</code> in <code>nonos-proof-verify</code> (a test lane) covers:</p>
+<ul>
+<li><strong>The committed material.</strong> All three committed transcripts reproduce their roots. Every committed capsule trailer verifies under the release root, each in a slot of its own.</li>
+<li><strong>Real fixture enrollments</strong> (<code>tests/fixture</code>): a kernel, two capsules, and a development (path-only) enrollment, each with real proofs. Refused:
+<ul>
+<li>every header and path byte flipped, and proof bytes across the proof;</li>
+<li>the wrong root; a swapped image; each of the 64 capability bits;</li>
+<li>another epoch; every cut and extension; another kind;</li>
+<li>a proof spliced from another slot onto a path that folds;</li>
+<li>600 random multi-byte mutants;</li>
+<li>a tampered transcript.</li>
+</ul></li>
+<li><strong>The binary.</strong> Each exit code, the JSON document (with file names that need escaping), and no unchecked run ever reading as verified.</li>
+</ul>
+<p><code>web/smoke.mjs</code> runs the browser module through the page's loader. It checks the committed material, the fixture's cases and flipped trailers, and requires each report to match the command line's byte for byte.</p>
+<p><code>nonos-proof-verify/fuzz</code> holds two cargo-fuzz targets. <code>trailer</code> runs the whole check, STARK included, against a real enrollment and admits only the honest bytes. <code>transcript</code> runs the transcript reader.</p>
+    </div>
+    <nav class="kb-pager" aria-label="Previous and next page"><a class="kb-pg prev" href="/docs/kernel/security/privacy-guarantees/" rel="prev"><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Previous</small><b>Privacy guarantees</b></a><a class="kb-pg next" href="/docs/kernel/security/privacy/" rel="next"><small>Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></small><b>Privacy: every way off the machine</b></a></nav>
+    <footer class="kb-foot">
+      <p>Documentation for NØNOS 0.9.3.5. Rendered from <a href="https://github.com/NON-OS/microkernel/blob/637b04b65310574b8d7b0028b826e5b82e83405c/docs/security/checking-the-claims-attestation-proofs.md" target="_blank" rel="noopener">docs/security/checking-the-claims-attestation-proofs.md</a> in NON-OS/microkernel at commit
+      <code>637b04b</code>, 2026-11-08. Where a page and the code disagree, the code is what runs.</p>
+    </footer>
+  </article>
+  <aside class="kb-toc" aria-label="On this page"><div class="kb-toc-in"><p>On this page</p><ol><li class="l2"><a href="#build">Build</a></li><li class="l2"><a href="#commands">Commands</a></li><li class="l2"><a href="#what-a-pass-and-a-failure-print">What a pass and a failure print</a></li><li class="l2"><a href="#exit-status">Exit status</a></li><li class="l2"><a href="#the-json-report-v1">The JSON report (v1)</a></li><li class="l2"><a href="#what-it-does-not-check">What it does not check</a></li><li class="l2"><a href="#evidence">Evidence</a></li></ol><div class="kb-toc-acts"><a href="https://github.com/NON-OS/microkernel/edit/main/docs/security/checking-the-claims-attestation-proofs.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Edit on GitHub</a><a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Back to top</a></div></div></aside>
+</main>
+</div>
+<div class="kb-search" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="kb-search-box">
+    <label class="kb-search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="search" placeholder="Search every page" autocomplete="off" spellcheck="false" aria-label="Search every page"><kbd>esc</kbd></label>
+    <div class="kb-results" role="listbox"></div>
+    <p class="kb-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></p>
+  </div>
+</div>
+<div class="kb-lightbox" hidden><button class="kb-icon kb-lb-close" type="button" aria-label="Close">×</button><div class="kb-lb-in"></div></div>
+</body>
+</html>

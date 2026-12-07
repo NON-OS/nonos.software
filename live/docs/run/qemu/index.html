@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en" class="js roadmap" data-v="202610102033">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Running NØNOS in QEMU. · NØNOS</title>
+<meta name="description" content="macOS, Intel and Apple Silicon, Linux and Windows, with a software TPM so the measured boot is the real one. For the 0.9.3.5 release of 8 November 2026. Nothing is installed and nothing is written to your disk.">
+<link rel="icon" href="/assets/img/favicon.svg?v=202610102033" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/GeistVariable.woff2?v=202610102033" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v=202610102033">
+<link rel="stylesheet" href="/css/roadmap.css?v=202610102033">
+<link rel="stylesheet" href="/css/pages.css?v=202610102033">
+<link rel="stylesheet" href="/css/paper.css?v=202610102033">
+
+<link rel="canonical" href="https://nonos.software/docs/run/qemu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NØNOS">
+<meta property="og:title" content="Running NØNOS in QEMU.">
+<meta property="og:description" content="macOS, Intel and Apple Silicon, Linux and Windows, with a software TPM so the measured boot is the real one. For the 0.9.3.5 release of 8 November 2026. Nothing is installed and nothing is written to your disk.">
+<meta property="og:url" content="https://nonos.software/docs/run/qemu/">
+<meta property="og:image" content="https://nonos.software/assets/art/nonos-gate-og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Running NØNOS in QEMU.">
+<meta name="twitter:description" content="macOS, Intel and Apple Silicon, Linux and Windows, with a software TPM so the measured boot is the real one. For the 0.9.3.5 release of 8 November 2026. Nothing is installed and nothing is written to your disk.">
+<meta name="twitter:image" content="https://nonos.software/assets/art/nonos-gate-og-1200x630.jpg">
+
+</head>
+<body class="rm doc">
+<div class="progress" aria-hidden="true"><i id="progress"></i></div>
+<header class="mast">
+  <a class="brand" href="/" aria-label="NØNOS home"><svg class="mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></a>
+  <nav class="mast-nav" aria-label="Primary">
+    <a class="pill light" href="/">Home <i class="dot"></i></a>
+    <a class="pill dark" href="/download/">Get 0.9.3.5 <i class="dot"></i></a>
+  </nav>
+</header>
+
+<main class="pg-doc pp dx">
+  <section class="pp-head">
+    <p class="n"><a href="/docs/">Documentation</a> · <a href="/docs/run/">Run it</a> · run</p>
+    <h1 class="display pp-title">Running NØNOS in QEMU.</h1>
+    <p class="pp-sub">macOS, Intel and Apple Silicon, Linux and Windows, with a software TPM so the measured boot is the real one. For the 0.9.3.5 release of 8 November 2026. Nothing is installed and nothing is written to your disk.</p>
+    <p class="pp-by">For Anyone with a laptop</p>
+    <svg class="stroke pp-stroke" viewBox="0 0 420 150" aria-hidden="true"><path pathLength="1" d="M8 96 C 118 18, 214 132, 412 44"/></svg>
+  </section>
+  <div class="pp-wrap">
+    <aside class="pp-toc" aria-label="Contents">
+      <p class="n">This guide</p><nav><a class="pp-toc-a l2" href="#what-it-does-to-your-computer"><span></span>What it does to your computer</a><a class="pp-toc-a l2" href="#before-you-start"><span></span>Before you start</a><a class="pp-toc-a l2" href="#get-the-image"><span></span>Get the image</a><a class="pp-toc-a l3" href="#check-it-before-you-trust-it"><span></span>Check it before you trust it</a><a class="pp-toc-a l2" href="#macos"><span></span>macOS</a><a class="pp-toc-a l3" href="#install-the-tools"><span></span>Install the tools</a><a class="pp-toc-a l3" href="#manufacture-the-tpm"><span></span>Manufacture the TPM</a><a class="pp-toc-a l3" href="#copy-the-firmware-variables"><span></span>Copy the firmware variables</a><a class="pp-toc-a l3" href="#boot"><span></span>Boot</a><a class="pp-toc-a l2" href="#linux"><span></span>Linux</a><a class="pp-toc-a l3" href="#find-the-firmware"><span></span>Find the firmware</a><a class="pp-toc-a l3" href="#boot"><span></span>Boot</a><a class="pp-toc-a l2" href="#windows"><span></span>Windows</a><a class="pp-toc-a l2" href="#booting-the-iso-instead"><span></span>Booting the ISO instead</a><a class="pp-toc-a l2" href="#what-you-will-see"><span></span>What you will see</a><a class="pp-toc-a l2" href="#what-is-inside-the-image"><span></span>What is inside the image</a><a class="pp-toc-a l2" href="#cleaning-up"><span></span>Cleaning up</a><a class="pp-toc-a l2" href="#what-this-page-rests-on"><span></span>What this page rests on</a></nav>
+    </aside>
+    <article class="pp-body">
+<p>Release: NØNOS 0.9.3, 10 October 2026.</p>
+<p>This page boots the published 0.9.2 image in a virtual machine on macOS, Linux or Windows, with a software TPM where one exists, so the measured boot is the real one. Nothing is installed on your computer.</p>
+<h3 id="what-it-does-to-your-computer" class="pp-h2">What it does to your computer</h3>
+<p>Nothing.</p>
+<p>The whole system runs in memory inside the virtual machine. When you close the window it is gone. NØNOS 0.9.3.5 has an installer, but it can only write to a disk you give the virtual machine, and the commands on this page give it none to write: the image itself is never offered as a target.</p>
+<p>The only files that end up on your disk are the ones you download into a folder you choose, a copy of the UEFI firmware variables, and a directory for the emulated security chip. Cleaning up removes all of it.</p>
+<h3 id="before-you-start" class="pp-h2">Before you start</h3>
+<p><strong>Disk</strong>: about 1.2 GB free. <code>nonos.img</code> is 1,043,148,800 bytes (994.8 MiB).</p>
+<p><strong>Memory</strong>: the commands below give the guest 8 GB, as the project's own boot tool does. It boots in less, but the local Qwen model, Linux programs and a second window need more than 2 GB.</p>
+<p><strong>Processor</strong>: on x86-64 it runs under the hypervisor and is fast. On an Apple Silicon Mac the guest is emulated instruction by instruction, because the guest is x86-64 and the processor is not: it works, and it is several times slower.</p>
+<h3 id="get-the-image" class="pp-h2">Get the image</h3>
+<pre class="pp-code"><code>mkdir -p ~/nonos &amp;&amp; cd ~/nonos
+curl -LO https://nonos.software/releases/v0.9.3/nonos.img
+curl -LO https://nonos.software/releases/v0.9.3/IMAGE-SHA256SUMS
+curl -LO https://nonos.software/releases/v0.9.3/IMAGE-BLAKE3SUMS</code></pre>
+<p>The ISO is beside it, as <code>nonos.iso</code>, for a virtual DVD; see Booting the ISO instead, below.</p>
+<h3 id="check-it-before-you-trust-it" class="pp-h3">Check it before you trust it</h3>
+<p>This step takes thirty seconds and it is the most important thing on this page. The whole argument of this system is proof instead of trust, so it would be absurd to boot a file you have not checked.</p>
+<pre class="pp-code"><code>shasum -a 256 -c IMAGE-SHA256SUMS --ignore-missing
+b3sum -c IMAGE-BLAKE3SUMS        # if you have b3sum</code></pre>
+<p>Every line must say <code>OK</code>. The published SHA-256 values are:</p>
+<pre class="pp-code"><code>0eb7146efe34797d9d9400a53b3aae28e35689eda3249b9108378506b9899947  nonos.img
+7ba787c53f8eca5a964d46adc2e0788d580e372d6fef6f4f48555cbc7befcc51  nonos.iso</code></pre>
+<p>If your hash differs, delete the file and download it again. Do not boot it.</p>
+<h3 id="macos" class="pp-h2">macOS</h3>
+<h3 id="install-the-tools" class="pp-h3">Install the tools</h3>
+<pre class="pp-code"><code>brew install qemu swtpm</code></pre>
+<h3 id="manufacture-the-tpm" class="pp-h3">Manufacture the TPM</h3>
+<p>A TPM keeps an append-only record of what was loaded, in order, and NØNOS measures its boot into it. A fresh emulated TPM has no endorsement key until it is manufactured:</p>
+<pre class="pp-code"><code>mkdir -p /tmp/nonos-tpm
+
+swtpm_setup --tpm2 --create-ek-cert --create-platform-cert \
+  --tpmstate /tmp/nonos-tpm --overwrite
+
+swtpm socket --tpm2 --tpmstate dir=/tmp/nonos-tpm \
+  --ctrl type=unixio,path=/tmp/nonos-tpm/sock \
+  --flags startup-clear --daemon</code></pre>
+<p>The first command should end with <code>Ending vTPM manufacturing</code>. Keep the state directory short and near the root: a Unix socket path is capped at 104 bytes and the failure is silent. If the local CA has never been written on this machine, run <code>swtpm_setup --create-config-files skip-if-exists</code> once and retry.</p>
+<h3 id="copy-the-firmware-variables" class="pp-h3">Copy the firmware variables</h3>
+<pre class="pp-code"><code>QEMU_FW=$(brew --prefix)/share/qemu
+cp &quot;$QEMU_FW/edk2-i386-vars.fd&quot; ./vars.fd</code></pre>
+<p>Keep <code>$(brew --prefix)</code>: it is <code>/usr/local</code> on Intel Macs and <code>/opt/homebrew</code> on Apple Silicon. The <code>i386</code> in the name is right: Homebrew's QEMU ships no x86_64 variables file, and the format is shared.</p>
+<h3 id="boot" class="pp-h3">Boot</h3>
+<p>Pick the line for your Mac. Everything else is the same.</p>
+<pre class="pp-code"><code># Apple Silicon
+ACCEL=&quot;-accel tcg,thread=multi,tb-size=1024 -cpu max&quot;
+# Intel
+ACCEL=&quot;-accel hvf -cpu host,+rdrand,+rdseed&quot;
+
+qemu-system-x86_64 \
+  -machine q35 -m 8G -smp 4 $ACCEL \
+  -drive if=pflash,format=raw,readonly=on,file=&quot;$QEMU_FW/edk2-x86_64-code.fd&quot; \
+  -drive if=pflash,format=raw,file=./vars.fd \
+  -drive format=raw,file=nonos.img,if=virtio \
+  -device virtio-net-pci,netdev=n0 -netdev user,id=n0 \
+  -device virtio-rng-pci \
+  -device qemu-xhci,id=xhci \
+  -vga none \
+  -device virtio-vga,disable-modern=on,vectors=0,edid=on,xres=1920,yres=1080 \
+  -chardev socket,id=chrtpm,path=/tmp/nonos-tpm/sock \
+  -tpmdev emulator,id=tpm0,chardev=chrtpm \
+  -device tpm-crb,tpmdev=tpm0 \
+  -display cocoa,zoom-to-fit=on \
+  -serial mon:stdio \
+  -no-reboot</code></pre>
+<p>The command is long on purpose: every device the machine gets is written out where you can read it before you run it. Click in the window to give it your mouse; Ctrl+Alt+G takes it back. To quit, Ctrl+A then X in the terminal.</p>
+<h3 id="linux" class="pp-h2">Linux</h3>
+<pre class="pp-code"><code># Debian, Ubuntu
+sudo apt install qemu-system-x86 ovmf swtpm swtpm-tools
+# Fedora
+sudo dnf install qemu-system-x86 edk2-ovmf swtpm swtpm-tools
+# Arch
+sudo pacman -S qemu-full edk2-ovmf swtpm</code></pre>
+<p>Get and check the image as above (<code>sha256sum -c</code> in place of <code>shasum -a 256 -c</code>), and manufacture the TPM with the same three commands as on macOS.</p>
+<h3 id="find-the-firmware" class="pp-h3">Find the firmware</h3>
+<pre class="pp-code"><code>find /usr/share -name &#x27;OVMF_CODE*.fd&#x27; -o -name &#x27;OVMF_VARS*.fd&#x27; 2&gt;/dev/null</code></pre>
+<figure class="pp-tblwrap"><div class="pp-tbl"><table><thead><tr><th>Distribution</th><th>Code</th><th>Variables</th></tr></thead><tbody><tr><td>Debian, Ubuntu</td><td>/usr/share/OVMF/OVMF_CODE_4M.fd</td><td>/usr/share/OVMF/OVMF_VARS_4M.fd</td></tr><tr><td>Arch</td><td>/usr/share/edk2/x64/OVMF_CODE.4m.fd</td><td>/usr/share/edk2/x64/OVMF_VARS.4m.fd</td></tr><tr><td>Fedora</td><td>under /usr/share/edk2/ovmf/</td><td>same directory</td></tr></tbody></table></div><figcaption>Table 1</figcaption></figure>
+<p>Ignore files with <code>secboot</code>, <code>ms</code> or <code>snakeoil</code> in the name: those have Secure Boot keys enrolled and refuse this image unless the NØNOS certificate is among them. Match the sizes: a 4M code image needs a 4M variables image.</p>
+<pre class="pp-code"><code>cp /usr/share/OVMF/OVMF_VARS_4M.fd ./vars.fd     # the path you found</code></pre>
+<h3 id="boot" class="pp-h3">Boot</h3>
+<pre class="pp-code"><code>qemu-system-x86_64 \
+  -machine q35 -m 8G -smp 4 \
+  -accel kvm -cpu host,+rdrand,+rdseed \
+  -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd \
+  -drive if=pflash,format=raw,file=./vars.fd \
+  -drive format=raw,file=nonos.img,if=virtio \
+  -device virtio-net-pci,netdev=n0 -netdev user,id=n0 \
+  -device virtio-rng-pci \
+  -device qemu-xhci,id=xhci \
+  -vga none \
+  -device virtio-vga,disable-modern=on,vectors=0,edid=on,xres=1920,yres=1080 \
+  -chardev socket,id=chrtpm,path=/tmp/nonos-tpm/sock \
+  -tpmdev emulator,id=tpm0,chardev=chrtpm \
+  -device tpm-crb,tpmdev=tpm0 \
+  -serial mon:stdio \
+  -no-reboot</code></pre>
+<p>If everything crawls, acceleration is off: you need write access to <code>/dev/kvm</code>, which usually means the <code>kvm</code> group and a fresh login.</p>
+<h3 id="windows" class="pp-h2">Windows</h3>
+<p>There is no software TPM on Windows: swtpm has no Windows build. The boot runs without measured boot, and the TPM rollback floor is not exercised. Everything else, the signatures, the kernel's STARK proof and every capsule's, is checked exactly as elsewhere.</p>
+<p>Install QEMU for Windows, turn on the Windows Hypervisor Platform in Windows Features, and check the image with <code>certutil -hashfile nonos.img SHA256</code>.</p>
+<pre class="pp-code"><code>copy &quot;C:\Program Files\qemu\share\edk2-i386-vars.fd&quot; .\vars.fd
+
+&amp; &quot;C:\Program Files\qemu\qemu-system-x86_64.exe&quot; `
+  -machine q35 -m 8G -smp 4 `
+  -accel whpx `
+  -drive if=pflash,format=raw,readonly=on,file=&quot;C:\Program Files\qemu\share\edk2-x86_64-code.fd&quot; `
+  -drive if=pflash,format=raw,file=.\vars.fd `
+  -drive format=raw,file=nonos.img,if=virtio `
+  -device virtio-net-pci,netdev=n0 -netdev user,id=n0 `
+  -device virtio-rng-pci `
+  -device qemu-xhci,id=xhci `
+  -vga none `
+  -device virtio-vga,disable-modern=on,vectors=0,edid=on,xres=1920,yres=1080 `
+  -serial stdio `
+  -no-reboot</code></pre>
+<p>Avoid VirtualBox on Windows when it falls back to Hyper-V through WinHvPlatform: that path is about two orders of magnitude slower for this workload. It presents as a part-drawn screen with dead input, and it is not a fault in the image. The <a href="https://github.com/NON-OS/VirtualBox_Nonos_Setup">VirtualBox setup repository</a> has the settings for hosts where VirtualBox runs natively.</p>
+<h3 id="booting-the-iso-instead" class="pp-h2">Booting the ISO instead</h3>
+<p><code>nonos.iso</code> is a UEFI ISO of the same <code>EFI</code> directory, for a virtual DVD. In any of the commands above, replace the line <code>-drive format=raw,file=nonos.img,if=virtio</code> with <code>-cdrom nonos.iso</code>. Use the image when you can: it is the same bytes a USB stick gets.</p>
+<h3 id="what-you-will-see" class="pp-h2">What you will see</h3>
+<figure class="film">
+  <div class="film-head">
+    <p class="n">NØNOS 0.9.3, booting</p>
+    <p class="film-run">1 min 55 s</p>
+  </div>
+  <video controls preload="none" playsinline poster="/assets/video/nonos-boot-poster.jpg?v=202610102033" width="1600" height="1000">
+    <source src="/assets/video/nonos-boot.mp4?v=202610102033" type="video/mp4">
+  </video>
+  <figcaption>The boot menu, the loader's ten checks with the kernel's STARK proof among them, the kernel's own attestation screen, and first-boot setup.</figcaption>
+</figure>
+<p>The loader's menu comes first. <strong>Standard</strong> is the default and boots when the kernel is signed, attested and current; the other entries are Hardened, Safe Mode, Air-Gapped, Recovery, Install NØNOS and Shut down. <a href="/docs/kernel/install/boot-modes/">Boot modes</a> says what each one changes.</p>
+<figure class="pp-fig"><div class="pp-svg"><img src="/assets/img/os/boot-menu-1280.webp?v=202610102033" alt="The NØNOS 0.9.3 boot menu with Standard selected" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The NØNOS 0.9.3 boot menu with Standard selected</figcaption></figure>
+<p>Then the loader works through ten steps in the open: firmware and display, platform security, hardware and memory, loading the kernel, measuring it with BLAKE3, its Ed25519 and ML-DSA-65 signatures, the kernel's STARK proof, reading the image, handing off, and starting. Under QEMU with the commands above it reports Secure Boot off and the TPM measuring.</p>
+<figure class="pp-fig"><div class="pp-svg"><img src="/assets/img/os/boot-verified-1280.webp?v=202610102033" alt="Verified. Starting NØNOS: all ten steps done" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> Verified. Starting NØNOS: all ten steps done</figcaption></figure>
+<p>The kernel's first screen repeats the chain from its side: the bootloader, the kernel and the capsules, each verified. First-boot setup follows, then the desktop, with a notice that this is a live session and nothing is kept.</p>
+<figure class="pp-fig"><div class="pp-svg"><img src="/assets/img/os/desktop-live-1280.webp?v=202610102033" alt="The NØNOS 0.9.3 desktop in a live session" loading="lazy" decoding="async"></div><figcaption><b>Figure 3.</b> The NØNOS 0.9.3 desktop in a live session</figcaption></figure>
+<h3 id="what-is-inside-the-image" class="pp-h2">What is inside the image</h3>
+<p>Optional, and the most interesting thing you can do before booting: it lets you check the chain yourself rather than taking the release's word for it.</p>
+<pre class="pp-code"><code>$ sgdisk -p nonos.img
+Disk nonos.img: 2037400 sectors, 994.8 MiB
+Number  Start (sector)    End (sector)  Size       Code  Name
+   1          262144          786398   256.0 MiB   EF00  NONOS-ESP
+
+$ mdir -/ -i nonos.img@@134217728 ::/EFI
+::/EFI/BOOT   BOOTX64.EFI              14,955,416 bytes
+::/EFI/nonos  bootloader.trailer          114,091 bytes
+              boot_root.approval              104 bytes
+              kernel.approval                 128 bytes
+              kernel.bin              102,152,056 bytes
+              boot.cfg                         24 bytes</code></pre>
+<p>One EFI System Partition, starting at sector 262144 (byte 134,217,728). It holds the loader, the signed kernel, the loader's STARK trailer and the two approvals the policy roots were signed with. The rest of the disk is left free for the system's own store when it is installed. The kernel, the signed loader and every trailer and root are published beside the image in <code>bin/</code> and <code>attestation/</code>, so the files inside can be hashed against the ones published. The <a href="/download/">download page</a> shows each one taken apart.</p>
+<h3 id="cleaning-up" class="pp-h2">Cleaning up</h3>
+<pre class="pp-code"><code>pkill -f &quot;swtpm socket&quot;
+rm -rf /tmp/nonos-tpm
+rm -rf ~/nonos</code></pre>
+<p>That is everything. If you run it repeatedly, wipe <code>/tmp/nonos-tpm</code> between runs, or the chip carries state across boots.</p>
+<h3 id="what-this-page-rests-on" class="pp-h2">What this page rests on</h3>
+<p>The image's layout, sizes and hashes above are read from the 0.9.2 release files. The device set in the boot commands is the one the project's own boot tool gives QEMU for this release (<code>make boot</code>), with the image attached as a virtio disk as the 0.9.2 pre-release was, and the TPM and firmware steps are unchanged from the run that verified this guide against the pre-release on 10 September 2026. The boot screens above are from a recording of 0.9.2. A full run of these exact commands against the final 0.9.2 files, on each of the three systems, has not yet been recorded for this page.</p>
+    </article>
+  </div>
+</main>
+<footer class="foot">
+  <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Gates, not dates</span><i></i><span>Signed</span><i></i><span>Measured</span><i></i><span>Proved</span><i></i><span>No telemetry</span><i></i><span>AGPL-3.0</span><i></i></div></div>
+  <div class="foot-grid">
+    <div class="foot-col foot-about">
+      <p class="foot-line">A Rust microkernel where the kernel and every program are signed, measured and proved before they run, and the proofs are published so anyone can check them.</p>
+      <p class="foot-meta"><span>v0.9.3.5</span><span>AGPL-3.0</span><span>No telemetry</span></p>
+    </div>
+    <div class="foot-col"><p class="foot-k">Read</p><a href="/">Home</a><a href="/docs/">Documentation</a>
+        <a href="/papers/">Research</a><a href="https://nonos.software/security-policy/">Security policy</a></div>
+    <div class="foot-col"><p class="foot-k">Hold us to it</p><a href="https://verify.nonos.software">verify.nonos.software</a><a href="https://git.nonos.software/">git.nonos.software</a><a href="https://github.com/NON-OS">GitHub</a></div>
+    <div class="foot-col"><p class="foot-k">Write to us</p><a href="mailto:ek@nonos.systems">ek@nonos.systems</a><a href="mailto:andrea@nonos.systems">andrea@nonos.systems</a>
+        <a href="mailto:edoardo@nonos.systems">edoardo@nonos.systems</a></div>
+  </div>
+  <p class="foot-word" aria-hidden="true"><span class="fw">N</span><span class="fw b">Ø</span><span class="fw">N</span><span class="fw">O</span><span class="fw">S</span></p>
+  <div class="foot-row">
+    <span class="brand"><svg class="mark" viewBox="0 0 450 500" width="22" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M370 0C414.183 0 450 35.8172 450 80V420C450 464.183 414.183 500 370 500H80C35.8172 500 0 464.183 0 420V80C2.3583e-05 35.8173 35.8173 2.57867e-05 80 0H370ZM223.15 147C203.516 147 186.849 151.338 173.15 160.014C159.452 168.689 148.996 180.744 141.781 196.178C134.658 211.611 131.096 229.465 131.096 249.739C131.096 270.013 134.658 287.868 141.781 303.302C143.839 307.704 146.162 311.83 148.747 315.683L130 336.315L147.397 351.932L164.499 333.18C167.223 335.441 170.106 337.538 173.15 339.466C186.849 348.142 203.516 352.479 223.15 352.479C242.876 352.479 259.589 348.142 273.288 339.466C286.986 330.79 297.397 318.735 304.521 303.302C311.644 287.868 315.205 270.013 315.205 249.739C315.205 229.465 311.644 211.611 304.521 196.178C302.836 192.528 300.965 189.068 298.912 185.796L319.041 163.575L301.644 147.959L283.659 167.779C280.441 164.945 276.985 162.355 273.288 160.014C259.589 151.338 242.876 147 223.15 147ZM280.574 205.148C281.041 206.156 281.49 207.184 281.918 208.232C286.849 220.104 289.315 233.94 289.315 249.739C289.315 265.447 286.849 279.283 281.918 291.246C277.078 303.21 269.726 312.571 259.863 319.329C250.092 325.996 237.854 329.283 223.15 329.191C208.447 329.1 196.165 325.721 186.302 319.055C184.37 317.719 182.534 316.281 180.791 314.745L280.574 205.148ZM223.15 170.288C237.854 170.379 250.092 173.758 259.863 180.425C262.495 182.203 264.945 184.169 267.219 186.318L166.722 296.461C165.838 294.739 165.013 292.955 164.246 291.109C159.315 279.237 156.895 265.447 156.986 249.739C157.078 233.94 159.589 220.059 164.521 208.096C169.452 196.132 176.758 186.817 186.438 180.15C196.21 173.484 208.447 170.197 223.15 170.288Z"/></svg><span>N<b>Ø</b>NOS</span></span>
+    <nav class="foot-nav" aria-label="Footer"><a href="/">Home</a><a href="https://nonos.software/docs/">Documentation</a><a href="https://git.nonos.software/">Git</a><a href="https://github.com/NON-OS">GitHub</a><a href="https://verify.nonos.software">Verify</a></nav>
+    <span class="foot-legal">© 2026 NØNOS · AGPL-3.0</span>
+  </div>
+</footer>
+<script type="module" src="/js/app/pages.js?v=202610102033"></script>
+<script type="module" src="/js/app/paper.js?v=202610102033"></script>
+</body>
+</html>
